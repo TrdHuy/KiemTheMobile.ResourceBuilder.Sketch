@@ -1,0 +1,348 @@
+{
+  "schema": "skill131.landmarks.v1",
+  "views": {
+    "front": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2bb14af280b61487bab6ee9f4dd5bdfb452b9eb7521abb729bf35baf6bfc4526",
+      "points": {
+        "eyeL": {
+          "status": "visible",
+          "xy": [
+            603.2381,
+            124.4484
+          ]
+        },
+        "eyeR": {
+          "status": "visible",
+          "xy": [
+            642.2036,
+            124.4484
+          ]
+        },
+        "cheekL": {
+          "status": "visible",
+          "xy": [
+            589.0689,
+            148.0638
+          ]
+        },
+        "cheekR": {
+          "status": "visible",
+          "xy": [
+            658.7344,
+            148.0638
+          ]
+        },
+        "nose": {
+          "status": "visible",
+          "xy": [
+            619.7689,
+            149.2446
+          ]
+        },
+        "chin": {
+          "status": "visible",
+          "xy": [
+            622.1305,
+            189.3908
+          ]
+        },
+        "shoulderL": {
+          "status": "visible",
+          "xy": [
+            487.5226,
+            264.9601
+          ]
+        },
+        "shoulderR": {
+          "status": "visible",
+          "xy": [
+            756.7383,
+            262.5986
+          ]
+        },
+        "elbowL": {
+          "status": "visible",
+          "xy": [
+            433.2071,
+            416.0988
+          ]
+        },
+        "elbowR": {
+          "status": "visible",
+          "xy": [
+            814.5961,
+            414.9181
+          ]
+        },
+        "wristL": {
+          "status": "visible",
+          "xy": [
+            357.6378,
+            566.0567
+          ]
+        },
+        "wristR": {
+          "status": "visible",
+          "xy": [
+            878.3577,
+            567.2375
+          ]
+        },
+        "hipL": {
+          "status": "estimated",
+          "xy": [
+            546.561,
+            553.068
+          ]
+        },
+        "hipR": {
+          "status": "estimated",
+          "xy": [
+            701.242,
+            551.887
+          ]
+        },
+        "kneeL": {
+          "status": "estimated",
+          "xy": [
+            540.657,
+            825.826
+          ]
+        },
+        "kneeR": {
+          "status": "estimated",
+          "xy": [
+            698.881,
+            827.007
+          ]
+        },
+        "ankleL": {
+          "status": "estimated",
+          "xy": [
+            486.342,
+            1162.346
+          ]
+        },
+        "ankleR": {
+          "status": "estimated",
+          "xy": [
+            743.75,
+            1164.708
+          ]
+        },
+        "soleL": {
+          "status": "visible",
+          "xy": [
+            473.3533,
+            1241.4577
+          ]
+        },
+        "soleR": {
+          "status": "visible",
+          "xy": [
+            756.7383,
+            1240.2769
+          ]
+        }
+      }
+    },
+    "side": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9bb7ca8c2f6f8c1eb28f62130875d5201e34d4124a0c52b69d2b4bffe5e51456",
+      "points": {
+        "eyeL": {
+          "status": "visible",
+          "xy": [
+            564.7064,
+            129.3467
+          ]
+        },
+        "nose": {
+          "status": "visible",
+          "xy": [
+            542.4333,
+            157.4811
+          ]
+        },
+        "chin": {
+          "status": "visible",
+          "xy": [
+            562.3619,
+            196.1659
+          ]
+        },
+        "shoulderL": {
+          "status": "visible",
+          "xy": [
+            656.1432,
+            268.8464
+          ]
+        },
+        "elbowL": {
+          "status": "visible",
+          "xy": [
+            647.9373,
+            422.4133
+          ]
+        },
+        "wristL": {
+          "status": "visible",
+          "xy": [
+            601.0467,
+            586.5307
+          ]
+        },
+        "hipL": {
+          "status": "estimated",
+          "xy": [
+            639.731,
+            593.564
+          ]
+        },
+        "kneeL": {
+          "status": "estimated",
+          "xy": [
+            615.114,
+            828.018
+          ]
+        },
+        "ankleL": {
+          "status": "estimated",
+          "xy": [
+            644.421,
+            1164.458
+          ]
+        },
+        "soleL": {
+          "status": "visible",
+          "xy": [
+            527.1939,
+            1238.3109
+          ]
+        }
+      }
+    },
+    "back": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d037f9ce354cfb459d4ac947785acfa297c98770c095277a0dea9319f475e3c1",
+      "points": {
+        "earL": {
+          "status": "visible",
+          "xy": [
+            566.754,
+            139.194
+          ]
+        },
+        "earR": {
+          "status": "visible",
+          "xy": [
+            683.4084,
+            139.194
+          ]
+        },
+        "shoulderL": {
+          "status": "visible",
+          "xy": [
+            480.7361,
+            265.2751
+          ]
+        },
+        "shoulderR": {
+          "status": "visible",
+          "xy": [
+            770.6046,
+            264.0967
+          ]
+        },
+        "elbowL": {
+          "status": "visible",
+          "xy": [
+            428.8897,
+            420.8143
+          ]
+        },
+        "elbowR": {
+          "status": "visible",
+          "xy": [
+            816.5593,
+            420.8143
+          ]
+        },
+        "wristL": {
+          "status": "visible",
+          "xy": [
+            353.4767,
+            570.4618
+          ]
+        },
+        "wristR": {
+          "status": "visible",
+          "xy": [
+            891.9723,
+            571.6401
+          ]
+        },
+        "hipL": {
+          "status": "estimated",
+          "xy": [
+            547.901,
+            565.749
+          ]
+        },
+        "hipR": {
+          "status": "estimated",
+          "xy": [
+            694.013,
+            564.57
+          ]
+        },
+        "kneeL": {
+          "status": "estimated",
+          "xy": [
+            536.117,
+            832.05
+          ]
+        },
+        "kneeR": {
+          "status": "estimated",
+          "xy": [
+            711.688,
+            835.585
+          ]
+        },
+        "ankleL": {
+          "status": "estimated",
+          "xy": [
+            520.799,
+            1170.23
+          ]
+        },
+        "ankleR": {
+          "status": "estimated",
+          "xy": [
+            732.898,
+            1171.409
+          ]
+        },
+        "soleL": {
+          "status": "visible",
+          "xy": [
+            512.5509,
+            1244.465
+          ]
+        },
+        "soleR": {
+          "status": "visible",
+          "xy": [
+            738.7897,
+            1244.465
+          ]
+        }
+      }
+    }
+  }
+}
