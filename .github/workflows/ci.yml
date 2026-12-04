@@ -28,6 +28,7 @@ jobs:
       PR_TITLE: ${{ github.event.pull_request.title }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       STATUS_CONTEXT: Ruler QA
+      SKILL131_SHA: 2fb36efb7a9106479a514b9d1d1a75b64a9c4066
       SKILL125_SHA: 3df3747506690a8b5699b93fb67c914f4a5f5b96
     steps:
       - name: Báo trạng thái đang kiểm tra trên commit PR
@@ -71,8 +72,21 @@ jobs:
           sparse-checkout: .agents/skills/agent-designer/character-concept
           persist-credentials: false
 
+      - name: Lấy skill131 theo revision của workflow
+        if: steps.route.outputs.mode == 'skill131'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.SKILL131_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: fixed-skill
+          sparse-checkout: |
+            .agents/skills/agent-designer/character-concept-edit
+            .agents/skills/agent-designer/character-concept
+          persist-credentials: false
+
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        if: steps.route.outputs.mode == 'skill125' || steps.route.outputs.mode == 'baseline'
+        if: steps.route.outputs.mode == 'skill125' || steps.route.outputs.mode == 'baseline' || steps.route.outputs.mode == 'skill131'
         with:
           python-version: '3.12'
 
@@ -89,6 +103,19 @@ jobs:
             --sha "$PR_SHA" --skill-sha "$SKILL125_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
             --pipeline "$skill/scripts/pipeline/pipeline.py" --scratch "$RUNNER_TEMP/sketch-input" \
             --out "$RUNNER_TEMP/ruler-qa"
+
+      - name: Chấm lại ảnh skill131 trên baseline đã ghim
+        if: steps.route.outputs.mode == 'skill131'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C fixed-skill rev-parse HEAD)" = "$SKILL131_SHA"
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'scipy==1.17.1'
+          python -m unittest discover -s fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/tests
+          python workflow/.github/scripts/ruler_qa.py fixed --repo "$GITHUB_REPOSITORY" \
+            --sha "$PR_SHA" --skill-sha "$SKILL131_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
+            --pipeline fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/pipeline/skill131.py \
+            --scratch "$RUNNER_TEMP/sketch-input" --out "$RUNNER_TEMP/ruler-qa"
 
       - name: Kiểm tra baseline nguồn và checksum
         if: steps.route.outputs.mode == 'baseline'
