@@ -198,10 +198,11 @@ def measure_fixed(args):
     if 'error' in review:
         report(args, review['error'] + '\n')
     for view, details in review['views'].items():
-        table = ['## ' + view, '', '| QA | Target | Actual | Delta | Status |','|---|---|---|---|---|']
+        table = ['## ' + view, '', '| QA | Raw | Target | Actual | Delta | Final |','|---|---|---|---|---|---|']
         for name, metric in details['groups'].items():
             cells = [json.dumps(metric[k], ensure_ascii=False) for k in ('target','actual','delta','status')]
-            table.append('| ' + ' | '.join([name, *cells]) + ' |')
+            raw_status = details.get('raw_groups', details['groups'])[name]['status']
+            table.append('| ' + ' | '.join([name, raw_status, *cells]) + ' |')
         report(args, '\n'.join(table) + '\n\n')
     return process.returncode
 
