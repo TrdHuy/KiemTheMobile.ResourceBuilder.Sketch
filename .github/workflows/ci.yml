@@ -28,7 +28,7 @@ jobs:
       PR_TITLE: ${{ github.event.pull_request.title }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       STATUS_CONTEXT: Ruler QA
-      SKILL131_SHA: a6d179eea61447862fd2f557294cb4e2e824ef9c
+      SKILL131_SHA: 83513ddfcc62b46f1cb4b6439086c18cb22f6306
       SKILL125_SHA: 3df3747506690a8b5699b93fb67c914f4a5f5b96
     steps:
       - name: Báo trạng thái đang kiểm tra trên commit PR
@@ -111,11 +111,16 @@ jobs:
         run: |
           test "$(git -C fixed-skill rev-parse HEAD)" = "$SKILL131_SHA"
           python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'scipy==1.17.1'
-          python -m unittest discover -s fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/tests
           python workflow/.github/scripts/ruler_qa.py fixed --repo "$GITHUB_REPOSITORY" \
             --sha "$PR_SHA" --skill-sha "$SKILL131_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
             --pipeline fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/pipeline/skill131.py \
             --scratch "$RUNNER_TEMP/sketch-input" --out "$RUNNER_TEMP/ruler-qa"
+
+      - name: Kiểm thử bộ đo trên ba ảnh baseline đã ghim
+        if: ${{ !cancelled() && steps.route.outputs.mode == 'skill131' }}
+        env:
+          MALE_BASELINE_FIXTURE: ${{ runner.temp }}/sketch-input/baseline
+        run: python -m unittest discover -s fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/tests
 
       - name: Kiểm tra baseline nguồn và checksum
         if: steps.route.outputs.mode == 'baseline'
