@@ -1,0 +1,52 @@
+{
+  "schema": "kiemthe.sketch.baseline.v1",
+  "character": "Male",
+  "version": 1,
+  "status": "source-reference",
+  "source": "Ba góc do Owner cung cấp. Front giữ nguyên byte PNG; Side/Back chuyển WebP sang PNG giữ nguyên toàn bộ pixel RGBA đã giải mã. Chưa chuẩn hóa ruler.",
+  "files": {
+    "front.png": {
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 634382,
+      "sha256": "2bb14af280b61487bab6ee9f4dd5bdfb452b9eb7521abb729bf35baf6bfc4526",
+      "git_blob_sha1": "9516611945af1d122a3894b32f71ead444613e97"
+    },
+    "side.png": {
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 347942,
+      "sha256": "9bb7ca8c2f6f8c1eb28f62130875d5201e34d4124a0c52b69d2b4bffe5e51456",
+      "git_blob_sha1": "74ed054689ec5c706f8905626f9b8a602bb7ebd6"
+    },
+    "back.png": {
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 528920,
+      "sha256": "d037f9ce354cfb459d4ac947785acfa297c98770c095277a0dea9319f475e3c1",
+      "git_blob_sha1": "a8453e7e9a2a386dd17741e039b9c62f21741c28"
+    }
+  },
+  "source_provenance": {
+    "side.png": {
+      "original_format": "WEBP",
+      "original_filename": "ChatGPT Image Dec 4, 2026, 08_19_56 PM.webp",
+      "original_bytes": 68336,
+      "original_sha256": "bd1443a2d680e30d60e70a5323c34dae5cfee3747e088b39c355dc8ac56c9ce2",
+      "conversion": "Decoded RGBA pixels preserved exactly; no resize or pixel edits."
+    },
+    "back.png": {
+      "original_format": "WEBP",
+      "original_filename": "ChatGPT Image Dec 4, 2026, 08_19_34 PM.webp",
+      "original_bytes": 115338,
+      "original_sha256": "56b82968e83274e06fb3c3be8093f5558be70be0217050be4e50c6d30c39372c",
+      "conversion": "Decoded RGBA pixels preserved exactly; no resize or pixel edits."
+    }
+  }
+}
