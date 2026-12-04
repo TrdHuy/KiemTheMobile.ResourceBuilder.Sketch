@@ -186,23 +186,34 @@ def measure_fixed(args):
     listing = api(f'repos/{args.repo}/contents/{folder}?ref={args.sha}')
     names = {entry['name'] for entry in listing}
     for view in VIEWS:
-        for suffix in ('.png', '-layer.png', '-plan.json'):
-            name = view + suffix
-            if name in names:
-                (raw / name).write_bytes(reader(folder / name))
-    process = subprocess.run([sys.executable, str(args.pipeline), '--baseline', str(baseline),
-                              '--raw', str(raw), '--profile', profile, '--out', str(args.out)],
-                             env={k:v for k,v in os.environ.items() if k not in ('GH_TOKEN','GITHUB_TOKEN')})
+        name = view + '.png'
+        if name in names:
+            (raw / name).write_bytes(reader(folder / name))
+    process = subprocess.run(
+        [sys.executable, str(args.pipeline), '--stage', 'concept', '--baseline', str(baseline),
+         '--raw', str(raw), '--profile', profile, '--out', str(args.out)],
+        env={k: v for k, v in os.environ.items() if k not in ('GH_TOKEN', 'GITHUB_TOKEN')})
     review = json.loads((args.out / 'qa.json').read_text())
-    report(args, f"**{review['status']}** · skill131 `{args.skill_sha}` · {profile}\n\n")
+    if review.get('schema') != 'concept.v2':
+        raise ValueError('Phiên bản skill không xuất report concept.v2.')
+    labels = {'size': 'Kích thước', 'body': 'Tỉ lệ cơ thể',
+              'symmetry': 'Đối xứng', 'face': 'Tỉ lệ khuôn mặt'}
+    states = {'NOT_APPLICABLE': 'Không áp dụng', 'NO_REFERENCE': 'Baseline che mốc',
+              'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được'}
+    report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha[:7]}`\n\n")
     if 'error' in review:
         report(args, review['error'] + '\n')
     for view, details in review['views'].items():
-        table = ['## ' + view, '', '| QA | Raw | Target | Actual | Delta | Final |','|---|---|---|---|---|---|']
-        for name, metric in details['groups'].items():
-            cells = [json.dumps(metric[k], ensure_ascii=False) for k in ('target','actual','delta','status')]
-            raw_status = details.get('raw_groups', details['groups'])[name]['status']
-            table.append('| ' + ' | '.join([name, raw_status, *cells]) + ' |')
+        table = ['## ' + view.title(), '', '| Nhóm | Phép đo | Baseline | Ảnh PR | Chênh lệch | Dung sai ± | Kết quả |',
+                 '|---|---|---:|---:|---:|---:|---|']
+        for group, section in details['groups'].items():
+            status = section['status']
+            table.append(f"| **{labels[group]}** | | | | | | **{states.get(status, status)}** |")
+            for name, metric in section['metrics'].items():
+                cells = ['—' if metric[k] is None else f"{metric[k]:.4f}".rstrip('0').rstrip('.')
+                         for k in ('baseline', 'actual', 'delta', 'tolerance')]
+                status = metric['status']
+                table.append('| | `' + name + '` | ' + ' | '.join([*cells, states.get(status, status)]) + ' |')
         report(args, '\n'.join(table) + '\n\n')
     return process.returncode
 
