@@ -12,6 +12,7 @@ VIEWS = ('front', 'side', 'back')
 INFRA = {'.github/workflows/ci.yml', '.github/scripts/ruler_qa.py', 'README.md'}
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')
 PNG_LIMIT = 1200 * 1200 * 5
+COMMENT_MARKER = '<!-- sketch-ruler-qa-ci:v1 -->'
 
 
 def api(path, *flags):
@@ -146,9 +147,67 @@ def measure(args):
     return int(failed)
 
 
+
+def publish(args):
+    run_url = os.environ['RUN_URL']
+    result = os.environ['QA_RESULT']
+    repo = args.repo
+    endpoint = f'repos/{repo}/pulls/{args.number}'
+
+    def is_current():
+        pr = api(endpoint)
+        return (pr['head']['sha'] == args.sha and pr['title'] == args.title
+                and pr['base']['ref'] == 'master' and pr['state'] == 'open')
+
+    if not is_current():
+        return 0
+
+    parts = [COMMENT_MARKER, '## Ruler QA · Ảnh bàn giao',
+             f'Check **{result.upper()}** cho commit `{args.sha[:7]}`. '
+             f'[Run và artifact]({run_url}).']
+    summary = args.out / 'summary.md'
+    if summary.is_file():
+        body = summary.read_text(encoding='utf-8')
+        if len(body.encode('utf-8')) < 48000:
+            parts.append('<details>\n<summary>Bảng Target / Actual / Delta / Status</summary>\n\n'
+                         + body.replace('\n## ', '\n### ') + '\n</details>')
+        else:
+            parts.append('Bảng đo đầy đủ nằm trong artifact của run.')
+    else:
+        parts.append('Run chưa tạo được bảng đo. Xem bước lỗi trong Actions.')
+
+    overlays = sorted(args.out.rglob('*-overlay.png'))
+    for overlay in overlays[:50]:
+        relative = overlay.relative_to(args.out).as_posix()
+        parts.append(f'![{overlay.stem}]({relative})')
+    if len(overlays) > 50:
+        parts.append('Các overlay còn lại nằm trong artifact của run.')
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    draft = args.out / 'pr-comment.md'
+    draft.write_text('\n\n'.join(parts) + '\n', encoding='utf-8')
+    actor = api('user')['login']
+    pages = api(f'repos/{repo}/issues/{args.number}/comments?per_page=100', '--paginate', '--slurp')
+    old = [row['id'] for page in pages for row in page
+           if row['user']['login'] == actor and row['body'].startswith(COMMENT_MARKER)]
+    if not is_current():
+        return 0
+    command = ['gh', 'pr', 'comment', str(args.number), '-R', repo, '--body-file', str(draft)]
+    for overlay in overlays[:50]:
+        command.extend(('--attach', str(overlay)))
+    # Replace only comments explicitly created by this workflow. Using edit-last
+    # could overwrite an unrelated review from the GitHub account owning the token.
+    subprocess.run(command, check=True)
+    if is_current():
+        for comment in old:
+            subprocess.run(['gh', 'api', '-X', 'DELETE', f'repos/{repo}/issues/comments/{comment}'],
+                           check=True)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=('route', 'measure'))
+    parser.add_argument('command', choices=('route', 'measure', 'publish'))
     parser.add_argument('--repo')
     parser.add_argument('--number', type=int)
     parser.add_argument('--title')
@@ -161,7 +220,7 @@ def main():
         if args.command == 'route':
             route_pr(args)
             return 0
-        return measure(args)
+        return publish(args) if args.command == 'publish' else measure(args)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         report(args, f'**FAIL** · {error}\n')
         return 1
