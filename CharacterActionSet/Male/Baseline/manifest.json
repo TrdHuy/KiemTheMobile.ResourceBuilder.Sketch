@@ -1,0 +1,18 @@
+{
+  "schema": "kiemthe.sketch.baseline.v1",
+  "character": "Male",
+  "version": 1,
+  "status": "source-reference",
+  "source": "Ảnh Front do Owner cung cấp trực tiếp; giữ nguyên byte nguồn, chưa chuẩn hóa ruler.",
+  "files": {
+    "front.png": {
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 634382,
+      "sha256": "2bb14af280b61487bab6ee9f4dd5bdfb452b9eb7521abb729bf35baf6bfc4526",
+      "git_blob_sha1": "9516611945af1d122a3894b32f71ead444613e97"
+    }
+  }
+}
