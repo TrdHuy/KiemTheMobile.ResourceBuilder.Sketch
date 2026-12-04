@@ -32,6 +32,6 @@ PR `[skill125]` và CI concept hiện tại không đổi.
 
 Đặt `[skill131]` đầu tiêu đề PR và nộp `front.png`, `side.png`, `back.png` cùng `landmarks.json` trong `CharacterActionSet/Male/<Armor|Helm|Hair>/<asset>/concept/`. Skill 131 dùng AI Vision đọc cả ba ảnh để xuất mốc vào JSON. CI xác nhận SHA-256 và kích thước từng PNG rồi đọc các mốc tại SHA của PR, dùng bản skill và baseline đã ghim, rồi đính ba ruler overlay và bảng đo lên PR.
 
-Bảng ghi kích thước nhân vật, tỉ lệ cơ thể, đối xứng trái/phải ở Front và Back, cùng tỉ lệ khuôn mặt nhìn được ở Front và Side. Đơn vị là px trên lưới 1200 hoặc tỉ số. Mốc xanh thuộc baseline, dấu cộng cam là mốc nhìn thấy, vòng tím nét đứt là mốc ước lượng, dấu hỏi là mốc chưa đo. Một số mốc bị che ngay trên baseline nên bảng ghi rõ giới hạn tham chiếu.
+Bảng ghi kích thước nhân vật, tỉ lệ cơ thể, đối xứng trái/phải ở Front và Back, cùng tỉ lệ khuôn mặt nhìn được ở Front và Side. Đơn vị là px trên lưới 1200 hoặc tỉ số. Mốc xanh thuộc baseline, dấu cộng cam là tọa độ đã nộp. Một số mốc bị che ngay trên baseline nên bảng ghi rõ giới hạn tham chiếu.
 
-FAIL khi có sai lệch vượt ngưỡng. BLOCKED khi thiếu mốc chắc chắn hoặc một góc thiếu mọi phép đo. Phép đo có mốc bị che được ghi riêng và bỏ qua khi tính độ lệch. PASS khi tất cả phép so có tham chiếu và áp dụng được đều đạt. Trang phục, độ rộng quần và phụ kiện có thể thay đổi. Layer và plan là dữ liệu tùy chọn cho bước xử lý trang bị.
+FAIL khi có sai lệch vượt ngưỡng. CI yêu cầu đủ 46 tọa độ và dùng tất cả tọa độ để tính. Thiếu tọa độ làm CI báo BLOCKED. PASS khi tất cả phép so có tham chiếu và áp dụng được đều đạt. Trang phục, độ rộng quần và phụ kiện có thể thay đổi. Layer và plan là dữ liệu tùy chọn cho bước xử lý trang bị.
