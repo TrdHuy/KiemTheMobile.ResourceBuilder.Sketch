@@ -28,7 +28,7 @@ jobs:
       PR_TITLE: ${{ github.event.pull_request.title }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       STATUS_CONTEXT: Ruler QA
-      SKILL131_SHA: 2fb36efb7a9106479a514b9d1d1a75b64a9c4066
+      SKILL131_SHA: a6d179eea61447862fd2f557294cb4e2e824ef9c
       SKILL125_SHA: 3df3747506690a8b5699b93fb67c914f4a5f5b96
     steps:
       - name: Báo trạng thái đang kiểm tra trên commit PR
@@ -104,7 +104,7 @@ jobs:
             --pipeline "$skill/scripts/pipeline/pipeline.py" --scratch "$RUNNER_TEMP/sketch-input" \
             --out "$RUNNER_TEMP/ruler-qa"
 
-      - name: Chấm lại ảnh skill131 trên baseline đã ghim
+      - name: Đo kích thước, tỉ lệ cơ thể, đối xứng và tỉ lệ mặt
         if: steps.route.outputs.mode == 'skill131'
         env:
           GH_TOKEN: ${{ github.token }}

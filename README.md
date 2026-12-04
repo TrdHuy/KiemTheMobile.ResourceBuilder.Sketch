@@ -30,4 +30,8 @@ PR `[skill125]` và CI concept hiện tại không đổi.
 
 ## Character Concept Edit
 
-Đặt tag `[skill131]` đầu tiêu đề PR. Mỗi PR bàn giao một bộ trong `CharacterActionSet/Male/<Armor|Helm|Hair>/<asset>/concept/`. Ba PNG front/side/back là ảnh raw hoặc ảnh ghép đầu vào trên lưới đã căn. Kèm `<view>-layer.png` cùng `<view>-plan.json` khi có dữ liệu layer và correction. CI lấy baseline nam từ revision đã ghim, đọc blob ảnh ở đúng SHA của PR và chạy lại CLI offline. Xem bảng sáu nhóm QA và overlay trên comment của lượt chạy. BLOCKED có nghĩa còn thiếu dữ liệu để kết luận toàn bộ sáu nhóm.
+Đặt `[skill131]` đầu tiêu đề PR và nộp `front.png`, `side.png`, `back.png` trong `CharacterActionSet/Male/<Armor|Helm|Hair>/<asset>/concept/`. CI đọc ba ảnh tại SHA của PR, dùng bản skill và baseline đã ghim, rồi đính ba ruler overlay và bảng đo lên PR.
+
+Bảng ghi kích thước nhân vật, tỉ lệ cơ thể, đối xứng trái/phải ở Front và Back, cùng tỉ lệ khuôn mặt nhìn được ở Front và Side. Đơn vị là px trên lưới 1200 hoặc tỉ số. Mốc xanh thuộc baseline, dấu cộng cam là vị trí tìm thấy trên ảnh PR, dấu hỏi tím là vị trí chưa xác minh. Một số mốc bị che ngay trên baseline nên bảng ghi rõ giới hạn tham chiếu.
+
+FAIL khi có sai lệch vượt ngưỡng. BLOCKED khi cần mốc để kết luận nhưng chưa xác minh được. PASS khi tất cả phép so có tham chiếu và áp dụng được đều đạt. Trang phục, độ rộng quần và phụ kiện có thể thay đổi. Layer và plan là dữ liệu tùy chọn cho bước xử lý trang bị.
