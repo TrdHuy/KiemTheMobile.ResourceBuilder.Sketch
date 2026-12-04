@@ -207,15 +207,16 @@ def measure_fixed(args):
     labels = {'size': 'Kích thước', 'body': 'Tỉ lệ cơ thể',
               'symmetry': 'Đối xứng', 'face': 'Tỉ lệ khuôn mặt'}
     states = {'NOT_APPLICABLE': 'Không áp dụng', 'NO_REFERENCE': 'Baseline che mốc',
-              'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được',
-              'OCCLUDED': 'Bị che'}
+              'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được'}
     report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha[:7]}` · baseline `{baseline_sha[:7]}`\n\n")
     if 'error' in review:
         report(args, review['error'] + '\n')
     counts = Counter(metric['status'] for view in review['views'].values()
                      for group in view['groups'].values() for metric in group['metrics'].values())
-    report(args, f"{counts['PASS']} đạt · {counts['FAIL']} vượt ngưỡng · "
-           f"{counts['OCCLUDED']} bị che · {counts['UNMEASURABLE']} chưa xác định\n\n")
+    if review['views']:
+        marks = sum(len(view['observed']) for view in review['views'].values())
+        report(args, f"{marks} mốc · {counts['PASS']} phép đạt · {counts['FAIL']} vượt ngưỡng · "
+               f"{counts['UNMEASURABLE']} không đo được\n\n")
     for view, details in review['views'].items():
         table = ['## ' + view.title(), '', '| Nhóm | Phép đo | Baseline | Ảnh PR | Chênh lệch | Dung sai ± | Kết quả |',
                  '|---|---|---:|---:|---:|---:|---|']
@@ -227,11 +228,6 @@ def measure_fixed(args):
                          for k in ('baseline', 'actual', 'delta', 'tolerance')]
                 status = metric['status']
                 table.append('| | `' + name + '` | ' + ' | '.join([*cells, states.get(status, status)]) + ' |')
-        marked = {'estimated': 'Ước lượng', 'occluded': 'Bị che', 'uncertain': 'Chưa chắc chắn'}
-        for status, label in marked.items():
-            names = [name for name, state in details['landmark_status'].items() if state == status]
-            if names:
-                table.extend(['', label + ' · ' + ', '.join(f'`{k}`' for k in names)])
         report(args, '\n'.join(table) + '\n\n')
     return process.returncode
 
