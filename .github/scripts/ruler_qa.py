@@ -179,7 +179,11 @@ def measure_fixed(args):
     baseline = args.scratch / 'baseline'
     raw.mkdir(parents=True)
     baseline.mkdir()
-    base_reader = tree_reader(args.repo, '609014c098f6910e05d1149431836b917a9d05c9')
+    reference = args.pipeline.resolve().parents[2] / 'references/concept-landmarks.json'
+    baseline_sha = json.loads(reference.read_text())['source_commit']
+    if not re.fullmatch('[0-9a-f]{40}', baseline_sha):
+        raise ValueError('Skill phải ghim một commit đầy đủ cho baseline.')
+    base_reader = tree_reader(args.repo, baseline_sha)
     for name in BASELINE_FILES:
         (baseline / name).write_bytes(base_reader(Path(BASELINE) / name))
     reader = tree_reader(args.repo, args.sha)
@@ -200,7 +204,7 @@ def measure_fixed(args):
               'symmetry': 'Đối xứng', 'face': 'Tỉ lệ khuôn mặt'}
     states = {'NOT_APPLICABLE': 'Không áp dụng', 'NO_REFERENCE': 'Baseline che mốc',
               'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được'}
-    report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha[:7]}`\n\n")
+    report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha[:7]}` · baseline `{baseline_sha[:7]}`\n\n")
     if 'error' in review:
         report(args, review['error'] + '\n')
     for view, details in review['views'].items():
