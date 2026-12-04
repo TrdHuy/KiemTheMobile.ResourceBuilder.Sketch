@@ -6,6 +6,6 @@ Mở run **Ruler QA Sketch** trong Actions để xem bảng đo và tải artifa
 
 ## Thiết lập workflow
 
-Cài GitHub App đọc skill vào repo `TrdHuy/KiemTheMobile` với quyền repository `Contents: read`. Trong Sketch, cấu hình Actions variable `RULER_QA_APP_ID` và secret `RULER_QA_APP_PRIVATE_KEY`. Workflow yêu cầu installation token giới hạn ở repo skill với cùng quyền đọc. Giữ khóa riêng trong Actions Secrets.
+Đặt Actions secret `KIEMTHE_PROJECT_TOKEN` tại Sketch. Dùng token có quyền ghi vào Project #4 và quyền đọc nội dung repo `TrdHuy/KiemTheMobile`. Workflow Ruler QA dùng token ở bước checkout commit skill đã ghim.
 
 `SKILL125_SHA` trong workflow trỏ tới commit Character Concept được duyệt. Sau khi workflow có mặt trên `master`, chạy PR concept thử và đối chiếu kết quả trên SHA PR. Khi Owner duyệt revision và kiểm chứng xong, chọn commit status **Ruler QA** trong quy tắc merge `master`.
