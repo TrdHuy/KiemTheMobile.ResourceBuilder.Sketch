@@ -1,6 +1,8 @@
 """Route Sketch PRs and measure their PNG blobs with the pinned Character Concept QA."""
 import argparse
 import base64
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +11,8 @@ import subprocess
 import sys
 
 VIEWS = ('front', 'side', 'back')
+BASELINE = 'CharacterActionSet/Male/Baseline'
+BASELINE_FILES = {'manifest.json', *(f'{v}.png' for v in VIEWS)}
 INFRA = {'.github/workflows/ci.yml', '.github/scripts/ruler_qa.py', 'README.md'}
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')
 PNG_LIMIT = 1200 * 1200 * 5
@@ -22,6 +26,13 @@ def api(path, *flags):
 def route(title, files):
     paths = {path for row in files for field in ('filename', 'previous_filename')
              if (path := row.get(field))}
+    if re.match(r'^\[baseline\](?:\s|$)', title):
+        allowed = {f'{BASELINE}/{name}' for name in BASELINE_FILES}
+        if not paths or not paths <= allowed:
+            raise ValueError('PR [baseline] chỉ được sửa file trong Male/Baseline.')
+        if any(row.get('status') in ('removed', 'renamed') or row.get('previous_filename') for row in files):
+            raise ValueError('Không xóa hoặc đổi tên file baseline trong PR này.')
+        return 'baseline', [BASELINE]
     if paths and paths <= INFRA and not title.startswith('[skill'):
         return 'infrastructure', []
     tag = re.match(r'^\[([^\]]+)\](?:\s|$)', title)
@@ -70,7 +81,7 @@ def tree_reader(repo, sha):
             if index < len(path.parts) - 1 and entry['type'] != 'tree':
                 raise ValueError('Thư mục ảnh phải nằm trực tiếp trong cây Git.')
         if entry['mode'] != '100644' or not 0 < entry.get('size', 0) <= PNG_LIMIT:
-            raise ValueError('Ảnh phải là file PNG thường trong Git, dung lượng tối đa 7.200.000 byte.')
+            raise ValueError('Dữ liệu phải là file thường trong Git, dung lượng tối đa 7.200.000 byte.')
         blob = api(f'{endpoint}/blobs/{tree_sha}')
         if blob.get('encoding') != 'base64' or blob['size'] != entry['size']:
             raise ValueError('GitHub trả dữ liệu ảnh không đầy đủ.')
@@ -148,6 +159,78 @@ def measure(args):
 
 
 
+def validate_baseline(reader, names):
+    """Check original reference bytes, not ruler alignment or outfit QA."""
+    from PIL import Image
+
+    names = set(names)
+    if not {'front.png', 'manifest.json'} <= names or not names <= BASELINE_FILES:
+        raise ValueError('Baseline phải có front.png và manifest.json; chỉ cho phép thêm side.png/back.png.')
+    manifest_data = reader(Path(BASELINE) / 'manifest.json')
+    if len(manifest_data) > 65536:
+        raise ValueError('Manifest quá lớn.')
+    manifest = json.loads(manifest_data)
+    if not isinstance(manifest, dict) or manifest.get('schema') != 'kiemthe.sketch.baseline.v1':
+        raise ValueError('Sai schema manifest.')
+    if (manifest.get('character') != 'Male' or type(manifest.get('version')) is not int
+            or manifest['version'] < 1 or manifest.get('status') != 'source-reference'
+            or not isinstance(manifest.get('source'), str) or not manifest['source'].strip()):
+        raise ValueError('Thiếu phiên bản, nhân vật, nguồn hoặc trạng thái ảnh nguồn.')
+    declared = manifest.get('files')
+    if not isinstance(declared, dict) or set(declared) != names - {'manifest.json'}:
+        raise ValueError('Danh sách ảnh trong manifest không khớp thư mục baseline.')
+    results = {}
+    for name in sorted(declared):
+        data = reader(Path(BASELINE) / name)
+        if not 0 < len(data) <= PNG_LIMIT:
+            raise ValueError(f'{name}: dung lượng không hợp lệ.')
+        with Image.open(io.BytesIO(data)) as im:
+            if (im.format != 'PNG' or im.mode != 'RGBA' or getattr(im, 'n_frames', 1) != 1
+                    or not all(0 < d <= 4096 for d in im.size)):
+                raise ValueError(f'{name}: yêu cầu PNG RGBA tĩnh, mỗi chiều không quá 4096 px.')
+            width, height = im.size
+            im.verify()
+        with Image.open(io.BytesIO(data)) as im:
+            im.load()
+            minimum, maximum = im.getchannel('A').getextrema()
+            if minimum != 0 or maximum == 0:
+                raise ValueError(f'{name}: thiếu nền trong suốt hoặc ảnh rỗng.')
+        actual = {
+            'format': 'PNG', 'mode': 'RGBA', 'width': width, 'height': height,
+            'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+            'git_blob_sha1': hashlib.sha1(f'blob {len(data)}'.encode('ascii') + b'\x00' + data).hexdigest(),
+        }
+        if declared[name] != actual:
+            raise ValueError(f'{name}: metadata hoặc checksum không khớp byte gốc.')
+        results[name] = actual
+    return results
+
+
+def measure_baseline(args):
+    if json.loads(args.plan.read_text(encoding='utf-8')) != [BASELINE]:
+        raise ValueError('Sai đường dẫn baseline trong kế hoạch QA.')
+    if args.repo:
+        listing = api(f'repos/{args.repo}/contents/{BASELINE}?ref={args.sha}')
+        if not isinstance(listing, list) or any(row.get('type') != 'file' for row in listing):
+            raise ValueError('Baseline chỉ chứa file thường.')
+        names = [row['name'] for row in listing]
+        reader = tree_reader(args.repo, args.sha)
+    else:
+        names = [p.name for p in (args.input / BASELINE).iterdir()]
+        reader = lambda path: (args.input / path).read_bytes()
+    results = validate_baseline(reader, names)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / 'baseline-report.json').write_text(json.dumps({
+        'status': 'PASS', 'scope': 'source-integrity-only', 'pr_sha': args.sha,
+        'files': results,
+    }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    report(args, '# QA baseline nguồn\n\n**PASS** — xác minh byte gốc, PNG RGBA và checksum; không xác nhận ruler, pose, mỹ thuật hay đủ ba góc.\n\n'
+           + '| File | Kích thước | Byte | SHA-256 |\n| --- | --- | ---: | --- |\n'
+           + ''.join(f"| {name} | {v['width']} × {v['height']} | {v['bytes']} | `{v['sha256']}` |\n"
+                     for name, v in results.items()))
+    return 0
+
+
 def publish(args):
     run_url = os.environ['RUN_URL']
     result = 'PASS' if os.environ['QA_RESULT'] == 'success' else 'FAIL'
@@ -197,7 +280,7 @@ def publish(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=('route', 'measure', 'publish'))
+    parser.add_argument('command', choices=('route', 'measure', 'baseline', 'publish'))
     parser.add_argument('--repo')
     parser.add_argument('--number', type=int)
     parser.add_argument('--title')
@@ -210,8 +293,10 @@ def main():
         if args.command == 'route':
             route_pr(args)
             return 0
+        if args.command == 'baseline':
+            return measure_baseline(args)
         return publish(args) if args.command == 'publish' else measure(args)
-    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+    except (ValueError, OSError, TypeError, KeyError, subprocess.CalledProcessError) as error:
         report(args, f'**FAIL** · {error}\n')
         return 1
 

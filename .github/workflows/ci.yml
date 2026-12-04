@@ -72,7 +72,7 @@ jobs:
           persist-credentials: false
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        if: steps.route.outputs.mode == 'skill125'
+        if: steps.route.outputs.mode == 'skill125' || steps.route.outputs.mode == 'baseline'
         with:
           python-version: '3.12'
 
@@ -89,6 +89,15 @@ jobs:
             --sha "$PR_SHA" --skill-sha "$SKILL125_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
             --pipeline "$skill/scripts/pipeline/pipeline.py" --scratch "$RUNNER_TEMP/sketch-input" \
             --out "$RUNNER_TEMP/ruler-qa"
+
+      - name: Kiểm tra baseline nguồn và checksum
+        if: steps.route.outputs.mode == 'baseline'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0'
+          python workflow/.github/scripts/ruler_qa.py baseline --repo "$GITHUB_REPOSITORY" \
+            --sha "$PR_SHA" --plan "$RUNNER_TEMP/qa-plan.json" --out "$RUNNER_TEMP/ruler-qa"
 
       - name: Lưu report và overlay
         id: evidence
