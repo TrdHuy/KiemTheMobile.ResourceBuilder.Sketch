@@ -36,6 +36,18 @@ def route(title, files):
     if paths and paths <= INFRA and not title.startswith('[skill'):
         return 'infrastructure', []
     tag = re.match(r'^\[([^\]]+)\](?:\s|$)', title)
+    if tag and tag[1] == 'skill131':
+        concepts = set()
+        names = {view + suffix for view in VIEWS for suffix in ('.png', '-layer.png', '-plan.json')}
+        for path in paths:
+            matched = CONCEPT.fullmatch(path)
+            if not matched or Path(path).name not in names or Path(path).parts[1:3] not in (
+                    ('Male', 'Armor'), ('Male', 'Helm'), ('Male', 'Hair')):
+                raise ValueError('PR [skill131] chỉ nhận raw, layer và plan của một bộ concept.')
+            concepts.add(matched[1])
+        if len(concepts) != 1:
+            raise ValueError('Cần đúng một bộ ảnh skill131.')
+        return 'skill131', sorted(concepts)
     if not tag or tag[1] != 'skill125':
         raise ValueError('PR concept phải bắt đầu bằng [skill125].')
     concepts = sorted({match[1] for path in paths if (match := CONCEPT.fullmatch(path))})
@@ -159,6 +171,41 @@ def measure(args):
 
 
 
+def measure_fixed(args):
+    concepts = json.loads(args.plan.read_text())
+    folder = Path(concepts[0])
+    profile = folder.parts[2]
+    raw = args.scratch / 'raw'
+    baseline = args.scratch / 'baseline'
+    raw.mkdir(parents=True)
+    baseline.mkdir()
+    base_reader = tree_reader(args.repo, '609014c098f6910e05d1149431836b917a9d05c9')
+    for name in BASELINE_FILES:
+        (baseline / name).write_bytes(base_reader(Path(BASELINE) / name))
+    reader = tree_reader(args.repo, args.sha)
+    listing = api(f'repos/{args.repo}/contents/{folder}?ref={args.sha}')
+    names = {entry['name'] for entry in listing}
+    for view in VIEWS:
+        for suffix in ('.png', '-layer.png', '-plan.json'):
+            name = view + suffix
+            if name in names:
+                (raw / name).write_bytes(reader(folder / name))
+    process = subprocess.run([sys.executable, str(args.pipeline), '--baseline', str(baseline),
+                              '--raw', str(raw), '--profile', profile, '--out', str(args.out)],
+                             env={k:v for k,v in os.environ.items() if k not in ('GH_TOKEN','GITHUB_TOKEN')})
+    review = json.loads((args.out / 'qa.json').read_text())
+    report(args, f"**{review['status']}** · skill131 `{args.skill_sha}` · {profile}\n\n")
+    if 'error' in review:
+        report(args, review['error'] + '\n')
+    for view, details in review['views'].items():
+        table = ['## ' + view, '', '| QA | Target | Actual | Delta | Status |','|---|---|---|---|---|']
+        for name, metric in details['groups'].items():
+            cells = [json.dumps(metric[k], ensure_ascii=False) for k in ('target','actual','delta','status')]
+            table.append('| ' + ' | '.join([name, *cells]) + ' |')
+        report(args, '\n'.join(table) + '\n\n')
+    return process.returncode
+
+
 def validate_baseline(reader, names):
     """Check original reference bytes, not ruler alignment or outfit QA."""
     from PIL import Image
@@ -245,6 +292,9 @@ def publish(args):
     if not is_current():
         return 0
 
+    fixed_report = args.out / 'qa.json'
+    if result == 'FAIL' and fixed_report.is_file() and json.loads(fixed_report.read_text()).get('status') == 'BLOCKED':
+        result = 'BLOCKED'
     parts = [COMMENT_MARKER, '## Ruler QA · Ảnh bàn giao',
              f'Check **{result}** cho commit `{args.sha[:7]}`. '
              f'[Run và artifact]({run_url}).']
@@ -280,7 +330,7 @@ def publish(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=('route', 'measure', 'baseline', 'publish'))
+    parser.add_argument('command', choices=('route', 'measure', 'baseline', 'fixed', 'publish'))
     parser.add_argument('--repo')
     parser.add_argument('--number', type=int)
     parser.add_argument('--title')
@@ -293,6 +343,8 @@ def main():
         if args.command == 'route':
             route_pr(args)
             return 0
+        if args.command == 'fixed':
+            return measure_fixed(args)
         if args.command == 'baseline':
             return measure_baseline(args)
         return publish(args) if args.command == 'publish' else measure(args)

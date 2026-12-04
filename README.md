@@ -27,3 +27,7 @@ Manifest: schema `kiemthe.sketch.baseline.v1`, character `Male`, version (số n
 CI `[baseline]` chỉ kiểm integrity từ blob đúng SHA PR, không áp QA concept 1200×1200, không yêu cầu 3 view khi mới có Front. PASS không xác nhận tỷ lệ, pose hoặc baseline đã được duyệt để dùng làm ruler. Không sửa ảnh nguồn nhằm đạt QA.
 
 PR `[skill125]` và CI concept hiện tại không đổi.
+
+## Character Concept Edit
+
+Đặt tag `[skill131]` đầu tiêu đề PR. Mỗi PR bàn giao một bộ trong `CharacterActionSet/Male/<Armor|Helm|Hair>/<asset>/concept/`. Ba PNG front/side/back là ảnh raw hoặc ảnh ghép đầu vào trên lưới đã căn. Kèm `<view>-layer.png` cùng `<view>-plan.json` khi có dữ liệu layer và correction. CI lấy baseline nam từ revision đã ghim, đọc blob ảnh ở đúng SHA của PR và chạy lại CLI offline. Xem bảng sáu nhóm QA và overlay trên comment của lượt chạy. BLOCKED có nghĩa còn thiếu dữ liệu để kết luận toàn bộ sáu nhóm.
