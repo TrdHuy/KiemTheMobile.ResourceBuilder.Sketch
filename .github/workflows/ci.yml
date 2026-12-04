@@ -1,0 +1,119 @@
+name: Ruler QA Sketch
+
+on:
+  pull_request_target:
+    branches: [master]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: ruler-qa-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ruler-qa:
+    name: Đo ảnh concept
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      STATUS_CONTEXT: Ruler QA
+      SKILL125_SHA: 3df3747506690a8b5699b93fb67c914f4a5f5b96
+    steps:
+      - name: Báo trạng thái đang kiểm tra trên commit PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$PR_SHA" \
+            -f state=pending -f context="$STATUS_CONTEXT" -f target_url="$RUN_URL" \
+            -f description='Đang kiểm tra ảnh bàn giao'
+
+      # The workflow revision owns all scripts. The PR only supplies PNG blobs via the API.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: workflow
+          persist-credentials: false
+
+      - name: Xác định loại PR và thư mục concept
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 workflow/.github/scripts/ruler_qa.py route \
+            --repo "$GITHUB_REPOSITORY" --number "$PR_NUMBER" --sha "$PR_SHA" --title="$PR_TITLE" \
+            --plan "$RUNNER_TEMP/qa-plan.json" --out "$RUNNER_TEMP/ruler-qa"
+
+      - name: Cấp token đọc repo skill
+        id: skill-token
+        if: steps.route.outputs.mode == 'skill125'
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ vars.RULER_QA_APP_ID }}
+          private-key: ${{ secrets.RULER_QA_APP_PRIVATE_KEY }}
+          owner: TrdHuy
+          repositories: KiemTheMobile
+          permission-contents: read
+
+      - name: Lấy đúng skill đã ghim
+        if: steps.route.outputs.mode == 'skill125'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.SKILL125_SHA }}
+          token: ${{ steps.skill-token.outputs.token }}
+          path: pinned-skill
+          sparse-checkout: .agents/skills/agent-designer/character-concept
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: steps.route.outputs.mode == 'skill125'
+        with:
+          python-version: '3.12'
+
+      - name: Đo ba view và tạo overlay
+        if: steps.route.outputs.mode == 'skill125'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C pinned-skill rev-parse HEAD)" = "$SKILL125_SHA"
+          skill=pinned-skill/.agents/skills/agent-designer/character-concept
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'scipy==1.17.1'
+          python "$skill/scripts/validate_package.py"
+          python workflow/.github/scripts/ruler_qa.py measure --repo "$GITHUB_REPOSITORY" \
+            --sha "$PR_SHA" --skill-sha "$SKILL125_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
+            --pipeline "$skill/scripts/pipeline/pipeline.py" --scratch "$RUNNER_TEMP/sketch-input" \
+            --out "$RUNNER_TEMP/ruler-qa"
+
+      - name: Lưu report và overlay
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ruler-qa
+          path: ${{ runner.temp }}/ruler-qa
+          if-no-files-found: ignore
+
+      - name: Báo kết quả trên commit PR
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" > "$RUNNER_TEMP/qa-latest-pr.json"
+          if ! jq -e --arg sha "$PR_SHA" --arg title "$PR_TITLE" \
+            '.head.sha == $sha and .title == $title and .base.ref == "master" and .state == "open"' \
+            "$RUNNER_TEMP/qa-latest-pr.json" >/dev/null; then
+            exit 0
+          fi
+          state=failure
+          if [[ "$RESULT" == success ]]; then state=success; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$PR_SHA" \
+            -f state="$state" -f context="$STATUS_CONTEXT" -f target_url="$RUN_URL" \
+            -f description='Kết quả QA ảnh bàn giao và report trong Actions'
