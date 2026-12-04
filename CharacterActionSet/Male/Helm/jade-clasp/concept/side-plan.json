@@ -1,0 +1,1 @@
+{"layer_sha256": "2889a8827a2e14701e28a00b4cf3197b0e462f039fdc85a2ca72da7f525ee03c", "steps": [{"tool": "remove_overflow", "params": {"max_alpha": 16}}]}
