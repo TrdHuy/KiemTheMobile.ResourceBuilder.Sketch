@@ -51,16 +51,11 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --number "$PR_NUMBER" --sha "$PR_SHA" --title="$PR_TITLE" \
             --plan "$RUNNER_TEMP/qa-plan.json" --out "$RUNNER_TEMP/ruler-qa"
 
-      - name: Cấp token đọc repo skill
-        id: skill-token
+      - name: Kiểm tra token đọc repo skill
         if: steps.route.outputs.mode == 'skill125'
-        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
-        with:
-          app-id: ${{ vars.RULER_QA_APP_ID }}
-          private-key: ${{ secrets.RULER_QA_APP_PRIVATE_KEY }}
-          owner: TrdHuy
-          repositories: KiemTheMobile
-          permission-contents: read
+        env:
+          SKILL_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+        run: ': "${SKILL_TOKEN:?Thiếu Actions secret KIEMTHE_PROJECT_TOKEN}"'
 
       - name: Lấy đúng skill đã ghim
         if: steps.route.outputs.mode == 'skill125'
@@ -68,7 +63,7 @@ jobs:
         with:
           repository: TrdHuy/KiemTheMobile
           ref: ${{ env.SKILL125_SHA }}
-          token: ${{ steps.skill-token.outputs.token }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-skill
           sparse-checkout: .agents/skills/agent-designer/character-concept
           persist-credentials: false
