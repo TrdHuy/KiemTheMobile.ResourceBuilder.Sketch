@@ -1,6 +1,7 @@
 """Route Sketch PRs and measure their PNG blobs with the pinned Character Concept QA."""
 import argparse
 import base64
+from collections import Counter
 import hashlib
 import io
 import json
@@ -38,12 +39,12 @@ def route(title, files):
     tag = re.match(r'^\[([^\]]+)\](?:\s|$)', title)
     if tag and tag[1] == 'skill131':
         concepts = set()
-        names = {view + suffix for view in VIEWS for suffix in ('.png', '-layer.png', '-plan.json')}
+        names = {'landmarks.json'} | {view + suffix for view in VIEWS for suffix in ('.png', '-layer.png', '-plan.json')}
         for path in paths:
             matched = CONCEPT.fullmatch(path)
             if not matched or Path(path).name not in names or Path(path).parts[1:3] not in (
                     ('Male', 'Armor'), ('Male', 'Helm'), ('Male', 'Hair')):
-                raise ValueError('PR [skill131] chỉ nhận raw, layer và plan của một bộ concept.')
+                raise ValueError('PR [skill131] chỉ nhận ảnh, landmarks.json, layer và plan của một bộ concept.')
             concepts.add(matched[1])
         if len(concepts) != 1:
             raise ValueError('Cần đúng một bộ ảnh skill131.')
@@ -189,13 +190,16 @@ def measure_fixed(args):
     reader = tree_reader(args.repo, args.sha)
     listing = api(f'repos/{args.repo}/contents/{folder}?ref={args.sha}')
     names = {entry['name'] for entry in listing}
-    for view in VIEWS:
-        name = view + '.png'
-        if name in names:
-            (raw / name).write_bytes(reader(folder / name))
+    required = ['landmarks.json', *(view + '.png' for view in VIEWS)]
+    missing = sorted(set(required) - names)
+    if missing:
+        raise ValueError('Thiếu file bắt buộc: ' + ', '.join(missing))
+    for name in required:
+        (raw / name).write_bytes(reader(folder / name))
     process = subprocess.run(
         [sys.executable, str(args.pipeline), '--stage', 'concept', '--baseline', str(baseline),
-         '--raw', str(raw), '--profile', profile, '--out', str(args.out)],
+         '--raw', str(raw), '--profile', profile, '--out', str(args.out),
+         '--landmarks', str(raw / 'landmarks.json')],
         env={k: v for k, v in os.environ.items() if k not in ('GH_TOKEN', 'GITHUB_TOKEN')})
     review = json.loads((args.out / 'qa.json').read_text())
     if review.get('schema') != 'concept.v2':
@@ -203,10 +207,15 @@ def measure_fixed(args):
     labels = {'size': 'Kích thước', 'body': 'Tỉ lệ cơ thể',
               'symmetry': 'Đối xứng', 'face': 'Tỉ lệ khuôn mặt'}
     states = {'NOT_APPLICABLE': 'Không áp dụng', 'NO_REFERENCE': 'Baseline che mốc',
-              'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được'}
+              'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được',
+              'OCCLUDED': 'Bị che'}
     report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha[:7]}` · baseline `{baseline_sha[:7]}`\n\n")
     if 'error' in review:
         report(args, review['error'] + '\n')
+    counts = Counter(metric['status'] for view in review['views'].values()
+                     for group in view['groups'].values() for metric in group['metrics'].values())
+    report(args, f"{counts['PASS']} đạt · {counts['FAIL']} vượt ngưỡng · "
+           f"{counts['OCCLUDED']} bị che · {counts['UNMEASURABLE']} chưa xác định\n\n")
     for view, details in review['views'].items():
         table = ['## ' + view.title(), '', '| Nhóm | Phép đo | Baseline | Ảnh PR | Chênh lệch | Dung sai ± | Kết quả |',
                  '|---|---|---:|---:|---:|---:|---|']
@@ -218,6 +227,11 @@ def measure_fixed(args):
                          for k in ('baseline', 'actual', 'delta', 'tolerance')]
                 status = metric['status']
                 table.append('| | `' + name + '` | ' + ' | '.join([*cells, states.get(status, status)]) + ' |')
+        marked = {'estimated': 'Ước lượng', 'occluded': 'Bị che', 'uncertain': 'Chưa chắc chắn'}
+        for status, label in marked.items():
+            names = [name for name, state in details['landmark_status'].items() if state == status]
+            if names:
+                table.extend(['', label + ' · ' + ', '.join(f'`{k}`' for k in names)])
         report(args, '\n'.join(table) + '\n\n')
     return process.returncode
 
