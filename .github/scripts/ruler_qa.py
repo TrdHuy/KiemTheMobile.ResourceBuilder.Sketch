@@ -150,7 +150,7 @@ def measure(args):
 
 def publish(args):
     run_url = os.environ['RUN_URL']
-    result = os.environ['QA_RESULT']
+    result = 'PASS' if os.environ['QA_RESULT'] == 'success' else 'FAIL'
     repo = args.repo
     endpoint = f'repos/{repo}/pulls/{args.number}'
 
@@ -163,7 +163,7 @@ def publish(args):
         return 0
 
     parts = [COMMENT_MARKER, '## Ruler QA · Ảnh bàn giao',
-             f'Check **{result.upper()}** cho commit `{args.sha[:7]}`. '
+             f'Check **{result}** cho commit `{args.sha[:7]}`. '
              f'[Run và artifact]({run_url}).']
     summary = args.out / 'summary.md'
     if summary.is_file():
@@ -186,22 +186,12 @@ def publish(args):
     args.out.mkdir(parents=True, exist_ok=True)
     draft = args.out / 'pr-comment.md'
     draft.write_text('\n\n'.join(parts) + '\n', encoding='utf-8')
-    actor = api('user')['login']
-    pages = api(f'repos/{repo}/issues/{args.number}/comments?per_page=100', '--paginate', '--slurp')
-    old = [row['id'] for page in pages for row in page
-           if row['user']['login'] == actor and row['body'].startswith(COMMENT_MARKER)]
     if not is_current():
         return 0
     command = ['gh', 'pr', 'comment', str(args.number), '-R', repo, '--body-file', str(draft)]
     for overlay in overlays[:50]:
         command.extend(('--attach', str(overlay)))
-    # Replace only comments explicitly created by this workflow. Using edit-last
-    # could overwrite an unrelated review from the GitHub account owning the token.
     subprocess.run(command, check=True)
-    if is_current():
-        for comment in old:
-            subprocess.run(['gh', 'api', '-X', 'DELETE', f'repos/{repo}/issues/comments/{comment}'],
-                           check=True)
     return 0
 
 
