@@ -15,6 +15,8 @@ VIEWS = ('front', 'side', 'back')
 BASELINE = 'CharacterActionSet/Male/Baseline'
 BASELINE_FILES = {'manifest.json', *(f'{v}.png' for v in VIEWS)}
 INFRA = {'.github/workflows/ci.yml', '.github/scripts/ruler_qa.py', 'README.md'}
+SPRITE_WORKFLOW = '.github/workflows/build-character-sprites.yml'
+SPRITE_SCRIPTS = '.github/scripts/character_sprites/'
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')
 PNG_LIMIT = 1200 * 1200 * 5
 COMMENT_MARKER = '<!-- sketch-ruler-qa-ci:v1 -->'
@@ -29,11 +31,11 @@ def route(title, files):
              if (path := row.get(field))}
     if '[sprite-build]' in title.lower().split():
         # Chỉ loại đầu vào/build script sprite khỏi danh sách ảnh cần đo.
-        sprite_files = {'.github/workflows/build-character-sprites.yml',
+        sprite_files = {SPRITE_WORKFLOW,
                         'CharacterActionSet/Male/Animations/FreeNormalStand.animation.json',
                         'CharacterActionSet/Male/Armor/armor00/model.json',
                         'CharacterActionSet/Male/Armor/armor00/render.model.json'}
-        paths = {p for p in paths if p not in sprite_files and not p.startswith('.github/scripts/character_sprites/')}
+        paths = {p for p in paths if p not in sprite_files and not p.startswith(SPRITE_SCRIPTS)}
         if paths <= INFRA:
             return 'infrastructure', []
         title = ' '.join(t for t in title.split() if t.lower() != '[sprite-build]')
@@ -44,7 +46,8 @@ def route(title, files):
         if any(row.get('status') in ('removed', 'renamed') or row.get('previous_filename') for row in files):
             raise ValueError('Không xóa hoặc đổi tên file baseline trong PR này.')
         return 'baseline', [BASELINE]
-    if paths and paths <= INFRA and not title.startswith('[skill'):
+    if paths and not title.startswith('[skill') and all(
+            p in INFRA or p == SPRITE_WORKFLOW or p.startswith(SPRITE_SCRIPTS) for p in paths):
         return 'infrastructure', []
     tag = re.match(r'^\[([^\]]+)\](?:\s|$)', title)
     if tag and tag[1] == 'skill131':

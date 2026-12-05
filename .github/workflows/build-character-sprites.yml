@@ -1,0 +1,100 @@
+name: Build sprite nhân vật
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+    branches: [master]
+
+concurrency:
+  group: sprite-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  armor00:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(github.event.pull_request.title, '[sprite-build]') &&
+       (github.event.action != 'edited' || github.event.changes.title != null))
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - id: checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - id: designer
+        name: Lấy Designer Skill đã ghim
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: a1919f457ddeb90e38e2d3c8306c33816817a5e6
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: pinned-designer
+          sparse-checkout: .agents/skills/agent-designer
+          persist-credentials: false
+      - id: runtime
+        name: Cài Blender 5.3.0 và Pillow
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
+          curl --fail --location --retry 3 -o blender.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          echo 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  blender.tar.xz' | sha256sum -c -
+          tar -xf blender.tar.xz
+          echo "$PWD/blender-5.3.0-linux-x64" >> "$GITHUB_PATH"
+          python3 -m venv sprite-python
+          sprite-python/bin/pip install 'Pillow==12.2.0'
+          echo "$PWD/sprite-python/bin" >> "$GITHUB_PATH"
+      - id: render
+        name: Dựng model, render tám hướng và đóng artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          EGL_PLATFORM: surfaceless
+        run: |
+          python3 .github/scripts/character_sprites/build.py \
+            --model CharacterActionSet/Male/Armor/armor00/model.json \
+            --action FreeNormalStand --designer pinned-designer --out "$RUNNER_TEMP/sprites"
+      - id: artifact
+        continue-on-error: true
+        name: Lưu ZIP cho review và đóng bundle trong Unity
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: armor00-FreeNormalStand
+          path: ${{ runner.temp }}/sprites/armor00-FreeNormalStand-8dir.zip
+          if-no-files-found: error
+          compression-level: 0
+
+      - id: failure
+        if: failure()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: echo "step=$(jq -r 'to_entries[] | select(.value.outcome == "failure") | .key' <<< "$STEPS" | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Đăng GIF và tám sheet từ ZIP vừa build
+        if: always() && !cancelled() && github.event_name == 'pull_request' && steps.checkout.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          REPOSITORY_ID: ${{ github.event.repository.id }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+          FAILED_STEP: ${{ steps.failure.outputs.step }}
+          BUILD_RESULT: ${{ steps.render.outcome }}
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ZIP_PATH: ${{ runner.temp }}/sprites/armor00-FreeNormalStand-8dir.zip
+        run: python3 .github/scripts/character_sprites/publish.py
+      - name: Xác nhận trạng thái lưu ZIP trên GitHub Actions
+        if: always() && steps.artifact.outcome == 'failure'
+        run: |
+          echo "::error::GitHub Actions chưa lưu được ZIP. Xem bước lưu artifact và các preview trong comment PR."
+          exit 1
