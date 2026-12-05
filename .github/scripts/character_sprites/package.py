@@ -14,6 +14,15 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def gif_delays(count, frame_ms):
+    # GIF dùng đơn vị 10 ms. Làm tròn thời điểm tích lũy để giữ đúng thời lượng cả clip.
+    ticks = [round(i * frame_ms / 10) for i in range(count + 1)]
+    delays = [(end - start) * 10 for start, end in zip(ticks, ticks[1:])]
+    if any(delay < 10 for delay in delays):
+        raise ValueError("Tốc độ vượt độ phân giải thời gian của GIF")
+    return delays
+
+
 def preview(src, manifest, path):
     w, h = manifest["canvas"]
     with Image.open(src) as sheet:
@@ -29,7 +38,7 @@ def preview(src, manifest, path):
                 board.paste(sprite, (left,top), sprite)
                 draw.text((left+w//2-10, top+h), direction, fill="white")
             frames.append(board)
-        frames[0].save(path, save_all=True, append_images=frames[1:], duration=round(manifest["cell_duration_ms"]), loop=0, optimize=False, disposal=2)
+        frames[0].save(path, save_all=True, append_images=frames[1:], duration=gif_delays(len(frames), manifest["cell_duration_ms"]), loop=0, optimize=False, disposal=2)
     with Image.open(path) as animation:
         if animation.n_frames != len(frames):
             raise ValueError("GIF thiếu frame")

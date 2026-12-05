@@ -41,9 +41,12 @@ def attachment(name, data):
         conn.close()
 
 
-def previews(archive):
+def previews(archive, meta):
     from PIL import Image
-    paths = ["preview/FreeNormalStand.gif", *(f"sprites/{key}.png" for key in ("combined", *LAYERS))]
+    paths = [f"preview/{meta['client_action']}.gif", *(f"sprites/{key}.png" for key in ("combined", *LAYERS))]
+    from package import gif_delays
+    delays = gif_delays(len(meta["frames"]), meta["cell_duration_ms"])
+    size = tuple(max(c["rect"][axis] + c["rect"][axis+2] for c in meta["cells"]) for axis in (0,1))
     with ZipFile(archive) as package:
         for path in paths:
             entry = package.getinfo(path)
@@ -52,13 +55,13 @@ def previews(archive):
             data = package.read(entry)
             with Image.open(io.BytesIO(data)) as img:
                 if path.endswith(".gif"):
-                    if img.format != "GIF" or img.n_frames != 10:
-                        raise ValueError("GIF phải có 10 frame")
+                    if img.format != "GIF" or img.n_frames != len(delays):
+                        raise ValueError("GIF sai số frame theo manifest")
                     for i in range(img.n_frames):
                         img.seek(i)
-                        if img.info.get("duration") != 100:
+                        if img.info.get("duration") != delays[i]:
                             raise ValueError("GIF sai tốc độ")
-                elif img.format != "PNG" or img.size != (3200, 1920):
+                elif img.format != "PNG" or img.size != size:
                     raise ValueError("Sheet sai định dạng hoặc kích thước: " + path)
                 img.load()
             yield path, data
@@ -77,25 +80,47 @@ def main():
 
     if not current():
         return
-    lines = [MARKER, "## [SPRITE-BUILD] Armor00 · FreeNormalStand", f"Commit `{sha}` · [Nhật ký CI]({run})"]
+    lines = [MARKER, "## [SPRITE-BUILD] Armor00", f"Commit `{sha}` · [Nhật ký CI]({run})"]
     error = None
-    if env["BUILD_RESULT"] == "success":
+    folder = Path(env["SPRITES_DIR"])
+    if env.get("ARTIFACT_URL"):
+        lines.append(f"[Tải artifact ZIP]({env['ARTIFACT_URL']}).")
+    else:
+        lines.append("GitHub Actions chưa lưu được artifact ZIP.")
+    if env["BUILD_RESULT"] != "success":
+        lines.append("**Build thất bại.** Bước lỗi: " + (env.get("FAILED_STEP") or "xem nhật ký CI"))
+    for path in sorted(folder.glob("*/*.zip")):
         try:
-            images = [(name, attachment(name, data)) for name, data in previews(Path(env["ZIP_PATH"]))]
-            lines.append("**Render và QA thành công** · 10 frame × 8 hướng · 7 lớp · 560 sprite.")
-            path = Path(env["ZIP_PATH"])
-            lines.append(f"ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
-            if env.get("ARTIFACT_URL"):
-                lines.append(f"[Tải artifact ZIP]({env['ARTIFACT_URL']}).")
+            with ZipFile(path) as bundle:
+                meta = json.loads(bundle.read("manifest.json"))
+            action = meta["client_action"]
+            if action != path.parent.name:
+                raise ValueError("ZIP khác action đã chọn")
+            lines.append(f"### {action}")
+            lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
+                         f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
+            for name, data in previews(path, meta):
+                url = attachment(name, data)
+                lines.append(f"**A3 · {Path(name).name}**\n\n![{Path(name).stem}]({url})")
+            report = path.parent / "legacy.json"
+            if not report.exists():
+                config = json.loads(Path(__file__).with_name("legacy.json").read_text())
+                lines.append(f"**Lỗi đọc Legacy** cho `{action}` tại `{config['resource_commit']}`. "
+                             f"[Xem bước Legacy trong nhật ký CI]({run}).")
+                continue
+            legacy = json.loads(report.read_text())
+            ref = legacy["commit"]
+            if legacy["status"] == "ok":
+                url = attachment(action + "-Legacy.gif", (path.parent/"legacy.gif").read_bytes())
+                groups = sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
+                lines.append(f"**Legacy · {action}** · {legacy['frames']} frame · {', '.join(groups)} · "
+                             f"resource `{ref}`. GIF đồng bộ theo thời lượng A3.\n\n![Legacy {action}]({url})")
             else:
-                lines.append("**GitHub Actions chưa lưu được ZIP.** Xem bước lưu artifact trong nhật ký CI.")
-            for name, url in images:
-                lines.extend([f"**{Path(name).name}**", f"![{Path(name).stem}]({url})"])
+                title = "Không tìm thấy Legacy đầy đủ" if legacy["status"] == "missing" else "Lỗi đọc Legacy"
+                lines.append(f"**{title}** cho `{action}` tại `{ref}`. {legacy['detail']}")
         except Exception as exc:
             error = exc
-            lines.append(f"**Build thành công, đăng preview thất bại.** {exc}.")
-    else:
-        lines.append("**Build thất bại.** Bước lỗi: " + (env.get("FAILED_STEP") or "xem nhật ký CI"))
+            lines.append(f"**Đăng preview thất bại.** {exc}.")
     if not current():
         return
     pages = api(f"{root}/issues/{pr}/comments?per_page=100", "--paginate", "--slurp")

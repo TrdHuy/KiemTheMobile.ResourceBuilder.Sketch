@@ -1,0 +1,7 @@
+{
+  "resource_commit": "2aeeb167d2742255219eaadd28527ebe4c8d09b1",
+  "weapon_overrides": {
+    "MeleeWCut": "danshoujian01",
+    "MeleeWRun": "danshoujian01"
+  }
+}

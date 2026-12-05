@@ -28,8 +28,19 @@ jobs:
       - id: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - id: select
+        name: Chọn action từ diff của PR
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
+          python3 .github/scripts/character_sprites/select_actions.py \
+            CharacterActionSet/Male/Armor/armor00/model.json "${args[@]}" > "$RUNNER_TEMP/actions.txt"
+          cat "$RUNNER_TEMP/actions.txt"
       - id: designer
         name: Lấy Designer Skill đã ghim
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -61,16 +72,26 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           EGL_PLATFORM: surfaceless
         run: |
-          python3 .github/scripts/character_sprites/build.py \
-            --model CharacterActionSet/Male/Armor/armor00/model.json \
-            --action FreeNormalStand --designer pinned-designer --out "$RUNNER_TEMP/sprites"
+          while IFS= read -r action; do
+            python3 .github/scripts/character_sprites/build.py \
+              --model CharacterActionSet/Male/Armor/armor00/model.json \
+              --action "$action" --designer pinned-designer --out "$RUNNER_TEMP/sprites/$action" < /dev/null
+          done < "$RUNNER_TEMP/actions.txt"
+      - id: legacy
+        name: Tìm bundle nguồn và dựng GIF Legacy
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+        run: |
+          python3 -m pip install 'UnityPy==1.25.4'
+          python3 .github/scripts/character_sprites/legacy.py "$RUNNER_TEMP/sprites" pinned-designer
       - id: artifact
+        if: "!cancelled() && steps.render.outcome == 'success'"
         continue-on-error: true
         name: Lưu ZIP cho review và đóng bundle trong Unity
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: armor00-FreeNormalStand
-          path: ${{ runner.temp }}/sprites/armor00-FreeNormalStand-8dir.zip
+          name: armor00-sprites
+          path: ${{ runner.temp }}/sprites/*/*-8dir.zip
           if-no-files-found: error
           compression-level: 0
 
@@ -80,7 +101,7 @@ jobs:
           STEPS: ${{ toJSON(steps) }}
         run: echo "step=$(jq -r 'to_entries[] | select(.value.outcome == "failure") | .key' <<< "$STEPS" | head -1)" >> "$GITHUB_OUTPUT"
 
-      - name: Đăng GIF và tám sheet từ ZIP vừa build
+      - name: Đăng GIF Legacy, GIF A3 và tám sheet của từng action
         if: always() && !cancelled() && github.event_name == 'pull_request' && steps.checkout.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,7 +112,7 @@ jobs:
           FAILED_STEP: ${{ steps.failure.outputs.step }}
           BUILD_RESULT: ${{ steps.render.outcome }}
           ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
-          ZIP_PATH: ${{ runner.temp }}/sprites/armor00-FreeNormalStand-8dir.zip
+          SPRITES_DIR: ${{ runner.temp }}/sprites
         run: python3 .github/scripts/character_sprites/publish.py
       - name: Xác nhận trạng thái lưu ZIP trên GitHub Actions
         if: always() && steps.artifact.outcome == 'failure'
