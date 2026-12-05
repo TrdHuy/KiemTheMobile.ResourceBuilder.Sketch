@@ -78,7 +78,7 @@ def silhouette_lines(directory, action):
                  if result["thresholds"] else f"{result['total']} ô đã đo. Action chưa có ngưỡng hiệu chuẩn.")
     if not flags:
         return lines
-    lines.append("Coverage ≥ 75%, IoU ≥ 55%. Trắng là phần giao, cam chỉ có trên Legacy, xanh chỉ có trên A3.")
+    lines.append("Coverage ≥ 75%, IoU ≥ 55%. So trước khi làm tròn. Trắng là phần giao, cam chỉ có trên Legacy, xanh chỉ có trên A3.")
     # Gộp các ô theo trang để comment vẫn đọc được khi nhiều hướng cần kiểm.
     for start in range(0, len(flags), 12):
         rows = flags[start:start + 12]
@@ -89,7 +89,7 @@ def silhouette_lines(directory, action):
         draw = ImageDraw.Draw(board)
         for i, row in enumerate(rows):
             x, y = i % cols * w, i // cols * (h + 22)
-            draw.text((x+4, y+3), f"{row['key']}   coverage {row['coverage']:.1%}   IoU {row['iou']:.1%}", fill="white")
+            draw.text((x+4, y+3), f"{row['key']}   coverage {row['coverage']:.3%}   IoU {row['iou']:.3%}", fill="white")
             with Image.open(directory / "silhouette" / row["overlay"]) as overlay:
                 board.paste(overlay, (x, y+22))
         buf = io.BytesIO()
