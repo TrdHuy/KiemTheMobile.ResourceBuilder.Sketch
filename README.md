@@ -35,3 +35,9 @@ PR `[skill125]` và CI concept hiện tại không đổi.
 Bảng ghi kích thước nhân vật, tỉ lệ cơ thể, đối xứng trái/phải ở Front và Back, cùng tỉ lệ khuôn mặt nhìn được ở Front và Side. Đơn vị là px trên lưới 1200 hoặc tỉ số. Mốc xanh thuộc baseline, dấu cộng cam là tọa độ đã nộp. Một số mốc bị che ngay trên baseline nên bảng ghi rõ giới hạn tham chiếu.
 
 FAIL khi có sai lệch vượt ngưỡng. CI yêu cầu đủ 46 tọa độ và dùng tất cả tọa độ để tính. Thiếu tọa độ làm CI báo BLOCKED. PASS khi tất cả phép so có tham chiếu và áp dụng được đều đạt. Trang phục, độ rộng quần và phụ kiện có thể thay đổi. Layer và plan là dữ liệu tùy chọn cho bước xử lý trang bị.
+
+## Build sprite Armor00
+
+Thêm `[sprite-build]` vào tiêu đề PR để dựng FreeNormalStand từ GLB và ba JSON. CI chạy khi thêm tag hoặc push commit lên PR đã có tag. Có thể dùng cùng `[skill131]` khi nộp cả ảnh concept. Workflow dùng Blender 5.3.0 và Designer Skill đã ghim trong `model.json`.
+
+Mở comment **[SPRITE-BUILD]** để xem GIF tám hướng, sheet tổng và bảy sheet bộ phận của commit đã build. Tải ZIP trong comment để lấy manifest và script Unity Editor. Mỗi ô là 320 × 240 px, mười frame một hướng, 10 FPS. Để đóng bundle, giải nén ZIP, chép `unity/Editor/BuildCharacterBundles.cs` vào `Assets/Editor/` của project Unity, rồi gọi `-executeMethod BuildCharacterBundles.Build -spritePackage <thư-mục-giải-nén> -bundleOut <thư-mục-bundle>` với build target cần dùng.

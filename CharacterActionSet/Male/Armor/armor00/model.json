@@ -6,11 +6,6 @@
   "release": {
     "url": "https://github.com/TrdHuy/KiemTheMobile.ResourceBuilder.Sketch/releases/tag/armor00-rodin-review-01",
     "tag": "armor00-rodin-review-01",
-    "original_pbr": {
-      "file": "Armor00-Rodin-Gen2.5-Medium-PBR.glb",
-      "sha256": "c9640f2a2759461d45ace0e1f145e6e7dee3d7cb2d1d0dd1ccbdd21b5d3a9199",
-      "generation_id": "80443ade-c7c0-40a7-adf7-e476c73a24b6"
-    },
     "bang_parts": {
       "file": "Armor00-Rodin-BANG-Parts.glb",
       "sha256": "276adcd54f93c66e446683dc50753d9976f300051ab021ca878387b85458be50",
@@ -27,8 +22,7 @@
         0.112981,
         0.216167
       ],
-      "layer": null,
-      "status": "outside_armor_scope"
+      "layer": "WEPRIGHT"
     },
     {
       "mesh": "root.1",
@@ -94,8 +88,10 @@
         0.316148,
         0.61406
       ],
-      "layer": null,
-      "status": "outside_armor_scope"
+      "layer": "HEAD",
+      "face_overrides": [
+        "HAIR"
+      ]
     },
     {
       "mesh": "root.7",
@@ -117,8 +113,7 @@
         0.053237,
         0.209855
       ],
-      "layer": null,
-      "status": "pending_review"
+      "layer": "BODY"
     },
     {
       "mesh": "root.9",
@@ -162,8 +157,14 @@
         0.112981,
         0.216167
       ],
-      "layer": null,
-      "status": "outside_armor_scope"
+      "layer": "WEPLEFT"
     }
-  ]
+  ],
+  "render": {
+    "config": "render.model.json",
+    "actions": {
+      "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json"
+    },
+    "designer_commit": "a1919f457ddeb90e38e2d3c8306c33816817a5e6"
+  }
 }
