@@ -99,25 +99,25 @@ def main():
             lines.append(f"### {action}")
             lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
                          f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
+            report = path.parent / "legacy.json"
+            legacy = json.loads(report.read_text()) if report.exists() else {}
+            paired = legacy.get("status") == "ok"
+            if paired:
+                url = attachment(action + "-Legacy-A3.gif", (path.parent/"compare.gif").read_bytes())
+                groups = sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
+                lines.append(f"**Legacy bên trái · A3 bên phải** · {legacy['frames']} frame Legacy, "
+                             f"{len(meta['frames'])} frame A3 · {', '.join(groups)} · resource `{legacy['commit']}`."
+                             f"\n\n![Legacy và A3 · {action}]({url})")
+            else:
+                ref = json.loads(Path(__file__).with_name("legacy.json").read_text())["resource_commit"]
+                title = "Không tìm thấy Legacy đầy đủ" if legacy.get("status") == "missing" else "Lỗi đọc Legacy"
+                detail = legacy.get("detail", f"[Xem bước Legacy trong nhật ký CI]({run}).")
+                lines.append(f"**{title}** cho `{action}` tại `{ref}`. {detail}")
             for name, data in previews(path, meta):
+                if paired and name.endswith(".gif"):
+                    continue
                 url = attachment(name, data)
                 lines.append(f"**A3 · {Path(name).name}**\n\n![{Path(name).stem}]({url})")
-            report = path.parent / "legacy.json"
-            if not report.exists():
-                config = json.loads(Path(__file__).with_name("legacy.json").read_text())
-                lines.append(f"**Lỗi đọc Legacy** cho `{action}` tại `{config['resource_commit']}`. "
-                             f"[Xem bước Legacy trong nhật ký CI]({run}).")
-                continue
-            legacy = json.loads(report.read_text())
-            ref = legacy["commit"]
-            if legacy["status"] == "ok":
-                url = attachment(action + "-Legacy.gif", (path.parent/"legacy.gif").read_bytes())
-                groups = sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
-                lines.append(f"**Legacy · {action}** · {legacy['frames']} frame · {', '.join(groups)} · "
-                             f"resource `{ref}`. GIF đồng bộ theo thời lượng A3.\n\n![Legacy {action}]({url})")
-            else:
-                title = "Không tìm thấy Legacy đầy đủ" if legacy["status"] == "missing" else "Lỗi đọc Legacy"
-                lines.append(f"**{title}** cho `{action}` tại `{ref}`. {legacy['detail']}")
         except Exception as exc:
             error = exc
             lines.append(f"**Đăng preview thất bại.** {exc}.")

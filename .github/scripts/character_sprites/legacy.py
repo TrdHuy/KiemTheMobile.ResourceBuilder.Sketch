@@ -5,6 +5,7 @@ import base64
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -12,10 +13,10 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
-from PIL import Image, ImageDraw
+from PIL import Image
 import UnityPy
 
-from package import gif_delays
+from compare_preview import save_comparison
 
 REPO = "TrdHuy/KiemTheMobile.Client.Resources_001"
 
@@ -91,7 +92,7 @@ def resolve(index, meta, weapon):
     return chosen
 
 
-def render(meta, entries, sorter, dest):
+def render(meta, entries, sorter, sheet, dest):
     sprites = defaultdict(dict)
     width, height = meta["canvas"]
     bounds = [0, 0, width, height]
@@ -135,8 +136,7 @@ def render(meta, entries, sorter, dest):
     w, h = width + 2 * pad_x, height + 2 * pad_y
     boards = []
     for t in range(count):
-        board = Image.new("RGB", (4 * w, 2 * (h + 22)), "#33343c")
-        draw = ImageDraw.Draw(board)
+        row = {}
         for i, direction in enumerate(directions):
             frame_id = ids[i][t]
             parts = sprites[direction, frame_id]
@@ -150,23 +150,9 @@ def render(meta, entries, sorter, dest):
                 if role in parts:
                     im, x, y = parts[role]
                     tile.alpha_composite(im, (x + pad_x, y + pad_y))
-            left, top = i % 4 * w, i // 4 * (h + 22)
-            board.paste(tile, (left, top), tile)
-            draw.text(
-                (left + w // 2 - 20, top + h),
-                f"{direction} {t + 1}/{count}",
-                fill="white",
-            )
-        boards.append(board)
-    duration = len(meta["frames"]) * meta["cell_duration_ms"]
-    boards[0].save(
-        dest,
-        save_all=True,
-        append_images=boards[1:],
-        loop=0,
-        disposal=2,
-        duration=gif_delays(count, duration / count),
-    )
+            row[direction] = tile
+        boards.append(row)
+    save_comparison(dest, meta, boards, sheet, (pad_x, pad_y))
     return count
 
 
@@ -186,6 +172,7 @@ def run(folder, designer):
         try:
             with ZipFile(archive) as package:
                 meta = json.loads(package.read("manifest.json"))
+                sheet = Image.open(io.BytesIO(package.read(meta["sheets"]["combined"]))).convert("RGBA")
             action = meta["client_action"]
             entries = resolve(index, meta, config["weapon_overrides"].get(action))
             report["bundles"] = entries
@@ -193,7 +180,8 @@ def run(folder, designer):
                 meta,
                 entries,
                 LayerSort(None, meta["sex"]),
-                archive.parent / "legacy.gif",
+                sheet,
+                archive.parent / "compare.gif",
             )
             report["status"] = "ok"
         except Missing as exc:

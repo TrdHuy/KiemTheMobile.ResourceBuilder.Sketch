@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: a1919f457ddeb90e38e2d3c8306c33816817a5e6
+          ref: bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
@@ -101,7 +101,7 @@ jobs:
           STEPS: ${{ toJSON(steps) }}
         run: echo "step=$(jq -r 'to_entries[] | select(.value.outcome == "failure") | .key' <<< "$STEPS" | head -1)" >> "$GITHUB_OUTPUT"
 
-      - name: Đăng GIF Legacy, GIF A3 và tám sheet của từng action
+      - name: Đăng GIF so sánh Legacy–A3 và tám sheet của từng action
         if: always() && !cancelled() && github.event_name == 'pull_request' && steps.checkout.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
