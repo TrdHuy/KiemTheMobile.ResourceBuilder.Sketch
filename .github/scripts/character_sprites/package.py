@@ -5,7 +5,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image, ImageDraw
 
@@ -86,7 +86,9 @@ def package(render, model, action, output):
         with ZipFile(root/"package.zip","w",compression=ZIP_DEFLATED) as bundle:
             for file in sorted(root.rglob("*")):
                 if file.is_file() and file.name!="package.zip":
-                    bundle.write(file,file.relative_to(root))
+                    entry = ZipInfo(file.relative_to(root).as_posix())
+                    entry.external_attr = 0o100644 << 16
+                    bundle.writestr(entry, file.read_bytes(), compress_type=ZIP_DEFLATED)
         (root/"package.zip").replace(target)
         print(target,sha(target))
 

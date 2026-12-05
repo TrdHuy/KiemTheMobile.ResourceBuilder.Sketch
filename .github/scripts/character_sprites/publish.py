@@ -1,4 +1,5 @@
 """Đăng và cập nhật một comment cho mỗi PR từ đúng ZIP của lần chạy hiện tại."""
+import hashlib
 import http.client
 import io
 import json
@@ -81,13 +82,18 @@ def main():
     if env["BUILD_RESULT"] == "success":
         try:
             images = [(name, attachment(name, data)) for name, data in previews(Path(env["ZIP_PATH"]))]
-            lines.extend([f"**Build thành công** · 10 frame × 8 hướng · 7 lớp · 560 sprite. "
-                          f"[Tải artifact ZIP]({env['ARTIFACT_URL']})."])
+            lines.append("**Render và QA thành công** · 10 frame × 8 hướng · 7 lớp · 560 sprite.")
+            path = Path(env["ZIP_PATH"])
+            lines.append(f"ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
+            if env.get("ARTIFACT_URL"):
+                lines.append(f"[Tải artifact ZIP]({env['ARTIFACT_URL']}).")
+            else:
+                lines.append("**GitHub Actions chưa lưu được ZIP.** Xem bước lưu artifact trong nhật ký CI.")
             for name, url in images:
                 lines.extend([f"**{Path(name).name}**", f"![{Path(name).stem}]({url})"])
         except Exception as exc:
             error = exc
-            lines.append(f"**Build thành công, đăng preview thất bại.** {exc}. [Tải artifact ZIP]({env['ARTIFACT_URL']}).")
+            lines.append(f"**Build thành công, đăng preview thất bại.** {exc}.")
     else:
         lines.append("**Build thất bại.** Bước lỗi: " + (env.get("FAILED_STEP") or "xem nhật ký CI"))
     if not current():
