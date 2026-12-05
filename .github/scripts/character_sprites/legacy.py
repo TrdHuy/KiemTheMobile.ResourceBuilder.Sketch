@@ -16,7 +16,8 @@ from zipfile import ZipFile
 from PIL import Image
 import UnityPy
 
-from compare_preview import save_comparison
+from compare_preview import artifact_frames, save_comparison
+from silhouette_gate import calibrated
 
 REPO = "TrdHuy/KiemTheMobile.Client.Resources_001"
 
@@ -152,14 +153,34 @@ def render(meta, entries, sorter, sheet, dest):
                     tile.alpha_composite(im, (x + pad_x, y + pad_y))
             row[direction] = tile
         boards.append(row)
-    save_comparison(dest, meta, boards, sheet, (pad_x, pad_y))
-    return count
+    a3 = artifact_frames(meta, sheet, (pad_x, pad_y))
+    save_comparison(dest, meta, boards, a3)
+    if count != len(a3):
+        return count, "Số frame Legacy và artifact khác nhau, chưa thể đo silhouette từng ô"
+    if calibrated(meta):
+        if (directions != "S SW W NW N NE E SE".split() or count != 13 or meta["fps"] != 25
+                or meta["pivot_px_top_left"] != [160, height // 2]
+                or width != 320 or height not in (240, 304)):
+            raise ValueError("Sai hướng, timing hoặc hệ tọa độ của Armor00 / MeleeWCut")
+    for i, direction in enumerate(directions):
+        expected = [cell["client_frame"] for cell in sorted(
+            (c for c in meta["cells"] if c["direction"] == direction),
+            key=lambda c: c["local_frame"])]
+        if ids[i] != expected:
+            return count, f"ID frame Legacy và artifact khác nhau tại {direction}"
+    from silhouette import report
+    reference = {(d, t): row[d] for t, row in enumerate(boards) for d in directions}
+    candidate = {(d, t): row[d] for t, row in enumerate(a3) for d in directions}
+    report(dest.parent / "silhouette", meta["client_action"], reference,
+           [("Artifact CI", candidate, calibrated(meta))])
+    return count, None
 
 
 def run(folder, designer):
     config = json.loads(Path(__file__).with_name("legacy.json").read_text())
     commit = config["resource_commit"]
-    sys.path.insert(0, str(designer.resolve() / ".agents/skills/agent-designer/layers"))
+    skill = designer.resolve() / ".agents/skills/agent-designer"
+    sys.path[:0] = [str(skill / "layers"), str(skill / "legacy-animation-reconstruction")]
     from client_sort import LayerSort
 
     archives = sorted(folder.glob("*/*.zip"))
@@ -176,7 +197,7 @@ def run(folder, designer):
             action = meta["client_action"]
             entries = resolve(index, meta, config["weapon_overrides"].get(action))
             report["bundles"] = entries
-            report["frames"] = render(
+            report["frames"], report["silhouette_detail"] = render(
                 meta,
                 entries,
                 LayerSort(None, meta["sex"]),

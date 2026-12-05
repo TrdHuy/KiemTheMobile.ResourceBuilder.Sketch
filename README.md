@@ -43,3 +43,15 @@ FAIL khi có sai lệch vượt ngưỡng. CI yêu cầu đủ 46 tọa độ v�
 Thêm `[sprite-build]` vào tiêu đề PR để dựng FreeNormalStand từ GLB và ba JSON. CI chạy khi thêm tag hoặc push commit lên PR đã có tag. Có thể dùng cùng `[skill131]` khi nộp cả ảnh concept. Workflow dùng Blender 5.3.0 và Designer Skill đã ghim trong `model.json`.
 
 Mở comment **[SPRITE-BUILD]** để xem GIF tám hướng, sheet tổng và bảy sheet bộ phận của commit đã build. Tải ZIP trong comment để lấy manifest và script Unity Editor. Mỗi ô là 320 × 240 px, mười frame một hướng, 10 FPS. Để đóng bundle, giải nén ZIP, chép `unity/Editor/BuildCharacterBundles.cs` vào `Assets/Editor/` của project Unity, rồi gọi `-executeMethod BuildCharacterBundles.Build -spritePackage <thư-mục-giải-nén> -bundleOut <thư-mục-bundle>` với build target cần dùng.
+
+### QA silhouette trong sprite build
+
+CI dùng sprite tổng trong ZIP vừa build và sprite Legacy ghép đúng pivot/XML. Với Armor00 nam dùng `MeleeWCut`, cần đủ 104 ô ở 25 FPS. Mỗi ô cần coverage ≥ 75% và IoU ≥ 55%. Thiếu dữ liệu hoặc còn ô dưới ngưỡng chưa duyệt sẽ làm job `armor00` báo lỗi. Comment **[SPRITE-BUILD]** hiển thị overlay của các ô cần soi. Artifact chứa ZIP sprite, ảnh overlay từng ô, số đo trong `silhouette/qa.json` và kết quả duyệt trong `silhouette-gate.json`. Action chưa hiệu chuẩn được ghi riêng là đã đo hoặc thiếu nguồn đối chiếu.
+
+Nếu cần sửa pose, push bản sửa để CI đo lại. Nếu chấp nhận sai khác thị giác, người có quyền ghi gửi review **Approve** trên chính commit đã đo. Dùng mỗi dòng cho một nhóm ô cùng lý do theo cú pháp dưới đây, thay tên action, danh sách ô và lý do bằng kết quả đã xem.
+
+```text
+[silhouette-ok] MeleeWCut E/6 NE/6 | <lý do>
+```
+
+Sau khi duyệt, chọn **Re-run failed jobs** trong lượt Actions của commit đó. Review mới nhất của mỗi người trên commit thay cho quyết định trước của người đó. CI đối chiếu từng ô được ghi trong review. Thiếu frame hoặc lỗi đo vẫn phải sửa dữ liệu và chạy lại.
