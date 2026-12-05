@@ -1,0 +1,170 @@
+{
+  "source": {
+    "commit": "b2394037940a54f61dea4a3a8935467e0f3e764a",
+    "path": "CharacterActionSet/Male/Armor/armor00/concept"
+  },
+  "release": {
+    "url": "https://github.com/TrdHuy/KiemTheMobile.ResourceBuilder.Sketch/releases/tag/models-3d",
+    "tag": "models-3d",
+    "bang_parts": {
+      "file": "Armor00-Rodin-BANG-Parts.glb",
+      "sha256": "276adcd54f93c66e446683dc50753d9976f300051ab021ca878387b85458be50",
+      "generation_id": "1fea571e-98b6-4a49-9bb8-8bea24dc7f81"
+    }
+  },
+  "parts": [
+    {
+      "mesh": "root.0",
+      "region": "Bàn tay phải",
+      "triangles": 13746,
+      "bbox_size_xyz_bu": [
+        0.085942,
+        0.112981,
+        0.216167
+      ],
+      "layer": "WEPRIGHT"
+    },
+    {
+      "mesh": "root.1",
+      "region": "Cánh tay phải tới cổ tay",
+      "triangles": 17572,
+      "bbox_size_xyz_bu": [
+        0.267317,
+        0.170129,
+        0.404331
+      ],
+      "layer": "RIGHTHAND"
+    },
+    {
+      "mesh": "root.2",
+      "region": "Đai eo",
+      "triangles": 35590,
+      "bbox_size_xyz_bu": [
+        0.344156,
+        0.249386,
+        0.14761
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.3",
+      "region": "Bàn chân và cổ chân phải",
+      "triangles": 11526,
+      "bbox_size_xyz_bu": [
+        0.130413,
+        0.239564,
+        0.116608
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.4",
+      "region": "Nút và dải đai",
+      "triangles": 9724,
+      "bbox_size_xyz_bu": [
+        0.110493,
+        0.098486,
+        0.153015
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.5",
+      "region": "Dải vải rủ trước quần",
+      "triangles": 5820,
+      "bbox_size_xyz_bu": [
+        0.074922,
+        0.050531,
+        0.298199
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.6",
+      "region": "Đầu và tóc",
+      "triangles": 100734,
+      "bbox_size_xyz_bu": [
+        0.209683,
+        0.316148,
+        0.61406
+      ],
+      "layer": "HEAD",
+      "face_overrides": [
+        "HAIR"
+      ]
+    },
+    {
+      "mesh": "root.7",
+      "region": "Bàn chân và cổ chân trái",
+      "triangles": 11536,
+      "bbox_size_xyz_bu": [
+        0.130405,
+        0.23954,
+        0.116609
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.8",
+      "region": "Dải mesh hẹp ở hông trái",
+      "triangles": 4844,
+      "bbox_size_xyz_bu": [
+        0.054734,
+        0.053237,
+        0.209855
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.9",
+      "region": "Cánh tay trái tới cổ tay",
+      "triangles": 17634,
+      "bbox_size_xyz_bu": [
+        0.267302,
+        0.17013,
+        0.404331
+      ],
+      "layer": "LEFTHAND"
+    },
+    {
+      "mesh": "root.10",
+      "region": "Thân trần",
+      "triangles": 62764,
+      "bbox_size_xyz_bu": [
+        0.513914,
+        0.281238,
+        0.554549
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.11",
+      "region": "Quần",
+      "triangles": 194768,
+      "bbox_size_xyz_bu": [
+        0.500635,
+        0.299942,
+        1.085687
+      ],
+      "layer": "BODY"
+    },
+    {
+      "mesh": "root.12",
+      "region": "Bàn tay trái",
+      "triangles": 13742,
+      "bbox_size_xyz_bu": [
+        0.086006,
+        0.112981,
+        0.216167
+      ],
+      "layer": "WEPLEFT"
+    }
+  ],
+  "render": {
+    "config": "render.model.json",
+    "actions": {
+      "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json"
+    },
+    "designer_commit": "a1919f457ddeb90e38e2d3c8306c33816817a5e6"
+  }
+}
