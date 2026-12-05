@@ -75,10 +75,19 @@ def package(render, model, action, output):
                                         source_rect=[x,y,w,h], atlas_rect=[c["local_frame"]*w,row*h,w,h]))
             bundles.append(dict(path=f"{group['path']}/{address}.unity3d",address=address,direction_id=i,
                                 width=count*meta["canvas"][0],height=len(group["layers"])*meta["canvas"][1],sprites=sprites))
-    meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,0],filter="Point",
+    # Lề dọc của Attack nằm ngoài canvas 240 px ban đầu; giữ cùng gốc đặt sprite trong Unity.
+    padding=(meta["canvas"][1]-240)//2
+    input_hashes={p.name:sha(p) for p in (model,config,clip)}
+    weapon=json.loads(clip.read_text()).get("weapon")
+    if weapon:
+        weapon_file=clip.parent/weapon
+        input_hashes[weapon_file.name]=sha(weapon_file)
+        item=weapon_file.parent/json.loads(weapon_file.read_text())["asset"]
+        input_hashes[item.name]=sha(item)
+    meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,padding/meta["canvas"][1]],filter="Point",
                 mipmaps=False,compression="Uncompressed",alpha="RGBA32",atlas_rect_origin="bottom-left"),
                 provenance=dict(glb_sha256=info["release"]["bang_parts"]["sha256"], designer_commit=info["render"]["designer_commit"],
-                                blender="5.3.0",config_sha256={p.name:sha(p) for p in [model,config,clip]}))
+                                blender="5.3.0",config_sha256=input_hashes))
     output.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         root = Path(tmp)

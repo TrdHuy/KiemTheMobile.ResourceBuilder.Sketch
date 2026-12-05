@@ -1,0 +1,9 @@
+{
+  "asset": "sword-111.blend",
+  "object": "Sword",
+  "sha256": "360ef446dc9fdf0b0abe9cbcdb560b5ea9592d8e2c5894c94666ebd0428484b0",
+  "bone": "Palm.R",
+  "layer": "WEPRIGHT",
+  "grip": [0, 0, 0],
+  "tip": [0, 0, 2.46965]
+}

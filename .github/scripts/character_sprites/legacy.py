@@ -114,7 +114,7 @@ def render(meta, entries, sorter, sheet, dest):
                     )
                 im = sprite.image.convert("RGBA")
                 x = round(-sprite.m_Pivot.x * im.width)
-                y = height - round((1 - sprite.m_Pivot.y) * im.height)
+                y = 120 + meta["pivot_px_top_left"][1] - round((1 - sprite.m_Pivot.y) * im.height)
                 frame[role] = (im, x, y)
                 box = im.getchannel("A").getbbox()
                 if box:

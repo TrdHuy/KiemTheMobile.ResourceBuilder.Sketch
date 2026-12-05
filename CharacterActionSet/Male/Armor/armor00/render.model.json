@@ -1587,5 +1587,23 @@
         "WEPRIGHT"
       ]
     }
-  ]
+  ],
+  "finger_meshes": {
+    "R": "root.0",
+    "L": "root.12"
+  },
+  "weapon_sockets": {
+    "Palm.R": {
+      "position": [
+        -0.02743,
+        0.1,
+        -0.175
+      ],
+      "rotation_deg": [
+        0,
+        -90,
+        0
+      ]
+    }
+  }
 }
