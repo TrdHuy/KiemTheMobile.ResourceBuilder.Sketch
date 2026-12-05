@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: fbd94e82d504dd977103fc3ca4aa425b14886c9e
+          ref: d86031cd7bcac3ef66cbaa8b9d72b4b18cdfb5e5
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer

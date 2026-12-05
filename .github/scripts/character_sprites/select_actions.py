@@ -14,10 +14,16 @@ def select(model, changed):
         if not re.fullmatch(r"[A-Za-z0-9_]+", name):
             raise ValueError(f"Tên action không hợp lệ: {name}")
         clip = (model.parent / relative).resolve()
-        if json.loads(clip.read_text())["client_action"] != name:
+        spec = json.loads(clip.read_text())
+        if spec["client_action"] != name:
             raise ValueError(f"Action trong {clip.name} khác {name}")
-        clips[name] = clip
-    edited = [name for name, clip in clips.items() if clip in changed]
+        inputs = {clip}
+        if spec.get("weapon"):
+            weapon = (clip.parent / spec["weapon"]).resolve()
+            asset = json.loads(weapon.read_text())["asset"]
+            inputs.update((weapon, (weapon.parent / asset).resolve()))
+        clips[name] = inputs
+    edited = [name for name, inputs in clips.items() if inputs & changed]
     if edited:
         return edited
     if (
