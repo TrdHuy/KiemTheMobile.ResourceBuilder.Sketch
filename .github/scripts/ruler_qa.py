@@ -27,6 +27,16 @@ def api(path, *flags):
 def route(title, files):
     paths = {path for row in files for field in ('filename', 'previous_filename')
              if (path := row.get(field))}
+    if '[sprite-build]' in title.lower().split():
+        # Chỉ loại đầu vào/build script sprite khỏi danh sách ảnh cần đo.
+        sprite_files = {'.github/workflows/build-character-sprites.yml',
+                        'CharacterActionSet/Male/Animations/FreeNormalStand.animation.json',
+                        'CharacterActionSet/Male/Armor/armor00/model.json',
+                        'CharacterActionSet/Male/Armor/armor00/render.model.json'}
+        paths = {p for p in paths if p not in sprite_files and not p.startswith('.github/scripts/character_sprites/')}
+        if paths <= INFRA:
+            return 'infrastructure', []
+        title = ' '.join(t for t in title.split() if t.lower() != '[sprite-build]')
     if re.match(r'^\[baseline\](?:\s|$)', title):
         allowed = {f'{BASELINE}/{name}' for name in BASELINE_FILES}
         if not paths or not paths <= allowed:

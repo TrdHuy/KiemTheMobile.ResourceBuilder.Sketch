@@ -1,7 +1,7 @@
 name: Ruler QA Sketch
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [master]
     types: [opened, reopened, synchronize, edited]
 
@@ -17,6 +17,8 @@ concurrency:
 jobs:
   ruler-qa:
     name: Đo ảnh concept
+    # Repo skill riêng và bước đăng ảnh cần secret của repo Sketch.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -39,7 +41,7 @@ jobs:
             -f state=pending -f context="$STATUS_CONTEXT" -f target_url="$RUN_URL" \
             -f description='Đang kiểm tra ảnh bàn giao'
 
-      # The workflow revision owns all scripts. The PR only supplies PNG blobs via the API.
+      # Đọc ảnh theo SHA bằng API để giữ nguyên byte đã nộp trong PR.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ github.workflow_sha }}
@@ -133,7 +135,7 @@ jobs:
 
       - name: Lưu report và overlay
         id: evidence
-        if: always()
+        if: always() && !cancelled() && steps.route.outputs.mode != 'infrastructure'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: ruler-qa
@@ -161,7 +163,10 @@ jobs:
   comment:
     name: Đăng kết quả Ruler QA lên PR
     needs: ruler-qa
-    if: always() && !cancelled() && needs.ruler-qa.outputs.route != 'infrastructure'
+    if: >-
+      always() && !cancelled() &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.ruler-qa.outputs.route != 'infrastructure'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
