@@ -163,7 +163,8 @@
   "render": {
     "config": "render.model.json",
     "actions": {
-      "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json"
+      "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json",
+      "MeleeWCut": "../../Animations/MeleeWCut.animation.json"
     },
     "designer_commit": "a1919f457ddeb90e38e2d3c8306c33816817a5e6"
   }
