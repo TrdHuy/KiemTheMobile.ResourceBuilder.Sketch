@@ -6,11 +6,11 @@ Sau mỗi lượt QA, CI đăng bảng đo và các overlay trực tiếp trên 
 
 ## Thiết lập workflow
 
-Đặt Actions secret `KIEMTHE_PROJECT_TOKEN` tại Sketch. Dùng token có quyền ghi vào Project #4, đọc nội dung repo `TrdHuy/KiemTheMobile`, và quyền ghi ở Sketch để đăng comment và đính ảnh. Ruler QA dùng token để checkout commit skill đã ghim và đăng comment sau khi đo. GitHub hiển thị tài khoản sở hữu token trên comment do CI tạo.
+Đặt Actions secret `KIEMTHE_PROJECT_TOKEN` tại Sketch. Dùng token có quyền ghi vào Project #4, đọc nội dung repo `TrdHuy/KiemTheMobile`, và quyền ghi ở Sketch để đăng comment và đính ảnh. Ruler QA dùng token để checkout commit skill đã chốt cho lượt QA và đăng comment sau khi đo. GitHub hiển thị tài khoản sở hữu token trên comment do CI tạo.
 Ruler QA dùng sự kiện `pull_request` cho PR từ nhánh trong repo Sketch. PR từ fork được bỏ qua vì bước lấy skill riêng và đính ảnh cần secret của Sketch. PR gắn `[sprite-build]` có thể đi kèm tag concept. Nếu các thay đổi chỉ gồm đầu vào và script dựng sprite hoặc file hạ tầng QA, Ruler QA ghi nhận PR hạ tầng. Nếu có ảnh concept, CI vẫn áp quy tắc của tag concept tương ứng.
 
 
-`SKILL125_SHA` trong workflow trỏ tới commit Character Concept được duyệt. Sau khi workflow có mặt trên `master`, chạy PR concept thử và đối chiếu kết quả trên SHA PR. Khi Owner duyệt revision và kiểm chứng xong, chọn commit status **Ruler QA** trong quy tắc merge `master`.
+Với PR `[skill125]` và `[skill131]`, đầu mỗi lượt CI đọc HEAD của nhánh mặc định ở `TrdHuy/KiemTheMobile` một lần. Checkout, đo ảnh và kiểm thử dùng đúng SHA đó. Comment QA ghi SHA đầy đủ để có thể checkout lại và tái lập kết quả. Khi skill mới được merge, lượt QA kế tiếp tự dùng revision mới. Sau khi workflow có mặt trên `master`, chạy PR concept thử và đối chiếu kết quả trên SHA PR. Khi Owner duyệt revision và kiểm chứng xong, chọn commit status **Ruler QA** trong quy tắc merge `master`.
 
 ## Baseline nhân vật nam
 
@@ -32,7 +32,7 @@ PR `[skill125]` và CI concept hiện tại không đổi.
 
 ## Character Concept Edit
 
-Đặt `[skill131]` đầu tiêu đề PR và nộp `front.png`, `side.png`, `back.png` cùng `landmarks.json` trong `CharacterActionSet/Male/<Armor|Helm|Hair>/<asset>/concept/`. Skill 131 dùng AI Vision đọc cả ba ảnh để xuất mốc vào JSON. CI xác nhận SHA-256 và kích thước từng PNG rồi đọc các mốc tại SHA của PR, dùng bản skill và baseline đã ghim, rồi đính ba ruler overlay và bảng đo lên PR.
+Đặt `[skill131]` đầu tiêu đề PR và nộp `front.png`, `side.png`, `back.png` cùng `landmarks.json` trong `CharacterActionSet/Male/<Armor|Helm|Hair>/<asset>/concept/`. Skill 131 dùng AI Vision đọc cả ba ảnh để xuất mốc vào JSON. CI xác nhận SHA-256 và kích thước từng PNG rồi đọc các mốc tại SHA của PR, dùng commit skill của lượt QA và revision baseline do skill ghim, rồi đính ba ruler overlay và bảng đo lên PR.
 
 Bảng ghi kích thước nhân vật, tỉ lệ cơ thể, đối xứng trái/phải ở Front và Back, cùng tỉ lệ khuôn mặt nhìn được ở Front và Side. Đơn vị là px trên lưới 1200 hoặc tỉ số. Mốc xanh thuộc baseline, dấu cộng cam là tọa độ đã nộp. Một số mốc bị che ngay trên baseline nên bảng ghi rõ giới hạn tham chiếu.
 
