@@ -42,4 +42,6 @@ FAIL khi có sai lệch vượt ngưỡng. CI yêu cầu đủ 46 tọa độ v�
 
 Thêm `[sprite-build]` vào tiêu đề PR để dựng FreeNormalStand từ GLB và ba JSON. CI chạy khi thêm tag hoặc push commit lên PR đã có tag. Có thể dùng cùng `[skill131]` khi nộp cả ảnh concept. Workflow dùng Blender 5.3.0 và Designer Skill đã ghim trong `model.json`.
 
+Chọn nguồn bằng `release.active` trong `model.json`. Với `raw`, CI tải `release.raw.file`, kiểm SHA và dùng `render.raw_config` để dựng rig 67 xương, skin và gán bảy layer cho mesh. Với `bang`, CI dùng `release.bang_parts` và cấu hình `render.config` tương ứng với GLB đã tách. Bảng `parts` mô tả các mesh của bản BANG. Manifest cũ mặc định dùng BANG. GLB mới cần cấu hình khớp SHA, tọa độ khớp và mapping đã kiểm tra trên chính model đó.
+
 Mở comment **[SPRITE-BUILD]** để xem GIF tám hướng, sheet tổng và bảy sheet bộ phận của commit đã build. Tải ZIP trong comment để lấy manifest và script Unity Editor. Mỗi ô là 320 × 240 px, mười frame một hướng, 10 FPS. Để đóng bundle, giải nén ZIP, chép `unity/Editor/BuildCharacterBundles.cs` vào `Assets/Editor/` của project Unity, rồi gọi `-executeMethod BuildCharacterBundles.Build -spritePackage <thư-mục-giải-nén> -bundleOut <thư-mục-bundle>` với build target cần dùng.

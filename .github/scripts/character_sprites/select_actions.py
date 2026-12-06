@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from model_input import selected
 
 
 def select(model, changed):
-    actions = json.loads(model.read_text())["render"]
+    info = json.loads(model.read_text())
+    actions = info["render"]
     clips = {}
     for name, relative in actions["actions"].items():
         if not re.fullmatch(r"[A-Za-z0-9_]+", name):
@@ -23,7 +25,7 @@ def select(model, changed):
     if (
         not changed
         or model.resolve() in changed
-        or (model.parent / actions["config"]).resolve() in changed
+        or (model.parent / selected(info)[2]).resolve() in changed
     ):
         return list(clips)
     scripts = Path(__file__).resolve().parent
