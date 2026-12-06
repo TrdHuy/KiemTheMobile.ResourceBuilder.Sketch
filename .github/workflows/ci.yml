@@ -30,7 +30,7 @@ jobs:
       PR_TITLE: ${{ github.event.pull_request.title }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       STATUS_CONTEXT: Ruler QA
-      SKILL131_SHA: 2be542f6847c11f20440812039dac101804826ce
+      SKILL131_SHA: 740c15f5c40fccb73fd7a16868df65c49484113f
       SKILL125_SHA: 3df3747506690a8b5699b93fb67c914f4a5f5b96
     steps:
       - name: Báo trạng thái đang kiểm tra trên commit PR
