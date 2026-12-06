@@ -22,7 +22,7 @@ CharacterActionSet/Male/Baseline/
 └── manifest.json
 ```
 
-`side.png` và `back.png` có thể bổ sung sau cùng manifest. Giữ nguyên byte ảnh Owner cung cấp, không resize, chuẩn hóa hay tự generate góc còn thiếu. Mỗi ảnh là PNG RGBA tĩnh, có nền trong suốt; giới hạn đọc an toàn mỗi chiều 4096 px và 7.200.000 byte, không phải chuẩn ruler.
+`side.png` và `back.png` có thể bổ sung sau cùng manifest. Giữ nguyên byte ảnh Owner cung cấp, không resize, chuẩn hóa hay tự generate góc còn thiếu. Từ v3, ảnh nguồn có thể là PNG RGB nền liền hoặc PNG RGBA có nền trong suốt. Baseline v1 và v2 dùng RGBA có nền trong suốt. Mỗi PNG phải là ảnh tĩnh, tối đa 4096 px mỗi chiều và 7.200.000 byte.
 
 Manifest: schema `kiemthe.sketch.baseline.v1`, character `Male`, version (số nguyên dương), status `source-reference`, source (nguồn thực tế), files (map tên file PNG đến format, mode, width, height, bytes, sha256, git_blob_sha1). Phải khai đủ ảnh thực có trong thư mục.
 
