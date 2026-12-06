@@ -67,6 +67,48 @@ def previews(archive, meta):
             yield path, data
 
 
+def silhouette_lines(directory, action):
+    from PIL import Image, ImageDraw
+    result = json.loads((directory / "silhouette-gate.json").read_text())
+    lines = [f"**QA silhouette · {result['status']}**"]
+    if "detail" in result:
+        return lines + [result["detail"]]
+    flags = result["flagged"]
+    lines.append(f"{result['total']} ô đã đo. {len(flags)} ô dưới ngưỡng, {result['pending']} ô chờ duyệt."
+                 if result["thresholds"] else f"{result['total']} ô đã đo. Action chưa có ngưỡng hiệu chuẩn.")
+    if not flags:
+        return lines
+    lines.append("Coverage ≥ 75%, IoU ≥ 55%. So trước khi làm tròn. Trắng là phần giao, cam chỉ có trên Legacy, xanh chỉ có trên A3.")
+    # Gộp các ô theo trang để comment vẫn đọc được khi nhiều hướng cần kiểm.
+    for start in range(0, len(flags), 12):
+        rows = flags[start:start + 12]
+        cols = min(3, len(rows))
+        with Image.open(directory / "silhouette" / rows[0]["overlay"]) as sample:
+            w, h = sample.size
+        board = Image.new("RGB", (cols * w, ((len(rows) + cols - 1) // cols) * (h + 22)), "#202732")
+        draw = ImageDraw.Draw(board)
+        for i, row in enumerate(rows):
+            x, y = i % cols * w, i // cols * (h + 22)
+            draw.text((x+4, y+3), f"{row['key']}   coverage {row['coverage']:.3%}   IoU {row['iou']:.3%}", fill="white")
+            with Image.open(directory / "silhouette" / row["overlay"]) as overlay:
+                board.paste(overlay, (x, y+22))
+        buf = io.BytesIO()
+        board.save(buf, "PNG")
+        url = attachment(f"{action}-overlay-{start//12 + 1}.png", buf.getvalue())
+        lines.append(f"![Silhouette {action} · trang {start//12 + 1}]({url})")
+    for row in flags:
+        approval = row["approval"]
+        if approval:
+            lines.append(f"{row['key']} · [Đã duyệt]({approval['url']}) · {approval['reason']}")
+    pending = " ".join(row["key"] for row in flags if not row["approval"])
+    if pending:
+        lines.append("Nếu chấp nhận khác biệt, người có quyền ghi gửi review **Approve** trên đúng commit, "
+                     "liệt kê các ô chấp nhận và lý do thực tế theo mẫu bên dưới. Có thể chia theo lý do, "
+                     "mỗi nhóm một dòng. Sau đó chạy lại job để cập nhật kết quả.")
+        lines.append(f"```text\n[silhouette-ok] {action} {pending} | <lý do>\n```")
+    return lines
+
+
 def main():
     env = os.environ
     repo = env["GITHUB_REPOSITORY"]
@@ -99,6 +141,10 @@ def main():
             lines.append(f"### {action}")
             lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
                          f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
+            if (path.parent / "silhouette-gate.json").exists():
+                lines.extend(silhouette_lines(path.parent, action))
+            else:
+                lines.append("**QA silhouette chưa hoàn tất.** Xem bước kiểm tra trong nhật ký CI.")
             report = path.parent / "legacy.json"
             legacy = json.loads(report.read_text()) if report.exists() else {}
             paired = legacy.get("status") == "ok"

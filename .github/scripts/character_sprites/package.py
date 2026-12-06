@@ -46,12 +46,14 @@ def preview(src, manifest, path):
 
 def package(render, model, action, output):
     info = json.loads(model.read_text())
-    config = model.parent / info["render"]["config"]
+    render_info = info["render"]
+    config = model.parent / render_info.get("action_configs", {}).get(action, render_info["config"])
     clip = model.parent / info["render"]["actions"][action]
     meta = json.loads((render/"sheets/manifest.json").read_text())
     checks = json.loads((render/"qa.json").read_text())
     cells, roles = meta["cells"], meta["roles"]
-    groups = json.loads(config.read_text())["bundle_groups"]
+    mapping = json.loads(config.read_text())
+    groups = mapping["bundle_groups"]
     if sorted(r for g in groups for r in g["layers"]) != sorted(roles):
         raise ValueError("Nhóm bundle thiếu hoặc trùng layer")
     dirs = meta["directions"]
@@ -75,10 +77,21 @@ def package(render, model, action, output):
                                         source_rect=[x,y,w,h], atlas_rect=[c["local_frame"]*w,row*h,w,h]))
             bundles.append(dict(path=f"{group['path']}/{address}.unity3d",address=address,direction_id=i,
                                 width=count*meta["canvas"][0],height=len(group["layers"])*meta["canvas"][1],sprites=sprites))
-    meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,0],filter="Point",
+    # Lề dọc của Attack nằm ngoài canvas 240 px ban đầu; giữ cùng gốc đặt sprite trong Unity.
+    padding=(meta["canvas"][1]-240)//2
+    input_hashes={p.name:sha(p) for p in (model,config,clip)}
+    weapon=json.loads(clip.read_text()).get("weapon")
+    if weapon:
+        weapon_file=clip.parent/weapon
+        input_hashes[weapon_file.name]=sha(weapon_file)
+        item=weapon_file.parent/json.loads(weapon_file.read_text())["asset"]
+        input_hashes[item.name]=sha(item)
+    meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,padding/meta["canvas"][1]],filter="Point",
                 mipmaps=False,compression="Uncompressed",alpha="RGBA32",atlas_rect_origin="bottom-left"),
-                provenance=dict(glb_sha256=info["release"]["bang_parts"]["sha256"], designer_commit=info["render"]["designer_commit"],
-                                blender="5.3.0",config_sha256={p.name:sha(p) for p in [model,config,clip]}))
+                provenance=dict(glb_sha256=mapping["source_glb_sha256"] if "scene_archive" in mapping else info["release"]["bang_parts"]["sha256"], designer_commit=info["render"]["designer_commit"],
+                                blender="5.3.0",config_sha256=input_hashes))
+    if "scene_archive" in mapping:
+        meta["provenance"].update(scene_sha256=mapping["source_sha256"], scene_archive_sha256=mapping["scene_archive"]["sha256"])
     output.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         root = Path(tmp)

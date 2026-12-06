@@ -163,8 +163,22 @@
   "render": {
     "config": "render.model.json",
     "actions": {
-      "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json"
+      "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json",
+      "MeleeWCut": "../../Animations/MeleeWCut.animation.json"
     },
-    "designer_commit": "bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414"
+    "designer_commit": "4d4c7515da05d95e43f86ea600cf7becf0a78380",
+    "action_configs": {
+      "MeleeWCut": "rigify.render.model.json"
+    }
+  },
+  "review_rig": {
+    "source": "Armor00-Rodin-Gen2.5-Medium-PBR.glb",
+    "source_sha256": "c9640f2a2759461d45ace0e1f145e6e7dee3d7cb2d1d0dd1ccbdd21b5d3a9199",
+    "archive": "https://github.com/user-attachments/files/35921828/Armor00-Rigify-review.zip",
+    "archive_sha256": "e251687d7e5c2dbb784aa3b8ebc4f0710e73d617461a56925e69bac102f278fb",
+    "scene": "Armor00-Rig.blend",
+    "armature": "RIG-Armor00",
+    "qa_action": "QA_Armor00_KiemTraKhop",
+    "evidence": "https://github.com/TrdHuy/KiemTheMobile.ResourceBuilder.Sketch/pull/21#issuecomment-7445511293"
   }
 }

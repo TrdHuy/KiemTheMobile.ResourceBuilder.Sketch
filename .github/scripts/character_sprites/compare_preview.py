@@ -8,17 +8,28 @@ from PIL import Image, ImageDraw, ImageFont
 from package import gif_delays
 
 
-def save_comparison(dest, meta, legacy, sheet, padding):
-    dirs = meta["directions"]
+def artifact_frames(meta, sheet, padding):
     width, height = meta["canvas"]
     dx, dy = padding
     a3 = [{} for _ in meta["frames"]]
-    bounds = []
     for cell in meta["cells"]:
         x, y, w, h = cell["rect"]
+        direction, frame = cell["direction"], cell["local_frame"]
+        if (direction not in meta["directions"] or not 0 <= frame < len(a3)
+                or direction in a3[frame] or (w, h) != (width, height)
+                or x < 0 or y < 0 or x + w > sheet.width or y + h > sheet.height):
+            raise ValueError(f"Ô artifact sai hoặc trùng: {direction}/{frame}")
         tile = Image.new("RGBA", (width + 2 * dx, height + 2 * dy))
         tile.paste(sheet.crop((x, y, x + w, y + h)), (dx, dy))
-        a3[cell["local_frame"]][cell["direction"]] = tile
+        a3[frame][direction] = tile
+    if any(set(row) != set(meta["directions"]) for row in a3):
+        raise ValueError("Thiếu ô frame–hướng trong artifact")
+    return a3
+
+
+def save_comparison(dest, meta, legacy, a3):
+    dirs = meta["directions"]
+    bounds = []
     for frames in (legacy, a3):
         for row in frames:
             for image in row.values():

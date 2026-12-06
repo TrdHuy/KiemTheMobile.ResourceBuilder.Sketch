@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414
+          ref: 4d4c7515da05d95e43f86ea600cf7becf0a78380
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
@@ -58,7 +58,9 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
-          curl --fail --location --retry 3 -o blender.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          file=Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          curl --fail --location --retry 3 -o blender.tar.xz "https://download.blender.org/release/$file" ||
+            curl --fail --location --retry 3 -o blender.tar.xz "https://ftp.halifax.rwth-aachen.de/blender/release/$file"
           echo 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  blender.tar.xz' | sha256sum -c -
           tar -xf blender.tar.xz
           echo "$PWD/blender-5.3.0-linux-x64" >> "$GITHUB_PATH"
@@ -84,6 +86,14 @@ jobs:
         run: |
           python3 -m pip install 'UnityPy==1.25.4'
           python3 .github/scripts/character_sprites/legacy.py "$RUNNER_TEMP/sprites" pinned-designer
+      - id: silhouette
+        name: Kiểm ngưỡng silhouette từng frame và hướng
+        if: "!cancelled() && steps.render.outcome == 'success'"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 .github/scripts/character_sprites/silhouette_gate.py "$RUNNER_TEMP/sprites" "$RUNNER_TEMP/actions.txt"
       - id: artifact
         if: "!cancelled() && steps.render.outcome == 'success'"
         continue-on-error: true
@@ -91,7 +101,12 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: armor00-sprites
-          path: ${{ runner.temp }}/sprites/*/*-8dir.zip
+          overwrite: true
+          path: |
+            ${{ runner.temp }}/sprites/*/*-8dir.zip
+            ${{ runner.temp }}/sprites/*/silhouette/qa.json
+            ${{ runner.temp }}/sprites/*/silhouette/cot-*/*.png
+            ${{ runner.temp }}/sprites/*/silhouette-gate.json
           if-no-files-found: error
           compression-level: 0
 
