@@ -1,37 +1,37 @@
 {
   "schema": "kiemthe.sketch.baseline.v1",
   "character": "Male",
-  "version": 2,
+  "version": 3,
   "status": "source-reference",
-  "source": "Ba PNG gốc trong character_underwear.zip do Owner cung cấp. Đổi tên theo góc và giữ nguyên byte.",
-  "archive_sha256": "7843a0ba26cb2f290d72067a3679fe10e4711c7e2640f7b6673258928920d849",
+  "source": "Ba PNG T-pose gốc trong Warrior_TPose_Front_Side_Back_PNG.zip do Owner cung cấp. Đổi tên theo góc và giữ nguyên byte.",
+  "archive_sha256": "4e69288b15a0dc93a0531c4b3ea3af08196b3746e37bef30f675c32b5a34869a",
   "files": {
     "front.png": {
       "format": "PNG",
-      "mode": "RGBA",
-      "width": 887,
-      "height": 887,
-      "bytes": 287004,
-      "sha256": "60fafe50f7b42048d26724a6c171b3728cafa27c9ec26a3eea1519767aca9fe5",
-      "git_blob_sha1": "7977f1ccdf71c9f71d1b3c807544dfdb13823dec"
+      "mode": "RGB",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 337075,
+      "sha256": "51a440e228d55620db92dcffd40f1c9d1a5fb867dadb549e84e283254879ad10",
+      "git_blob_sha1": "b8cd243b27d5f918c49d9cb7e7519f0b0496c31b"
     },
     "side.png": {
       "format": "PNG",
-      "mode": "RGBA",
-      "width": 887,
-      "height": 887,
-      "bytes": 179456,
-      "sha256": "8affe4ebc4d2a169260641992d3ec06ee246be31c1a8fba8b3dabeeb299d1bdd",
-      "git_blob_sha1": "5ba6c806ed430e04ef4749d77f613fd30d494531"
+      "mode": "RGB",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 697111,
+      "sha256": "1699c42a62a87b9d1b321742a590ec7b823e57f9fc4daadebdd0376e1dba6691",
+      "git_blob_sha1": "5570f2c7a864979782496a6f56b4721b6f1d4361"
     },
     "back.png": {
       "format": "PNG",
-      "mode": "RGBA",
-      "width": 887,
-      "height": 887,
-      "bytes": 280745,
-      "sha256": "66fe2ebff94adef23f563996cf87f476c471042bde2cbede908fe1020e79dc7a",
-      "git_blob_sha1": "f84ecdbb1e0e7100a4bc0a570205059f796ff2a2"
+      "mode": "RGB",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 782003,
+      "sha256": "e4da5633a30d7e0d8c8c13c9d5e03b1291b7f935eedd24f10b2adbde55a39942",
+      "git_blob_sha1": "9c5a4efe69077919ef2f693ab4b8aef82f23aa11"
     }
   }
 }
