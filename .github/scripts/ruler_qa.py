@@ -266,23 +266,26 @@ def validate_baseline(reader, names):
     if not isinstance(declared, dict) or set(declared) != names - {'manifest.json'}:
         raise ValueError('Danh sách ảnh trong manifest không khớp thư mục baseline.')
     results = {}
+    allowed_modes = ('RGB', 'RGBA') if manifest['version'] >= 3 else ('RGBA',)
     for name in sorted(declared):
         data = reader(Path(BASELINE) / name)
         if not 0 < len(data) <= PNG_LIMIT:
             raise ValueError(f'{name}: dung lượng không hợp lệ.')
         with Image.open(io.BytesIO(data)) as im:
-            if (im.format != 'PNG' or im.mode != 'RGBA' or getattr(im, 'n_frames', 1) != 1
+            if (im.format != 'PNG' or im.mode not in allowed_modes or getattr(im, 'n_frames', 1) != 1
                     or not all(0 < d <= 4096 for d in im.size)):
-                raise ValueError(f'{name}: yêu cầu PNG RGBA tĩnh, mỗi chiều không quá 4096 px.')
+                raise ValueError(f'{name}: yêu cầu PNG tĩnh ({", ".join(allowed_modes)}), mỗi chiều không quá 4096 px.')
             width, height = im.size
+            mode = im.mode
             im.verify()
         with Image.open(io.BytesIO(data)) as im:
             im.load()
-            minimum, maximum = im.getchannel('A').getextrema()
-            if minimum != 0 or maximum == 0:
-                raise ValueError(f'{name}: thiếu nền trong suốt hoặc ảnh rỗng.')
+            if mode == 'RGBA':
+                minimum, maximum = im.getchannel('A').getextrema()
+                if minimum != 0 or maximum == 0:
+                    raise ValueError(f'{name}: thiếu nền trong suốt hoặc ảnh rỗng.')
         actual = {
-            'format': 'PNG', 'mode': 'RGBA', 'width': width, 'height': height,
+            'format': 'PNG', 'mode': mode, 'width': width, 'height': height,
             'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
             'git_blob_sha1': hashlib.sha1(f'blob {len(data)}'.encode('ascii') + b'\x00' + data).hexdigest(),
         }
@@ -310,7 +313,7 @@ def measure_baseline(args):
         'status': 'PASS', 'scope': 'source-integrity-only', 'pr_sha': args.sha,
         'files': results,
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    report(args, '# QA baseline nguồn\n\n**PASS** — xác minh byte gốc, PNG RGBA và checksum; không xác nhận ruler, pose, mỹ thuật hay đủ ba góc.\n\n'
+    report(args, '# QA baseline nguồn\n\n**PASS** — xác minh byte gốc, định dạng PNG và checksum; không xác nhận ruler, pose, mỹ thuật hay đủ ba góc.\n\n'
            + '| File | Kích thước | Byte | SHA-256 |\n| --- | --- | ---: | --- |\n'
            + ''.join(f"| {name} | {v['width']} × {v['height']} | {v['bytes']} | `{v['sha256']}` |\n"
                      for name, v in results.items()))
