@@ -44,7 +44,7 @@ def main():
     if scene:
         if args.glb:
             raise ValueError("Action này sử dụng scene Blender đã ghim")
-        archive = out / "scene.zip"
+        archive = out / "scene-input.archive"
         run("curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3",
             "--proto", "=https", "--proto-redir", "=https", "--output", archive, scene["url"])
         if sha(archive) != scene["sha256"]:
