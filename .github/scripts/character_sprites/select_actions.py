@@ -18,6 +18,8 @@ def select(model, changed):
         if spec["client_action"] != name:
             raise ValueError(f"Action trong {clip.name} khác {name}")
         inputs = {clip}
+        if name in actions.get("action_configs", {}):
+            inputs.add((model.parent / actions["action_configs"][name]).resolve())
         if spec.get("weapon"):
             weapon = (clip.parent / spec["weapon"]).resolve()
             asset = json.loads(weapon.read_text())["asset"]

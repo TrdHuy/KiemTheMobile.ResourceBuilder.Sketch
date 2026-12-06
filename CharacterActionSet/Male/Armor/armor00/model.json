@@ -166,7 +166,10 @@
       "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json",
       "MeleeWCut": "../../Animations/MeleeWCut.animation.json"
     },
-    "designer_commit": "4d4c7515da05d95e43f86ea600cf7becf0a78380"
+    "designer_commit": "4d4c7515da05d95e43f86ea600cf7becf0a78380",
+    "action_configs": {
+      "MeleeWCut": "rigify.render.model.json"
+    }
   },
   "review_rig": {
     "source": "Armor00-Rodin-Gen2.5-Medium-PBR.glb",

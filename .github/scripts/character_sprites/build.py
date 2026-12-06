@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+from zipfile import ZipFile
 from urllib.parse import urlparse
 
 from package import package, sha
@@ -33,22 +34,41 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     if any(out.iterdir()):
         raise ValueError("Chọn thư mục output trống cho fresh build")
-    src = info["release"]["bang_parts"]
-    if args.glb:
-        glb = args.glb.resolve()
-    else:
-        url = urlparse(info["release"]["url"])
-        repository = "/".join(url.path.strip("/").split("/")[:2])
-        run("gh","release","download",info["release"]["tag"],"-R",repository,"-p",src["file"],"-D",out)
-        glb = out/src["file"]
-    if sha(glb) != src["sha256"]:
-        raise ValueError("SHA-256 của GLB khác model.json")
+    render = info["render"]
     scripts = Path(__file__).resolve().parent
-    config = model.parent / info["render"]["config"]
-    clip = model.parent / info["render"]["actions"][args.action]
-    run("blender","-b","--factory-startup","--python-exit-code","1","-P",scripts/"prepare_model.py","--",
-        "--glb",glb,"--config",config,"--reference",skill/"reference/actions-111.blend","--out",out)
-    run("bash",skill/"layers/build-sprite-sheets.sh",out/"rig.blend",out/"prepared.model.json",clip,out/"render")
+    config = model.parent / render.get("action_configs", {}).get(args.action, render["config"])
+    clip = model.parent / render["actions"][args.action]
+    mapping = json.loads(config.read_text())
+    scene = mapping.get("scene_archive")
+    rig = out / "rig.blend"
+    if scene:
+        if args.glb:
+            raise ValueError("Action này sử dụng scene Blender đã ghim")
+        archive = out / "scene.zip"
+        run("curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3",
+            "--proto", "=https", "--proto-redir", "=https", "--output", archive, scene["url"])
+        if sha(archive) != scene["sha256"]:
+            raise ValueError("SHA-256 của gói scene khác cấu hình")
+        with ZipFile(archive) as bundle:
+            rig.write_bytes(bundle.read(scene["member"]))
+        if sha(rig) != mapping["source_sha256"]:
+            raise ValueError("Scene giải nén khác SHA của mapping layer")
+        prepared = config
+    else:
+        src = info["release"]["bang_parts"]
+        if args.glb:
+            glb = args.glb.resolve()
+        else:
+            url = urlparse(info["release"]["url"])
+            repository = "/".join(url.path.strip("/").split("/")[:2])
+            run("gh","release","download",info["release"]["tag"],"-R",repository,"-p",src["file"],"-D",out)
+            glb = out/src["file"]
+        if sha(glb) != src["sha256"]:
+            raise ValueError("SHA-256 của GLB khác model.json")
+        run("blender","-b","--factory-startup","--python-exit-code","1","-P",scripts/"prepare_model.py","--",
+            "--glb",glb,"--config",config,"--reference",skill/"reference/actions-111.blend","--out",out)
+        prepared = out / "prepared.model.json"
+    run("bash",skill/"layers/build-sprite-sheets.sh",rig,prepared,clip,out/"render")
     package(out/"render",model,args.action,out)
 
 

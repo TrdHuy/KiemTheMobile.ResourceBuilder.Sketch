@@ -33,6 +33,10 @@ def route(title, files):
         # Chỉ loại đầu vào/build script sprite khỏi danh sách ảnh cần đo.
         sprite_files = {SPRITE_WORKFLOW,
                         'CharacterActionSet/Male/Animations/FreeNormalStand.animation.json',
+                        'CharacterActionSet/Male/Animations/MeleeWCut.animation.json',
+                        'CharacterActionSet/Male/Armor/armor00/rigify.render.model.json',
+                        'CharacterActionSet/Male/Weapon/danshoujian01/weapon.json',
+                        'CharacterActionSet/Male/Weapon/danshoujian01/sword-111.blend',
                         'CharacterActionSet/Male/Armor/armor00/model.json',
                         'CharacterActionSet/Male/Armor/armor00/render.model.json'}
         paths = {p for p in paths if p not in sprite_files and not p.startswith(SPRITE_SCRIPTS)}
