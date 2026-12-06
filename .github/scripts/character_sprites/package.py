@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image, ImageDraw
+from model_input import selected
 
 
 def sha(path):
@@ -46,7 +47,8 @@ def preview(src, manifest, path):
 
 def package(render, model, action, output):
     info = json.loads(model.read_text())
-    config = model.parent / info["render"]["config"]
+    _, src, config_path = selected(info)
+    config = model.parent / config_path
     clip = model.parent / info["render"]["actions"][action]
     meta = json.loads((render/"sheets/manifest.json").read_text())
     checks = json.loads((render/"qa.json").read_text())
@@ -64,11 +66,11 @@ def package(render, model, action, output):
         for i, direction in enumerate(dirs):
             address = f"{action}_{i}"
             sprites = []
-            selected = [c for c in cells if c["direction"]==direction]
-            if [c["local_frame"] for c in selected] != list(range(count)):
+            direction_cells = [c for c in cells if c["direction"]==direction]
+            if [c["local_frame"] for c in direction_cells] != list(range(count)):
                 raise ValueError("Thứ tự frame sai")
             for layer_row, role in enumerate(group["layers"]):
-                for c in selected:
+                for c in direction_cells:
                     x,y,w,h = c["rect"]
                     row = len(group["layers"])-1-layer_row
                     sprites.append(dict(name=f"{role}_{c['client_frame']:04d}", sheet=f"sprites/{role}.png",
@@ -77,7 +79,7 @@ def package(render, model, action, output):
                                 width=count*meta["canvas"][0],height=len(group["layers"])*meta["canvas"][1],sprites=sprites))
     meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,0],filter="Point",
                 mipmaps=False,compression="Uncompressed",alpha="RGBA32",atlas_rect_origin="bottom-left"),
-                provenance=dict(glb_sha256=info["release"]["bang_parts"]["sha256"], designer_commit=info["render"]["designer_commit"],
+                provenance=dict(glb_sha256=src["sha256"], designer_commit=info["render"]["designer_commit"],
                                 blender="5.3.0",config_sha256={p.name:sha(p) for p in [model,config,clip]}))
     output.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:

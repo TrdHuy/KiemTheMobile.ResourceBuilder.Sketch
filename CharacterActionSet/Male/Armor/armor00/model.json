@@ -1,6 +1,6 @@
 {
   "source": {
-    "commit": "b2394037940a54f61dea4a3a8935467e0f3e764a",
+    "commit": "45aec6122a89d64f0cf994db6b5fc8269db9d446",
     "path": "CharacterActionSet/Male/Armor/armor00/concept"
   },
   "release": {
@@ -9,7 +9,15 @@
     "bang_parts": {
       "file": "Armor00-Rodin-BANG-Parts.glb",
       "sha256": "276adcd54f93c66e446683dc50753d9976f300051ab021ca878387b85458be50",
-      "generation_id": "1fea571e-98b6-4a49-9bb8-8bea24dc7f81"
+      "generation_id": "1fea571e-98b6-4a49-9bb8-8bea24dc7f81",
+      "concept_commit": "b2394037940a54f61dea4a3a8935467e0f3e764a"
+    },
+    "active": "raw",
+    "raw": {
+      "file": "Armor00-Rodin-Raw-45aec61-r01.glb",
+      "sha256": "6c7743095d978a38ebe37708dc67cfad16743b3983d055754b75af8c4cb7f038",
+      "concept_commit": "45aec6122a89d64f0cf994db6b5fc8269db9d446",
+      "generation_id": "6dd29faa-f226-4e3f-9b11-fd22627683e9"
     }
   },
   "parts": [
@@ -165,6 +173,7 @@
     "actions": {
       "FreeNormalStand": "../../Animations/FreeNormalStand.animation.json"
     },
-    "designer_commit": "bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414"
+    "designer_commit": "58689c85dbb6f0605beeb13e61c19958c23da1de",
+    "raw_config": "raw.render.model.json"
   }
 }

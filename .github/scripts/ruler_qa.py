@@ -34,7 +34,8 @@ def route(title, files):
         sprite_files = {SPRITE_WORKFLOW,
                         'CharacterActionSet/Male/Animations/FreeNormalStand.animation.json',
                         'CharacterActionSet/Male/Armor/armor00/model.json',
-                        'CharacterActionSet/Male/Armor/armor00/render.model.json'}
+                        'CharacterActionSet/Male/Armor/armor00/render.model.json',
+                        'CharacterActionSet/Male/Armor/armor00/raw.render.model.json'}
         paths = {p for p in paths if p not in sprite_files and not p.startswith(SPRITE_SCRIPTS)}
         if paths <= INFRA:
             return 'infrastructure', []

@@ -6,6 +6,7 @@ import subprocess
 from urllib.parse import urlparse
 
 from package import package, sha
+from model_input import selected
 
 
 def run(*args):
@@ -33,7 +34,7 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     if any(out.iterdir()):
         raise ValueError("Chọn thư mục output trống cho fresh build")
-    src = info["release"]["bang_parts"]
+    kind, src, config_path = selected(info)
     if args.glb:
         glb = args.glb.resolve()
     else:
@@ -44,10 +45,15 @@ def main():
     if sha(glb) != src["sha256"]:
         raise ValueError("SHA-256 của GLB khác model.json")
     scripts = Path(__file__).resolve().parent
-    config = model.parent / info["render"]["config"]
+    config = model.parent / config_path
     clip = model.parent / info["render"]["actions"][args.action]
-    run("blender","-b","--factory-startup","--python-exit-code","1","-P",scripts/"prepare_model.py","--",
-        "--glb",glb,"--config",config,"--reference",skill/"reference/actions-111.blend","--out",out)
+    prepare = skill/"layers"/f"prepare_{kind}.py"
+    # Các manifest cũ vẫn có thể ghim Designer trước khi hai importer được đóng gói.
+    if kind == "bang" and not prepare.exists():
+        prepare = scripts/"prepare_model.py"
+    flags = ["--reference", skill/"reference/actions-111.blend"] if kind == "bang" else []
+    run("blender","-b","--factory-startup","--python-exit-code","1","-P",prepare,"--",
+        "--glb",glb,"--config",config,"--out",out,*flags)
     run("bash",skill/"layers/build-sprite-sheets.sh",out/"rig.blend",out/"prepared.model.json",clip,out/"render")
     package(out/"render",model,args.action,out)
 
