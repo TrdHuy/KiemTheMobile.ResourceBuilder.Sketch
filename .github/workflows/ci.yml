@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       route: ${{ steps.route.outputs.mode }}
+      skill-sha: ${{ steps.skill.outputs.sha }}
       artifact-id: ${{ steps.evidence.outputs.artifact-id }}
     env:
       PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -30,8 +31,6 @@ jobs:
       PR_TITLE: ${{ github.event.pull_request.title }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       STATUS_CONTEXT: Ruler QA
-      SKILL131_SHA: 2be542f6847c11f20440812039dac101804826ce
-      SKILL125_SHA: 3df3747506690a8b5699b93fb67c914f4a5f5b96
     steps:
       - name: Báo trạng thái đang kiểm tra trên commit PR
         env:
@@ -57,31 +56,31 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --number "$PR_NUMBER" --sha "$PR_SHA" --title="$PR_TITLE" \
             --plan "$RUNNER_TEMP/qa-plan.json" --out "$RUNNER_TEMP/ruler-qa"
 
-      - name: Kiểm tra token đọc repo skill
-        if: steps.route.outputs.mode == 'skill125'
+      - name: Chốt commit nhánh mặc định của repo skill cho lượt QA
+        id: skill
+        if: steps.route.outputs.mode == 'skill125' || steps.route.outputs.mode == 'skill131'
         env:
-          SKILL_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-        run: ': "${SKILL_TOKEN:?Thiếu Actions secret KIEMTHE_PROJECT_TOKEN}"'
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+        run: |
+          sha=$(gh api graphql -f query='
+            query { repository(owner: "TrdHuy", name: "KiemTheMobile") {
+              defaultBranchRef { target { oid } }
+            } }' --jq '.data.repository.defaultBranchRef.target.oid')
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Không lấy được SHA hợp lệ từ nhánh mặc định của repo skill."
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Commit skill cho lượt QA: $sha" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Lấy đúng skill đã ghim
-        if: steps.route.outputs.mode == 'skill125'
+      - name: Checkout skill ở commit đã chốt
+        if: steps.route.outputs.mode == 'skill125' || steps.route.outputs.mode == 'skill131'
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: ${{ env.SKILL125_SHA }}
+          ref: ${{ steps.skill.outputs.sha }}
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          path: pinned-skill
-          sparse-checkout: .agents/skills/agent-designer/character-concept
-          persist-credentials: false
-
-      - name: Lấy skill131 theo revision của workflow
-        if: steps.route.outputs.mode == 'skill131'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          repository: TrdHuy/KiemTheMobile
-          ref: ${{ env.SKILL131_SHA }}
-          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          path: fixed-skill
+          path: skills
           sparse-checkout: |
             .agents/skills/agent-designer/character-concept-edit
             .agents/skills/agent-designer/character-concept
@@ -96,13 +95,14 @@ jobs:
         if: steps.route.outputs.mode == 'skill125'
         env:
           GH_TOKEN: ${{ github.token }}
+          SKILL_SHA: ${{ steps.skill.outputs.sha }}
         run: |
-          test "$(git -C pinned-skill rev-parse HEAD)" = "$SKILL125_SHA"
-          skill=pinned-skill/.agents/skills/agent-designer/character-concept
+          test "$(git -C skills rev-parse HEAD)" = "$SKILL_SHA"
+          skill=skills/.agents/skills/agent-designer/character-concept
           python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'scipy==1.17.1'
           python "$skill/scripts/validate_package.py"
           python workflow/.github/scripts/ruler_qa.py measure --repo "$GITHUB_REPOSITORY" \
-            --sha "$PR_SHA" --skill-sha "$SKILL125_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
+            --sha "$PR_SHA" --skill-sha "$SKILL_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
             --pipeline "$skill/scripts/pipeline/pipeline.py" --scratch "$RUNNER_TEMP/sketch-input" \
             --out "$RUNNER_TEMP/ruler-qa"
 
@@ -110,19 +110,20 @@ jobs:
         if: steps.route.outputs.mode == 'skill131'
         env:
           GH_TOKEN: ${{ github.token }}
+          SKILL_SHA: ${{ steps.skill.outputs.sha }}
         run: |
-          test "$(git -C fixed-skill rev-parse HEAD)" = "$SKILL131_SHA"
+          test "$(git -C skills rev-parse HEAD)" = "$SKILL_SHA"
           python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'scipy==1.17.1'
           python workflow/.github/scripts/ruler_qa.py fixed --repo "$GITHUB_REPOSITORY" \
-            --sha "$PR_SHA" --skill-sha "$SKILL131_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
-            --pipeline fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/pipeline/skill131.py \
+            --sha "$PR_SHA" --skill-sha "$SKILL_SHA" --plan "$RUNNER_TEMP/qa-plan.json" \
+            --pipeline skills/.agents/skills/agent-designer/character-concept-edit/scripts/pipeline/skill131.py \
             --scratch "$RUNNER_TEMP/sketch-input" --out "$RUNNER_TEMP/ruler-qa"
 
       - name: Kiểm thử bộ đo trên ba ảnh baseline đã ghim
         if: ${{ !cancelled() && steps.route.outputs.mode == 'skill131' }}
         env:
           MALE_BASELINE_FIXTURE: ${{ runner.temp }}/sketch-input/baseline
-        run: python -m unittest discover -s fixed-skill/.agents/skills/agent-designer/character-concept-edit/scripts/tests
+        run: python -m unittest discover -s skills/.agents/skills/agent-designer/character-concept-edit/scripts/tests
 
       - name: Kiểm tra baseline nguồn và checksum
         if: steps.route.outputs.mode == 'baseline'
@@ -199,10 +200,11 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_SHA: ${{ github.event.pull_request.head.sha }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          SKILL_SHA: ${{ needs.ruler-qa.outputs.skill-sha }}
           QA_RESULT: ${{ needs.ruler-qa.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           : "${GH_TOKEN:?Thiếu Actions secret KIEMTHE_PROJECT_TOKEN}"
           python3 workflow/.github/scripts/ruler_qa.py publish --repo "$GITHUB_REPOSITORY" \
             --number "$PR_NUMBER" --sha "$PR_SHA" --title="$PR_TITLE" \
-            --out "$RUNNER_TEMP/ruler-qa"
+            --skill-sha "$SKILL_SHA" --out "$RUNNER_TEMP/ruler-qa"

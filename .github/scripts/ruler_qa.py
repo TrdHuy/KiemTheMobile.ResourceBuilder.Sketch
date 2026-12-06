@@ -221,7 +221,7 @@ def measure_fixed(args):
               'symmetry': 'Đối xứng', 'face': 'Tỉ lệ khuôn mặt'}
     states = {'NOT_APPLICABLE': 'Không áp dụng', 'NO_REFERENCE': 'Baseline che mốc',
               'BLOCKED': 'Chưa đủ dữ liệu', 'UNMEASURABLE': 'Không đo được'}
-    report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha[:7]}` · baseline `{baseline_sha[:7]}`\n\n")
+    report(args, f"**{review['status']}** · {profile} · PR `{args.sha[:7]}` · skill131 `{args.skill_sha}` · baseline `{baseline_sha[:7]}`\n\n")
     if 'error' in review:
         report(args, review['error'] + '\n')
     counts = Counter(metric['status'] for view in review['views'].values()
@@ -340,6 +340,8 @@ def publish(args):
     parts = [COMMENT_MARKER, '## Ruler QA · Ảnh bàn giao',
              f'Check **{result}** cho commit `{args.sha[:7]}`. '
              f'[Run và artifact]({run_url}).']
+    if args.skill_sha:
+        parts.append(f'Phiên bản skill: [`{args.skill_sha}`](https://github.com/TrdHuy/KiemTheMobile/commit/{args.skill_sha}).')
     summary = args.out / 'summary.md'
     if summary.is_file():
         body = summary.read_text(encoding='utf-8')
