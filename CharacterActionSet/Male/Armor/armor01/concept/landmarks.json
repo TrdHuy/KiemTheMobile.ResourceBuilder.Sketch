@@ -1,0 +1,242 @@
+{
+  "schema": "skill131.landmarks.v2",
+  "views": {
+    "front": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "516fc9cd90e2acefc8cd0b955336d04833c3fe85b364f7bead6decf2e84b9142",
+      "points": {
+        "eyeL": [
+          605,
+          124
+        ],
+        "eyeR": [
+          645,
+          124
+        ],
+        "cheekL": [
+          589,
+          144
+        ],
+        "cheekR": [
+          661,
+          144
+        ],
+        "nose": [
+          625,
+          149
+        ],
+        "chin": [
+          625,
+          190
+        ],
+        "shoulderL": [
+          487,
+          258
+        ],
+        "shoulderR": [
+          765,
+          258
+        ],
+        "elbowL": [
+          344,
+          271
+        ],
+        "elbowR": [
+          907,
+          271
+        ],
+        "wristL": [
+          171,
+          270
+        ],
+        "wristR": [
+          1081,
+          270
+        ],
+        "hipL": [
+          549,
+          575
+        ],
+        "hipR": [
+          704,
+          575
+        ],
+        "kneeL": [
+          538,
+          829
+        ],
+        "kneeR": [
+          707,
+          829
+        ],
+        "ankleL": [
+          503,
+          1148
+        ],
+        "ankleR": [
+          735,
+          1148
+        ],
+        "soleL": [
+          490,
+          1245
+        ],
+        "soleR": [
+          752,
+          1245
+        ]
+      },
+      "estimated": [
+        "shoulderL",
+        "shoulderR",
+        "elbowL",
+        "elbowR",
+        "hipL",
+        "hipR",
+        "kneeL",
+        "kneeR",
+        "ankleL",
+        "ankleR"
+      ]
+    },
+    "side": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b878bccaf6740891cf278fd19df33d4baec4fdc93e75c84fac5de6b8dc2125f2",
+      "points": {
+        "eyeL": [
+          562,
+          123
+        ],
+        "nose": [
+          537,
+          148
+        ],
+        "chin": [
+          557,
+          189
+        ],
+        "shoulderL": [
+          626,
+          255
+        ],
+        "elbowL": [
+          652,
+          264
+        ],
+        "wristL": [
+          676,
+          262
+        ],
+        "hipL": [
+          605,
+          573
+        ],
+        "kneeL": [
+          591,
+          829
+        ],
+        "ankleL": [
+          624,
+          1145
+        ],
+        "soleL": [
+          554,
+          1234
+        ]
+      },
+      "estimated": [
+        "shoulderL",
+        "elbowL",
+        "wristL",
+        "hipL",
+        "kneeL",
+        "ankleL"
+      ]
+    },
+    "back": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e766fbbb791cb3ffb74f16c804d0c5681d632538a91c8a871843f18df5e3439c",
+      "points": {
+        "earL": [
+          578,
+          135
+        ],
+        "earR": [
+          674,
+          135
+        ],
+        "shoulderL": [
+          487,
+          258
+        ],
+        "shoulderR": [
+          766,
+          258
+        ],
+        "elbowL": [
+          346,
+          271
+        ],
+        "elbowR": [
+          905,
+          271
+        ],
+        "wristL": [
+          171,
+          269
+        ],
+        "wristR": [
+          1084,
+          269
+        ],
+        "hipL": [
+          549,
+          574
+        ],
+        "hipR": [
+          704,
+          574
+        ],
+        "kneeL": [
+          539,
+          830
+        ],
+        "kneeR": [
+          707,
+          830
+        ],
+        "ankleL": [
+          502,
+          1149
+        ],
+        "ankleR": [
+          746,
+          1149
+        ],
+        "soleL": [
+          507,
+          1230
+        ],
+        "soleR": [
+          751,
+          1230
+        ]
+      },
+      "estimated": [
+        "shoulderL",
+        "shoulderR",
+        "elbowL",
+        "elbowR",
+        "hipL",
+        "hipR",
+        "kneeL",
+        "kneeR",
+        "ankleL",
+        "ankleR"
+      ]
+    }
+  }
+}
