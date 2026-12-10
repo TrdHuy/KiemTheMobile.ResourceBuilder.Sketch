@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -50,15 +51,25 @@ def package(render, model, action, output):
     clip = model.parent / info["render"]["actions"][action]
     meta = json.loads((render/"sheets/manifest.json").read_text())
     checks = json.loads((render/"qa.json").read_text())
-    cells, roles = meta["cells"], meta["roles"]
+    if len(checks) != len(meta["cells"]) or any(c["alpha"] or c["rgb"] for c in checks):
+        raise ValueError("QA sheet tám hướng chưa đạt")
     groups = json.loads(config.read_text())["bundle_groups"]
+    provenance = dict(glb_sha256=info["release"]["bang_parts"]["sha256"], designer_commit=info["render"]["designer_commit"],
+                      blender="5.3.0", config_sha256={p.name:sha(p) for p in [model,config,clip]})
+    write_package(render / "sheets", meta, groups, provenance, output)
+
+
+def write_package(sheets, meta, groups, provenance, output):
+    cells, roles = meta["cells"], meta["roles"]
+    action = meta["client_action"]
+    if meta["asset_id"] != "armor00" or not re.fullmatch(r"[A-Za-z0-9_]+", action):
+        raise ValueError("Asset hoặc Action khác thư mục build")
     if sorted(r for g in groups for r in g["layers"]) != sorted(roles):
         raise ValueError("Nhóm bundle thiếu hoặc trùng layer")
     dirs = meta["directions"]
     count = len(meta["frames"])
-    if (dirs != "S SW W NW N NE E SE".split() or len(cells) != count*8
-            or len(checks)!=len(cells) or any(c["alpha"] or c["rgb"] for c in checks)):
-        raise ValueError("QA sheet tám hướng chưa đạt")
+    if dirs != "S SW W NW N NE E SE".split() or not count or len(cells) != count*8:
+        raise ValueError("Thiếu frame hoặc hướng")
     bundles = []
     for group in groups:
         for i, direction in enumerate(dirs):
@@ -77,8 +88,7 @@ def package(render, model, action, output):
                                 width=count*meta["canvas"][0],height=len(group["layers"])*meta["canvas"][1],sprites=sprites))
     meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,0],filter="Point",
                 mipmaps=False,compression="Uncompressed",alpha="RGBA32",atlas_rect_origin="bottom-left"),
-                provenance=dict(glb_sha256=info["release"]["bang_parts"]["sha256"], designer_commit=info["render"]["designer_commit"],
-                                blender="5.3.0",config_sha256={p.name:sha(p) for p in [model,config,clip]}))
+                provenance=provenance)
     output.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         root = Path(tmp)
@@ -86,7 +96,7 @@ def package(render, model, action, output):
             (root/d).mkdir(parents=True)
         for role, name in list(meta["sheets"].items()):
             relative = "sprites/"+name
-            shutil.copyfile(render/"sheets"/name,root/relative)
+            shutil.copyfile(sheets/name,root/relative)
             meta["sheets"][role] = relative
         (root/"manifest.json").write_text(json.dumps(meta,indent=2)+"\n")
         shutil.copyfile(Path(__file__).parent/"unity/Editor/BuildCharacterBundles.cs",root/"unity/Editor/BuildCharacterBundles.cs")

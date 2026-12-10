@@ -6,19 +6,62 @@ on:
     branches: [master]
 
 concurrency:
-  group: sprite-build-${{ github.event.pull_request.number || github.ref }}
+  # Sửa mô tả PR không thay đổi đầu vào và không được hủy lượt render đang chạy.
+  group: sprite-build-${{ github.event.action == 'edited' && github.event.changes.title == null && github.run_id || github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
+env:
+  SKETCH_TOOLS_SHA: c376db05c5fb9a9003237f808557fac0fdd6fec6
 
 permissions:
   contents: read
 
 jobs:
-  armor00:
+  select:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.head.repo.full_name == github.repository &&
-       contains(github.event.pull_request.title, '[sprite-build]') &&
-       (github.event.action != 'edited' || github.event.changes.title != null))
+      github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(github.event.pull_request.title, '[sprite-build]') &&
+        (github.event.action != 'edited' || github.event.changes.title != null)))
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - id: checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: inputs
+          sparse-checkout: /CharacterActionSet/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Lấy script Sketch đã ghim để đọc dữ liệu PR
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SKETCH_TOOLS_SHA }}
+          path: build-tools
+          sparse-checkout: .github/scripts/character_sprites
+          persist-credentials: false
+      - id: select
+        name: Chọn action từ diff của PR
+        working-directory: inputs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
+          matrix=$(python3 ../build-tools/.github/scripts/character_sprites/select_actions.py \
+              CharacterActionSet/Male/Armor/armor00/model.json --matrix "${args[@]}")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  armor00:
+    needs: select
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
+    name: Armor00 · ${{ matrix.kind }}
     permissions:
       contents: read
       pull-requests: write
@@ -28,69 +71,81 @@ jobs:
       - id: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: inputs
+          sparse-checkout: /CharacterActionSet/
+          sparse-checkout-cone-mode: false
           persist-credentials: false
-      - id: select
-        name: Chọn action từ diff của PR
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          args=()
-          if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
-          python3 .github/scripts/character_sprites/select_actions.py \
-            CharacterActionSet/Male/Armor/armor00/model.json "${args[@]}" > "$RUNNER_TEMP/actions.txt"
-          cat "$RUNNER_TEMP/actions.txt"
+      - name: Lấy script Sketch đã ghim để đọc dữ liệu PR
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SKETCH_TOOLS_SHA }}
+          path: build-tools
+          sparse-checkout: .github/scripts/character_sprites
+          persist-credentials: false
       - id: designer
         name: Lấy Designer Skill đã ghim
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414
+          ref: ${{ matrix.kind == 'yaml' && 'b97beca3542cd5e0a602c48a516d1d77f893b05c' || 'bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414' }}
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
           persist-credentials: false
       - id: runtime
-        name: Cài Blender 5.3.0 và Pillow
+        name: Cài Blender 5.3.0 và thư viện tái dựng
         working-directory: ${{ runner.temp }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
-          curl --fail --location --retry 3 -o blender.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          sudo apt-get install -y --no-install-recommends bubblewrap libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
+          archive=release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          for mirror in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender; do
+            if curl --fail --location --retry 2 -o blender.tar.xz "$mirror/$archive"; then break; fi
+          done
           echo 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  blender.tar.xz' | sha256sum -c -
           tar -xf blender.tar.xz
           echo "$PWD/blender-5.3.0-linux-x64" >> "$GITHUB_PATH"
           python3 -m venv sprite-python
-          sprite-python/bin/pip install 'Pillow==12.2.0'
+          sprite-python/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
           echo "$PWD/sprite-python/bin" >> "$GITHUB_PATH"
+      - name: Kiểm sandbox của Blender trên Ubuntu 24.04
+        if: matrix.kind == 'yaml'
+        run: |
+          if ! bwrap --unshare-all --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 /usr/bin/true; then
+            sudo apt-get install -y --no-install-recommends apparmor-profiles
+            sudo apparmor_parser --replace /usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+            bwrap --unshare-all --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 /usr/bin/true
+          fi
       - id: render
         name: Dựng model, render tám hướng và đóng artifact
         env:
+          ACTIONS: ${{ matrix.actions }}
+          MODEL: inputs/${{ matrix.model }}
           GH_TOKEN: ${{ github.token }}
           LIBGL_ALWAYS_SOFTWARE: "1"
           EGL_PLATFORM: surfaceless
         run: |
-          while IFS= read -r action; do
-            python3 .github/scripts/character_sprites/build.py \
-              --model CharacterActionSet/Male/Armor/armor00/model.json \
+          for action in $ACTIONS; do
+            python3 build-tools/.github/scripts/character_sprites/build.py \
+              --model "$MODEL" \
               --action "$action" --designer pinned-designer --out "$RUNNER_TEMP/sprites/$action" < /dev/null
-          done < "$RUNNER_TEMP/actions.txt"
+          done
       - id: legacy
         name: Tìm bundle nguồn và dựng GIF Legacy
         env:
           GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
         run: |
           python3 -m pip install 'UnityPy==1.25.4'
-          python3 .github/scripts/character_sprites/legacy.py "$RUNNER_TEMP/sprites" pinned-designer
+          python3 build-tools/.github/scripts/character_sprites/legacy.py "$RUNNER_TEMP/sprites" pinned-designer
       - id: artifact
         if: "!cancelled() && steps.render.outcome == 'success'"
         continue-on-error: true
         name: Lưu ZIP cho review và đóng bundle trong Unity
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: armor00-sprites
+          name: ${{ matrix.kind == 'bang' && 'armor00-sprites' || 'armor00-sprites-yaml' }}
           path: ${{ runner.temp }}/sprites/*/*-8dir.zip
           if-no-files-found: error
           compression-level: 0
@@ -112,8 +167,9 @@ jobs:
           FAILED_STEP: ${{ steps.failure.outputs.step }}
           BUILD_RESULT: ${{ steps.render.outcome }}
           ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          SPRITE_FORMAT: ${{ matrix.kind }}
           SPRITES_DIR: ${{ runner.temp }}/sprites
-        run: python3 .github/scripts/character_sprites/publish.py
+        run: python3 build-tools/.github/scripts/character_sprites/publish.py
       - name: Xác nhận trạng thái lưu ZIP trên GitHub Actions
         if: always() && steps.artifact.outcome == 'failure'
         run: |

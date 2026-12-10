@@ -1,4 +1,4 @@
-"""Dựng trọn bộ sprite trong thư mục trống từ GLB, ba JSON và Designer Skill đã ghim."""
+"""Dựng trọn bộ sprite trong thư mục trống từ GLB, YAML hoặc ba JSON và Designer Skill đã ghim."""
 import argparse
 import json
 from pathlib import Path
@@ -21,19 +21,27 @@ def main():
     p.add_argument("--glb", type=Path, help="Dùng GLB đã tải, vẫn kiểm SHA")
     args = p.parse_args()
     model, out = args.model.resolve(), args.out.resolve()
-    info = json.loads(model.read_text())
-    skill = args.designer.resolve()/".agents/skills/agent-designer"
-    rev = subprocess.check_output(["git","-C",args.designer,"rev-parse","HEAD"], text=True).strip()
-    if rev != info["render"]["designer_commit"]:
-        raise ValueError("Checkout Designer Skill sai commit")
-    run("git","-C",args.designer,"diff","--quiet","HEAD","--",".agents/skills/agent-designer")
     version = subprocess.check_output(["blender","--version"],text=True).splitlines()[0]
     if version.strip() != "Blender 5.3.0":
         raise ValueError("Cần Blender 5.3.0: " + version)
     out.mkdir(exist_ok=True, parents=True)
     if any(out.iterdir()):
         raise ValueError("Chọn thư mục output trống cho fresh build")
+    if model.suffix == ".yml":
+        from recipe_build import build_recipe
+        build_recipe(model, args.action, args.designer.resolve(), out, args.glb)
+        return
+    info = json.loads(model.read_text())
+    skill = args.designer.resolve()/".agents/skills/agent-designer"
+    rev = subprocess.check_output(["git","-C",args.designer,"rev-parse","HEAD"], text=True).strip()
+    if rev != info["render"]["designer_commit"]:
+        raise ValueError("Checkout Designer Skill sai commit")
+    run("git","-C",args.designer,"diff","--quiet","HEAD","--",".agents/skills/agent-designer")
     src = info["release"]["bang_parts"]
+    if (info["release"]["url"] != "https://github.com/TrdHuy/KiemTheMobile.ResourceBuilder.Sketch/releases/tag/models-3d"
+            or info["release"]["tag"] != "models-3d" or src["file"] != "Armor00-Rodin-BANG-Parts.glb"
+            or src["sha256"] != "276adcd54f93c66e446683dc50753d9976f300051ab021ca878387b85458be50"):
+        raise ValueError("Nguồn GLB khác bản Armor00 BANG đã duyệt")
     if args.glb:
         glb = args.glb.resolve()
     else:

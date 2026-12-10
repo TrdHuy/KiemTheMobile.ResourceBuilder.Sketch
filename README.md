@@ -43,3 +43,18 @@ FAIL khi có sai lệch vượt ngưỡng. CI yêu cầu đủ 46 tọa độ v�
 Thêm `[sprite-build]` vào tiêu đề PR để dựng FreeNormalStand từ GLB và ba JSON. CI chạy khi thêm tag hoặc push commit lên PR đã có tag. Có thể dùng cùng `[skill131]` khi nộp cả ảnh concept. Workflow dùng Blender 5.3.0 và Designer Skill đã ghim trong `model.json`.
 
 Mở comment **[SPRITE-BUILD]** để xem GIF tám hướng, sheet tổng và bảy sheet bộ phận của commit đã build. Tải ZIP trong comment để lấy manifest và script Unity Editor. Mỗi ô là 320 × 240 px, mười frame một hướng, 10 FPS. Để đóng bundle, giải nén ZIP, chép `unity/Editor/BuildCharacterBundles.cs` vào `Assets/Editor/` của project Unity, rồi gọi `-executeMethod BuildCharacterBundles.Build -spritePackage <thư-mục-giải-nén> -bundleOut <thư-mục-bundle>` với build target cần dùng.
+
+### Rebuild từ recipe của vòng review
+
+Với Armor00, `model.yml` ghim GLB raw trong release, SHA của GLB đã skin và commit công cụ của repo tổng. `rig.yml` tái tạo đúng byte GLB đã skin. Mỗi Action có `actions/<Action>.action.yml` và profile A3 `actions/<Action>.render.json`. Mapping mặt trong `parts.json` và nhóm bundle trong `render.model.json` dùng chung cho các Action. Hai slot `WEPLEFT` và `WEPRIGHT` chứa bàn tay trái và phải của bộ tay không.
+
+Trên PR có tag `[sprite-build]`, sửa Action hoặc profile riêng sẽ build Action đó. Sửa rig, model hoặc mapping sẽ build lại các Action dùng chung. Job **Armor00 · yaml** tải GLB theo tên file và tag trong YAML, kiểm SHA, tái dựng blend, render đầy đủ các pose ở tám hướng và đóng ZIP Unity. Manifest ZIP ghi SHA đầu vào, preset A3, pivot theo scene, thứ tự lớp từng ô và số đo so ảnh ghép với ảnh nguyên khối. Job **Armor00 · bang** dùng pipeline JSON ở commit Designer riêng. Khi sửa script build dùng chung hoặc chạy workflow thủ công trên `master`, CI kiểm cả hai và đăng comment theo định dạng trên PR. Workflow chỉ nhận PR nội bộ vào `master`. Script Sketch, công cụ Designer và nguồn GLB dùng các revision đã ghim. Khi cập nhật script, chốt commit script trước rồi cập nhật `SKETCH_TOOLS_SHA` trong workflow.
+
+Để chạy build YAML trên Linux với Blender 5.3.0 và Bubblewrap, checkout repo tổng tại `rebuild.tools_commit` vào thư mục `pinned-designer`. Dùng Python 3.12 trong một virtualenv và thư mục output mới. Khi đã có GLB gốc, thêm `--glb <đường-dẫn>` để dùng bản cục bộ và đối chiếu cùng SHA.
+
+```bash
+python -m pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
+python .github/scripts/character_sprites/build.py \
+  --model CharacterActionSet/Male/Armor/armor00/model.yml \
+  --action FreeNormalStand --designer pinned-designer --out build-yaml/FreeNormalStand
+```

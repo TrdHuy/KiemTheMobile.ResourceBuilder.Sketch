@@ -1,52 +1,72 @@
-"""Chọn action đã đăng ký cho Armor00 từ diff PR."""
+"""Chọn action phụ thuộc vào file thay đổi cho mỗi kiểu build."""
 
 import argparse
 import json
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 
 def select(model, changed):
-    actions = json.loads(model.read_text())["render"]
-    clips = {}
-    for name, relative in actions["actions"].items():
-        if not re.fullmatch(r"[A-Za-z0-9_]+", name):
-            raise ValueError(f"Tên action không hợp lệ: {name}")
-        clip = (model.parent / relative).resolve()
-        if json.loads(clip.read_text())["client_action"] != name:
-            raise ValueError(f"Action trong {clip.name} khác {name}")
-        clips[name] = clip
-    edited = [name for name, clip in clips.items() if clip in changed]
-    if edited:
-        return edited
-    if (
-        not changed
-        or model.resolve() in changed
-        or (model.parent / actions["config"]).resolve() in changed
-    ):
-        return list(clips)
-    scripts = Path(__file__).resolve().parent
+    model = model.resolve()
+    scripts = Path.cwd() / ".github/scripts/character_sprites"
     workflow = scripts.parents[1] / "workflows/build-character-sprites.yml"
-    if all(p.is_relative_to(scripts) or p == workflow for p in changed):
+    shared = {model, workflow, model.with_name("render.model.json")}
+    if model.suffix == ".yml":
+        shared.update({model.with_name("rig.yml"), model.with_name("parts.json")})
+        clips = {
+            p.name.removesuffix(".action.yml"): {
+                p,
+                p.with_name(p.name.replace(".action.yml", ".render.json")),
+            }
+            for p in sorted((model.parent / "actions").glob("*.action.yml"))
+        }
+    else:
+        config = json.loads(model.read_text())["render"]
+        shared.add(model.parent / config["config"])
+        clips = {}
+        for action, relative in config["actions"].items():
+            clip = (model.parent / relative).resolve()
+            if json.loads(clip.read_text())["client_action"] != action:
+                raise ValueError(f"Action trong {clip.name} khác {action}")
+            clips[action] = {clip}
+    if any(not re.fullmatch(r"[A-Za-z0-9_]+", name) for name in clips):
+        raise ValueError("Tên action không hợp lệ")
+    if not changed or changed & shared or any(p.is_relative_to(scripts) for p in changed):
         return list(clips)
-    raise ValueError("Diff thiếu action hoặc cấu hình Armor00 để build")
+    return [name for name, paths in clips.items() if changed & paths]
+
+
+def matrix(model, changed):
+    builds = []
+    for kind, path in [("yaml", model.with_suffix(".yml")), ("bang", model)]:
+        if not path.is_file():
+            continue
+        actions = select(path, changed)
+        if not actions:
+            continue
+        builds.append({"kind": kind, "model": str(path), "actions": " ".join(actions)})
+    if not builds:
+        raise ValueError("Diff thiếu action hoặc cấu hình Armor00 để build")
+    return {"include": builds}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--base")
+    parser.add_argument("--matrix", action="store_true")
     args = parser.parse_args()
     changed = set()
     if args.base:
-        diff = subprocess.check_output(
-            ["git", "diff", "--name-only", "-z", args.base + "...HEAD"]
-        )
+        diff = subprocess.check_output(["git", "diff", "--name-only", "-z", args.base + "...HEAD"])
         changed = {Path(p.decode()).resolve() for p in diff.split(b"\0") if p}
         if not changed:
             raise ValueError("Diff PR trống")
-    names = select(args.model, changed)
-    if not names:
-        raise ValueError("Không có action đã đăng ký")
-    print("\n".join(names))
+    if args.matrix:
+        print(json.dumps(matrix(args.model, changed)))
+    else:
+        names = select(args.model, changed)
+        if not names:
+            raise ValueError("Diff thiếu action hoặc cấu hình Armor00 để build")
+        print("\n".join(names))

@@ -1,0 +1,198 @@
+"""Tái dựng GLB rig và Action từ YAML, render theo mapping đã được S duyệt."""
+
+import json
+import re
+import subprocess
+import sys
+
+from package import sha, write_package
+from PIL import Image
+from ruamel.yaml import YAML
+
+
+def run(*command):
+    subprocess.run(command, check=True)
+
+
+def build_recipe(model, action, designer, out, glb):
+    info = YAML(typ="safe").load(model)
+    revision = subprocess.check_output(["git", "-C", designer, "rev-parse", "HEAD"], text=True).strip()
+    if revision != info["rebuild"]["tools_commit"]:
+        raise ValueError("Checkout Designer khác SHA trong model.yml")
+    run("git", "-C", designer, "diff", "--quiet", "HEAD", "--", ".agents/skills/agent-designer")
+    if not re.fullmatch(r"[A-Za-z0-9_]+", action):
+        raise ValueError("Tên action không hợp lệ")
+    action_dir = model.parent / "actions"
+    clip = action_dir / (action + ".action.yml")
+    rig = model.with_name("rig.yml")
+    parts = model.with_name("parts.json")
+    profile = action_dir / (action + ".render.json")
+    if json.loads(profile.read_text())["client_action"] != action:
+        raise ValueError("Tên action trong profile khác tên file")
+    assets = info["assets"]
+    source = assets["source_glb"]
+    # Đầu vào raw V3 của Armor00 đã phát hành trên repo Sketch.
+    if (
+        info["asset_id"] != "armor00"
+        or assets["release_repo"] != "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
+        or assets["release_tag"] != "models-3d"
+        or source != {
+            "file": "Armor00-Rodin-Raw-45aec61-r01.glb",
+            "sha256": "6c7743095d978a38ebe37708dc67cfad16743b3983d055754b75af8c4cb7f038",
+        }
+    ):
+        raise ValueError("Nguồn GLB khác bản Armor00 raw V3 đã duyệt")
+    if glb is None:
+        run(
+            "gh",
+            "release",
+            "download",
+            assets["release_tag"],
+            "-R",
+            assets["release_repo"],
+            "-p",
+            source["file"],
+            "-D",
+            out,
+        )
+        glb = out / source["file"]
+    if sha(glb) != source["sha256"]:
+        raise ValueError("SHA GLB khác nguồn trong model.yml")
+
+    skill = designer / ".agents/skills/agent-designer"
+    pm = skill / "kiemthe-animation-pm/scripts"
+    sprites = skill / "kiemthe-render-sprite-parts/scripts"
+    rigged, blend, render = out / "rigged.glb", out / "rebuilt.blend", out / "render"
+
+    run(sys.executable, pm / "rig_recipe.py", "import-rig", "--source", glb, "--rig", rig, "--out", rigged)
+    if sha(rigged) != assets["rigged_glb"]["sha256"]:
+        raise ValueError("SHA GLB đã skin khác model.yml")
+    run(
+        sys.executable, pm / "recipe.py", "rebuild", "--model", model, "--action", clip, "--glb", rigged, "--out", blend
+    )
+
+    def blender(scene, *options):
+        run(
+            "blender",
+            "-b",
+            "-Y",
+            scene,
+            "-t",
+            "3",
+            "--python-exit-code",
+            "1",
+            "-P",
+            sprites / "sprites.py",
+            "--",
+            *options,
+        )
+
+    blender(blend, "prepare", render, "--parts", parts, "--profile", profile)
+    blender(render / "prepared.blend", "render", render)
+    run(sys.executable, sprites / "layout.py", render)
+    package_render(model, clip, parts, profile, out)
+
+
+def package_render(model, clip, parts, profile, out):
+    info = YAML(typ="safe").load(model)
+    assets = info["assets"]
+    source = assets["source_glb"]
+    action_info = YAML(typ="safe").load(clip)
+    settings = json.loads(profile.read_text())
+    render = out / "render"
+    manifest = json.loads((render / "manifest.json").read_text())
+    if (
+        manifest["action"] != action_info["client_action"]
+        or action_info["client_action"] != settings["client_action"]
+        or manifest["client_action"] != settings["client_action"]
+        or manifest["duration_ms"] != action_info["playback"]["pose_durations_ms"]
+        or manifest["loop"] != action_info["playback"]["loop"]
+        or manifest["input_sha256"][:3] != [sha(out / "rebuilt.blend"), sha(parts), sha(profile)]
+    ):
+        raise ValueError("Manifest render khác Action, blend hoặc cấu hình đã giao")
+    rig = model.with_name("rig.yml")
+    # Dùng nhóm bundle của Client đang dùng cho cùng asset ở luồng JSON.
+    config = model.with_name("render.model.json")
+    groups = json.loads(config.read_text())["bundle_groups"]
+    provenance = {
+        "release_repo": assets["release_repo"],
+        "release_tag": assets["release_tag"],
+        "source_file": source["file"],
+        "glb_sha256": source["sha256"],
+        "rigged_glb_sha256": assets["rigged_glb"]["sha256"],
+        "approved_blend_sha256": action_info["approved_source"]["blend_sha256"],
+        "reference_gif_sha256": action_info["reference"]["sha256"],
+        "rebuilt_blend_sha256": manifest["source_blend_sha256"],
+        "designer_commit": info["rebuild"]["tools_commit"],
+        "blender": "5.3.0",
+        "config_sha256": {str(p.relative_to(model.parent)): sha(p) for p in (model, rig, clip, parts, profile, config)},
+    }
+    pack_sheets(render, info["asset_id"], settings["sex"], manifest, groups, provenance, out)
+
+
+def pack_sheets(render, asset, sex, manifest, groups, provenance, out):
+    directions = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    durations = manifest["duration_ms"]
+    if len(set(durations)) != 1 or durations[0] <= 0:
+        raise ValueError("Định dạng ZIP hiện tại cần các pose cùng thời lượng")
+    count = len(durations)
+    rows = manifest["frames"]
+    if [(r["direction"], r["pose"]) for r in rows] != [(d, i) for d in directions for i in range(count)]:
+        raise ValueError("Thiếu hoặc trùng frame")
+    roles = [role for group in groups for role in group["layers"]]
+    if set(roles) != set(manifest["part_faces"]):
+        raise ValueError(f"Mapping phải cung cấp đủ các layer của Client: {roles}")
+    width, height = manifest["canvas"]
+    size = width * count, height * len(directions)
+    if max(size) > 16384:
+        raise ValueError("Sheet vượt giới hạn texture Unity")
+    sheets = render / "sheets"
+    sheets.mkdir()
+    cells = []
+    images = {key: Image.new("RGBA", size) for key in [*roles, "combined"]}
+    for index, row in enumerate(rows):
+        pose, direction = row["pose"], row["direction"]
+        xy = pose * width, index // count * height
+        tile = Image.new("RGBA", (width, height))
+        for role in row["order"]:
+            with Image.open(render / "parts" / direction / f"{pose:03}" / (role + ".png")) as part:
+                images[role].paste(part, xy)
+                tile.alpha_composite(part)
+        images["combined"].paste(tile, xy)
+        cells.append(
+            {
+                "direction": direction,
+                "local_frame": pose,
+                "client_frame": row["frame_id"],
+                "source_frame": row["blender_frame"],
+                "rect": [*xy, width, height],
+                "order": row["order"],
+            }
+        )
+    for name, sheet in images.items():
+        if sheet.getchannel("A").getbbox() is None:
+            raise ValueError(f"Sheet {name} trống ở tất cả các hướng")
+        sheet.save(sheets / (name + ".png"))
+    checks = json.loads((render / "review/qa.json").read_text())
+    if {(c["direction"], c["pose"]) for c in checks} != {(r["direction"], r["pose"]) for r in rows}:
+        raise ValueError("Thiếu QA ảnh nguyên khối và ảnh ghép")
+    meta = {
+        "asset_id": asset,
+        "client_action": manifest["client_action"],
+        "sex": sex,
+        "frames": [r["blender_frame"] for r in rows[:count]],
+        "fps": 1000 / durations[0],
+        "direction_stride": count,
+        "directions": directions,
+        "roles": roles,
+        "canvas": manifest["canvas"],
+        "pivot_px_top_left": manifest["pivot"],
+        "sheets": {k: k + ".png" for k in images},
+        "rect_origin": "top-left",
+        "cell_duration_ms": durations[0],
+        "loop": manifest["loop"],
+        "cells": cells,
+        "style": manifest["style"],
+        "full_vs_layers": checks,
+    }
+    write_package(sheets, meta, groups, provenance, out)
