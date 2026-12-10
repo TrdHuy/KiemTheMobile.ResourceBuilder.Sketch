@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: c376db05c5fb9a9003237f808557fac0fdd6fec6
+  SKETCH_TOOLS_SHA: fbaae82ebfeb8df8c4ef647da23490476e2baa2b
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
         (github.event.action != 'edited' || github.event.changes.title != null)))
     runs-on: ubuntu-24.04
     outputs:
-      matrix: ${{ steps.select.outputs.matrix }}
+      actions: ${{ steps.select.outputs.actions }}
     steps:
       - id: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -50,18 +50,16 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          set -euo pipefail
           args=()
           if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
-          matrix=$(python3 ../build-tools/.github/scripts/character_sprites/select_actions.py \
-              CharacterActionSet/Male/Armor/armor00/model.json --matrix "${args[@]}")
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          actions=$(python3 ../build-tools/.github/scripts/character_sprites/select_actions.py \
+              CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}" | paste -sd ' ' -)
+          echo "actions=$actions" >> "$GITHUB_OUTPUT"
 
   armor00:
     needs: select
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
-    name: Armor00 · ${{ matrix.kind }}
+    name: Armor00 · yaml
     permissions:
       contents: read
       pull-requests: write
@@ -88,7 +86,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: ${{ matrix.kind == 'yaml' && 'b97beca3542cd5e0a602c48a516d1d77f893b05c' || 'bb6cf4beaadd38d6d8e3516aa5295a4fa2ed6414' }}
+          ref: b97beca3542cd5e0a602c48a516d1d77f893b05c
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
@@ -111,7 +109,6 @@ jobs:
           sprite-python/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
           echo "$PWD/sprite-python/bin" >> "$GITHUB_PATH"
       - name: Kiểm sandbox của Blender trên Ubuntu 24.04
-        if: matrix.kind == 'yaml'
         run: |
           if ! bwrap --unshare-all --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 /usr/bin/true; then
             sudo apt-get install -y --no-install-recommends apparmor-profiles
@@ -121,8 +118,8 @@ jobs:
       - id: render
         name: Dựng model, render tám hướng và đóng artifact
         env:
-          ACTIONS: ${{ matrix.actions }}
-          MODEL: inputs/${{ matrix.model }}
+          ACTIONS: ${{ needs.select.outputs.actions }}
+          MODEL: inputs/CharacterActionSet/Male/Armor/armor00/model.yml
           GH_TOKEN: ${{ github.token }}
           LIBGL_ALWAYS_SOFTWARE: "1"
           EGL_PLATFORM: surfaceless
@@ -145,7 +142,7 @@ jobs:
         name: Lưu ZIP cho review và đóng bundle trong Unity
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: ${{ matrix.kind == 'bang' && 'armor00-sprites' || 'armor00-sprites-yaml' }}
+          name: armor00-sprites-yaml
           path: ${{ runner.temp }}/sprites/*/*-8dir.zip
           if-no-files-found: error
           compression-level: 0
@@ -167,7 +164,7 @@ jobs:
           FAILED_STEP: ${{ steps.failure.outputs.step }}
           BUILD_RESULT: ${{ steps.render.outcome }}
           ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
-          SPRITE_FORMAT: ${{ matrix.kind }}
+          SPRITE_FORMAT: yaml
           SPRITES_DIR: ${{ runner.temp }}/sprites
         run: python3 build-tools/.github/scripts/character_sprites/publish.py
       - name: Xác nhận trạng thái lưu ZIP trên GitHub Actions
