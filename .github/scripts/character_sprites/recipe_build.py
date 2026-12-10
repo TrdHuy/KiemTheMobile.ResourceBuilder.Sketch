@@ -111,9 +111,8 @@ def package_render(model, clip, parts, profile, out):
     ):
         raise ValueError("Manifest render khác Action, blend hoặc cấu hình đã giao")
     rig = model.with_name("rig.yml")
-    # Dùng nhóm bundle của Client đang dùng cho cùng asset ở luồng JSON.
-    config = model.with_name("render.model.json")
-    groups = json.loads(config.read_text())["bundle_groups"]
+    config = model.with_name("bundle-groups.json")
+    groups = json.loads(config.read_text())
     provenance = {
         "release_repo": assets["release_repo"],
         "release_tag": assets["release_tag"],
