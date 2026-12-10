@@ -35,7 +35,8 @@ def route(title, files):
                         'CharacterActionSet/Male/Animations/FreeNormalStand.animation.json',
                         'CharacterActionSet/Male/Armor/armor00/model.json',
                         'CharacterActionSet/Male/Armor/armor00/render.model.json'}
-        paths = {p for p in paths if p not in sprite_files and not p.startswith(SPRITE_SCRIPTS)}
+        recipe = re.compile(r'CharacterActionSet/Male/Armor/armor00/(?:model\.yml|rig\.yml|parts\.json|actions/[A-Za-z0-9_]+\.(?:action\.yml|render\.json))')
+        paths = {p for p in paths if p not in sprite_files and not p.startswith(SPRITE_SCRIPTS) and not recipe.fullmatch(p)}
         if paths <= INFRA:
             return 'infrastructure', []
         title = ' '.join(t for t in title.split() if t.lower() != '[sprite-build]')

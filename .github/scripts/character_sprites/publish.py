@@ -80,7 +80,9 @@ def main():
 
     if not current():
         return
-    lines = [MARKER, "## [SPRITE-BUILD] Armor00", f"Commit `{sha}` · [Nhật ký CI]({run})"]
+    kind = env.get("SPRITE_FORMAT", "bang")
+    marker = MARKER if kind == "bang" else "<!-- sketch-sprite-build:yaml -->"
+    lines = [marker, f"## [SPRITE-BUILD] Armor00 · {kind.upper()}", f"Commit `{sha}` · [Nhật ký CI]({run})"]
     error = None
     folder = Path(env["SPRITES_DIR"])
     if env.get("ARTIFACT_URL"):
@@ -99,6 +101,11 @@ def main():
             lines.append(f"### {action}")
             lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
                          f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
+            if kind == "yaml":
+                source = meta["provenance"]
+                lines.append(f"Blend R1/R2 duyệt `{source['approved_blend_sha256']}`\n\n"
+                             f"Rig tái dựng `{source['rigged_glb_sha256']}` · "
+                             f"Blend CI render `{source['rebuilt_blend_sha256']}`.")
             report = path.parent / "legacy.json"
             legacy = json.loads(report.read_text()) if report.exists() else {}
             paired = legacy.get("status") == "ok"
@@ -125,7 +132,7 @@ def main():
         return
     pages = api(f"{root}/issues/{pr}/comments?per_page=100", "--paginate", "--slurp")
     existing = next((c for page in pages for c in page if c["user"]["login"] == "github-actions[bot]" and
-                     c["body"].startswith(MARKER)), None)
+                     c["body"].startswith(marker)), None)
     endpoint = f"{root}/issues/comments/{existing['id']}" if existing else f"{root}/issues/{pr}/comments"
     comment = api(endpoint, "-X", "PATCH" if existing else "POST", body={"body": "\n\n".join(lines)})
     print(comment["html_url"])
