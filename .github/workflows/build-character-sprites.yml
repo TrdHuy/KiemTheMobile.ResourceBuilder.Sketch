@@ -6,7 +6,8 @@ on:
     branches: [master]
 
 concurrency:
-  group: sprite-build-${{ github.event.pull_request.number || github.ref }}
+  # Sửa mô tả PR không thay đổi đầu vào và không được hủy lượt render đang chạy.
+  group: sprite-build-${{ github.event.action == 'edited' && github.event.changes.title == null && github.run_id || github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
