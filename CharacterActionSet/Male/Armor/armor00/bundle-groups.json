@@ -1,0 +1,24 @@
+[
+  {
+    "path": "CharacterActionSet/Male/Armor/armor00",
+    "layers": [
+      "BODY",
+      "LEFTHAND",
+      "RIGHTHAND"
+    ]
+  },
+  {
+    "path": "CharacterActionSet/Male/Helm/helm00",
+    "layers": [
+      "HEAD",
+      "HAIR"
+    ]
+  },
+  {
+    "path": "CharacterActionSet/Male/Weapon/kongshou",
+    "layers": [
+      "WEPLEFT",
+      "WEPRIGHT"
+    ]
+  }
+]

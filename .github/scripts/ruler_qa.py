@@ -31,12 +31,11 @@ def route(title, files):
              if (path := row.get(field))}
     if '[sprite-build]' in title.lower().split():
         # Chỉ loại đầu vào/build script sprite khỏi danh sách ảnh cần đo.
-        sprite_files = {SPRITE_WORKFLOW,
-                        'CharacterActionSet/Male/Animations/FreeNormalStand.animation.json',
-                        'CharacterActionSet/Male/Armor/armor00/model.json',
-                        'CharacterActionSet/Male/Armor/armor00/render.model.json'}
-        recipe = re.compile(r'CharacterActionSet/Male/Armor/armor00/(?:model\.yml|rig\.yml|parts\.json|actions/[A-Za-z0-9_]+\.(?:action\.yml|render\.json))')
-        paths = {p for p in paths if p not in sprite_files and not p.startswith(SPRITE_SCRIPTS) and not recipe.fullmatch(p)}
+        recipe = re.compile(r'CharacterActionSet/Male/Armor/armor00/(?:model\.yml|rig\.yml|parts\.json|bundle-groups\.json|actions/[A-Za-z0-9_]+\.(?:action\.yml|render\.json))')
+        # Khi gỡ metadata sprite, tiếp tục đo mọi ảnh và landmarks của concept trong diff.
+        removed_metadata = {r['filename'] for r in files if r.get('status') == 'removed' and
+                            re.fullmatch(r'CharacterActionSet/Male/(?:Armor/armor00/[^/]+\.json|[A-Za-z0-9_]+/[A-Za-z0-9_]+\.animation\.json)', r['filename'])}
+        paths = {p for p in paths - removed_metadata if p != SPRITE_WORKFLOW and not p.startswith(SPRITE_SCRIPTS) and not recipe.fullmatch(p)}
         if paths <= INFRA:
             return 'infrastructure', []
         title = ' '.join(t for t in title.split() if t.lower() != '[sprite-build]')
