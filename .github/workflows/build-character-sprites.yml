@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: 8f9d16f50e7b32659042c2641bf64ebfe5bc85ec
+  SKETCH_TOOLS_SHA: d36160ce6a92dbe54741f58c1e49059f8648a3c1
 
 permissions:
   contents: read
