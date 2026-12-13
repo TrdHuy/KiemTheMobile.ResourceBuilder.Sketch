@@ -1,7 +1,18 @@
 {
   "resource_commit": "2aeeb167d2742255219eaadd28527ebe4c8d09b1",
-  "weapon_overrides": {
-    "MeleeWCut": "danshoujian01",
-    "MeleeWRun": "danshoujian01"
-  }
+  "defaults": {"armor":"armor00", "helm":"helm00", "mantle":null, "horse":null},
+  "groups": [
+    {"prefix":"Free", "actions":["Attack","Die","FightStand","Magic","NormalStand","Run","Walk","Wound"], "weapon":"kongshou"},
+    {"prefix":"MeleeW", "actions":["Cut","Die","FightStand","Magic","NormalStand","Puncture","Run","Walk","Wound"], "weapon":"danshoujian01"},
+    {"prefix":"RangeW", "actions":["Cut","Die","FightStand","Magic","NormalStand","Puncture","Run","Walk","Wound"], "weapon":"changqiang01"},
+    {"prefix":"DoubleW", "actions":["Die","FightStand","Magic","NormalStand","Pound","Pull","Run","Walk","Wound"], "weapon":"shuangchui01"},
+    {"prefix":"Ride", "actions":["Cut","Die","Magic","NormalStand","Puncture","Run","Walk","Wound"], "weapon":"kongshou", "horse":"horse01"},
+    {"prefix":"", "actions":["DartThrow","JumpFly","SitDown"], "weapon":"kongshou"}
+  ],
+  "layer_exceptions": {
+    "Female/Helm/helm00": {"*": ["HEAD"]},
+    "Male/Weapon/changqiang01": {"RangeWCut":["WEPRIGHT"],"RangeWDie":["WEPRIGHT"],"RangeWMagic":["WEPRIGHT"],"RangeWPuncture":["WEPRIGHT"],"RangeWWound":["WEPRIGHT"]},
+    "Female/Weapon/changqiang01": {"RangeWCut":["WEPRIGHT"],"RangeWFightStand":["WEPRIGHT"],"RangeWMagic":["WEPRIGHT"],"RangeWPuncture":["WEPRIGHT"],"RangeWWound":["WEPRIGHT"]}
+  },
+  "overrides": {}
 }
