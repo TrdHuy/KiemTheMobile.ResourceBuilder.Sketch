@@ -85,6 +85,11 @@ def main():
     lines = [marker, f"## [SPRITE-BUILD] Armor00 · {kind.upper()}", f"Commit `{sha}` · [Nhật ký CI]({run})"]
     error = None
     folder = Path(env["SPRITES_DIR"])
+    expected = json.loads(env.get("EXPECTED_ACTIONS", "[]"))
+    multi = len(expected) > 1
+    if multi:
+        lines.append("Build nhiều action: mỗi action có GIF đối chiếu; tải ZIP riêng để xem đủ tám sheet.")
+    found = set()
     if env.get("ARTIFACT_URL"):
         lines.append(f"[Tải artifact ZIP]({env['ARTIFACT_URL']}).")
     else:
@@ -98,6 +103,7 @@ def main():
             action = meta["client_action"]
             if action != path.parent.name:
                 raise ValueError("ZIP khác action đã chọn")
+            found.add(action)
             lines.append(f"### {action}")
             lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
                          f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
@@ -121,13 +127,16 @@ def main():
                 detail = legacy.get("detail", f"[Xem bước Legacy trong nhật ký CI]({run}).")
                 lines.append(f"**{title}** cho `{action}` tại `{ref}`. {detail}")
             for name, data in previews(path, meta):
-                if paired and name.endswith(".gif"):
+                if (paired and name.endswith(".gif")) or (multi and not name.endswith(".gif")):
                     continue
                 url = attachment(name, data)
                 lines.append(f"**A3 · {Path(name).name}**\n\n![{Path(name).stem}]({url})")
         except Exception as exc:
             error = exc
             lines.append(f"**Đăng preview thất bại.** {exc}.")
+    missing = sorted(set(expected) - found)
+    if missing:
+        lines.append("**Thiếu ZIP:** " + ", ".join(missing))
     if not current():
         return
     pages = api(f"{root}/issues/{pr}/comments?per_page=100", "--paginate", "--slurp")
