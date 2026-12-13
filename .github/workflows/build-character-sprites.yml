@@ -11,12 +11,38 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: fbaae82ebfeb8df8c4ef647da23490476e2baa2b
+  SKETCH_TOOLS_SHA: 105e96ca9651dddad54fea0a32d43df857524716
 
 permissions:
   contents: read
 
 jobs:
+  legacy-tests:
+    if: github.event_name == 'pull_request' && github.event.action != 'edited'
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-24.04
+    steps:
+      - id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename' > "$RUNNER_TEMP/changes"
+          if grep -Eq '^\.github/(scripts/character_sprites/|workflows/build-character-sprites\.yml$)' "$RUNNER_TEMP/changes"; then
+            echo "test=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.test == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - if: steps.changes.outputs.test == 'true'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/test"
+          "$RUNNER_TEMP/test/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4'
+          "$RUNNER_TEMP/test/bin/python" -m unittest discover -s .github/scripts/character_sprites -v
+
   select:
     if: >-
       github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&

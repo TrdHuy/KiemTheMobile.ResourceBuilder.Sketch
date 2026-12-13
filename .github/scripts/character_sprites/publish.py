@@ -111,7 +111,7 @@ def main():
             paired = legacy.get("status") == "ok"
             if paired:
                 url = attachment(action + "-Legacy-A3.gif", (path.parent/"compare.gif").read_bytes())
-                groups = sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
+                groups = legacy.get("equipment") or sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
                 lines.append(f"**Legacy bên trái · A3 bên phải** · {legacy['frames']} frame Legacy, "
                              f"{len(meta['frames'])} frame A3 · {', '.join(groups)} · resource `{legacy['commit']}`."
                              f"\n\n![Legacy và A3 · {action}]({url})")
