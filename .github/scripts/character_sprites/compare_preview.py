@@ -8,23 +8,36 @@ from PIL import Image, ImageDraw, ImageFont
 from package import gif_delays
 
 
-def save_comparison(dest, meta, legacy, sheet, padding):
-    dirs = meta["directions"]
+def comparison_tiles(meta, legacy, sheet, padding):
+    """Trả ảnh và pivot pixel góc trên trái của từng bản, không dịch theo silhouette."""
     width, height = meta["canvas"]
     dx, dy = padding
+    lw, lh = legacy[0][meta["directions"][0]].size
+    px, py = meta["import_settings"]["pivot_normalized"]
+    anchors = [(dx, lh - dy), (round(px * width), height - round(py * height))]
     a3 = [{} for _ in meta["frames"]]
-    bounds = []
     for cell in meta["cells"]:
         x, y, w, h = cell["rect"]
-        tile = Image.new("RGBA", (width + 2 * dx, height + 2 * dy))
-        tile.paste(sheet.crop((x, y, x + w, y + h)), (dx, dy))
-        a3[cell["local_frame"]][cell["direction"]] = tile
-    for frames in (legacy, a3):
+        a3[cell["local_frame"]][cell["direction"]] = sheet.crop((x, y, x + w, y + h))
+    return (legacy, a3), anchors
+
+
+def relative_box(box, anchor):
+    ax, ay = anchor
+    x0, y0, x1, y1 = box
+    return x0 - ax, y0 - ay, x1 - ax, y1 - ay
+
+
+def save_comparison(dest, meta, legacy, sheet, padding):
+    dirs = meta["directions"]
+    (legacy, a3), anchors = comparison_tiles(meta, legacy, sheet, padding)
+    bounds = []
+    for frames, anchor in zip((legacy, a3), anchors):
         for row in frames:
             for image in row.values():
                 box = image.getchannel("A").getbbox()
                 if box:
-                    bounds.append(box)
+                    bounds.append(relative_box(box, anchor))
     if not bounds:
         raise ValueError("Hai bản đều thiếu silhouette")
     # Dùng một vùng cắt cho cả hai bản, tất cả hướng và mọi frame.
@@ -59,7 +72,8 @@ def save_comparison(dest, meta, legacy, sheet, padding):
             for j, (tile, label) in enumerate(
                 ((legacy[li][direction], "Legacy"), (a3[ai][direction], "A3"))
             ):
-                patch = tile.crop(crop)
+                ax, ay = anchors[j]
+                patch = tile.crop(relative_box(crop, (-ax, -ay)))
                 ox = x + 8 + j * (tw + 4)
                 board.paste(patch, (ox, y + 23), patch)
                 draw.text((ox + tw // 2, y + th + 27), label, anchor="mt", font=font)

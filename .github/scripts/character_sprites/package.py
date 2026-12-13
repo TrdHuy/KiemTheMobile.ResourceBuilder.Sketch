@@ -10,6 +10,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image, ImageDraw
 
+from legacy_profile import BASE_CANVAS
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -59,6 +61,15 @@ def package(render, model, action, output):
     write_package(render / "sheets", meta, groups, provenance, output)
 
 
+def client_anchor(canvas):
+    """Legacy GIF đặt gốc Client ở góc dưới trái canvas cơ sở, rồi padding đối xứng."""
+    w, h = canvas
+    dw, dh = w - BASE_CANVAS[0], h - BASE_CANVAS[1]
+    if dw < 0 or dh < 0 or dw % 2 or dh % 2:
+        raise ValueError("Canvas A3 phải là canvas Legacy cơ sở mở rộng đối xứng")
+    return [dw // 2, h - dh // 2]
+
+
 def write_package(sheets, meta, groups, provenance, output):
     cells, roles = meta["cells"], meta["roles"]
     action = meta["client_action"]
@@ -86,7 +97,11 @@ def write_package(sheets, meta, groups, provenance, output):
                                         source_rect=[x,y,w,h], atlas_rect=[c["local_frame"]*w,row*h,w,h]))
             bundles.append(dict(path=f"{group['path']}/{address}.unity3d",address=address,direction_id=i,
                                 width=count*meta["canvas"][0],height=len(group["layers"])*meta["canvas"][1],sprites=sprites))
-    meta.update(bundles=bundles, groups=groups, import_settings=dict(ppu=100,pivot_normalized=[0,0],filter="Point",
+    w, h = meta["canvas"]
+    ax, ay = client_anchor(meta["canvas"])
+    # Pivot chiếu từ Blender vẫn giữ riêng; Unity dùng gốc tọa độ Client của GIF Legacy.
+    meta.update(client_anchor_px_top_left=[ax, ay], bundles=bundles, groups=groups,
+                import_settings=dict(ppu=100,pivot_normalized=[ax/w,(h-ay)/h],filter="Point",
                 mipmaps=False,compression="Uncompressed",alpha="RGBA32",atlas_rect_origin="bottom-left"),
                 provenance=provenance)
     output.mkdir(exist_ok=True,parents=True)

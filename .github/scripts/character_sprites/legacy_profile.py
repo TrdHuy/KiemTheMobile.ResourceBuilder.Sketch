@@ -13,6 +13,7 @@ LAYERS = {
 }
 HORSE_IDS = {"HORSEFONT": 12, "HORSEMID": 13, "HORSEBACK": 14}
 DIRECTIONS = "S SW W NW N NE E SE".split()
+BASE_CANVAS = (320, 240)
 
 
 def profiles(config=CONFIG):
@@ -58,7 +59,7 @@ def character(action, sex, *, options=None, manifest=None):
         exceptions = CONFIG["layer_exceptions"].get(f"{folder}/{name}", {})
         layers = exceptions.get(action, exceptions.get("*", layers))
         groups.append(dict(path=f"CharacterActionSet/{folder}/{name}", layers=layers))
-    return dict(client_action=action, sex=sex, directions=DIRECTIONS, canvas=[320, 240],
+    return dict(client_action=action, sex=sex, directions=DIRECTIONS, canvas=list(BASE_CANVAS),
                 groups=groups, roles=[role for g in groups for role in g["layers"]])
 
 

@@ -175,8 +175,9 @@ def compose(meta, entries, sorter, root=None):
     return boards, (pad_x, pad_y)
 
 
-def render(meta, entries, sorter, sheet, dest, root=None):
-    boards, padding = compose(meta, entries, sorter, root)
+def render(meta, profile, entries, sorter, sheet, dest, root=None):
+    # Compose Legacy trên canvas cơ sở độc lập; A3 có thể đã chứa padding.
+    boards, padding = compose(profile, entries, sorter, root)
     count = len(boards)
     save_comparison(dest, meta, boards, sheet, padding)
     return count
@@ -197,12 +198,12 @@ def run(folder, designer, root=None):
                 sheet = Image.open(io.BytesIO(package.read(meta["sheets"]["combined"]))).convert("RGBA")
             action = meta["client_action"]
             profile = character(action, meta["sex"], manifest=meta)
-            meta.update(groups=profile["groups"], roles=profile["roles"])
-            entries = resolve(index, meta)
+            entries = resolve(index, profile)
             report["equipment"] = [item["path"].split("/")[-1] for item in profile["groups"]]
             report["bundles"] = entries
             report["frames"] = render(
                 meta,
+                profile,
                 entries,
                 client_sorter(designer, meta["sex"]),
                 sheet,
