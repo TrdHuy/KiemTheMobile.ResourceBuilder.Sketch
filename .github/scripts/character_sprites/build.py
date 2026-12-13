@@ -18,6 +18,7 @@ def main():
     p.add_argument("--action", required=True)
     p.add_argument("--designer", required=True, type=Path, help="Checkout repo tổng có Designer Skill")
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--verifier", type=Path, help="Bản QA đã ghim cho render YAML")
     p.add_argument("--glb", type=Path, help="Dùng GLB đã tải, vẫn kiểm SHA")
     args = p.parse_args()
     model, out = args.model.resolve(), args.out.resolve()
@@ -29,7 +30,7 @@ def main():
         raise ValueError("Chọn thư mục output trống cho fresh build")
     if model.suffix == ".yml":
         from recipe_build import build_recipe
-        build_recipe(model, args.action, args.designer.resolve(), out, args.glb)
+        build_recipe(model, args.action, args.designer.resolve(), out, args.glb, args.verifier)
         return
     info = json.loads(model.read_text())
     skill = args.designer.resolve()/".agents/skills/agent-designer"
