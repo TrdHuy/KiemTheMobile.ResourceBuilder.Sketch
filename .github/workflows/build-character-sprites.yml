@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: d342a13bd2b33449343f950bfe7534e3fd37bcfd
+  SKETCH_TOOLS_SHA: 57d8c885ed954064576994625c0b6e6400c59e35
   DESIGNER_TOOLS_SHA: b97beca3542cd5e0a602c48a516d1d77f893b05c
 
 permissions:
@@ -226,8 +226,8 @@ jobs:
           overwrite: true
 
   aggregate:
-    needs: [select, armor00]
-    if: always() && !cancelled() && needs.select.result == 'success' && needs.select.outputs.mode == 'build'
+    needs: [select, armor00, benchmark]
+    if: always() && !cancelled() && needs.select.result == 'success'
     name: Armor00 · aggregate and publish
     permissions:
       contents: read
@@ -246,6 +246,8 @@ jobs:
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         continue-on-error: true
         with:
+          # Benchmark outputs have identical paths: publish only the fixed 2-worker sample.
+          name: ${{ needs.select.outputs.mode == 'benchmark' && 'armor00-sprites-yaml-bench-2' || '' }}
           pattern: armor00-sprites-yaml-*
           path: ${{ runner.temp }}/sprites
           merge-multiple: true
@@ -282,12 +284,15 @@ jobs:
         if: always() && !cancelled()
         env:
           MATRIX_RESULT: ${{ needs.armor00.result }}
+          MODE: ${{ needs.select.outputs.mode }}
+          BENCHMARK_RESULT: ${{ needs.benchmark.result }}
           DOWNLOAD_RESULT: ${{ steps.download.outcome }}
           VALIDATE_RESULT: ${{ steps.validate.outcome }}
           LEGACY_RESULT: ${{ steps.legacy.outcome }}
         run: |
           step=""
           if [[ "$MATRIX_RESULT" != success ]]; then step="render matrix ($MATRIX_RESULT)"
+          elif [[ "$MODE" == benchmark && "$BENCHMARK_RESULT" != success ]]; then step="benchmark report ($BENCHMARK_RESULT)"
           elif [[ "$DOWNLOAD_RESULT" != success ]]; then step="download artifacts"
           elif [[ "$VALIDATE_RESULT" != success ]]; then step="validate artifacts"
           elif [[ "$LEGACY_RESULT" != success ]]; then step="Legacy comparison"
@@ -305,6 +310,8 @@ jobs:
           BUILD_RESULT: ${{ steps.failure.outputs.step == '' && 'success' || 'failure' }}
           ARTIFACT_URL: ${{ steps.validate.outputs.has_zips == 'true' && format('{0}/{1}/actions/runs/{2}#artifacts', github.server_url, github.repository, github.run_id) || '' }}
           EXPECTED_ACTIONS: ${{ needs.select.outputs.expected }}
+          BUILD_MODE: ${{ needs.select.outputs.mode }}
+          BENCHMARK_REPORT: ${{ needs.benchmark.outputs.report }}
           SPRITE_FORMAT: yaml
           SPRITES_DIR: ${{ runner.temp }}/sprites
         run: python3 build-tools/.github/scripts/character_sprites/publish.py
@@ -324,6 +331,8 @@ jobs:
       contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      report: ${{ steps.report.outputs.report }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -335,7 +344,8 @@ jobs:
         with:
           pattern: armor00-sprites-yaml-bench-*
           path: ${{ runner.temp }}/benchmarks
-      - name: So thời gian và pixel của ba cấu hình
+      - id: report
+        name: So thời gian và pixel của ba cấu hình
         env:
           ACTION: ${{ needs.select.outputs.benchmark_action }}
           MATRIX_RESULT: ${{ needs.armor00.result }}
@@ -344,3 +354,4 @@ jobs:
           "$RUNNER_TEMP/benchmark-python/bin/pip" install 'Pillow==12.2.0'
           "$RUNNER_TEMP/benchmark-python/bin/python" build-tools/.github/scripts/character_sprites/matrix_plan.py benchmark "$RUNNER_TEMP/benchmarks" "$ACTION"
           [[ "$MATRIX_RESULT" == success ]]
+
