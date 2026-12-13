@@ -1,0 +1,21 @@
+name: Legacy character tests
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/scripts/character_sprites/**'
+      - '.github/workflows/test-legacy.yml'
+      - '.github/workflows/build-character-sprites.yml'
+permissions:
+  contents: read
+jobs:
+  legacy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/test"
+          "$RUNNER_TEMP/test/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4'
+          "$RUNNER_TEMP/test/bin/python" -m unittest discover -s .github/scripts/character_sprites -v

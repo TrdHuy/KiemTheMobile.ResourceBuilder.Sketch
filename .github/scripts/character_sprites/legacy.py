@@ -6,6 +6,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import io
+import math
 import json
 from pathlib import Path
 import re
@@ -17,6 +18,7 @@ from PIL import Image
 import UnityPy
 
 from compare_preview import save_comparison
+from legacy_profile import CONFIG, DIRECTIONS, character, client_sorter
 
 REPO = "TrdHuy/KiemTheMobile.Client.Resources_001"
 
@@ -58,22 +60,33 @@ def index_bundles(commit):
     return index
 
 
-def load_bundle(entry):
-    blob = api("blobs/" + entry["sha"])
-    data = base64.b64decode(blob["content"])
+def local_index(root):
+    raw = subprocess.check_output(["git", "-C", root, "ls-tree", "-r", CONFIG["resource_commit"]])
+    index = defaultdict(list)
+    for line in raw.decode().splitlines():
+        info, path = line.split("\t", 1)
+        match = re.fullmatch(r"CharacterActionSet_\d+/Data/Resources/(CharacterActionSet/.*\.unity3d)", path)
+        if match:
+            index[match[1]].append((path, info.split()[2]))
+    return index
+
+
+def load_bundle(entry, root=None):
+    if root:
+        data = (root / entry["path"]).read_bytes()
+    else:
+        data = base64.b64decode(api("blobs/" + entry["sha"])["content"])
     if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != entry["sha"]:
         raise ValueError("Sai SHA blob " + entry["path"])
     return data
 
 
-def resolve(index, meta, weapon):
+def resolve(index, meta):
     chosen = []
     missing = []
     for i, direction in enumerate(meta["directions"]):
         for group in meta["groups"]:
             folder = Path(group["path"])
-            if weapon and folder.parent.name == "Weapon":
-                folder = folder.with_name(weapon)
             logical = f"{folder}/{meta['client_action']}_{i}.unity3d"
             matches = index.get(logical, [])
             if len(matches) > 1:
@@ -92,12 +105,14 @@ def resolve(index, meta, weapon):
     return chosen
 
 
-def render(meta, entries, sorter, sheet, dest):
+def compose(meta, entries, sorter, root=None):
+    if list(meta["directions"]) != DIRECTIONS:
+        raise ValueError("Sai thứ tự tám hướng Legacy")
     sprites = defaultdict(dict)
     width, height = meta["canvas"]
     bounds = [0, 0, width, height]
     with ThreadPoolExecutor(4) as pool:
-        for entry, data in zip(entries, pool.map(load_bundle, entries)):
+        for entry, data in zip(entries, pool.map(lambda e: load_bundle(e, root), entries)):
             for obj in UnityPy.load(data).objects:
                 if obj.type.name != "Sprite":
                     continue
@@ -113,8 +128,13 @@ def render(meta, entries, sorter, sheet, dest):
                         "Sprite sai layer, trùng ID hoặc sai PPU: " + sprite.m_Name
                     )
                 im = sprite.image.convert("RGBA")
-                x = round(-sprite.m_Pivot.x * im.width)
+                pivot = sprite.m_Pivot
+                if not all(math.isfinite(v) for v in (pivot.x, pivot.y)):
+                    raise ValueError("Pivot không hữu hạn: " + sprite.m_Name)
+                x = round(-pivot.x * im.width)
                 y = height - round((1 - sprite.m_Pivot.y) * im.height)
+                if abs(x) > 2 * width or abs(y) > 2 * height:
+                    raise ValueError("Pivot ngoài vùng render: " + sprite.m_Name)
                 frame[role] = (im, x, y)
                 box = im.getchannel("A").getbbox()
                 if box:
@@ -152,20 +172,22 @@ def render(meta, entries, sorter, sheet, dest):
                     tile.alpha_composite(im, (x + pad_x, y + pad_y))
             row[direction] = tile
         boards.append(row)
-    save_comparison(dest, meta, boards, sheet, (pad_x, pad_y))
+    return boards, (pad_x, pad_y)
+
+
+def render(meta, entries, sorter, sheet, dest, root=None):
+    boards, padding = compose(meta, entries, sorter, root)
+    count = len(boards)
+    save_comparison(dest, meta, boards, sheet, padding)
     return count
 
 
-def run(folder, designer):
-    config = json.loads(Path(__file__).with_name("legacy.json").read_text())
-    commit = config["resource_commit"]
-    sys.path.insert(0, str(designer.resolve() / ".agents/skills/agent-designer/layers"))
-    from client_sort import LayerSort
-
+def run(folder, designer, root=None):
+    commit = CONFIG["resource_commit"]
     archives = sorted(folder.glob("*/*.zip"))
     if not archives:
         raise ValueError("Thiếu ZIP A3")
-    index = index_bundles(commit)
+    index = local_index(root) if root else index_bundles(commit)
     failed = False
     for archive in archives:
         report = {"commit": commit}
@@ -174,14 +196,17 @@ def run(folder, designer):
                 meta = json.loads(package.read("manifest.json"))
                 sheet = Image.open(io.BytesIO(package.read(meta["sheets"]["combined"]))).convert("RGBA")
             action = meta["client_action"]
-            entries = resolve(index, meta, config["weapon_overrides"].get(action))
+            profile = character(action, meta["sex"], manifest=meta)
+            meta.update(groups=profile["groups"], roles=profile["roles"])
+            entries = resolve(index, meta)
+            report["equipment"] = [item["path"].split("/")[-1] for item in profile["groups"]]
             report["bundles"] = entries
             report["frames"] = render(
                 meta,
                 entries,
-                LayerSort(None, meta["sex"]),
+                client_sorter(designer, meta["sex"]),
                 sheet,
-                archive.parent / "compare.gif",
+                archive.parent / "compare.gif", root,
             )
             report["status"] = "ok"
         except Missing as exc:
@@ -199,5 +224,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("designer", type=Path)
+    p.add_argument("--resources", type=Path)
     args = p.parse_args()
-    sys.exit(run(args.folder, args.designer))
+    sys.exit(run(args.folder, args.designer, args.resources))
