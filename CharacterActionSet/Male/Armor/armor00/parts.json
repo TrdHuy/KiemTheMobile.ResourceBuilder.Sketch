@@ -9,6 +9,7 @@
           "Head"
         ],
         "LEFTHAND": [
+          "UpperArm.L",
           "LowerArm.L"
         ],
         "WEPLEFT": [
@@ -30,6 +31,7 @@
           "Thumb3.L"
         ],
         "RIGHTHAND": [
+          "UpperArm.R",
           "LowerArm.R"
         ],
         "WEPRIGHT": [
