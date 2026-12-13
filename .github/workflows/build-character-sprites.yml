@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: 105e96ca9651dddad54fea0a32d43df857524716
+  SKETCH_TOOLS_SHA: 8f9d16f50e7b32659042c2641bf64ebfe5bc85ec
 
 permissions:
   contents: read
@@ -117,6 +117,13 @@ jobs:
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
           persist-credentials: false
+      - name: Lấy riêng verifier RGB đã ghim từ Designer PR 173
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            'repos/TrdHuy/KiemTheMobile/contents/.agents/skills/agent-designer/qa/verify_sprites.py?ref=f2d4dd14abc5f7335c666acf6bb64bbe6ea10923' \
+            > "$RUNNER_TEMP/verify_sprites.py"
       - id: runtime
         name: Cài Blender 5.3.0 và thư viện tái dựng
         working-directory: ${{ runner.temp }}
@@ -153,7 +160,7 @@ jobs:
           for action in $ACTIONS; do
             python3 build-tools/.github/scripts/character_sprites/build.py \
               --model "$MODEL" \
-              --action "$action" --designer pinned-designer --out "$RUNNER_TEMP/sprites/$action" < /dev/null
+              --action "$action" --designer pinned-designer --verifier "$RUNNER_TEMP/verify_sprites.py" --out "$RUNNER_TEMP/sprites/$action" < /dev/null
           done
       - id: legacy
         name: Tìm bundle nguồn và dựng GIF Legacy

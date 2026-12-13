@@ -2,7 +2,10 @@
 
 import json
 import re
+import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 import sys
 
 from package import sha, write_package
@@ -14,7 +17,22 @@ def run(*command):
     subprocess.run(command, check=True)
 
 
-def build_recipe(model, action, designer, out, glb):
+VERIFIER_SHA256 = "76b0ab3f7682a9a87b0d0d6142f6b2479430eae33e1c102964c0040d63dd03c3"
+
+
+def render_skill(skill, verifier, temp):
+    if verifier is None:
+        return skill
+    if sha(verifier) != VERIFIER_SHA256:
+        raise ValueError("SHA verifier khác bản QA đã duyệt")
+    # Giữ nguyên checkout Designer để kiểm SHA và tái dựng model từ YAML.
+    stage = Path(temp) / "agent-designer"
+    shutil.copytree(skill, stage, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    shutil.copyfile(verifier, stage / "qa/verify_sprites.py")
+    return stage
+
+
+def build_recipe(model, action, designer, out, glb, verifier=None):
     info = YAML(typ="safe").load(model)
     revision = subprocess.check_output(["git", "-C", designer, "rev-parse", "HEAD"], text=True).strip()
     if revision != info["rebuild"]["tools_commit"]:
@@ -61,7 +79,6 @@ def build_recipe(model, action, designer, out, glb):
 
     skill = designer / ".agents/skills/agent-designer"
     pm = skill / "kiemthe-animation-pm/scripts"
-    sprites = skill / "kiemthe-render-sprite-parts/scripts"
     rigged, blend, render = out / "rigged.glb", out / "rebuilt.blend", out / "render"
 
     run(sys.executable, pm / "rig_recipe.py", "import-rig", "--source", glb, "--rig", rig, "--out", rigged)
@@ -71,6 +88,13 @@ def build_recipe(model, action, designer, out, glb):
         sys.executable, pm / "recipe.py", "rebuild", "--model", model, "--action", clip, "--glb", rigged, "--out", blend
     )
 
+    with tempfile.TemporaryDirectory() as temp:
+        sprites = render_skill(skill, verifier, temp) / "kiemthe-render-sprite-parts/scripts"
+        render_sprites(sprites, blend, render, parts, profile)
+    package_render(model, clip, parts, profile, out, verifier)
+
+
+def render_sprites(sprites, blend, render, parts, profile):
     def blender(scene, *options):
         run(
             "blender",
@@ -90,10 +114,9 @@ def build_recipe(model, action, designer, out, glb):
     blender(blend, "prepare", render, "--parts", parts, "--profile", profile)
     blender(render / "prepared.blend", "render", render)
     run(sys.executable, sprites / "layout.py", render)
-    package_render(model, clip, parts, profile, out)
 
 
-def package_render(model, clip, parts, profile, out):
+def package_render(model, clip, parts, profile, out, verifier=None):
     info = YAML(typ="safe").load(model)
     assets = info["assets"]
     source = assets["source_glb"]
@@ -126,6 +149,8 @@ def package_render(model, clip, parts, profile, out):
         "blender": "5.3.0",
         "config_sha256": {str(p.relative_to(model.parent)): sha(p) for p in (model, rig, clip, parts, profile, config)},
     }
+    if verifier is not None:
+        provenance["verifier_sha256"] = VERIFIER_SHA256
     pack_sheets(render, info["asset_id"], settings["sex"], manifest, groups, provenance, out)
 
 
