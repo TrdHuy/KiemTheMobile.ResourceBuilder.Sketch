@@ -95,6 +95,21 @@ def benchmark_report(folder, action):
     return rows
 
 
+def benchmark_summary(rows):
+    lines = ["## Blender render benchmark",
+             "| Workers | Threads | Render (s) | Prepare + render + QA (s) | Pixel-identical to 1 worker |",
+             "|---:|---|---:|---:|---|"]
+    for row in rows:
+        lines.append(f"| {row['workers']} | {row['threads']} | {row['render_seconds']} | {row['total_seconds']} | {row['pixel_identical']} |")
+    fastest = min(rows, key=lambda row: row["total_seconds"])
+    lines.append(f"\nFastest measured configuration: {fastest['workers']} workers. "
+                 "One sample per configuration; rerun to confirm before changing auto policy.")
+    if not all(row["pixel_identical"] for row in rows):
+        lines.append("\n**Pixel output differs from the 1-worker baseline.** "
+                     "A completed benchmark does not establish pixel equivalence.")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -127,15 +142,12 @@ def main():
         rows = benchmark_report(args.folder, args.action)
         print(json.dumps(rows, indent=2))
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-            f.write("## Blender render benchmark\n")
-            f.write("| Workers | Threads | Render (s) | Prepare + render + QA (s) | Pixel-identical to 1 worker |\n")
-            f.write("|---:|---|---:|---:|---|\n")
-            for row in rows:
-                f.write(f"| {row['workers']} | {row['threads']} | {row['render_seconds']} | {row['total_seconds']} | {row['pixel_identical']} |\n")
-            fastest = min(rows, key=lambda row: row["total_seconds"])
-            f.write(f"\nFastest measured configuration: {fastest['workers']} workers. "
-                    "One sample per configuration; rerun to confirm before changing auto policy.\n")
+            f.write(benchmark_summary(rows))
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("report=" + json.dumps(rows) + "\n")
 
 
 if __name__ == "__main__":
     main()
+

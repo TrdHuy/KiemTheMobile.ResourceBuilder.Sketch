@@ -76,7 +76,8 @@ def main():
     run = f"https://github.com/{repo}/actions/runs/{env['GITHUB_RUN_ID']}"
     def current():
         p = api(f"{root}/pulls/{pr}")
-        return p["state"] == "open" and p["head"]["sha"] == sha and "[sprite-build]" in p["title"].lower()
+        return (p["state"] == "open" and p["head"]["sha"] == sha
+                and any(tag in p["title"].lower() for tag in ("[sprite-build]", "[sprite-ci]")))
 
     if not current():
         return
@@ -96,6 +97,14 @@ def main():
         lines.append("GitHub Actions chưa lưu được artifact ZIP.")
     if env["BUILD_RESULT"] != "success":
         lines.append("**Build thất bại.** Bước lỗi: " + (env.get("FAILED_STEP") or "xem nhật ký CI"))
+    if env.get("BUILD_MODE") == "benchmark":
+        lines.append("Preview và GIF Legacy bên dưới dùng artifact **2 worker** (`bench-2`) làm mẫu cố định. "
+                     "Mở liên kết artifact của lượt CI để tải ZIP riêng của từng cấu hình đã hoàn thành.")
+        if env.get("BENCHMARK_REPORT"):
+            from matrix_plan import benchmark_summary
+            lines.append(benchmark_summary(json.loads(env["BENCHMARK_REPORT"])))
+        else:
+            lines.append(f"**Chưa tạo được báo cáo benchmark đầy đủ.** [Xem nhật ký CI]({run}).")
     for path in sorted(folder.glob("*/*.zip")):
         try:
             with ZipFile(path) as bundle:
@@ -151,3 +160,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,10 +1,12 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
-from matrix_plan import check_artifacts, matrix_plan
+from matrix_plan import check_artifacts, main, matrix_plan
 
 
 class MatrixPlanTests(unittest.TestCase):
@@ -36,6 +38,22 @@ class MatrixPlanTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             matrix_plan([f"A{i}" for i in range(1025)])
 
+    def test_benchmark_report_is_forwarded_without_claiming_pixel_parity(self):
+        rows = [{"workers": n, "threads": [4 // n] * n,
+                 "render_seconds": 10 + n, "total_seconds": 20 + n,
+                 "pixel_identical": n == 1, "poses": 112} for n in (1, 2, 4)]
+        with tempfile.TemporaryDirectory() as temp:
+            output, summary = Path(temp) / "output", Path(temp) / "summary"
+            with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}), \
+                    patch("sys.argv", ["matrix_plan.py", "benchmark", temp, "JumpFly"]), \
+                    patch("matrix_plan.benchmark_report", return_value=rows):
+                main()
+            key, report = output.read_text().strip().split("=", 1)
+            self.assertEqual(key, "report")
+            self.assertEqual(json.loads(report), rows)
+            self.assertIn("Pixel output differs", summary.read_text())
+            self.assertIn("One sample per configuration", summary.read_text())
+
     def test_artifact_completeness(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -51,3 +69,4 @@ class MatrixPlanTests(unittest.TestCase):
             self.assertEqual(check_artifacts(root, ["B"])["unexpected"], ["A"])
             (root / "A/armor00-A-8dir.zip").write_bytes(b"broken")
             self.assertTrue(check_artifacts(root, ["A"])["invalid"])
+
