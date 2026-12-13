@@ -20,7 +20,7 @@ playback:
   - 80
   - 80
 approved_source:
-  blend_sha256: 6fa57b08d1368b40d8adacfcfba9adacfa52d839ec22445d34ce4318a0abf344
+  blend_sha256: 8bc020d638c793e8bd19bfd5f69e8cccd9b16f1c10733bc8f39e736ef737b37a
   model_input: rigged_glb
 animation:
   name: RidePuncture
@@ -46235,7 +46235,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46260,7 +46260,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46285,7 +46285,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46310,7 +46310,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46335,7 +46335,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46360,7 +46360,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46385,7 +46385,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
@@ -46410,7 +46410,7 @@ scene_overrides:
       scale: 18.18181800842285
       shift:
       - 0.0
-      - 0.0
+      - 0.078125
       clip:
       - 0.10000000149011612
       - 1000.0
