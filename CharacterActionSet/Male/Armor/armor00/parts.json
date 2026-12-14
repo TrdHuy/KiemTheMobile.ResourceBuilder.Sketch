@@ -59,6 +59,16 @@
         "cap_z": 0.815,
         "back_y": 0.058,
         "dark_linear": 0.38
+      },
+      "mounted_legs": {
+        "left": [
+          "LowerLeg.L",
+          "Foot.L"
+        ],
+        "right": [
+          "LowerLeg.R",
+          "Foot.R"
+        ]
       }
     }
   },
