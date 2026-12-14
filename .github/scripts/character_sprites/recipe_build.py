@@ -1,14 +1,17 @@
 """Tái dựng GLB rig và Action từ YAML, render theo mapping đã được S duyệt."""
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 import sys
 
 from package import sha, write_package
+from parallel_render import execute, plan, resources
 from PIL import Image
 from ruamel.yaml import YAML
 
@@ -32,7 +35,7 @@ def render_skill(skill, verifier, temp):
     return stage
 
 
-def build_recipe(model, action, designer, out, glb, verifier=None):
+def build_recipe(model, action, designer, out, glb, verifier=None, render_workers=None):
     info = YAML(typ="safe").load(model)
     revision = subprocess.check_output(["git", "-C", designer, "rev-parse", "HEAD"], text=True).strip()
     if revision != info["rebuild"]["tools_commit"]:
@@ -90,30 +93,36 @@ def build_recipe(model, action, designer, out, glb, verifier=None):
 
     with tempfile.TemporaryDirectory() as temp:
         sprites = render_skill(skill, verifier, temp) / "kiemthe-render-sprite-parts/scripts"
-        render_sprites(sprites, blend, render, parts, profile)
+        render_sprites(sprites, blend, render, parts, profile, render_workers)
     package_render(model, clip, parts, profile, out, verifier)
 
 
-def render_sprites(sprites, blend, render, parts, profile):
-    def blender(scene, *options):
-        run(
-            "blender",
-            "-b",
-            "-Y",
-            scene,
-            "-t",
-            "3",
-            "--python-exit-code",
-            "1",
-            "-P",
-            sprites / "sprites.py",
-            "--",
-            *options,
-        )
+def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
+    cpus, memory = resources()
+    config = plan(cpus, memory, render_workers)
+    print("Render allocation:", json.dumps(config), flush=True)
 
-    blender(blend, "prepare", render, "--parts", parts, "--profile", profile)
-    blender(render / "prepared.blend", "render", render)
+    def blender(scene, *options, threads):
+        env = dict(os.environ, OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS="1",
+                   MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
+        subprocess.run([
+            "blender", "-b", "-Y", scene, "-t", str(threads),
+            "--python-exit-code", "1", "-P", sprites / "sprites.py", "--", *options,
+        ], check=True, env=env)
+
+    start = time.perf_counter()
+    blender(blend, "prepare", render, "--parts", parts, "--profile", profile, threads=cpus)
+    prepared = time.perf_counter()
+    execute(blender, render, config)
+    rendered = time.perf_counter()
     run(sys.executable, sprites / "layout.py", render)
+    done = time.perf_counter()
+    config.update(prepare_seconds=round(prepared-start, 3),
+                  render_seconds=round(rendered-prepared, 3),
+                  layout_seconds=round(done-rendered, 3),
+                  total_seconds=round(done-start, 3))
+    (render / "parallel.json").write_text(json.dumps(config, indent=2)+"\n")
+    print("Render timing:", json.dumps(config), flush=True)
 
 
 def package_render(model, clip, parts, profile, out, verifier=None):
