@@ -76,7 +76,8 @@ def main():
     run = f"https://github.com/{repo}/actions/runs/{env['GITHUB_RUN_ID']}"
     def current():
         p = api(f"{root}/pulls/{pr}")
-        return p["state"] == "open" and p["head"]["sha"] == sha and "[sprite-build]" in p["title"].lower()
+        return (p["state"] == "open" and p["head"]["sha"] == sha
+                and any(tag in p["title"].lower() for tag in ("[sprite-build]", "[sprite-ci]")))
 
     if not current():
         return
@@ -85,12 +86,25 @@ def main():
     lines = [marker, f"## [SPRITE-BUILD] Armor00 · {kind.upper()}", f"Commit `{sha}` · [Nhật ký CI]({run})"]
     error = None
     folder = Path(env["SPRITES_DIR"])
+    expected = json.loads(env.get("EXPECTED_ACTIONS", "[]"))
+    multi = len(expected) > 1
+    if multi:
+        lines.append("Build nhiều action: mỗi action có GIF đối chiếu; tải ZIP riêng để xem đủ tám sheet.")
+    found = set()
     if env.get("ARTIFACT_URL"):
         lines.append(f"[Tải artifact ZIP]({env['ARTIFACT_URL']}).")
     else:
         lines.append("GitHub Actions chưa lưu được artifact ZIP.")
     if env["BUILD_RESULT"] != "success":
         lines.append("**Build thất bại.** Bước lỗi: " + (env.get("FAILED_STEP") or "xem nhật ký CI"))
+    if env.get("BUILD_MODE") == "benchmark":
+        lines.append("Preview và GIF Legacy bên dưới dùng artifact **2 worker** (`bench-2`) làm mẫu cố định. "
+                     "Mở liên kết artifact của lượt CI để tải ZIP riêng của từng cấu hình đã hoàn thành.")
+        if env.get("BENCHMARK_REPORT"):
+            from matrix_plan import benchmark_summary
+            lines.append(benchmark_summary(json.loads(env["BENCHMARK_REPORT"])))
+        else:
+            lines.append(f"**Chưa tạo được báo cáo benchmark đầy đủ.** [Xem nhật ký CI]({run}).")
     for path in sorted(folder.glob("*/*.zip")):
         try:
             with ZipFile(path) as bundle:
@@ -98,6 +112,7 @@ def main():
             action = meta["client_action"]
             if action != path.parent.name:
                 raise ValueError("ZIP khác action đã chọn")
+            found.add(action)
             lines.append(f"### {action}")
             lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
                          f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
@@ -121,13 +136,16 @@ def main():
                 detail = legacy.get("detail", f"[Xem bước Legacy trong nhật ký CI]({run}).")
                 lines.append(f"**{title}** cho `{action}` tại `{ref}`. {detail}")
             for name, data in previews(path, meta):
-                if paired and name.endswith(".gif"):
+                if (paired and name.endswith(".gif")) or (multi and not name.endswith(".gif")):
                     continue
                 url = attachment(name, data)
                 lines.append(f"**A3 · {Path(name).name}**\n\n![{Path(name).stem}]({url})")
         except Exception as exc:
             error = exc
             lines.append(f"**Đăng preview thất bại.** {exc}.")
+    missing = sorted(set(expected) - found)
+    if missing:
+        lines.append("**Thiếu ZIP:** " + ", ".join(missing))
     if not current():
         return
     pages = api(f"{root}/issues/{pr}/comments?per_page=100", "--paginate", "--slurp")
@@ -142,3 +160,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

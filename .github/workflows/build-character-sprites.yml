@@ -1,6 +1,20 @@
 name: Build sprite nhân vật
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: "Action riêng (bỏ trống để build tất cả)"
+        required: false
+        type: string
+      render_workers:
+        description: "Số Blender worker mỗi runner (auto mặc định)"
+        type: choice
+        options: [auto, '1', '2', '4']
+        default: auto
+      benchmark:
+        description: "So sánh 1, 2, 4 worker trên một action"
+        type: boolean
+        default: false
   pull_request:
     types: [opened, reopened, synchronize, edited]
     branches: [master]
@@ -11,7 +25,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: 8f9d16f50e7b32659042c2641bf64ebfe5bc85ec
+  SKETCH_TOOLS_SHA: 57d8c885ed954064576994625c0b6e6400c59e35
+  DESIGNER_TOOLS_SHA: c41bfd677816432167e206e3e7f51f476d60fb99
 
 permissions:
   contents: read
@@ -48,11 +63,14 @@ jobs:
       github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
       ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
-        contains(github.event.pull_request.title, '[sprite-build]') &&
+        (contains(github.event.pull_request.title, '[sprite-build]') || contains(github.event.pull_request.title, '[sprite-ci]')) &&
         (github.event.action != 'edited' || github.event.changes.title != null)))
     runs-on: ubuntu-24.04
     outputs:
-      actions: ${{ steps.select.outputs.actions }}
+      matrix: ${{ steps.select.outputs.matrix }}
+      expected: ${{ steps.select.outputs.expected }}
+      mode: ${{ steps.select.outputs.mode }}
+      benchmark_action: ${{ steps.select.outputs.benchmark_action }}
     steps:
       - id: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -75,22 +93,45 @@ jobs:
         working-directory: inputs
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SMOKE: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') }}
+          REQUEST_ACTION: ${{ inputs.action || '' }}
+          REQUEST_WORKERS: ${{ inputs.render_workers || 'auto' }}
+          BENCHMARK: ${{ inputs.benchmark || false }}
         run: |
           set -euo pipefail
+          scripts=../build-tools/.github/scripts/character_sprites
           args=()
           if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
-          actions=$(python3 ../build-tools/.github/scripts/character_sprites/select_actions.py \
-              CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}" | paste -sd ' ' -)
-          echo "actions=$actions" >> "$GITHUB_OUTPUT"
+          names=$(python3 "$scripts/select_actions.py" CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}")
+          plan=()
+          if [[ "$SMOKE" == true ]]; then
+            plan+=(--action JumpFly --benchmark)
+          else
+            if [[ -n "$REQUEST_ACTION" ]]; then plan+=(--action "$REQUEST_ACTION"); fi
+            if [[ "$BENCHMARK" == true ]]; then
+              [[ -n "$REQUEST_ACTION" && "$REQUEST_WORKERS" == auto ]]
+              plan+=(--benchmark)
+            elif [[ "$REQUEST_WORKERS" != auto ]]; then
+              plan+=(--workers "$REQUEST_WORKERS")
+            fi
+          fi
+          result=$(printf '%s\n' "$names" | python3 "$scripts/matrix_plan.py" plan "${plan[@]}")
+          echo "matrix=$(jq -c .matrix <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "expected=$(jq -c .expected <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -r .mode <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "benchmark_action=$(jq -r '.expected[0]' <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "$result"
 
   armor00:
     needs: select
-    name: Armor00 · yaml
+    name: Armor00 · ${{ matrix.id }}
     permissions:
       contents: read
-      pull-requests: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     steps:
       - id: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -112,7 +153,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: c41bfd677816432167e206e3e7f51f476d60fb99
+          ref: ${{ env.DESIGNER_TOOLS_SHA }}
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
@@ -151,43 +192,114 @@ jobs:
       - id: render
         name: Dựng model, render tám hướng và đóng artifact
         env:
-          ACTIONS: ${{ needs.select.outputs.actions }}
+          ACTIONS: ${{ matrix.actions }}
+          RENDER_WORKERS: ${{ matrix.workers }}
           MODEL: inputs/CharacterActionSet/Male/Armor/armor00/model.yml
           GH_TOKEN: ${{ github.token }}
           LIBGL_ALWAYS_SOFTWARE: "1"
           EGL_PLATFORM: surfaceless
         run: |
+          set -euo pipefail
+          options=()
+          if [[ "$RENDER_WORKERS" != auto ]]; then options+=(--render-workers "$RENDER_WORKERS"); fi
+          failed=0
           for action in $ACTIONS; do
-            python3 build-tools/.github/scripts/character_sprites/build.py \
-              --model "$MODEL" \
-              --action "$action" --designer pinned-designer --verifier "$RUNNER_TEMP/verify_sprites.py" --out "$RUNNER_TEMP/sprites/$action" < /dev/null
+            if ! python3 build-tools/.github/scripts/character_sprites/build.py \
+              --model "$MODEL" --action "$action" --designer pinned-designer \
+              --verifier "$RUNNER_TEMP/verify_sprites.py" --out "$RUNNER_TEMP/sprites/$action" "${options[@]}" < /dev/null; then
+              echo "::error::Render failed for $action"
+              failed=1
+            fi
           done
-      - id: legacy
-        name: Tìm bundle nguồn và dựng GIF Legacy
-        env:
-          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-        run: |
-          python3 -m pip install 'UnityPy==1.25.4'
-          python3 build-tools/.github/scripts/character_sprites/legacy.py "$RUNNER_TEMP/sprites" pinned-designer
+          exit "$failed"
       - id: artifact
-        if: "!cancelled() && steps.render.outcome == 'success'"
-        continue-on-error: true
-        name: Lưu ZIP cho review và đóng bundle trong Unity
+        if: always() && !cancelled() && steps.render.outcome != 'skipped'
+        name: Lưu ZIP độc lập ngay khi job render kết thúc
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: armor00-sprites-yaml
-          path: ${{ runner.temp }}/sprites/*/*-8dir.zip
+          name: armor00-sprites-yaml-${{ matrix.id }}
+          path: |
+            ${{ runner.temp }}/sprites/*/*-8dir.zip
+            ${{ runner.temp }}/sprites/*/render/parallel.json
           if-no-files-found: error
           compression-level: 0
+          overwrite: true
 
-      - id: failure
-        if: failure()
+  aggregate:
+    needs: [select, armor00, benchmark]
+    if: always() && !cancelled() && needs.select.result == 'success'
+    name: Armor00 · aggregate and publish
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - id: tools
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SKETCH_TOOLS_SHA }}
+          path: build-tools
+          sparse-checkout: .github/scripts/character_sprites
+          persist-credentials: false
+      - id: download
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
+        with:
+          # Benchmark outputs have identical paths: publish only the fixed 2-worker sample.
+          name: ${{ needs.select.outputs.mode == 'benchmark' && 'armor00-sprites-yaml-bench-2' || '' }}
+          pattern: armor00-sprites-yaml-*
+          path: ${{ runner.temp }}/sprites
+          merge-multiple: true
+      - id: validate
+        name: Kiểm đủ artifact theo danh sách action đã chọn
         env:
-          STEPS: ${{ toJSON(steps) }}
-        run: echo "step=$(jq -r 'to_entries[] | select(.value.outcome == "failure") | .key' <<< "$STEPS" | head -1)" >> "$GITHUB_OUTPUT"
-
-      - name: Đăng GIF so sánh Legacy–A3 và tám sheet của từng action
-        if: always() && !cancelled() && github.event_name == 'pull_request' && steps.checkout.outcome == 'success'
+          EXPECTED: ${{ needs.select.outputs.expected }}
+        run: |
+          python3 build-tools/.github/scripts/character_sprites/matrix_plan.py check "$RUNNER_TEMP/sprites" "$EXPECTED"
+      - id: designer
+        if: always() && !cancelled() && steps.validate.outputs.has_zips == 'true'
+        name: Lấy Designer Skill đã ghim để ghép Legacy
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.DESIGNER_TOOLS_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: pinned-designer
+          sparse-checkout: .agents/skills/agent-designer
+          persist-credentials: false
+      - id: runtime
+        if: always() && !cancelled() && steps.validate.outputs.has_zips == 'true'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/aggregate-python"
+          "$RUNNER_TEMP/aggregate-python/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4'
+          echo "$RUNNER_TEMP/aggregate-python/bin" >> "$GITHUB_PATH"
+      - id: legacy
+        if: always() && !cancelled() && steps.designer.outcome == 'success' && steps.runtime.outcome == 'success'
+        name: Tìm bundle nguồn và dựng GIF Legacy (một lần index resource)
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+        run: python3 build-tools/.github/scripts/character_sprites/legacy.py "$RUNNER_TEMP/sprites" pinned-designer
+      - id: failure
+        if: always() && !cancelled()
+        env:
+          MATRIX_RESULT: ${{ needs.armor00.result }}
+          MODE: ${{ needs.select.outputs.mode }}
+          BENCHMARK_RESULT: ${{ needs.benchmark.result }}
+          DOWNLOAD_RESULT: ${{ steps.download.outcome }}
+          VALIDATE_RESULT: ${{ steps.validate.outcome }}
+          LEGACY_RESULT: ${{ steps.legacy.outcome }}
+        run: |
+          step=""
+          if [[ "$MATRIX_RESULT" != success ]]; then step="render matrix ($MATRIX_RESULT)"
+          elif [[ "$MODE" == benchmark && "$BENCHMARK_RESULT" != success ]]; then step="benchmark report ($BENCHMARK_RESULT)"
+          elif [[ "$DOWNLOAD_RESULT" != success ]]; then step="download artifacts"
+          elif [[ "$VALIDATE_RESULT" != success ]]; then step="validate artifacts"
+          elif [[ "$LEGACY_RESULT" != success ]]; then step="Legacy comparison"
+          fi
+          echo "step=$step" >> "$GITHUB_OUTPUT"
+      - name: Đăng một comment tổng hợp cho PR
+        if: always() && !cancelled() && github.event_name == 'pull_request' && steps.tools.outcome == 'success' && (steps.validate.outputs.has_zips != 'true' || steps.runtime.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
           ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
@@ -195,13 +307,51 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_SHA: ${{ github.event.pull_request.head.sha }}
           FAILED_STEP: ${{ steps.failure.outputs.step }}
-          BUILD_RESULT: ${{ steps.render.outcome }}
-          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          BUILD_RESULT: ${{ steps.failure.outputs.step == '' && 'success' || 'failure' }}
+          ARTIFACT_URL: ${{ steps.validate.outputs.has_zips == 'true' && format('{0}/{1}/actions/runs/{2}#artifacts', github.server_url, github.repository, github.run_id) || '' }}
+          EXPECTED_ACTIONS: ${{ needs.select.outputs.expected }}
+          BUILD_MODE: ${{ needs.select.outputs.mode }}
+          BENCHMARK_REPORT: ${{ needs.benchmark.outputs.report }}
           SPRITE_FORMAT: yaml
           SPRITES_DIR: ${{ runner.temp }}/sprites
         run: python3 build-tools/.github/scripts/character_sprites/publish.py
-      - name: Xác nhận trạng thái lưu ZIP trên GitHub Actions
-        if: always() && steps.artifact.outcome == 'failure'
+      - name: Xác nhận tất cả action hoàn thành
+        if: always() && !cancelled() && steps.failure.outputs.step != ''
+        env:
+          FAILED_STEP: ${{ steps.failure.outputs.step }}
         run: |
-          echo "::error::GitHub Actions chưa lưu được ZIP. Xem bước lưu artifact và các preview trong comment PR."
+          echo "::error::Incomplete sprite build: $FAILED_STEP"
           exit 1
+
+  benchmark:
+    needs: [select, armor00]
+    if: always() && !cancelled() && needs.select.result == 'success' && needs.select.outputs.mode == 'benchmark'
+    name: Armor00 · benchmark report
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      report: ${{ steps.report.outputs.report }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SKETCH_TOOLS_SHA }}
+          path: build-tools
+          sparse-checkout: .github/scripts/character_sprites
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          pattern: armor00-sprites-yaml-bench-*
+          path: ${{ runner.temp }}/benchmarks
+      - id: report
+        name: So thời gian và pixel của ba cấu hình
+        env:
+          ACTION: ${{ needs.select.outputs.benchmark_action }}
+          MATRIX_RESULT: ${{ needs.armor00.result }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/benchmark-python"
+          "$RUNNER_TEMP/benchmark-python/bin/pip" install 'Pillow==12.2.0'
+          "$RUNNER_TEMP/benchmark-python/bin/python" build-tools/.github/scripts/character_sprites/matrix_plan.py benchmark "$RUNNER_TEMP/benchmarks" "$ACTION"
+          [[ "$MATRIX_RESULT" == success ]]
+
