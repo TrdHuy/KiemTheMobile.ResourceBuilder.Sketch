@@ -2,11 +2,11 @@ name: Đưa sprite sang Godot
 on:
   workflow_dispatch:
     inputs:
-      action:
-        description: "all, một action (RideRun), một nhóm (Ride*) hoặc nhiều mục cách nhau bằng dấu phẩy"
+      path:
+        description: "Thư mục bộ (đưa tất cả action) hoặc một action: CharacterActionSet/Male/Armor/armor00/actions/DartThrow"
         required: true
         type: string
-        default: all
+        default: CharacterActionSet/Male/Armor/armor00
       rebuild:
         description: "Render lại dù đã có ZIP khớp"
         type: boolean
@@ -19,7 +19,8 @@ permissions:
   contents: read
 
 env:
-  MODEL: CharacterActionSet/Male/Armor/armor00/model.yml
+  # Bộ duy nhất mà build-character-sprites.yml render được.
+  RENDER_MODEL: CharacterActionSet/Male/Armor/armor00/model.yml
   TOOL: .github/scripts/character_sprites/godot_export.py
 
 jobs:
@@ -38,6 +39,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
+      model: ${{ steps.plan.outputs.model }}
       names: ${{ steps.plan.outputs.names }}
       missing: ${{ steps.plan.outputs.missing }}
     steps:
@@ -49,28 +51,36 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          REQUEST: ${{ inputs.action }}
+          REQUEST: ${{ inputs.path }}
           REBUILD: ${{ inputs.rebuild || false }}
         run: |
           set -euo pipefail
           if [[ -n "$PR" ]]; then
             gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
               --jq '.[]|.filename, (.previous_filename // empty)' > "$RUNNER_TEMP/changes"
-            names=$(python3 "$TOOL" names "$MODEL" --changed "$RUNNER_TEMP/changes")
+            plan=$(python3 "$TOOL" names --model "$RENDER_MODEL" --changed "$RUNNER_TEMP/changes")
           else
-            names=$(python3 "$TOOL" names "$MODEL" --request "$REQUEST")
+            plan=$(python3 "$TOOL" names --request "$REQUEST")
           fi
+          model=$(sed -n "s/^model=//p" <<< "$plan")
+          names=$(sed -n "s/^names=//p" <<< "$plan")
           missing=""
           if [[ "$REBUILD" == true ]]; then
             missing=$names
           elif [[ -n "$names" ]]; then
-            missing=$(python3 "$TOOL" collect "$MODEL" $names --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/sprites")
+            missing=$(python3 "$TOOL" collect "$model" $names --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/sprites")
+          fi
+          if [[ -n "$missing" && "$model" != "$RENDER_MODEL" ]]; then
+            echo "::error::Workflow render chưa hỗ trợ $model. Thiếu ZIP: $missing"
+            exit 1
           fi
           {
+            echo "model=$model"
             echo "names=$names"
             echo "missing=$missing"
           } >> "$GITHUB_OUTPUT"
           {
+            echo "- Bộ: $model"
             echo "- Action được chọn: ${names:-không có}"
             echo "- Cần render: ${missing:-không có}"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -108,6 +118,7 @@ jobs:
       - id: collect
         env:
           GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ needs.plan.outputs.model }}
           NAMES: ${{ needs.plan.outputs.names }}
         run: |
           set -euo pipefail
@@ -118,6 +129,7 @@ jobs:
           GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           ORIGIN: ${{ github.event.pull_request.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+          MODEL: ${{ needs.plan.outputs.model }}
           SKIPPED: ${{ steps.collect.outputs.skipped }}
         run: |
           set -euo pipefail

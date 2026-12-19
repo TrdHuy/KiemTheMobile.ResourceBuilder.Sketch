@@ -73,7 +73,15 @@ Workflow **Đưa sprite sang Godot** (`export-godot.yml`) tạo PR vào nhánh `
 | Cách chạy | Action được đưa sang |
 |---|---|
 | Merge PR `[sprite-build]` vào `master` | Các action có YAML đổi trong PR. Đổi rig, model hoặc mapping thì đưa tất cả |
-| **Run workflow** trên `master` | Theo ô `action`: `all`, một action như `RideRun`, một nhóm như `Ride*`, hoặc nhiều mục cách nhau bằng dấu phẩy |
+| **Run workflow** trên `master` | Theo đường dẫn ở ô `path`, xem bảng dưới |
+
+| Ô `path` | Kết quả |
+|---|---|
+| `CharacterActionSet/Male/Armor/armor00` | Tất cả action của bộ |
+| `CharacterActionSet/Male/Armor/armor00/actions/DartThrow` (có hoặc không có `.action.yml`) | Chỉ `DartThrow` |
+| `CharacterActionSet/Male/Armor/armor00/actions/Ride*` | Cả nhóm `Ride*` |
+
+Nhiều đường dẫn của cùng một bộ cách nhau bằng dấu phẩy.
 
 - Workflow dùng lại ZIP mới nhất có SHA của mọi YAML đầu vào trùng với `master`. Action chưa có ZIP khớp hoặc ZIP đã hết hạn được render bằng chính matrix của **Build sprite nhân vật**: mỗi action một runner, tám hướng chia cho các Blender worker. Chọn `rebuild` khi cần render lại dù đã có ZIP, ví dụ sau khi sửa script render.
 - Chỉ các layer thuộc thư mục chứa `model.yml` được đưa sang. Với Armor00 là `BODY`, `LEFTHAND`, `RIGHTHAND` vào `character/Male/Armor/armor00`. Đầu, tóc và bàn tay trong ZIP chỉ để xem, không ghi vào PR.
