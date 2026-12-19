@@ -56,12 +56,19 @@ class ExportTests(unittest.TestCase):
         return path, meta
 
     def test_request(self):
-        names = ["JumpFly", "RideRun", "RideWalk"]
-        self.assertEqual(export.requested("all", names), names)
-        self.assertEqual(export.requested("Ride*, JumpFly", names), names)
-        self.assertEqual(export.requested("RideRun", names), ["RideRun"])
-        with self.assertRaises(SystemExit):
-            export.requested("RideRun, Sai", names)
+        for name in ("JumpFly", "RideRun", "RideWalk"):
+            (self.model.parent / f"actions/{name}.action.yml").write_text(name)
+        asset = "CharacterActionSet/Male/Armor/armor00"
+        every = ["FreeRun", "JumpFly", "RideRun", "RideWalk"]
+        for text, names in ((asset, every), (asset + "/", every), (asset + "/actions", every), ("all", every),
+                            (asset + "/actions/RideRun", ["RideRun"]),
+                            (asset + "/actions/RideRun.action.yml", ["RideRun"]),
+                            (f"{asset}/actions/Ride*, {asset}/actions/JumpFly", ["JumpFly", "RideRun", "RideWalk"])):
+            with self.subTest(text):
+                self.assertEqual(export.requested(text, self.root), (self.model, names))
+        for text in ("", "RideRun", asset + "/actions/Sai", "CharacterActionSet/Male/Armor/armor99", asset + "/../armor00"):
+            with self.subTest(text), self.assertRaises(SystemExit):
+                export.requested(text, self.root)
 
     def test_reuse_needs_identical_inputs(self):
         _, meta = self.archive()

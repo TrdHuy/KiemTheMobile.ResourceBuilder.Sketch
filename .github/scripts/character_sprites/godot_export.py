@@ -32,15 +32,29 @@ def actions(model):
     return sorted(p.name.removesuffix(".action.yml") for p in (model.parent / "actions").glob("*.action.yml"))
 
 
-def requested(text, names):
-    """'all', tên action hoặc mẫu như Ride*, cách nhau bằng dấu phẩy hoặc khoảng trắng."""
-    result = set()
-    for pattern in re.split(r"[\s,]+", text.strip()):
-        found = names if pattern.lower() == "all" else fnmatch.filter(names, pattern)
+def requested(text, root=Path(".")):
+    """Đổi đường dẫn bộ hoặc action thành (model.yml, danh sách action)."""
+    text, models, names = text.strip(), set(), set()
+    if text.lower() == "all":
+        text = " ".join(p.parent.relative_to(root).as_posix() for p in root.glob("CharacterActionSet/*/*/*/model.yml"))
+    for item in filter(None, re.split(r"[\s,]+", text)):
+        matched = re.fullmatch(r"(CharacterActionSet(?:/[A-Za-z0-9_-]+){3})(?:/actions(?:/([A-Za-z0-9_*?]+)(?:\.action\.yml)?)?)?",
+                               item.strip("/"))
+        if not matched:
+            raise SystemExit(f"Đường dẫn không hợp lệ: '{item}'. Ví dụ: CharacterActionSet/Male/Armor/armor00 "
+                             "hoặc CharacterActionSet/Male/Armor/armor00/actions/DartThrow")
+        model = root / matched[1] / "model.yml"
+        if not model.is_file():
+            raise SystemExit(f"Không có {matched[1]}/model.yml")
+        existing = actions(model)
+        found = fnmatch.filter(existing, matched[2] or "*")
         if not found:
-            raise SystemExit(f"Không có action nào khớp '{pattern}'. Các action hiện có: {', '.join(names)}")
-        result.update(found)
-    return sorted(result)
+            raise SystemExit(f"Không có action nào khớp '{item}'. Các action hiện có: {', '.join(existing)}")
+        models.add(model)
+        names.update(found)
+    if len(models) != 1:
+        raise SystemExit("Mỗi lượt chạy cần đúng một bộ, ví dụ CharacterActionSet/Male/Armor/armor00")
+    return models.pop(), sorted(names)
 
 
 def gh(*args, body=None):
@@ -373,8 +387,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     command = commands.add_parser("names")
-    command.add_argument("model", type=Path)
-    command.add_argument("--request", help="all, tên action hoặc mẫu như Ride*")
+    command.add_argument("--request", help="đường dẫn bộ hoặc action, hoặc all")
+    command.add_argument("--model", type=Path, help="bộ cần xét cùng --changed")
     command.add_argument("--changed", type=Path, help="file chứa danh sách đường dẫn đã đổi")
     command = commands.add_parser("collect")
     command.add_argument("model", type=Path)
@@ -396,13 +410,14 @@ def main():
     args = parser.parse_args()
     if args.command == "names":
         if args.request is not None:
-            names = requested(args.request, actions(args.model))
+            model, names = requested(args.request)
         else:
+            model = args.model
             changed = {Path(line).resolve() for line in args.changed.read_text().splitlines() if line}
             data = args.model.resolve().parent
             # Sửa script dựng không đổi sprite đã duyệt, nên chỉ xét dữ liệu của bộ này.
             names = sorted(select(args.model, changed & {p for p in changed if p.is_relative_to(data)} or {data}))
-        print(" ".join(names))
+        print(f"model={model.as_posix()}\nnames={' '.join(names)}")
     elif args.command == "collect":
         args.out.mkdir(parents=True, exist_ok=True)
         print(" ".join(collect(args.repo, args.model, args.names, args.out)))
