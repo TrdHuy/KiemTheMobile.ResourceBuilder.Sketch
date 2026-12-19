@@ -79,13 +79,15 @@ Workflow **Đưa sprite sang Godot** (`export-godot.yml`) tạo PR vào nhánh `
 |---|---|
 | `CharacterActionSet/Male/Armor/armor00` | Tất cả action của bộ và của các bộ trỏ về nó |
 | `CharacterActionSet/Male/Helm/helm00` | Tất cả action, chỉ đầu và tóc |
+| `CharacterActionSet/Male/Weapon/kongshou` | Các action tay không và cưỡi ngựa, chỉ bàn tay |
 | `CharacterActionSet/Male/Armor/armor00/actions/DartThrow` (có hoặc không có `.action.yml`) | Chỉ `DartThrow` |
 | `CharacterActionSet/Male/Armor/armor00/actions/Ride*` | Cả nhóm `Ride*` |
 
 Nhiều đường dẫn của cùng một bộ cách nhau bằng dấu phẩy.
 
 - Workflow dùng lại ZIP mới nhất có SHA của mọi YAML đầu vào trùng với `master`. Action chưa có ZIP khớp hoặc ZIP đã hết hạn được render bằng chính matrix của **Build sprite nhân vật**: mỗi action một runner, tám hướng chia cho các Blender worker. Chọn `rebuild` khi cần render lại dù đã có ZIP, ví dụ sau khi sửa script render.
-- Chỉ các layer thuộc thư mục có `model.yml` hoặc `asset.yml` được đưa sang. Hiện là `BODY`, `LEFTHAND`, `RIGHTHAND` của `Armor/armor00` và `HEAD`, `HAIR` của `Helm/helm00`. Bàn tay trong ZIP chỉ để xem, không ghi vào PR.
+- Chỉ các layer thuộc thư mục có `model.yml` hoặc `asset.yml` được đưa sang. Hiện là `BODY`, `LEFTHAND`, `RIGHTHAND` của `Armor/armor00`, `HEAD`, `HAIR` của `Helm/helm00` và `WEPLEFT`, `WEPRIGHT` của bốn bộ tay không `kongshou`, `anqi`, `chanshou`, `null`.
+- Thư mục `Weapon` chỉ nhận những action đã có ở nhánh đích. Tay không không có `MeleeW*`, `RangeW*`, `DoubleW*` vì client dùng sprite của vũ khí cho các action đó.
 - PR kèm GIF so bản đang dùng với layer mới ghép cùng phần còn lại của nhân vật trong game, và liệt kê action bị rời bàn tay. Cảnh báo này không chặn việc tạo PR.
 - Nếu PR trước còn mở, workflow thêm commit vào PR đó. Không có gì đổi thì không tạo PR.
 - `KIEMTHE_PROJECT_TOKEN` cần thêm quyền Contents và Pull requests (đọc và ghi) ở `Client.Resources_001`.
@@ -99,9 +101,10 @@ Bộ dùng chung model và action với bộ khác chỉ cần một file `asset
 source: CharacterActionSet/Male/Armor/armor00
 ```
 
-- `bundle-groups.json` của bộ nguồn phải có nhóm mang đường dẫn của bộ này. Nhóm đó quyết định bộ nhận layer nào.
+- Bộ nhận các layer của nhóm mang đường dẫn của nó trong `bundle-groups.json` của bộ nguồn.
+- Bộ không có nhóm riêng thì ghi thêm `layers`, trùng với layer của một nhóm. Ví dụ `Weapon/anqi` dùng chung bàn tay với `kongshou`: `layers: WEPLEFT WEPRIGHT`. Cách này không đổi `bundle-groups.json` nên ZIP đã render vẫn dùng lại được.
 - Không render thêm: sprite lấy từ ZIP của bộ nguồn.
-- Action của bộ nguồn đổi thì workflow đưa sang Godot cập nhật cả hai trong cùng một PR.
+- Action của bộ nguồn đổi thì workflow đưa sang Godot cập nhật mọi bộ trỏ về nó trong cùng một PR.
 
 ### Dựng lại bản BANG lịch sử
 
