@@ -1,5 +1,16 @@
 name: Build sprite nhân vật
 on:
+  # export-godot.yml gọi lại đúng matrix này cho những action chưa có ZIP khớp master.
+  workflow_call:
+    inputs:
+      actions:
+        description: "Danh sách action, cách nhau bằng khoảng trắng"
+        required: true
+        type: string
+      source_sha:
+        description: "Commit chứa YAML đầu vào"
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       action:
@@ -21,7 +32,7 @@ on:
 
 concurrency:
   # Sửa mô tả PR không thay đổi đầu vào và không được hủy lượt render đang chạy.
-  group: sprite-build-${{ github.event.action == 'edited' && github.event.changes.title == null && github.run_id || github.event.pull_request.number || github.ref }}
+  group: sprite-build-${{ inputs.actions && github.run_id || github.event.action == 'edited' && github.event.changes.title == null && github.run_id || github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -33,7 +44,7 @@ permissions:
 
 jobs:
   legacy-tests:
-    if: github.event_name == 'pull_request' && github.event.action != 'edited'
+    if: ${{ !inputs.actions && github.event_name == 'pull_request' && github.event.action != 'edited' }}
     permissions:
       contents: read
       pull-requests: read
@@ -61,7 +72,7 @@ jobs:
   select:
     if: >-
       github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
-      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+      (inputs.actions || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
         (contains(github.event.pull_request.title, '[sprite-build]') || contains(github.event.pull_request.title, '[sprite-ci]')) &&
         (github.event.action != 'edited' || github.event.changes.title != null)))
@@ -76,7 +87,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
           path: inputs
           sparse-checkout: /CharacterActionSet/
           sparse-checkout-cone-mode: false
@@ -92,8 +103,9 @@ jobs:
         name: Chọn action từ diff của PR
         working-directory: inputs
         env:
+          REQUEST_ACTIONS: ${{ inputs.actions || '' }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          SMOKE: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') }}
+          SMOKE: ${{ !inputs.actions && github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') }}
           REQUEST_ACTION: ${{ inputs.action || '' }}
           REQUEST_WORKERS: ${{ inputs.render_workers || 'auto' }}
           BENCHMARK: ${{ inputs.benchmark || false }}
@@ -101,8 +113,12 @@ jobs:
           set -euo pipefail
           scripts=../build-tools/.github/scripts/character_sprites
           args=()
-          if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
-          names=$(python3 "$scripts/select_actions.py" CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}")
+          if [[ -n "$REQUEST_ACTIONS" ]]; then
+            names=$REQUEST_ACTIONS
+          else
+            if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
+            names=$(python3 "$scripts/select_actions.py" CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}")
+          fi
           plan=()
           if [[ "$SMOKE" == true ]]; then
             plan+=(--action JumpFly --benchmark)
@@ -136,7 +152,7 @@ jobs:
       - id: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
           path: inputs
           sparse-checkout: /CharacterActionSet/
           sparse-checkout-cone-mode: false
@@ -305,7 +321,7 @@ jobs:
           fi
           echo "step=$step" >> "$GITHUB_OUTPUT"
       - name: Đăng một comment tổng hợp cho PR
-        if: always() && !cancelled() && github.event_name == 'pull_request' && steps.tools.outcome == 'success' && (steps.validate.outputs.has_zips != 'true' || steps.runtime.outcome == 'success')
+        if: always() && !cancelled() && !inputs.actions && github.event_name == 'pull_request' && steps.tools.outcome == 'success' && (steps.validate.outputs.has_zips != 'true' || steps.runtime.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
           ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
