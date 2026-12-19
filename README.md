@@ -77,17 +77,31 @@ Workflow **Đưa sprite sang Godot** (`export-godot.yml`) tạo PR vào nhánh `
 
 | Ô `path` | Kết quả |
 |---|---|
-| `CharacterActionSet/Male/Armor/armor00` | Tất cả action của bộ |
+| `CharacterActionSet/Male/Armor/armor00` | Tất cả action của bộ và của các bộ trỏ về nó |
+| `CharacterActionSet/Male/Helm/helm00` | Tất cả action, chỉ đầu và tóc |
 | `CharacterActionSet/Male/Armor/armor00/actions/DartThrow` (có hoặc không có `.action.yml`) | Chỉ `DartThrow` |
 | `CharacterActionSet/Male/Armor/armor00/actions/Ride*` | Cả nhóm `Ride*` |
 
 Nhiều đường dẫn của cùng một bộ cách nhau bằng dấu phẩy.
 
 - Workflow dùng lại ZIP mới nhất có SHA của mọi YAML đầu vào trùng với `master`. Action chưa có ZIP khớp hoặc ZIP đã hết hạn được render bằng chính matrix của **Build sprite nhân vật**: mỗi action một runner, tám hướng chia cho các Blender worker. Chọn `rebuild` khi cần render lại dù đã có ZIP, ví dụ sau khi sửa script render.
-- Chỉ các layer thuộc thư mục chứa `model.yml` được đưa sang. Với Armor00 là `BODY`, `LEFTHAND`, `RIGHTHAND` vào `character/Male/Armor/armor00`. Đầu, tóc và bàn tay trong ZIP chỉ để xem, không ghi vào PR.
-- PR kèm GIF so bản đang dùng với layer mới ghép cùng đầu và tay hoặc vũ khí mẫu hiện có trong game, và liệt kê action bị rời bàn tay. Cảnh báo này không chặn việc tạo PR.
+- Chỉ các layer thuộc thư mục có `model.yml` hoặc `asset.yml` được đưa sang. Hiện là `BODY`, `LEFTHAND`, `RIGHTHAND` của `Armor/armor00` và `HEAD`, `HAIR` của `Helm/helm00`. Bàn tay trong ZIP chỉ để xem, không ghi vào PR.
+- PR kèm GIF so bản đang dùng với layer mới ghép cùng phần còn lại của nhân vật trong game, và liệt kê action bị rời bàn tay. Cảnh báo này không chặn việc tạo PR.
 - Nếu PR trước còn mở, workflow thêm commit vào PR đó. Không có gì đổi thì không tạo PR.
 - `KIEMTHE_PROJECT_TOKEN` cần thêm quyền Contents và Pull requests (đọc và ghi) ở `Client.Resources_001`.
+
+### Dùng lại model cho bộ khác
+
+Bộ dùng chung model và action với bộ khác chỉ cần một file `asset.yml`, không chép `model.yml`, `rig.yml` hay `actions/`:
+
+```yaml
+# CharacterActionSet/Male/Helm/helm00/asset.yml
+source: CharacterActionSet/Male/Armor/armor00
+```
+
+- `bundle-groups.json` của bộ nguồn phải có nhóm mang đường dẫn của bộ này. Nhóm đó quyết định bộ nhận layer nào.
+- Không render thêm: sprite lấy từ ZIP của bộ nguồn.
+- Action của bộ nguồn đổi thì workflow đưa sang Godot cập nhật cả hai trong cùng một PR.
 
 ### Dựng lại bản BANG lịch sử
 

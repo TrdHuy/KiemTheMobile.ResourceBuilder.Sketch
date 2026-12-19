@@ -65,7 +65,7 @@ class ExportTests(unittest.TestCase):
                             (asset + "/actions/RideRun.action.yml", ["RideRun"]),
                             (f"{asset}/actions/Ride*, {asset}/actions/JumpFly", ["JumpFly", "RideRun", "RideWalk"])):
             with self.subTest(text):
-                self.assertEqual(export.requested(text, self.root), (self.model, names))
+                self.assertEqual(export.requested(text, self.root), (self.model, names, [asset]))
         for text in ("", "RideRun", asset + "/actions/Sai", "CharacterActionSet/Male/Armor/armor99", asset + "/../armor00"):
             with self.subTest(text), self.assertRaises(SystemExit):
                 export.requested(text, self.root)
@@ -77,12 +77,31 @@ class ExportTests(unittest.TestCase):
         self.assertFalse(export.matches(meta, self.model))
 
     def test_detached_hand(self):
-        old = [block(4, 10, 0, 0, 0, 6)]
-        hand = [block(4, 4, 0, 10, 0, 8)]
-        self.assertEqual(export.detached(old, old, hand), (0, 0))
-        self.assertEqual(export.detached(old, [block(4, 5, 0, 0, 0, 6)], hand), (1, 6))
+        hand = block(4, 4, 0, 10, 0, 8)
+        old, short = [block(4, 10, 0, 0, 0, 6), hand], [block(4, 5, 0, 0, 0, 6), hand]
+        self.assertEqual(export.detached(old, old), (0, 0))
+        self.assertEqual(export.detached(old, short), (1, 6))
         # Bản cũ cũng hở thì không tính là lỗi của animation mới.
-        self.assertEqual(export.detached([block(4, 5, 0, 0, 0, 6)], [block(4, 5, 0, 0, 0, 6)], hand), (0, 0))
+        self.assertEqual(export.detached(short, short), (0, 0))
+
+    def test_linked_asset_follows_its_source(self):
+        asset, hands = "CharacterActionSet/Male/Armor/armor00", "CharacterActionSet/Male/Weapon/kongshou"
+        link = self.root / hands / "asset.yml"
+        link.parent.mkdir(parents=True)
+        link.write_text(f"# ghi chú\nsource: {asset}\n")
+        self.assertEqual(export.requested(hands, self.root), (self.model, ["FreeRun"], [hands]))
+        self.assertEqual(export.requested(hands + "/actions/FreeRun", self.root), (self.model, ["FreeRun"], [hands]))
+        self.assertEqual(export.requested(asset, self.root), (self.model, ["FreeRun"], [asset, hands]))
+        for text in ("", f"source: {asset}/../armor00", "source: CharacterActionSet/Male/Armor/armor99", f"source: {asset}\nx: 1"):
+            link.write_text(text)
+            with self.subTest(text), self.assertRaises(SystemExit):
+                export.requested(hands, self.root)
+        link.unlink()
+        other = self.root / "CharacterActionSet/Male/Helm/helm09/asset.yml"
+        other.parent.mkdir(parents=True)
+        other.write_text(f"source: {asset}\n")
+        with self.assertRaisesRegex(SystemExit, "bundle-groups"):
+            export.requested("CharacterActionSet/Male/Helm/helm09", self.root)
 
     def test_only_own_layers_reach_the_branch(self):
         repo = self.root / "repo"
@@ -106,9 +125,10 @@ class ExportTests(unittest.TestCase):
         git("commit", "-qm", "gốc")
         target = export.Target(self.root / "work.git", repo.as_uri(), "godot")
         target.fetch("godot")
-        folder, files, warnings, images = export.convert(target, self.model, [self.archive()[0]])
-        own = {f"{folder}/FreeRun_{i}.zip" for i in range(8)}
-        self.assertEqual(set(files), own | {"index/layers-FreeRun.json"})
+        own, folder = ["CharacterActionSet/Male/Armor/armor00"], "character/Male/Armor/armor00"
+        files, warnings, images = export.convert(target, self.model, own, [self.archive()[0]])
+        packs = {f"{folder}/FreeRun_{i}.zip" for i in range(8)}
+        self.assertEqual(set(files), packs | {"index/layers-FreeRun.json"})
         index = json.loads(files["index/layers-FreeRun.json"])
         self.assertEqual(index["Male/Armor/armor00"]["7"], f"{folder}/FreeRun_7.zip")
         self.assertIn("Male/Weapon/kongshou", index)
@@ -119,9 +139,12 @@ class ExportTests(unittest.TestCase):
         target.git("push", "-q", "origin", commit + ":refs/heads/sketch/thu")
         self.assertEqual(len(git("diff", "--name-only", "godot", "sketch/thu").split()), 9)
         target.fetch("sketch/thu")
-        again = export.convert(target, self.model, [self.root / "armor00-FreeRun-8dir.zip"])
-        self.assertIsNone(target.commit(again[1], "không đổi"))
-        self.assertEqual(again[3], {})
+        again = export.convert(target, self.model, own, [self.root / "armor00-FreeRun-8dir.zip"])
+        self.assertIsNone(target.commit(again[0], "không đổi"))
+        self.assertEqual(again[2], {})
+        both = export.convert(target, self.model, [*own, "CharacterActionSet/Male/Weapon/kongshou"],
+                              [self.root / "armor00-FreeRun-8dir.zip"])
+        self.assertEqual({path.rsplit("/", 1)[0] for path in both[0]}, {folder, hands, "index"})
 
 
 if __name__ == "__main__":
