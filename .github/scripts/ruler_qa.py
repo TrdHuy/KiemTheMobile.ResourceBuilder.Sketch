@@ -14,7 +14,7 @@ import sys
 VIEWS = ('front', 'side', 'back')
 BASELINE = 'CharacterActionSet/Male/Baseline'
 BASELINE_FILES = {'manifest.json', *(f'{v}.png' for v in VIEWS)}
-INFRA = {'.github/workflows/ci.yml', '.github/scripts/ruler_qa.py', 'README.md'}
+INFRA = {'.github/workflows/ci.yml', '.github/workflows/export-godot.yml', '.github/scripts/ruler_qa.py', 'README.md'}
 SPRITE_WORKFLOW = '.github/workflows/build-character-sprites.yml'
 SPRITE_SCRIPTS = '.github/scripts/character_sprites/'
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')

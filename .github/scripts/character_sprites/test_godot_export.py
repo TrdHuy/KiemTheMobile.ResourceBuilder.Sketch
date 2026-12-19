@@ -1,0 +1,121 @@
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+from PIL import Image
+
+import godot_export as export
+
+GROUPS = [{"path": "CharacterActionSet/Male/Armor/armor00", "layers": ["BODY", "LEFTHAND"]},
+          {"path": "CharacterActionSet/Male/Weapon/kongshou", "layers": ["WEPLEFT"]}]
+ROLES = ["BODY", "LEFTHAND", "WEPLEFT"]
+INPUTS = ("model.yml", "rig.yml", "parts.json", "bundle-groups.json", "actions/FreeRun.action.yml", "actions/FreeRun.render.json")
+
+
+def block(width, height, x, y, frame, part):
+    return [frame, part, Image.new("RGBA", (width, height), "red"), x, y]
+
+
+class ExportTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.model = self.root / "CharacterActionSet/Male/Armor/armor00/model.yml"
+        (self.model.parent / "actions").mkdir(parents=True)
+        for name in INPUTS:
+            (self.model.parent / name).write_text(json.dumps(GROUPS) if name == "bundle-groups.json" else name)
+
+    def archive(self):
+        """Hai hàng layer, mỗi hướng hai frame, hình nằm ở cùng chỗ trong ô 320 × 240."""
+        directions = "S SW W NW N NE E SE".split()
+        sheet = Image.new("RGBA", (320 * 16, 240))
+        for i in range(16):
+            sheet.paste("blue", (320 * i + 150, 90, 320 * i + 170, 110))
+        stream = io.BytesIO()
+        sheet.save(stream, "PNG")
+        cells = [{"direction": d, "local_frame": f, "client_frame": i * 2 + f, "rect": [320 * (i * 2 + f), 0, 320, 240],
+                  "order": ROLES} for i, d in enumerate(directions) for f in range(2)]
+        bundles = [{"path": f"{g['path']}/FreeRun_{i}.unity3d", "direction_id": i, "sprites": [
+            {"name": f"{role}_{c['client_frame']:04d}", "sheet": f"sprites/{role}.png", "source_rect": c["rect"]}
+            for role in g["layers"] for c in cells if c["direction"] == d]}
+            for g in GROUPS for i, d in enumerate(directions)]
+        meta = {"client_action": "FreeRun", "frames": [1, 2], "directions": directions, "cells": cells, "bundles": bundles,
+                "cell_duration_ms": 100, "provenance": {"config_sha256": {
+                    n: hashlib.sha256((self.model.parent / n).read_bytes()).hexdigest() for n in INPUTS}}}
+        path = self.root / "armor00-FreeRun-8dir.zip"
+        with ZipFile(path, "w") as package:
+            package.writestr("manifest.json", json.dumps(meta))
+            for role in ROLES:
+                package.writestr(f"sprites/{role}.png", stream.getvalue())
+        return path, meta
+
+    def test_request(self):
+        names = ["JumpFly", "RideRun", "RideWalk"]
+        self.assertEqual(export.requested("all", names), names)
+        self.assertEqual(export.requested("Ride*, JumpFly", names), names)
+        self.assertEqual(export.requested("RideRun", names), ["RideRun"])
+        with self.assertRaises(SystemExit):
+            export.requested("RideRun, Sai", names)
+
+    def test_reuse_needs_identical_inputs(self):
+        _, meta = self.archive()
+        self.assertTrue(export.matches(meta, self.model))
+        (self.model.parent / "rig.yml").write_text("đổi")
+        self.assertFalse(export.matches(meta, self.model))
+
+    def test_detached_hand(self):
+        old = [block(4, 10, 0, 0, 0, 6)]
+        hand = [block(4, 4, 0, 10, 0, 8)]
+        self.assertEqual(export.detached(old, old, hand), (0, 0))
+        self.assertEqual(export.detached(old, [block(4, 5, 0, 0, 0, 6)], hand), (1, 6))
+        # Bản cũ cũng hở thì không tính là lỗi của animation mới.
+        self.assertEqual(export.detached([block(4, 5, 0, 0, 0, 6)], [block(4, 5, 0, 0, 0, 6)], hand), (0, 0))
+
+    def test_only_own_layers_reach_the_branch(self):
+        repo = self.root / "repo"
+        git = lambda *a: subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a],
+                                        check=True, stdout=subprocess.PIPE, text=True).stdout
+        subprocess.run(["git", "init", "-q", "-b", "godot", repo], check=True)
+        git("config", "uploadpack.allowFilter", "true")
+        git("config", "uploadpack.allowAnySHA1InWant", "true")
+        hands = "character/Male/Weapon/kongshou"
+        helm = "character/Male/Helm/helm00"
+        (repo / hands).mkdir(parents=True)
+        (repo / helm).mkdir(parents=True)
+        for i in range(8):
+            (repo / hands / f"FreeRun_{i}.zip").write_bytes(export.encode(
+                [block(4, 4, -10, -10, i * 2 + f, 8) for f in range(2)]))
+            (repo / helm / f"FreeRun_{i}.zip").write_bytes(export.encode(
+                [block(4, 4, -2, -40, i * 2 + f, 0) for f in range(2)]))
+        (repo / "index").mkdir()
+        (repo / "index/layers-FreeRun.json").write_text(json.dumps({"Male/Weapon/kongshou": {"0": hands + "/FreeRun_0.zip"}}))
+        git("add", "-A")
+        git("commit", "-qm", "gốc")
+        target = export.Target(self.root / "work.git", repo.as_uri(), "godot")
+        target.fetch("godot")
+        folder, files, warnings, images = export.convert(target, self.model, [self.archive()[0]])
+        own = {f"{folder}/FreeRun_{i}.zip" for i in range(8)}
+        self.assertEqual(set(files), own | {"index/layers-FreeRun.json"})
+        index = json.loads(files["index/layers-FreeRun.json"])
+        self.assertEqual(index["Male/Armor/armor00"]["7"], f"{folder}/FreeRun_7.zip")
+        self.assertIn("Male/Weapon/kongshou", index)
+        self.assertEqual(([r[:2] + r[3:] for r in export.decode(files[f"{folder}/FreeRun_1.zip"])]),
+                         [[2, 5, -10, -10], [2, 6, -10, -10], [3, 5, -10, -10], [3, 6, -10, -10]])
+        self.assertEqual((warnings, list(images)), ({}, ["FreeRun"]))
+        commit = target.commit(files, "mới")
+        target.git("push", "-q", "origin", commit + ":refs/heads/sketch/thu")
+        self.assertEqual(len(git("diff", "--name-only", "godot", "sketch/thu").split()), 9)
+        target.fetch("sketch/thu")
+        again = export.convert(target, self.model, [self.root / "armor00-FreeRun-8dir.zip"])
+        self.assertIsNone(target.commit(again[1], "không đổi"))
+        self.assertEqual(again[3], {})
+
+
+if __name__ == "__main__":
+    unittest.main()

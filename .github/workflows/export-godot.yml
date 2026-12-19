@@ -1,0 +1,130 @@
+name: Đưa sprite sang Godot
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "all, một action (RideRun), một nhóm (Ride*) hoặc nhiều mục cách nhau bằng dấu phẩy"
+        required: true
+        type: string
+        default: all
+      rebuild:
+        description: "Render lại dù đã có ZIP khớp"
+        type: boolean
+        default: false
+  pull_request:
+    types: [closed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+env:
+  MODEL: CharacterActionSet/Male/Armor/armor00/model.yml
+  TOOL: .github/scripts/character_sprites/godot_export.py
+
+jobs:
+  plan:
+    name: Chọn action và tìm ZIP dùng lại
+    if: >-
+      github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+       (github.event.pull_request.merged &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(github.event.pull_request.title, '[sprite-build]')))
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      names: ${{ steps.plan.outputs.names }}
+      missing: ${{ steps.plan.outputs.missing }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REQUEST: ${{ inputs.action }}
+          REBUILD: ${{ inputs.rebuild || false }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$PR" ]]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+              --jq '.[]|.filename, (.previous_filename // empty)' > "$RUNNER_TEMP/changes"
+            names=$(python3 "$TOOL" names "$MODEL" --changed "$RUNNER_TEMP/changes")
+          else
+            names=$(python3 "$TOOL" names "$MODEL" --request "$REQUEST")
+          fi
+          missing=""
+          if [[ "$REBUILD" == true ]]; then
+            missing=$names
+          elif [[ -n "$names" ]]; then
+            missing=$(python3 "$TOOL" collect "$MODEL" $names --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/sprites")
+          fi
+          {
+            echo "names=$names"
+            echo "missing=$missing"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "- Action được chọn: ${names:-không có}"
+            echo "- Cần render: ${missing:-không có}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  render:
+    name: Render
+    needs: plan
+    if: needs.plan.outputs.missing != ''
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/build-character-sprites.yml
+    with:
+      actions: ${{ needs.plan.outputs.missing }}
+      source_sha: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+    secrets: inherit
+
+  export:
+    name: Chuyển gói và tạo PR
+    needs: [plan, render]
+    if: >-
+      !cancelled() && needs.plan.outputs.names != '' &&
+      (needs.render.result == 'success' || needs.render.result == 'skipped')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      # Lấy master mới nhất: action vừa đổi tiếp sẽ do lượt chạy sau đưa sang.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: master
+          persist-credentials: false
+      - id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAMES: ${{ needs.plan.outputs.names }}
+        run: |
+          set -euo pipefail
+          skipped=$(python3 "$TOOL" collect "$MODEL" $NAMES --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/sprites")
+          echo "skipped=$skipped" >> "$GITHUB_OUTPUT"
+      - name: Chuyển sang gói Godot, tạo hoặc cập nhật PR
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ORIGIN: ${{ github.event.pull_request.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+          SKIPPED: ${{ steps.collect.outputs.skipped }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
+          gh auth setup-git
+          python3 -m venv "$RUNNER_TEMP/export-python"
+          "$RUNNER_TEMP/export-python/bin/pip" install -q 'Pillow==12.2.0'
+          "$RUNNER_TEMP/export-python/bin/python" "$TOOL" export "$MODEL" \
+            --sprites "$RUNNER_TEMP/sprites" --work "$RUNNER_TEMP/target.git" \
+            --sha "$(git rev-parse HEAD)" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" --skipped $SKIPPED

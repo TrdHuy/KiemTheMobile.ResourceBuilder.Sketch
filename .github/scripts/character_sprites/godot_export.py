@@ -1,0 +1,414 @@
+"""Đưa sprite đã render vào nhánh godot của Client.Resources_001 qua một PR.
+
+  names    chọn action theo yêu cầu chạy tay hoặc theo file của PR vừa merge
+  collect  tải ZIP mới nhất còn khớp YAML trên checkout hiện tại, in action còn thiếu
+  export   đổi ZIP sang gói Godot rồi tạo hoặc cập nhật PR
+
+Chỉ đưa các layer thuộc thư mục chứa model.yml. Các layer khác trong ZIP không được ghi sang.
+"""
+import argparse
+import fnmatch
+import hashlib
+import io
+import json
+import os
+import subprocess
+from pathlib import Path
+import re
+import sys
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
+
+from legacy_profile import character
+from select_actions import select
+
+# Mã layer của client, trùng PART trong scripts/layer_packs.py của ktmcli.
+PART = {"HEAD": 0, "HAIR": 1, "BODY": 5, "LEFTHAND": 6, "RIGHTHAND": 7, "WEPLEFT": 8, "WEPRIGHT": 9,
+        "HORSEFONT": 12, "HORSEMID": 13, "HORSEBACK": 14, "MANTLE": 16}
+JOINTS = ((6, 8), (7, 9))  # cẳng tay và bàn tay cùng bên
+GAP = 3
+
+
+def actions(model):
+    return sorted(p.name.removesuffix(".action.yml") for p in (model.parent / "actions").glob("*.action.yml"))
+
+
+def requested(text, names):
+    """'all', tên action hoặc mẫu như Ride*, cách nhau bằng dấu phẩy hoặc khoảng trắng."""
+    result = set()
+    for pattern in re.split(r"[\s,]+", text.strip()):
+        found = names if pattern.lower() == "all" else fnmatch.filter(names, pattern)
+        if not found:
+            raise SystemExit(f"Không có action nào khớp '{pattern}'. Các action hiện có: {', '.join(names)}")
+        result.update(found)
+    return sorted(result)
+
+
+def gh(*args, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    return subprocess.run(["gh", "api", *args, *(["--input", "-"] if body is not None else [])],
+                          input=data, check=True, stdout=subprocess.PIPE).stdout
+
+
+def matches(meta, model):
+    """ZIP chỉ dùng lại được khi mọi YAML đầu vào giống hệt checkout hiện tại."""
+    used = meta["provenance"]["config_sha256"]
+    action = meta["client_action"]
+    needed = {"model.yml", "rig.yml", "parts.json", "bundle-groups.json",
+              f"actions/{action}.action.yml", f"actions/{action}.render.json"}
+    files = {name: model.parent / name for name in needed | used.keys()}
+    return needed <= used.keys() and all(
+        p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == used[n] for n, p in files.items())
+
+
+def collect(repo, model, names, out):
+    asset = model.parent.name
+    missing = []
+    for action in names:
+        listing = json.loads(gh(f"repos/{repo}/actions/artifacts?per_page=30&name={asset}-sprites-yaml-{action}"))
+        rows = [r for r in listing["artifacts"] if not r["expired"]
+                and r["workflow_run"]["head_repository_id"] == r["workflow_run"]["repository_id"]]
+        target = out / f"{asset}-{action}-8dir.zip"
+        for row in sorted(rows, key=lambda r: r["created_at"], reverse=True):
+            with ZipFile(io.BytesIO(gh(f"repos/{repo}/actions/artifacts/{row['id']}/zip"))) as outer:
+                inner = [n for n in outer.namelist() if n.endswith(target.name)]
+                if len(inner) != 1:
+                    continue
+                data = outer.read(inner[0])
+            with ZipFile(io.BytesIO(data)) as package:
+                meta = json.loads(package.read("manifest.json"))
+            if meta["client_action"] == action and matches(meta, model):
+                target.write_bytes(data)
+                print(f"{action}: dùng ZIP của lượt {row['workflow_run']['id']}", file=sys.stderr)
+                break
+        else:
+            missing.append(action)
+            print(f"{action}: không có ZIP khớp", file=sys.stderr)
+    return missing
+
+
+def rows_of(package, bundle, sheets):
+    """Đổi sprite của một hướng thành [frame, layer, ảnh đã cắt viền, x, y] theo điểm neo của client."""
+    from PIL import Image
+
+    result = []
+    for sprite in bundle["sprites"]:
+        if sprite["sheet"] not in sheets:
+            sheets[sprite["sheet"]] = Image.open(io.BytesIO(package.read(sprite["sheet"]))).convert("RGBA")
+        role, frame = sprite["name"].rsplit("_", 1)
+        x, y, w, h = sprite["source_rect"]
+        image = sheets[sprite["sheet"]].crop((x, y, x + w, y + h))
+        # Client cần đủ layer ở mọi frame, nên layer trống vẫn giữ một điểm trong suốt.
+        box = image.getchannel("A").getbbox() or (w // 2, h // 2, w // 2 + 1, h // 2 + 1)
+        result.append([int(frame), PART[role], image.crop(box), box[0] - 160, box[1] + 140 - h])
+    return sorted(result, key=lambda row: row[:2])
+
+
+def encode(rows):
+    """Cùng định dạng clip.png và parts.json với layer_packs.py của ktmcli."""
+    from PIL import Image
+
+    width = max(r[2].width for r in rows) + 2
+    height = max(r[2].height for r in rows) + 2
+    columns = min(len(rows), max(1, 2048 // width))
+    atlas = Image.new("RGBA", (columns * width, (len(rows) + columns - 1) // columns * height))
+    poses = []
+    for i, (frame, part, image, dx, dy) in enumerate(rows):
+        x, y = i % columns * width + 1, i // columns * height + 1
+        atlas.paste(image, (x, y))
+        poses.append([frame, part, x, y, *image.size, dx, dy])
+    png, block = io.BytesIO(), io.BytesIO()
+    atlas.save(png, "PNG", compress_level=2)
+    with ZipFile(block, "w") as package:
+        for name, data in (("clip.png", png.getvalue()), ("parts.json", json.dumps(poses).encode())):
+            package.writestr(ZipInfo(name), data, compress_type=ZIP_STORED)
+    return block.getvalue()
+
+
+def decode(data):
+    from PIL import Image
+
+    with ZipFile(io.BytesIO(data)) as package:
+        sheet = Image.open(io.BytesIO(package.read("clip.png"))).convert("RGBA")
+        return [[f, p, sheet.crop((x, y, x + w, y + h)), dx, dy]
+                for f, p, x, y, w, h, dx, dy in json.loads(package.read("parts.json"))]
+
+
+def distance(arm, hand):
+    """Số pixel phải nở bàn tay để chạm cẳng tay, None khi một bên bị che hết."""
+    from PIL import Image, ImageChops, ImageFilter
+
+    def solid(row):
+        return row[2].getchannel("A").point(lambda a: 255 if a > 40 else 0)
+
+    a, b = solid(arm), solid(hand)
+    if not a.getbbox() or not b.getbbox():
+        return None
+    limit = 12
+    left, top = min(arm[3], hand[3]) - limit, min(arm[4], hand[4]) - limit
+    size = (max(arm[3] + a.width, hand[3] + b.width) + limit - left,
+            max(arm[4] + a.height, hand[4] + b.height) + limit - top)
+    first, second = Image.new("L", size), Image.new("L", size)
+    first.paste(a, (arm[3] - left, arm[4] - top))
+    second.paste(b, (hand[3] - left, hand[4] - top))
+    for step in range(limit):
+        if ImageChops.darker(first, second).getbbox():
+            return step
+        second = second.filter(ImageFilter.MaxFilter(3))
+    return limit
+
+
+def detached(old, new, others):
+    """Các frame mà bàn tay đang dùng trong game rời cẳng tay mới nhưng vẫn khớp bản cũ."""
+    index = lambda rows: {(r[0], r[1]): r for r in rows}
+    old, new, others = index(old), index(new), index(others)
+    worst, count = 0, 0
+    for frame in {key[0] for key in new}:
+        for arm, hand in JOINTS:
+            if (frame, arm) not in new or (frame, hand) not in others:
+                continue
+            gap = distance(new[frame, arm], others[frame, hand])
+            base = distance(old[frame, arm], others[frame, hand]) if (frame, arm) in old else 0
+            if gap is not None and gap >= GAP and gap > (base or 0) + 1:
+                worst, count = max(worst, gap), count + 1
+    return count, worst
+
+
+def preview(meta, old, new, others):
+    """Hàng trên là bản đang dùng, hàng dưới là layer mới ghép với các layer còn lại trong game."""
+    from PIL import Image, ImageDraw
+    from package import gif_delays
+
+    directions = meta["directions"]
+    w, h = 170, 190
+    images = []
+    for local in range(len(meta["frames"])):
+        board = Image.new("RGB", (w * len(directions), h * 2), "#4a4f5c")
+        draw = ImageDraw.Draw(board)
+        for i, name in enumerate(directions):
+            cell = next(c for c in meta["cells"] if c["direction"] == name and c["local_frame"] == local)
+            order = [PART[role] for role in cell["order"]]
+            for line, own in enumerate((old[i], new[i])):
+                canvas = Image.new("RGBA", (w, h))
+                rows = [r for r in own + others[i] if r[0] == cell["client_frame"] and r[1] in order]
+                for row in sorted(rows, key=lambda r: order.index(r[1])):
+                    layer = Image.new("RGBA", (w, h))
+                    layer.paste(row[2], (row[3] + w // 2, row[4] + 125))
+                    canvas.alpha_composite(layer)
+                board.paste(canvas, (i * w, line * h), canvas)
+                draw.text((i * w + 4, line * h + 4), f"{name} {'cu' if line == 0 else 'moi'}", fill="white")
+        images.append(board)
+    stream = io.BytesIO()
+    images[0].save(stream, "GIF", save_all=True, append_images=images[1:], loop=0, disposal=2,
+                   duration=gif_delays(len(images), meta["cell_duration_ms"]))
+    return stream.getvalue()
+
+
+class Target:
+    """Đọc và ghi repo đích mà không tải cả nhánh: chỉ lấy danh sách file và những file cần."""
+
+    def __init__(self, folder, url, base):
+        self.folder, self.base = folder, base
+        if not folder.exists():
+            subprocess.run(["git", "init", "-q", "--bare", folder], check=True)
+            self.git("remote", "add", "origin", url)
+            self.git("config", "remote.origin.promisor", "true")
+            self.git("config", "remote.origin.partialclonefilter", "blob:none")
+        self.known = {}
+
+    def git(self, *args, data=None, env=None):
+        return subprocess.run(["git", "--git-dir", self.folder, *args], input=data, check=True,
+                              stdout=subprocess.PIPE, env={**os.environ, **(env or {})}).stdout
+
+    def fetch(self, ref):
+        self.git("fetch", "-q", "--no-tags", "--depth=1", "--filter=blob:none", "origin", "refs/heads/" + ref)
+        self.parent = self.git("rev-parse", "FETCH_HEAD").decode().strip()
+        listing = self.git("ls-tree", "-r", "-z", self.parent).decode().split("\0")
+        self.tree = {line.split("\t", 1)[1]: line.split()[2] for line in listing if line}
+
+    def load(self, paths):
+        oids = sorted({self.tree[p] for p in paths if p in self.tree} - self.known.keys())
+        if oids:
+            self.git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
+                     "--filter=blob:none", "--stdin", "origin", data="\n".join(oids).encode() + b"\n")
+        for oid in oids:
+            self.known[oid] = self.git("cat-file", "blob", oid)
+
+    def read(self, path):
+        return self.known[self.tree[path]] if path in self.tree else None
+
+    def commit(self, files, message):
+        """Tạo commit từ các file đổi nội dung. Trả None khi không có gì đổi."""
+        env = {"GIT_INDEX_FILE": str(self.folder.resolve() / "export.index"),
+               "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
+               "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+               "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
+        changed = {}
+        for path, data in files.items():
+            oid = self.git("hash-object", "-w", "--stdin", data=data).decode().strip()
+            if self.tree.get(path) != oid:
+                changed[path] = oid
+        if not changed:
+            return None
+        self.git("read-tree", self.parent, env=env)
+        self.git("update-index", "-z", "--add", "--index-info", env=env,
+                 data=b"".join(f"100644 {oid}\t{path}".encode() + b"\0" for path, oid in sorted(changed.items())))
+        tree = self.git("write-tree", "--missing-ok", env=env).decode().strip()
+        return self.git("commit-tree", tree, "-p", self.parent, data=message.encode(), env=env).decode().strip()
+
+
+def convert(target, model, archives):
+    """Trả file cần ghi, cảnh báo rời tay và GIF so sánh của từng action."""
+    source = model.parent.as_posix()
+    source = source[source.rindex("CharacterActionSet/"):]
+    groups = json.loads((model.parent / "bundle-groups.json").read_bytes())
+    place = lambda path: "character/" + path.removeprefix("CharacterActionSet/")
+    folder = place(source)
+    if [g["path"] for g in groups].count(source) != 1:
+        raise SystemExit(f"bundle-groups.json cần đúng một nhóm cho {source}")
+    files, warnings, images = {}, {}, {}
+    for archive in archives:
+        with ZipFile(archive) as package:
+            meta = json.loads(package.read("manifest.json"))
+            action, count, sheets = meta["client_action"], len(meta["frames"]), {}
+            own = sorted((b for b in meta["bundles"] if b["path"].rsplit("/", 1)[0] == source),
+                         key=lambda b: b["direction_id"])
+            if [b["direction_id"] for b in own] != list(range(8)):
+                raise SystemExit(f"{action}: thiếu hướng của {source}")
+            new = [rows_of(package, b, sheets) for b in own]
+        layers = next(g["layers"] for g in groups if g["path"] == source)
+        for i, rows in enumerate(new):
+            if {(r[0], r[1]) for r in rows} != {(i * count + f, PART[n]) for f in range(count) for n in layers}:
+                raise SystemExit(f"{action}_{i}: thiếu frame hoặc layer")
+        paths = [f"{folder}/{action}_{i}.zip" for i in range(8)]
+        # Đầu và vũ khí mẫu theo legacy.json: nhóm cầm vũ khí không có sprite tay không.
+        kit = [place(g["path"]) for g in character(action, source.split("/")[1])["groups"]
+               if g["path"].split("/")[-2] in ("Armor", "Helm", "Weapon") and place(g["path"]) != folder
+               and g["path"].split("/")[-2] != source.split("/")[-2]]
+        other = [[f"{path}/{action}_{i}.zip" for path in kit] for i in range(8)]
+        index = f"index/layers-{action}.json"
+        target.load([*paths, *(p for row in other for p in row), index])
+        table = json.loads(target.read(index) or b"{}")
+        row = table.setdefault(source.removeprefix("CharacterActionSet/"), {})
+        if any(row.get(str(i)) != path for i, path in enumerate(paths)):
+            row.update({str(i): path for i, path in enumerate(paths)})
+            files[index] = (json.dumps(table, ensure_ascii=False, indent=1) + "\n").encode()
+        files.update((path, encode(rows)) for path, rows in zip(paths, new))
+        old = [decode(target.read(p)) if target.read(p) else [] for p in paths]
+        lost = [p for row in other for p in row if target.read(p) is None]
+        if lost:
+            raise SystemExit(f"Nhánh đích thiếu trang bị mẫu để kiểm {action}: {lost[0]}")
+        game = [[r for p in row for r in decode(target.read(p))] for row in other]
+        gaps = [detached(*rows) for rows in zip(old, new, game)]
+        if sum(g[0] for g in gaps):
+            warnings[action] = sum(g[0] for g in gaps), max(g[1] for g in gaps), count * 8
+        if any(target.tree.get(p) != blob_id(files[p]) for p in paths):
+            images[action] = preview(meta, old, new, game)
+    return folder, files, warnings, images
+
+
+def blob_id(data):
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def body(folder, names, warnings, origin, skipped):
+    lines = [f"Cập nhật `{folder}` từ [Sketch]({origin['url']}), commit nguồn `{origin['sha'][:12]}`.", "",
+             "PR này chỉ thay layer của thư mục trên. Ảnh so sánh nằm ở comment bên dưới: hàng trên là bản đang "
+             "dùng, hàng dưới là layer mới ghép với đầu và tay hoặc vũ khí mẫu đang có trong game.", "",
+             "| Action | Bàn tay hoặc vũ khí rời cẳng tay |", "|---|---|"]
+    for name in names:
+        row = warnings.get(name)
+        lines.append(f"| `{name}` | " + (f"⚠️ {row[0]} chỗ trong {row[2]} khung hình, xa nhất {row[1]} px |" if row else "Không |"))
+    if skipped:
+        lines += ["", "Chưa đưa vào vì YAML trên `master` đã đổi sau khi render: " + ", ".join(f"`{n}`" for n in skipped)]
+    return "\n".join([*lines, "", "Sau khi merge, chạy `./qa sync` trên server QA để lấy asset mới."])
+
+
+def export(args):
+    from publish import attachment
+
+    archives = sorted(args.sprites.glob("*-8dir.zip"))
+    if not archives:
+        raise SystemExit("Không có ZIP nào để chuyển.")
+    sex, _, asset = args.model.parent.parts[-3:]
+    prefix = f"sketch/{sex.lower()}-{asset}-"
+    repo = args.repo
+    target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
+    for attempt in range(3):
+        opened = [p for p in json.loads(gh(f"repos/{repo}/pulls?state=open&base={args.base}&per_page=100"))
+                  if p["head"]["ref"].startswith(prefix) and p["head"]["repo"]["full_name"] == repo]
+        branch = opened[0]["head"]["ref"] if opened else prefix + args.run
+        target.fetch(branch if opened else args.base)
+        folder, files, warnings, images = convert(target, args.model, archives)
+        commit = target.commit(files, f"Cập nhật {folder} từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
+        if not commit:
+            print("Không có gì mới so với", branch if opened else args.base)
+            return
+        if subprocess.run(["git", "--git-dir", target.folder, "push", "-q", "origin",
+                           f"{commit}:refs/heads/{branch}"]).returncode == 0:
+            break
+    else:
+        raise SystemExit("Không push được lên repo đích. Kiểm quyền Contents của token.")
+    names = sorted(images)
+    text = body(folder, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
+    if opened:
+        pull = opened[0]
+    else:
+        pull = json.loads(gh(f"repos/{repo}/pulls", "-X", "POST", body={
+            "title": f"[sketch] Cập nhật {sex}/{asset}: {', '.join(names) if len(names) < 4 else f'{len(names)} action'}",
+            "head": branch, "base": args.base, "body": text}))
+    print(pull["html_url"])
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+            stream.write(f"## PR: {pull['html_url']}\n\n{text}\n")
+    # PR đã mở sẵn giữ mô tả cũ, mỗi lượt cập nhật có comment riêng.
+    parts = [text] if opened else []
+    if not args.no_preview:
+        os.environ["REPOSITORY_ID"] = str(pull["base"]["repo"]["id"])
+        parts += [f"**{name}**\n\n![{name}]({attachment(name + '.gif', images[name])})" for name in names]
+    if parts:
+        gh(f"repos/{repo}/issues/{pull['number']}/comments", "-X", "POST", body={"body": "\n\n".join(parts)})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    command = commands.add_parser("names")
+    command.add_argument("model", type=Path)
+    command.add_argument("--request", help="all, tên action hoặc mẫu như Ride*")
+    command.add_argument("--changed", type=Path, help="file chứa danh sách đường dẫn đã đổi")
+    command = commands.add_parser("collect")
+    command.add_argument("model", type=Path)
+    command.add_argument("names", nargs="+")
+    command.add_argument("--repo", required=True)
+    command.add_argument("--out", type=Path, required=True)
+    command = commands.add_parser("export")
+    command.add_argument("model", type=Path)
+    command.add_argument("--sprites", type=Path, required=True)
+    command.add_argument("--repo", default="TrdHuy/KiemTheMobile.Client.Resources_001")
+    command.add_argument("--url")
+    command.add_argument("--base", default="godot")
+    command.add_argument("--work", type=Path, required=True)
+    command.add_argument("--sha", required=True)
+    command.add_argument("--origin", required=True, help="link PR hoặc lượt CI nguồn")
+    command.add_argument("--run", required=True)
+    command.add_argument("--skipped", nargs="*", default=[])
+    command.add_argument("--no-preview", action="store_true")
+    args = parser.parse_args()
+    if args.command == "names":
+        if args.request is not None:
+            names = requested(args.request, actions(args.model))
+        else:
+            changed = {Path(line).resolve() for line in args.changed.read_text().splitlines() if line}
+            data = args.model.resolve().parent
+            # Sửa script dựng không đổi sprite đã duyệt, nên chỉ xét dữ liệu của bộ này.
+            names = sorted(select(args.model, changed & {p for p in changed if p.is_relative_to(data)} or {data}))
+        print(" ".join(names))
+    elif args.command == "collect":
+        args.out.mkdir(parents=True, exist_ok=True)
+        print(" ".join(collect(args.repo, args.model, args.names, args.out)))
+    else:
+        export(args)
+
+
+if __name__ == "__main__":
+    main()
