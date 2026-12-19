@@ -17,6 +17,8 @@ BASELINE_FILES = {'manifest.json', *(f'{v}.png' for v in VIEWS)}
 INFRA = {'.github/workflows/ci.yml', '.github/workflows/export-godot.yml', '.github/scripts/ruler_qa.py', 'README.md'}
 SPRITE_WORKFLOW = '.github/workflows/build-character-sprites.yml'
 SPRITE_SCRIPTS = '.github/scripts/character_sprites/'
+# Thư mục dùng lại model của bộ khác, không chứa ảnh.
+ASSET_LINK = re.compile(r'CharacterActionSet(?:/[A-Za-z0-9_-]+){3}/asset\.yml')
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')
 PNG_LIMIT = 1200 * 1200 * 5
 COMMENT_MARKER = '<!-- sketch-ruler-qa-ci:v1 -->'
@@ -35,7 +37,7 @@ def route(title, files):
         # Khi gỡ metadata sprite, tiếp tục đo mọi ảnh và landmarks của concept trong diff.
         removed_metadata = {r['filename'] for r in files if r.get('status') == 'removed' and
                             re.fullmatch(r'CharacterActionSet/Male/(?:Armor/armor00/[^/]+\.json|[A-Za-z0-9_]+/[A-Za-z0-9_]+\.animation\.json)', r['filename'])}
-        paths = {p for p in paths - removed_metadata if p != SPRITE_WORKFLOW and not p.startswith(SPRITE_SCRIPTS) and not recipe.fullmatch(p)}
+        paths = {p for p in paths - removed_metadata if p != SPRITE_WORKFLOW and not p.startswith(SPRITE_SCRIPTS) and not recipe.fullmatch(p) and not ASSET_LINK.fullmatch(p)}
         if paths <= INFRA:
             return 'infrastructure', []
         title = ' '.join(t for t in title.split() if t.lower() != '[sprite-build]')
@@ -47,7 +49,7 @@ def route(title, files):
             raise ValueError('Không xóa hoặc đổi tên file baseline trong PR này.')
         return 'baseline', [BASELINE]
     if paths and not title.startswith('[skill') and all(
-            p in INFRA or p == SPRITE_WORKFLOW or p.startswith(SPRITE_SCRIPTS) for p in paths):
+            p in INFRA or p == SPRITE_WORKFLOW or p.startswith(SPRITE_SCRIPTS) or ASSET_LINK.fullmatch(p) for p in paths):
         return 'infrastructure', []
     tag = re.match(r'^\[([^\]]+)\](?:\s|$)', title)
     if tag and tag[1] == 'skill131':

@@ -4,7 +4,8 @@
   collect  tải ZIP mới nhất còn khớp YAML trên checkout hiện tại, in action còn thiếu
   export   đổi ZIP sang gói Godot rồi tạo hoặc cập nhật PR
 
-Chỉ đưa các layer thuộc thư mục chứa model.yml. Các layer khác trong ZIP không được ghi sang.
+Chỉ đưa các layer thuộc thư mục chứa model.yml và các thư mục có asset.yml trỏ về nó.
+Các layer khác trong ZIP không được ghi sang.
 """
 import argparse
 import fnmatch
@@ -32,9 +33,30 @@ def actions(model):
     return sorted(p.name.removesuffix(".action.yml") for p in (model.parent / "actions").glob("*.action.yml"))
 
 
+def source_model(link):
+    """model.yml mà một asset.yml trỏ tới."""
+    lines = [line for line in link.read_text().splitlines() if line and not line.startswith("#")]
+    matched = re.fullmatch(r"source: (CharacterActionSet(?:/[A-Za-z0-9_-]+){3})", "\n".join(lines))
+    if not matched:
+        raise SystemExit(f"{link} cần đúng một dòng 'source: CharacterActionSet/<giới>/<loại>/<bộ>'")
+    root = link.parents[4]
+    model = root / matched[1] / "model.yml"
+    own = link.parent.relative_to(root).as_posix()
+    if not model.is_file() or own not in {g["path"] for g in json.loads((model.parent / "bundle-groups.json").read_text())}:
+        raise SystemExit(f"{matched[1]} cần có model.yml và khai báo {own} trong bundle-groups.json")
+    return model
+
+
+def folders(model):
+    """Thư mục chứa model và mọi thư mục dùng lại nó."""
+    root = model.parents[4]
+    linked = [p for p in root.glob("CharacterActionSet/*/*/*/asset.yml") if source_model(p) == model]
+    return {p.parent.relative_to(root).as_posix() for p in (model, *linked)}
+
+
 def requested(text, root=Path(".")):
-    """Đổi đường dẫn bộ hoặc action thành (model.yml, danh sách action)."""
-    text, models, names = text.strip(), set(), set()
+    """Đổi đường dẫn bộ hoặc action thành (model.yml, danh sách action, thư mục cần đưa sang)."""
+    text, models, names, places = text.strip(), set(), set(), set()
     if text.lower() == "all":
         text = " ".join(p.parent.relative_to(root).as_posix() for p in root.glob("CharacterActionSet/*/*/*/model.yml"))
     for item in filter(None, re.split(r"[\s,]+", text)):
@@ -44,8 +66,14 @@ def requested(text, root=Path(".")):
             raise SystemExit(f"Đường dẫn không hợp lệ: '{item}'. Ví dụ: CharacterActionSet/Male/Armor/armor00 "
                              "hoặc CharacterActionSet/Male/Armor/armor00/actions/DartThrow")
         model = root / matched[1] / "model.yml"
-        if not model.is_file():
-            raise SystemExit(f"Không có {matched[1]}/model.yml")
+        link = model.with_name("asset.yml")
+        if link.is_file():
+            model = source_model(link)
+            places.add(matched[1])
+        elif model.is_file():
+            places |= folders(model)
+        else:
+            raise SystemExit(f"{matched[1]} chưa có model.yml hoặc asset.yml")
         existing = actions(model)
         found = fnmatch.filter(existing, matched[2] or "*")
         if not found:
@@ -54,7 +82,7 @@ def requested(text, root=Path(".")):
         names.update(found)
     if len(models) != 1:
         raise SystemExit("Mỗi lượt chạy cần đúng một bộ, ví dụ CharacterActionSet/Male/Armor/armor00")
-    return models.pop(), sorted(names)
+    return models.pop(), sorted(names), sorted(places)
 
 
 def gh(*args, body=None):
@@ -171,23 +199,23 @@ def distance(arm, hand):
     return limit
 
 
-def detached(old, new, others):
-    """Các frame mà bàn tay đang dùng trong game rời cẳng tay mới nhưng vẫn khớp bản cũ."""
+def detached(old, new):
+    """Các frame mà bàn tay rời cẳng tay ở bản mới nhưng vẫn khớp ở bản cũ."""
     index = lambda rows: {(r[0], r[1]): r for r in rows}
-    old, new, others = index(old), index(new), index(others)
+    old, new = index(old), index(new)
     worst, count = 0, 0
     for frame in {key[0] for key in new}:
         for arm, hand in JOINTS:
-            if (frame, arm) not in new or (frame, hand) not in others:
+            if (frame, arm) not in new or (frame, hand) not in new:
                 continue
-            gap = distance(new[frame, arm], others[frame, hand])
-            base = distance(old[frame, arm], others[frame, hand]) if (frame, arm) in old else 0
+            gap = distance(new[frame, arm], new[frame, hand])
+            base = distance(old[frame, arm], old[frame, hand]) if {(frame, arm), (frame, hand)} <= old.keys() else 0
             if gap is not None and gap >= GAP and gap > (base or 0) + 1:
                 worst, count = max(worst, gap), count + 1
     return count, worst
 
 
-def preview(meta, old, new, others):
+def preview(meta, old, new):
     """Hàng trên là bản đang dùng, hàng dưới là layer mới ghép với các layer còn lại trong game."""
     from PIL import Image, ImageDraw
     from package import gif_delays
@@ -201,9 +229,9 @@ def preview(meta, old, new, others):
         for i, name in enumerate(directions):
             cell = next(c for c in meta["cells"] if c["direction"] == name and c["local_frame"] == local)
             order = [PART[role] for role in cell["order"]]
-            for line, own in enumerate((old[i], new[i])):
+            for line, rows in enumerate((old[i], new[i])):
                 canvas = Image.new("RGBA", (w, h))
-                rows = [r for r in own + others[i] if r[0] == cell["client_frame"] and r[1] in order]
+                rows = [r for r in rows if r[0] == cell["client_frame"] and r[1] in order]
                 for row in sorted(rows, key=lambda r: order.index(r[1])):
                     layer = Image.new("RGBA", (w, h))
                     layer.paste(row[2], (row[3] + w // 2, row[4] + 125))
@@ -270,64 +298,68 @@ class Target:
         return self.git("commit-tree", tree, "-p", self.parent, data=message.encode(), env=env).decode().strip()
 
 
-def convert(target, model, archives):
+def convert(target, model, sources, archives):
     """Trả file cần ghi, cảnh báo rời tay và GIF so sánh của từng action."""
-    source = model.parent.as_posix()
-    source = source[source.rindex("CharacterActionSet/"):]
-    groups = json.loads((model.parent / "bundle-groups.json").read_bytes())
+    groups = {g["path"]: g["layers"] for g in json.loads((model.parent / "bundle-groups.json").read_bytes())}
     place = lambda path: "character/" + path.removeprefix("CharacterActionSet/")
-    folder = place(source)
-    if [g["path"] for g in groups].count(source) != 1:
-        raise SystemExit(f"bundle-groups.json cần đúng một nhóm cho {source}")
+    if not set(sources) <= groups.keys():
+        raise SystemExit("bundle-groups.json thiếu nhóm của " + ", ".join(set(sources) - groups.keys()))
     files, warnings, images = {}, {}, {}
     for archive in archives:
         with ZipFile(archive) as package:
             meta = json.loads(package.read("manifest.json"))
             action, count, sheets = meta["client_action"], len(meta["frames"]), {}
-            own = sorted((b for b in meta["bundles"] if b["path"].rsplit("/", 1)[0] == source),
-                         key=lambda b: b["direction_id"])
-            if [b["direction_id"] for b in own] != list(range(8)):
-                raise SystemExit(f"{action}: thiếu hướng của {source}")
-            new = [rows_of(package, b, sheets) for b in own]
-        layers = next(g["layers"] for g in groups if g["path"] == source)
-        for i, rows in enumerate(new):
-            if {(r[0], r[1]) for r in rows} != {(i * count + f, PART[n]) for f in range(count) for n in layers}:
-                raise SystemExit(f"{action}_{i}: thiếu frame hoặc layer")
-        paths = [f"{folder}/{action}_{i}.zip" for i in range(8)]
-        # Đầu và vũ khí mẫu theo legacy.json: nhóm cầm vũ khí không có sprite tay không.
-        kit = [place(g["path"]) for g in character(action, source.split("/")[1])["groups"]
-               if g["path"].split("/")[-2] in ("Armor", "Helm", "Weapon") and place(g["path"]) != folder
-               and g["path"].split("/")[-2] != source.split("/")[-2]]
-        other = [[f"{path}/{action}_{i}.zip" for path in kit] for i in range(8)]
+            new = {}
+            for source in sources:
+                own = sorted((b for b in meta["bundles"] if b["path"].rsplit("/", 1)[0] == source),
+                             key=lambda b: b["direction_id"])
+                if [b["direction_id"] for b in own] != list(range(8)):
+                    raise SystemExit(f"{action}: thiếu hướng của {source}")
+                new[source] = [rows_of(package, b, sheets) for b in own]
+        for source, directions in new.items():
+            for i, rows in enumerate(directions):
+                if {(r[0], r[1]) for r in rows} != {
+                        (i * count + f, PART[n]) for f in range(count) for n in groups[source]}:
+                    raise SystemExit(f"{source}/{action}_{i}: thiếu frame hoặc layer")
+        # Phần còn lại của nhân vật theo legacy.json: nhóm cầm vũ khí không có sprite tay không.
+        kinds = {source.split("/")[2] for source in sources}
+        kit = [g["path"] for g in character(action, model.parts[-4])["groups"]
+               if g["path"].split("/")[-2] in {"Armor", "Helm", "Weapon"} - kinds]
+        paths = {path: [f"{place(path)}/{action}_{i}.zip" for i in range(8)] for path in [*sources, *kit]}
         index = f"index/layers-{action}.json"
-        target.load([*paths, *(p for row in other for p in row), index])
-        table = json.loads(target.read(index) or b"{}")
-        row = table.setdefault(source.removeprefix("CharacterActionSet/"), {})
-        if any(row.get(str(i)) != path for i, path in enumerate(paths)):
-            row.update({str(i): path for i, path in enumerate(paths)})
-            files[index] = (json.dumps(table, ensure_ascii=False, indent=1) + "\n").encode()
-        files.update((path, encode(rows)) for path, rows in zip(paths, new))
-        old = [decode(target.read(p)) if target.read(p) else [] for p in paths]
-        lost = [p for row in other for p in row if target.read(p) is None]
+        target.load([*(p for row in paths.values() for p in row), index])
+        lost = [p for path in kit for p in paths[path] if target.read(p) is None]
         if lost:
             raise SystemExit(f"Nhánh đích thiếu trang bị mẫu để kiểm {action}: {lost[0]}")
-        game = [[r for p in row for r in decode(target.read(p))] for row in other]
-        gaps = [detached(*rows) for rows in zip(old, new, game)]
+        game = {path: [decode(target.read(p)) if target.read(p) else [] for p in row] for path, row in paths.items()}
+        table = json.loads(target.read(index) or b"{}")
+        stale = False
+        for source in sources:
+            row = table.setdefault(source.removeprefix("CharacterActionSet/"), {})
+            wanted = {str(i): path for i, path in enumerate(paths[source])}
+            stale |= any(row.get(i) != path for i, path in wanted.items())
+            row.update(wanted)
+            files.update((path, encode(rows)) for path, rows in zip(paths[source], new[source]))
+        if stale:
+            files[index] = (json.dumps(table, ensure_ascii=False, indent=1) + "\n").encode()
+        before = [[r for path in paths for r in game[path][i]] for i in range(8)]
+        after = [[r for path in paths for r in (new.get(path) or game[path])[i]] for i in range(8)]
+        gaps = [detached(*rows) for rows in zip(before, after)]
         if sum(g[0] for g in gaps):
             warnings[action] = sum(g[0] for g in gaps), max(g[1] for g in gaps), count * 8
-        if any(target.tree.get(p) != blob_id(files[p]) for p in paths):
-            images[action] = preview(meta, old, new, game)
-    return folder, files, warnings, images
+        if any(target.tree.get(p) != blob_id(files[p]) for source in sources for p in paths[source]):
+            images[action] = preview(meta, before, after)
+    return files, warnings, images
 
 
 def blob_id(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def body(folder, names, warnings, origin, skipped):
-    lines = [f"Cập nhật `{folder}` từ [Sketch]({origin['url']}), commit nguồn `{origin['sha'][:12]}`.", "",
-             "PR này chỉ thay layer của thư mục trên. Ảnh so sánh nằm ở comment bên dưới: hàng trên là bản đang "
-             "dùng, hàng dưới là layer mới ghép với đầu và tay hoặc vũ khí mẫu đang có trong game.", "",
+def body(places, names, warnings, origin, skipped):
+    lines = [f"Cập nhật {places} từ [Sketch]({origin['url']}), commit nguồn `{origin['sha'][:12]}`.", "",
+             "PR này chỉ thay layer của các thư mục trên. Ảnh so sánh nằm ở comment bên dưới: hàng trên là bản đang "
+             "dùng, hàng dưới là layer mới ghép với phần còn lại của nhân vật đang có trong game.", "",
              "| Action | Bàn tay hoặc vũ khí rời cẳng tay |", "|---|---|"]
     for name in names:
         row = warnings.get(name)
@@ -346,14 +378,15 @@ def export(args):
     sex, _, asset = args.model.parent.parts[-3:]
     prefix = f"sketch/{sex.lower()}-{asset}-"
     repo = args.repo
+    short = ", ".join(path.removeprefix("CharacterActionSet/") for path in args.folders)
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
     for attempt in range(3):
         opened = [p for p in json.loads(gh(f"repos/{repo}/pulls?state=open&base={args.base}&per_page=100"))
                   if p["head"]["ref"].startswith(prefix) and p["head"]["repo"]["full_name"] == repo]
         branch = opened[0]["head"]["ref"] if opened else prefix + args.run
         target.fetch(branch if opened else args.base)
-        folder, files, warnings, images = convert(target, args.model, archives)
-        commit = target.commit(files, f"Cập nhật {folder} từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
+        files, warnings, images = convert(target, args.model, args.folders, archives)
+        commit = target.commit(files, f"Cập nhật {short} từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
         if not commit:
             print("Không có gì mới so với", branch if opened else args.base)
             return
@@ -363,12 +396,13 @@ def export(args):
     else:
         raise SystemExit("Không push được lên repo đích. Kiểm quyền Contents của token.")
     names = sorted(images)
-    text = body(folder, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
+    places = ", ".join(f"`{path.replace('CharacterActionSet', 'character', 1)}`" for path in args.folders)
+    text = body(places, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
     if opened:
         pull = opened[0]
     else:
         pull = json.loads(gh(f"repos/{repo}/pulls", "-X", "POST", body={
-            "title": f"[sketch] Cập nhật {sex}/{asset}: {', '.join(names) if len(names) < 4 else f'{len(names)} action'}",
+            "title": f"[sketch] Cập nhật {short}: {', '.join(names) if len(names) < 4 else f'{len(names)} action'}",
             "head": branch, "base": args.base, "body": text}))
     print(pull["html_url"])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -397,6 +431,7 @@ def main():
     command.add_argument("--out", type=Path, required=True)
     command = commands.add_parser("export")
     command.add_argument("model", type=Path)
+    command.add_argument("--folders", nargs="+", required=True, help="thư mục cần đưa sang")
     command.add_argument("--sprites", type=Path, required=True)
     command.add_argument("--repo", default="TrdHuy/KiemTheMobile.Client.Resources_001")
     command.add_argument("--url")
@@ -410,14 +445,17 @@ def main():
     args = parser.parse_args()
     if args.command == "names":
         if args.request is not None:
-            model, names = requested(args.request)
+            model, names, places = requested(args.request)
         else:
-            model = args.model
+            model, places = args.model, sorted(folders(args.model))
             changed = {Path(line).resolve() for line in args.changed.read_text().splitlines() if line}
             data = args.model.resolve().parent
             # Sửa script dựng không đổi sprite đã duyệt, nên chỉ xét dữ liệu của bộ này.
             names = sorted(select(args.model, changed & {p for p in changed if p.is_relative_to(data)} or {data}))
-        print(f"model={model.as_posix()}\nnames={' '.join(names)}")
+            # Thư mục vừa được khai báo dùng lại model cần nhận đủ mọi action.
+            if any(Path(path, "asset.yml").resolve() in changed for path in places):
+                names = actions(args.model)
+        print(f"model={model.as_posix()}\nnames={' '.join(names)}\nfolders={' '.join(places)}")
     elif args.command == "collect":
         args.out.mkdir(parents=True, exist_ok=True)
         print(" ".join(collect(args.repo, args.model, args.names, args.out)))
