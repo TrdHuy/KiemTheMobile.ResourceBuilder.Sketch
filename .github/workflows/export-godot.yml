@@ -1,7 +1,5 @@
 name: Đưa sprite sang Godot
 on:
-  push:
-    branches: [test/export-godot]
   workflow_dispatch:
     inputs:
       action:
@@ -14,7 +12,7 @@ on:
         type: boolean
         default: false
   pull_request:
-    types: [closed]
+    types: [opened]
     branches: [master]
 
 permissions:
@@ -29,7 +27,7 @@ jobs:
     name: Chọn action và tìm ZIP dùng lại
     if: >-
       github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
-      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+      (github.head_ref == 'test/export-godot' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
        (github.event.pull_request.merged &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         contains(github.event.pull_request.title, '[sprite-build]')))
@@ -45,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - id: plan
         env:
@@ -55,7 +53,7 @@ jobs:
           REBUILD: false
         run: |
           set -euo pipefail
-          if [[ -n "$PR" ]]; then
+          if false; then
             gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
               --jq '.[]|.filename, (.previous_filename // empty)' > "$RUNNER_TEMP/changes"
             names=$(python3 "$TOOL" names "$MODEL" --changed "$RUNNER_TEMP/changes")
