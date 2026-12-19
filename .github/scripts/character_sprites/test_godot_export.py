@@ -102,6 +102,11 @@ class ExportTests(unittest.TestCase):
         other.write_text(f"source: {asset}\n")
         with self.assertRaisesRegex(SystemExit, "bundle-groups"):
             export.requested("CharacterActionSet/Male/Helm/helm09", self.root)
+        other.write_text(f"source: {asset}\nlayers: WEPLEFT HEAD\n")
+        with self.assertRaisesRegex(SystemExit, "bundle-groups"):
+            export.requested("CharacterActionSet/Male/Helm/helm09", self.root)
+        other.write_text(f"source: {asset}\nlayers: WEPLEFT\n")
+        self.assertEqual(export.linked_group(other), (self.model, hands))
 
     def test_only_own_layers_reach_the_branch(self):
         repo = self.root / "repo"
@@ -145,6 +150,14 @@ class ExportTests(unittest.TestCase):
         both = export.convert(target, self.model, [*own, "CharacterActionSet/Male/Weapon/kongshou"],
                               [self.root / "armor00-FreeRun-8dir.zip"])
         self.assertEqual({path.rsplit("/", 1)[0] for path in both[0]}, {folder, hands, "index"})
+        # Vũ khí có ở nhánh đích mà thiếu action này thì action đó không thuộc về nó.
+        sword = "CharacterActionSet/Male/Weapon/anqi"
+        (self.root / sword).mkdir(parents=True)
+        (self.root / sword / "asset.yml").write_text(f"source: {own[0]}\nlayers: WEPLEFT\n")
+        for pack, exported in (("SitDown", set()), ("FreeRun", {"character/Male/Weapon/anqi"})):
+            target.tree[f"character/Male/Weapon/anqi/{pack}_0.zip"] = target.tree[hands + "/FreeRun_0.zip"]
+            result = export.convert(target, self.model, [sword], [self.root / "armor00-FreeRun-8dir.zip"])[0]
+            self.assertEqual({path.rsplit("/", 1)[0] for path in result} - {"index"}, exported)
 
 
 if __name__ == "__main__":

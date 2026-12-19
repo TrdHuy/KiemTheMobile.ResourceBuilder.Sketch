@@ -33,24 +33,30 @@ def actions(model):
     return sorted(p.name.removesuffix(".action.yml") for p in (model.parent / "actions").glob("*.action.yml"))
 
 
-def source_model(link):
-    """model.yml mà một asset.yml trỏ tới."""
+def linked_group(link):
+    """(model.yml, đường dẫn nhóm trong bundle-groups.json) mà một asset.yml dùng lại."""
     lines = [line for line in link.read_text().splitlines() if line and not line.startswith("#")]
-    matched = re.fullmatch(r"source: (CharacterActionSet(?:/[A-Za-z0-9_-]+){3})", "\n".join(lines))
+    matched = re.fullmatch(r"source: (CharacterActionSet(?:/[A-Za-z0-9_-]+){3})(?:\nlayers: ([A-Z ]+))?", "\n".join(lines))
     if not matched:
-        raise SystemExit(f"{link} cần đúng một dòng 'source: CharacterActionSet/<giới>/<loại>/<bộ>'")
+        raise SystemExit(f"{link} cần dòng 'source: CharacterActionSet/<giới>/<loại>/<bộ>' và có thể thêm 'layers: ...'")
     root = link.parents[4]
     model = root / matched[1] / "model.yml"
     own = link.parent.relative_to(root).as_posix()
-    if not model.is_file() or own not in {g["path"] for g in json.loads((model.parent / "bundle-groups.json").read_text())}:
-        raise SystemExit(f"{matched[1]} cần có model.yml và khai báo {own} trong bundle-groups.json")
-    return model
+    if not model.is_file():
+        raise SystemExit(f"{matched[1]} không có model.yml")
+    groups = {g["path"]: set(g["layers"]) for g in json.loads((model.parent / "bundle-groups.json").read_text())}
+    # Không ghi layers thì lấy nhóm mang đúng đường dẫn của thư mục này.
+    found = [path for path, layers in groups.items()
+             if (layers == set(matched[2].split()) if matched[2] else path == own)]
+    if len(found) != 1:
+        raise SystemExit(f"bundle-groups.json của {matched[1]} không có nhóm cho {own}. Cần đúng layers của một nhóm")
+    return model, found[0]
 
 
 def folders(model):
     """Thư mục chứa model và mọi thư mục dùng lại nó."""
     root = model.parents[4]
-    linked = [p for p in root.glob("CharacterActionSet/*/*/*/asset.yml") if source_model(p) == model]
+    linked = [p for p in root.glob("CharacterActionSet/*/*/*/asset.yml") if linked_group(p)[0] == model]
     return {p.parent.relative_to(root).as_posix() for p in (model, *linked)}
 
 
@@ -68,7 +74,7 @@ def requested(text, root=Path(".")):
         model = root / matched[1] / "model.yml"
         link = model.with_name("asset.yml")
         if link.is_file():
-            model = source_model(link)
+            model = linked_group(link)[0]
             places.add(matched[1])
         elif model.is_file():
             places |= folders(model)
@@ -302,16 +308,25 @@ def convert(target, model, sources, archives):
     """Trả file cần ghi, cảnh báo rời tay và GIF so sánh của từng action."""
     groups = {g["path"]: g["layers"] for g in json.loads((model.parent / "bundle-groups.json").read_bytes())}
     place = lambda path: "character/" + path.removeprefix("CharacterActionSet/")
-    if not set(sources) <= groups.keys():
-        raise SystemExit("bundle-groups.json thiếu nhóm của " + ", ".join(set(sources) - groups.keys()))
+    links = {path: model.parents[4] / path / "asset.yml" for path in sources}
+    group = {path: linked_group(link)[1] if link.is_file() else path for path, link in links.items()}
+    if not set(group.values()) <= groups.keys():
+        raise SystemExit("bundle-groups.json thiếu nhóm của " + ", ".join(set(group.values()) - groups.keys()))
+    present = {path.rsplit("/", 1)[0] for path in target.tree}
+    everything = sources
     files, warnings, images = {}, {}, {}
     for archive in archives:
         with ZipFile(archive) as package:
             meta = json.loads(package.read("manifest.json"))
             action, count, sheets = meta["client_action"], len(meta["frames"]), {}
+            # Mỗi vũ khí chỉ có động tác hợp với nó: tay không không có MeleeW, RangeW, DoubleW.
+            sources = [path for path in everything if path.split("/")[2] != "Weapon" or place(path) not in present
+                       or f"{place(path)}/{action}_0.zip" in target.tree]
+            if not sources:
+                continue
             new = {}
             for source in sources:
-                own = sorted((b for b in meta["bundles"] if b["path"].rsplit("/", 1)[0] == source),
+                own = sorted((b for b in meta["bundles"] if b["path"].rsplit("/", 1)[0] == group[source]),
                              key=lambda b: b["direction_id"])
                 if [b["direction_id"] for b in own] != list(range(8)):
                     raise SystemExit(f"{action}: thiếu hướng của {source}")
@@ -319,7 +334,7 @@ def convert(target, model, sources, archives):
         for source, directions in new.items():
             for i, rows in enumerate(directions):
                 if {(r[0], r[1]) for r in rows} != {
-                        (i * count + f, PART[n]) for f in range(count) for n in groups[source]}:
+                        (i * count + f, PART[n]) for f in range(count) for n in groups[group[source]]}:
                     raise SystemExit(f"{source}/{action}_{i}: thiếu frame hoặc layer")
         # Phần còn lại của nhân vật theo legacy.json: nhóm cầm vũ khí không có sprite tay không.
         kinds = {source.split("/")[2] for source in sources}
@@ -342,8 +357,10 @@ def convert(target, model, sources, archives):
             files.update((path, encode(rows)) for path, rows in zip(paths[source], new[source]))
         if stale:
             files[index] = (json.dumps(table, ensure_ascii=False, indent=1) + "\n").encode()
-        before = [[r for path in paths for r in game[path][i]] for i in range(8)]
-        after = [[r for path in paths for r in (new.get(path) or game[path])[i]] for i in range(8)]
+        # Các thư mục cùng loại là lựa chọn thay nhau, hình ghép chỉ mặc một món mỗi loại.
+        worn = {path.split("/")[2]: path for path in reversed([*sources, *kit])}.values()
+        before = [[r for path in worn for r in game[path][i]] for i in range(8)]
+        after = [[r for path in worn for r in (new.get(path) or game[path])[i]] for i in range(8)]
         gaps = [detached(*rows) for rows in zip(before, after)]
         if sum(g[0] for g in gaps):
             warnings[action] = sum(g[0] for g in gaps), max(g[1] for g in gaps), count * 8
