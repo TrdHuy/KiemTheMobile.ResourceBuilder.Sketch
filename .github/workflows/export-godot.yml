@@ -1,5 +1,7 @@
 name: Đưa sprite sang Godot
 on:
+  push:
+    branches: [test/export-godot]
   workflow_dispatch:
     inputs:
       action:
@@ -27,7 +29,7 @@ jobs:
     name: Chọn action và tìm ZIP dùng lại
     if: >-
       github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
-      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
        (github.event.pull_request.merged &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         contains(github.event.pull_request.title, '[sprite-build]')))
@@ -49,8 +51,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          REQUEST: ${{ inputs.action }}
-          REBUILD: ${{ inputs.rebuild || false }}
+          REQUEST: RideRun
+          REBUILD: false
         run: |
           set -euo pipefail
           if [[ -n "$PR" ]]; then
@@ -103,7 +105,7 @@ jobs:
       # Lấy master mới nhất: action vừa đổi tiếp sẽ do lượt chạy sau đưa sang.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: master
+          ref: test/export-godot
           persist-credentials: false
       - id: collect
         env:
