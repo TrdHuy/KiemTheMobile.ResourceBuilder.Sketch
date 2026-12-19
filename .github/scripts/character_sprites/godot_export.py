@@ -399,7 +399,9 @@ def export(args):
     places = ", ".join(f"`{path.replace('CharacterActionSet', 'character', 1)}`" for path in args.folders)
     text = body(places, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
     if opened:
-        pull = opened[0]
+        # Tiêu đề cũ chỉ nêu action của lượt đầu.
+        pull = json.loads(gh(f"repos/{repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={
+            "title": opened[0]["title"].split(": ")[0] + ": nhiều action"}))
     else:
         pull = json.loads(gh(f"repos/{repo}/pulls", "-X", "POST", body={
             "title": f"[sketch] Cập nhật {short}: {', '.join(names) if len(names) < 4 else f'{len(names)} action'}",
