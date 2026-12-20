@@ -12,7 +12,7 @@ assets:
 rebuild:
   template: kiemthe-character-v1
   blender_version: 5.3.0
-  tools_commit: 70d78f181a6e4dccdee17434a308a2f3b9a0b34d
+  tools_commit: 1be58ed600ed515a6dc68c06a2903e9793890cbb
 character:
   root: CharacterRoot
   rig: Armor00_Rig
@@ -283,13 +283,3 @@ concept:
   commit: 45aec6122a89d64f0cf994db6b5fc8269db9d446
   path: CharacterActionSet/Male/Armor/armor00/concept
 client_path: CharacterActionSet/Male/Armor/armor00
-
-corrections:
-  version: 1
-  baseline: Male/v1
-  steps:
-  - region: hand.L
-    bounds: [[0.71,-0.3,0.32],[1.0,0.3,0.72]]
-    falloff: 0.13
-    translation: [0,0.025,0]
-    pivot: [0.714,0.05,0.538]
