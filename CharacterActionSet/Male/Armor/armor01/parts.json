@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "objects": {
+    "model": {
+      "default": "BODY",
+      "geometry_sha256": "58531817c7c7686cd32be6b501fbd954828c75df1044e208e53b9864cb31a4af",
+      "bone_groups": {
+        "HEAD": [
+          "Head"
+        ],
+        "LEFTHAND": [
+          "UpperArm.L",
+          "LowerArm.L"
+        ],
+        "WEPLEFT": [
+          "Palm.L",
+          "Index1.L",
+          "Index2.L",
+          "Index3.L",
+          "Middle1.L",
+          "Middle2.L",
+          "Middle3.L",
+          "Pinky1.L",
+          "Pinky2.L",
+          "Pinky3.L",
+          "Ring1.L",
+          "Ring2.L",
+          "Ring3.L",
+          "Thumb1.L",
+          "Thumb2.L",
+          "Thumb3.L"
+        ],
+        "RIGHTHAND": [
+          "UpperArm.R",
+          "LowerArm.R"
+        ],
+        "WEPRIGHT": [
+          "Palm.R",
+          "Index1.R",
+          "Index2.R",
+          "Index3.R",
+          "Middle1.R",
+          "Middle2.R",
+          "Middle3.R",
+          "Pinky1.R",
+          "Pinky2.R",
+          "Pinky3.R",
+          "Ring1.R",
+          "Ring2.R",
+          "Ring3.R",
+          "Thumb1.R",
+          "Thumb2.R",
+          "Thumb3.R"
+        ]
+      },
+      "hair": {
+        "albedo": "texture_diffuse",
+        "min_z": 0.728,
+        "cap_z": 0.815,
+        "back_y": 0.058,
+        "dark_linear": 0.38
+      },
+      "mounted_legs": {
+        "left": [
+          "LowerLeg.L",
+          "Foot.L"
+        ],
+        "right": [
+          "LowerLeg.R",
+          "Foot.R"
+        ]
+      },
+      "face_runs": {
+        "HAIR": [
+          [
+            124637,
+            133678
+          ],
+          [
+            145157,
+            145243
+          ],
+          [
+            145672,
+            145748
+          ],
+          [
+            146186,
+            146255
+          ],
+          [
+            146696,
+            146765
+          ],
+          [
+            147188,
+            147259
+          ],
+          [
+            147807,
+            147864
+          ],
+          [
+            148263,
+            148266
+          ],
+          [
+            148269,
+            148270
+          ],
+          [
+            148277,
+            148327
+          ],
+          [
+            148836,
+            148885
+          ],
+          [
+            149314,
+            149315
+          ],
+          [
+            149317,
+            149356
+          ],
+          [
+            150350,
+            150359
+          ],
+          [
+            150365,
+            150398
+          ],
+          [
+            151374,
+            151378
+          ],
+          [
+            151393,
+            151421
+          ],
+          [
+            152392,
+            152421
+          ],
+          [
+            153363,
+            153372
+          ],
+          [
+            153376,
+            153378
+          ],
+          [
+            153384,
+            153388
+          ]
+        ]
+      }
+    }
+  },
+  "absent": [
+    "MANTLE"
+  ],
+  "clean_body_under_hair": true
+}
