@@ -70,7 +70,7 @@ jobs:
         with:
           repository: TrdHuy/KiemTheMobile
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          ref: 70d78f181a6e4dccdee17434a308a2f3b9a0b34d
+          ref: 650b4a8fa82062c26d164251e84109c4fa279a01
           path: tools
           sparse-checkout: |
             .agents/skills/agent-designer
@@ -109,7 +109,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: model-qa-report
-          path: ${{ runner.temp }}/gate/*/model-qa-report.zip
+          path: ${{ runner.temp }}/gate/*/model-qa-report/**
           if-no-files-found: error
           retention-days: 14
       - if: always() && !cancelled() && steps.runtime.outcome == 'success'
