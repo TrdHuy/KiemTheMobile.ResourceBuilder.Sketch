@@ -1,0 +1,120 @@
+name: Model QA
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: model-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: 3D Model QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      OPENBLAS_NUM_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PR_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: aefc6586841fbbe01b282d0cd3e846cd6adbbde5
+          path: gate-code
+          sparse-checkout: .github/scripts/model_qa
+          persist-credentials: false
+      - id: plan
+        run: |
+          python3 -I gate-code/.github/scripts/model_qa/select_models.py "$BASE_SHA"
+          python3 -m unittest discover -s gate-code/.github/scripts/model_qa
+      - if: steps.plan.outputs.active == 'true'
+        run: |
+          test "${{ github.event.pull_request.head.repo.full_name == github.repository }}" = true || { echo 'PR ngoài repo cần chuyển sang nhánh nội bộ để chạy Designer'; exit 1; }
+          # Đọc chuẩn từ nhánh đích. Chỉ dùng SHA đề xuất #144 trong lần triển khai đầu.
+          if git cat-file -e "$BASE_SHA:CharacterActionSet/Male/Baseline3D/manifest.yml"; then
+            revision="$BASE_SHA"
+          else
+            revision=6fda2041e5000e0b42d9b848e589332740a7cd51
+          fi
+          echo "BASELINE_REF=$revision" >> "$GITHUB_ENV"
+      - if: steps.plan.outputs.active == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASELINE_REF }}
+          path: trusted
+          sparse-checkout: CharacterActionSet/Male/Baseline3D
+          persist-credentials: false
+      - if: steps.plan.outputs.active == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: 3403992c95b7c6b36657299f3121c19de013c018
+          path: canonical
+          sparse-checkout: |
+            CharacterActionSet/Male/Armor/armor00
+            CharacterActionSet/Male/Baseline
+          persist-credentials: false
+      - if: steps.plan.outputs.active == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: TrdHuy/KiemTheMobile
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ref: 70d78f181a6e4dccdee17434a308a2f3b9a0b34d
+          path: tools
+          sparse-checkout: |
+            .agents/skills/agent-designer
+            tools/unity3d-preview-extension
+          persist-credentials: false
+      - if: steps.plan.outputs.active == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.plan.outputs.active == 'true'
+        id: runtime
+        working-directory: ${{ runner.temp }}
+        run: |
+          python3 -m venv gate-env
+          gate-env/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
+          echo "$PWD/gate-env/bin" >> "$GITHUB_PATH"
+          archive=release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          for mirror in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender; do
+            if curl -fsSL --retry 2 -o blender.tar.xz "$mirror/$archive"; then break; fi
+          done
+          echo 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  blender.tar.xz' | sha256sum -c -
+          tar -xf blender.tar.xz
+          echo "$PWD/blender-5.3.0-linux-x64" >> "$GITHUB_PATH"
+      - if: steps.plan.outputs.active == 'true'
+        working-directory: tools/tools/unity3d-preview-extension
+        run: |
+          npm ci
+          npx playwright install chromium
+          npm run build
+      - if: steps.plan.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python gate-code/.github/scripts/model_qa/run.py
+      - id: artifact
+        if: always() && !cancelled() && steps.plan.outputs.active == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-qa-report
+          path: ${{ runner.temp }}/gate/*/model-qa-report.zip
+          if-no-files-found: error
+          retention-days: 14
+      - if: always() && !cancelled() && steps.runtime.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact-url }}
+        run: python gate-code/.github/scripts/model_qa/publish.py
