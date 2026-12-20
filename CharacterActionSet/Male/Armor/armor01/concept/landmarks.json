@@ -4,7 +4,7 @@
     "front": {
       "width": 1254,
       "height": 1254,
-      "sha256": "b1a03016f3e9840ae7df840d0d41283992114e4d4f7692252e52ff75259937d2",
+      "sha256": "f7322996237515f1512c732326552a8754523f7b77bfbb2e3b55d69e83427cd1",
       "points": {
         "eyeL": [
           605,
@@ -79,12 +79,12 @@
           1147
         ],
         "soleL": [
-          479,
-          1242
+          478,
+          1230
         ],
         "soleR": [
-          769,
-          1242
+          772,
+          1230
         ]
       },
       "estimated": [
@@ -103,7 +103,7 @@
     "side": {
       "width": 1254,
       "height": 1254,
-      "sha256": "acaf76d7dc802e5b78d56c86337acb084f1a64479c07f6fac88f9f87dceab471",
+      "sha256": "8fd6e16cce18c5ec6e13e6271a617f18c409230b41d015787ce738dea6eead40",
       "points": {
         "eyeL": [
           565,
@@ -158,7 +158,7 @@
     "back": {
       "width": 1254,
       "height": 1254,
-      "sha256": "7d24c1b5aff0fb05e45646deda3a2c55402b546f293ba1bd7f4c9669eb91e285",
+      "sha256": "e055249fbe9f038f629db1febd464c2c520923d6f41999708807a4a9aae476b9",
       "points": {
         "earL": [
           578,
@@ -217,12 +217,12 @@
           1148
         ],
         "soleL": [
-          503,
-          1228
+          498,
+          1226
         ],
         "soleR": [
-          747,
-          1228
+          748,
+          1226
         ]
       },
       "estimated": [
