@@ -69,7 +69,144 @@
           "LowerLeg.R",
           "Foot.R"
         ]
-      }
+      },
+      "cuts": [
+        {
+          "parts": [
+            "BODY",
+            "HEAD"
+          ],
+          "method": "plane",
+          "bounds": [
+            [
+              -0.13,
+              -0.16,
+              0.63
+            ],
+            [
+              0.13,
+              0.16,
+              0.72
+            ]
+          ],
+          "point": [
+            0,
+            0,
+            0.667
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "parts": [
+            "BODY",
+            "LEFTHAND"
+          ],
+          "method": "weight",
+          "bounds": [
+            [
+              0.12,
+              -0.15,
+              0.36
+            ],
+            [
+              0.3,
+              0.16,
+              0.64
+            ]
+          ],
+          "bones": [
+            "UpperArm.L",
+            "LowerArm.L"
+          ],
+          "threshold": 0.5
+        },
+        {
+          "parts": [
+            "LEFTHAND",
+            "WEPLEFT"
+          ],
+          "method": "plane",
+          "bounds": [
+            [
+              0.665,
+              -0.15,
+              0.36
+            ],
+            [
+              0.78,
+              0.16,
+              0.64
+            ]
+          ],
+          "point": [
+            0.715,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "parts": [
+            "BODY",
+            "RIGHTHAND"
+          ],
+          "method": "weight",
+          "bounds": [
+            [
+              -0.3,
+              -0.15,
+              0.36
+            ],
+            [
+              -0.12,
+              0.16,
+              0.64
+            ]
+          ],
+          "bones": [
+            "UpperArm.R",
+            "LowerArm.R"
+          ],
+          "threshold": 0.5
+        },
+        {
+          "parts": [
+            "RIGHTHAND",
+            "WEPRIGHT"
+          ],
+          "method": "plane",
+          "bounds": [
+            [
+              -0.78,
+              -0.15,
+              0.36
+            ],
+            [
+              -0.665,
+              0.16,
+              0.64
+            ]
+          ],
+          "point": [
+            -0.715,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
     }
   },
   "absent": [
