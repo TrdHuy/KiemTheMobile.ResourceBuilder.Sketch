@@ -280,6 +280,6 @@ scene_overrides:
   - 1.0
 concept:
   repo: TrdHuy/KiemTheMobile.ResourceBuilder.Sketch
-  commit: 9455fbc46e013e5bfa70982c07992d3cee18ac0d
+  commit: 5d3c6cdf97cb9227de2e87358b7d8e58dc520636
   path: CharacterActionSet/Male/Armor/armor01/concept
 client_path: CharacterActionSet/Male/Armor/armor01
