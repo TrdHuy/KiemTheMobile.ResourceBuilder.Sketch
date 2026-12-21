@@ -36,6 +36,8 @@ def main():
             "--out",
             str(work / asset / "model-qa-report"),
         ]
+        if item["scope"] in ("parts", "full"):
+            command.append("--preview")
         failed |= subprocess.run(command, cwd=work).returncode != 0
     return int(failed)
 

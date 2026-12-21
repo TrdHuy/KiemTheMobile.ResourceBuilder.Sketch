@@ -34,7 +34,7 @@ def main():
     rows = [
         marker,
         "## 3D Model QA · " + env["PR_SHA"][:8],
-        f"[Run và log]({env['RUN_URL']}) · [Report HTML, ảnh và YAML]({env['ARTIFACT'] or env['RUN_URL']})",
+        f"[Run và log]({env['RUN_URL']}) · [Report HTML, ảnh, GIF và YAML]({env['ARTIFACT'] or env['RUN_URL']})",
     ]
     reports = sorted(
         (Path(env["RUNNER_TEMP"]) / "gate").glob("*/model-qa-report/diagnostics.yml")
@@ -49,10 +49,12 @@ def main():
             try:
                 url = upload(folder, name)
             except Exception as exc:
-                failures.append(name)
-                print(f"::warning::Không đính được {name}.png ({type(exc).__name__})")
+                if name not in ("skeleton", "stand"):
+                    failures.append(name)
+                filename = name + (".gif" if name == "stand" else ".png")
+                print(f"::warning::Không đính được {filename} ({type(exc).__name__})")
                 return (
-                    f"Ảnh `{name}.png` nằm trong ZIP."
+                    f"Ảnh `{filename}` nằm trong ZIP."
                     if env["ARTIFACT"]
                     else "Chưa tải được ảnh."
                 )

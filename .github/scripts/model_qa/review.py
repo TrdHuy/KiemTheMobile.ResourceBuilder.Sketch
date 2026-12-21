@@ -60,6 +60,43 @@ def span_text(key, s, tolerance):
     return f"{s['title']} · Khoảng đo {change}", note
 
 
+def overview(data, image):
+    preview = data.get("preview", {})
+    target = cell(data["asset"])
+    dst = target.removeprefix("armor")
+    if dst == "00":
+        dst = "PR"
+    lines = [
+        "### Tổng quan T-pose",
+        "",
+        f"**Trái · Armor00 chuẩn**　|　**Phải · {target} trên PR**",
+        "",
+        "Đường trắng là xương ở tư thế nghỉ, chấm đỏ là khớp. Màu trên mesh biểu thị nhóm xương chi phối từng vùng.",
+        "",
+        image("skeleton")
+        if preview.get("rig")
+        else "⚠️ Chưa dựng được ảnh rig. Xem log workflow.",
+        "",
+        "### Preview · FreeNormalStand · 8 hướng",
+        "",
+        "Mỗi hướng có 4 cột, đọc từ trái sang phải.",
+        "",
+        f"| 00 | {dst if dst != 'PR' else '00 PR'} | {dst} suit | 00 suit |",
+        "|---|---|---|---|",
+        f"| Armor00 chuẩn | {target} trên PR | 00 mặc giáp {dst} | {dst} mặc giáp 00 |",
+        "",
+        image("stand")
+        if preview.get("gif")
+        else "⚠️ Chưa dựng được GIF. Xem log workflow.",
+        "",
+        "GIF dùng texture và lớp Client để xem nhanh chuyển động. Chỉ kích thước và vị trí ráp được đánh giá ở T-pose.",
+        "",
+        "---",
+        "",
+    ]
+    return lines
+
+
 def summary(data, image):
     status = data["status"]
     errors = data["errors"]
@@ -72,10 +109,23 @@ def summary(data, image):
         focus = review["focus"]
         lim = review["limits"]
         zones = list(dict.fromkeys(item["title"].lower() for item in focus))
+        if status == "PASS":
+            lines += [
+                "Kích thước cơ thể và vị trí ráp trong ngưỡng."
+                + (
+                    " **Cần xem thêm "
+                    + ", ".join(zones)
+                    + "** vì ảnh ghép có vùng lộ nền."
+                    if zones
+                    else ""
+                ),
+                "",
+            ]
+        lines += overview(data, image)
         if zones:
             lines.extend(
                 [
-                    "**Lộ nền khi ghép · " + ", ".join(zones) + "**",
+                    "### Lộ nền khi ghép · " + ", ".join(zones),
                     "",
                     "Nhìn cột bên phải. Vùng hồng trong vòng tròn là nơi cả hai mẫu gốc đều che kín nhưng bản ghép lộ nền.",
                     "",
@@ -92,7 +142,7 @@ def summary(data, image):
             )
         lines += [
             "",
-            "Cam là mẫu đang kiểm tra, xanh là chuẩn Armor00. Đo ở T-pose. Thứ tự ghép là thân + đầu, thân + cánh tay hoặc cánh tay + bàn tay.",
+            "Trong các ảnh đo bên dưới, cam là mẫu đang kiểm tra, xanh là chuẩn Armor00. Đo ở T-pose. Thứ tự ghép là thân + đầu, thân + cánh tay hoặc cánh tay + bàn tay.",
             "",
         ]
         spans = review["spans"]
@@ -139,6 +189,8 @@ def summary(data, image):
         ]
         lines += expand("Số đo và ngưỡng", numbers)
     else:
+        if data.get("preview"):
+            lines += overview(data, image)
         lines += [
             "Phạm vi lần chạy · "
             + cell(data["scope"])
