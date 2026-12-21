@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: a7f36c2e99e3c3f4fe1b1302438726eef1f3c760
+          ref: 2ea3c80f8bb829e44e60753e17dd46f3d6ffff44
           path: gate-code
           sparse-checkout: |
             .github/scripts/model_qa
@@ -72,7 +72,7 @@ jobs:
         with:
           repository: TrdHuy/KiemTheMobile
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          ref: 609356a0a24dbf81e998a8ff6f11f29644d0dd44
+          ref: ecfddcf01f14cdc52bccc7c01d63340d62087f57
           path: tools
           sparse-checkout: |
             .agents/skills/agent-designer
