@@ -1,0 +1,74 @@
+id: Male/v1
+source_revision: 3403992c95b7c6b36657299f3121c19de013c018
+reference: Armor/armor00
+source:
+  model.yml: a9dd8d829c5272fbb49584d967918034bcc9f7a3ffc09173dde138dc040a921f
+  rig.yml: 27474dec454f1e77bb89ac4d73f3603f1e8377d9d1c7d0981b0a7a0fcc1a071f
+  parts.json: 3cccf5e9f89e680145835ae0b3fff557d46bd7e1bd1d19d006753f3e9be26622
+  bundle-groups.json: 
+    9af1d467c4008f1033d548d467bd9a325edc81b1572bd43c441ce4b9dc97f40f
+  actions/FreeNormalStand.action.yml: 
+    d46e775ed9c1775f84882cc6a72f59b474a54feb85d0daeb2c0c9af111e18941
+  actions/FreeFightStand.action.yml: 
+    f7519385c8f6e0cb2722e11323e53fae72b1a7e5d27545d9fb423e4fbb0007e0
+  actions/MeleeWRun.action.yml: 
+    5b85192f5edd8a00c8797189f2a194aadce29cbc29c6e5d8cfba305754336065
+  actions/DartThrow.action.yml: 
+    56035e11ecf93b4fdc42c1555b2ecdb3296795c81ca020c2536080d95f2a21ea
+  actions/RideNormalStand.action.yml: 
+    b31f59c1735a7aa0b91587d23b2ba8b40623ee10d14f892992e67d4350fc0ba0
+source_glb: 6c7743095d978a38ebe37708dc67cfad16743b3983d055754b75af8c4cb7f038
+rigged_glb: 1e8f3f5686ebae2fa5deb3fab9b575fac91e232351a07b6baa07e0b300fd45b9
+baseline2d: 22c98cf92138d62bf5c9dc7ca67abaa6b85987b7e356859014626dec8a05c306
+blender: 5.3.0
+character:
+  root: CharacterRoot
+  body:
+  - model
+  equipment: []
+  front: -Y
+  up: +Z
+  left: +X
+  camera: View_S
+  yaw_degrees: 0
+root:
+- - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+- - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+- - 0.0
+  - 0.0
+  - 1.0
+  - 0.9399999976158142
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+mesh:
+- - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+- - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+- - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+orthographic:
+  width: 1254
+  height: 1254
+  pixels_per_unit: 627
+  center:
+  - 627
+  - 627
