@@ -396,5 +396,11 @@
   "absent": [
     "MANTLE"
   ],
+  "hair_regions": {
+    "back": [
+      {"point": [0.0, 0.08, 0.0], "normal": [0.0, 1.0, 0.0]},
+      {"point": [0.0, 0.0, 0.70], "normal": [0.0, 0.0, -1.0]}
+    ]
+  },
   "clean_body_under_hair": true
 }
