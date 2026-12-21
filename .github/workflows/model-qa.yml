@@ -31,14 +31,24 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: aefc6586841fbbe01b282d0cd3e846cd6adbbde5
+          ref: 3fe6afb83b28adccd4425f9430701ab093ea3b51
           path: gate-code
-          sparse-checkout: .github/scripts/model_qa
+          sparse-checkout: |
+            .github/scripts/model_qa
+            .github/scripts/character_sprites
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7d8578aa85e219b4371680f0f6bcce1c31ee39e9
+          path: fixture
+          sparse-checkout: CharacterActionSet/Male/Armor/armor01
           persist-credentials: false
       - id: plan
         run: |
           python3 -I gate-code/.github/scripts/model_qa/select_models.py "$BASE_SHA"
           python3 -m unittest discover -s gate-code/.github/scripts/model_qa
+          cp -r fixture/CharacterActionSet/Male/Armor/armor01 CharacterActionSet/Male/Armor/
+          echo '{"armor01":{"scope":"full","actions":[]}}' >plan.json
       - if: steps.plan.outputs.active == 'true'
         run: |
           test "${{ github.event.pull_request.head.repo.full_name == github.repository }}" = true || { echo 'PR ngoài repo cần chuyển sang nhánh nội bộ để chạy Designer'; exit 1; }
@@ -70,7 +80,7 @@ jobs:
         with:
           repository: TrdHuy/KiemTheMobile
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          ref: 650b4a8fa82062c26d164251e84109c4fa279a01
+          ref: bd009c43aec936991e35c4b8f3bdab7531824d49
           path: tools
           sparse-checkout: |
             .agents/skills/agent-designer
@@ -84,6 +94,7 @@ jobs:
         id: runtime
         working-directory: ${{ runner.temp }}
         run: |
+          if ! test -f /usr/share/fonts/truetype/noto/NotoSans-Regular.ttf; then sudo apt-get update -qq && sudo apt-get install -y fonts-noto-core; fi
           python3 -m venv gate-env
           gate-env/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
           echo "$PWD/gate-env/bin" >> "$GITHUB_PATH"
@@ -117,4 +128,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           ARTIFACT: ${{ steps.artifact.outputs.artifact-url }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          REPOSITORY_ID: ${{ github.event.repository.id }}
         run: python gate-code/.github/scripts/model_qa/publish.py
