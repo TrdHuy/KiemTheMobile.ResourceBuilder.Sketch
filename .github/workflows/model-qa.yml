@@ -31,24 +31,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 3fe6afb83b28adccd4425f9430701ab093ea3b51
+          ref: 73c13004c2554f5210b095859748a9feee6b7f5a
           path: gate-code
           sparse-checkout: |
             .github/scripts/model_qa
             .github/scripts/character_sprites
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 7d8578aa85e219b4371680f0f6bcce1c31ee39e9
-          path: fixture
-          sparse-checkout: CharacterActionSet/Male/Armor/armor01
-          persist-credentials: false
       - id: plan
         run: |
           python3 -I gate-code/.github/scripts/model_qa/select_models.py "$BASE_SHA"
           python3 -m unittest discover -s gate-code/.github/scripts/model_qa
-          cp -r fixture/CharacterActionSet/Male/Armor/armor01 CharacterActionSet/Male/Armor/
-          echo '{"armor01":{"scope":"full","actions":[]}}' >plan.json
       - if: steps.plan.outputs.active == 'true'
         run: |
           test "${{ github.event.pull_request.head.repo.full_name == github.repository }}" = true || { echo 'PR ngoài repo cần chuyển sang nhánh nội bộ để chạy Designer'; exit 1; }
