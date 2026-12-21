@@ -31,3 +31,25 @@ class ReviewTest(unittest.TestCase):
             asset="armor01", status="FAIL", seconds=1, errors=errors, scope="full"
         )
         self.assertIn("ID14", " ".join(summary(data, self.fail)))
+
+    def test_focus_is_from_report(self):
+        data = dict(
+            asset="armor03",
+            status="PASS",
+            seconds=1,
+            errors=[],
+            scope="parts",
+            review=dict(
+                frame=1,
+                joints={},
+                spans={},
+                limits={"surface": 0.012, "join": 0.015, "swap_p95": 0.012},
+                focus=[],
+            ),
+        )
+        self.assertNotIn("Lộ nền khi ghép", " ".join(summary(data, self.fail)))
+        data["review"]["focus"].append({"title": "Cổ tay trái"})
+        result = " ".join(summary(data, lambda name: "![" + name + "]"))
+        self.assertIn("Lộ nền khi ghép · cổ tay trái", result)
+        self.assertIn("![compare]", result)
+        self.assertNotIn("cổ tay phải", result)
