@@ -20,3 +20,9 @@ class TestRoute(unittest.TestCase):
             select(
                 [a + "model.yml", "CharacterActionSet/Male/Baseline3D/tolerances.yml"]
             )
+
+    def test_gate_change_exercises_mixed_outfits(self):
+        self.assertEqual(
+            select([".github/workflows/model-qa.yml"]),
+            {"armor00": {"scope": "full"}, "armor01": {"scope": "full"}},
+        )
