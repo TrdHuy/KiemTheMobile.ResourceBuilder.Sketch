@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 4a1246bb27abd355a27b6f9e89d9d59d7fee0b72
+          ref: a7f36c2e99e3c3f4fe1b1302438726eef1f3c760
           path: gate-code
           sparse-checkout: |
             .github/scripts/model_qa
@@ -72,11 +72,12 @@ jobs:
         with:
           repository: TrdHuy/KiemTheMobile
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          ref: ba13a823e6dce04b623861461423a4fdc5b97351
+          ref: 9f77a1ab1aa2f649de25d7e464768a7250fe3c4a
           path: tools
           sparse-checkout: |
             .agents/skills/agent-designer
             tools/unity3d-preview-extension
+            tools/rig-bridge
           persist-credentials: false
       - if: steps.plan.outputs.active == 'true'
         uses: actions/setup-node@v4
@@ -92,6 +93,7 @@ jobs:
           fi
           python3 -m venv gate-env
           gate-env/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
+          gate-env/bin/pip install 'moderngl==5.12.0' || echo "::warning::Thiếu ModernGL, có thể không tạo được GIF"
           echo "$PWD/gate-env/bin" >> "$GITHUB_PATH"
           archive=release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
           for mirror in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender; do
@@ -109,6 +111,7 @@ jobs:
       - if: steps.plan.outputs.active == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          LIBGL_ALWAYS_SOFTWARE: "1"
         run: python gate-code/.github/scripts/model_qa/run.py
       - id: artifact
         if: always() && !cancelled() && steps.plan.outputs.active == 'true'
