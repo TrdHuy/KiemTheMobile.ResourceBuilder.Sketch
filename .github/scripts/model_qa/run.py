@@ -36,8 +36,6 @@ def main():
             "--out",
             str(work / asset / "model-qa-report"),
         ]
-        for name in item["actions"]:
-            command.extend(["--action", name])
         failed |= subprocess.run(command, cwd=work).returncode != 0
     return int(failed)
 

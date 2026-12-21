@@ -34,7 +34,7 @@ def main():
     rows = [
         marker,
         "## 3D Model QA · " + env["PR_SHA"][:8],
-        f"[Run và log]({env['RUN_URL']}) · [Report HTML, GIF, ảnh và YAML]({env['ARTIFACT'] or env['RUN_URL']})",
+        f"[Run và log]({env['RUN_URL']}) · [Report HTML, ảnh và YAML]({env['ARTIFACT'] or env['RUN_URL']})",
     ]
     reports = sorted(
         (Path(env["RUNNER_TEMP"]) / "gate").glob("*/model-qa-report/diagnostics.yml")

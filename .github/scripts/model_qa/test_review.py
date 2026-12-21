@@ -40,7 +40,7 @@ class ReviewTest(unittest.TestCase):
             errors=[],
             scope="parts",
             review=dict(
-                frame=1,
+                pose="T-pose",
                 joints={},
                 spans={},
                 limits={"surface": 0.012, "join": 0.015, "swap_p95": 0.012},
@@ -52,4 +52,6 @@ class ReviewTest(unittest.TestCase):
         result = " ".join(summary(data, lambda name: "![" + name + "]"))
         self.assertIn("Lộ nền khi ghép · cổ tay trái", result)
         self.assertIn("![compare]", result)
+        self.assertIn("T-pose", result)
+        self.assertNotIn("FreeNormalStand", result)
         self.assertNotIn("cổ tay phải", result)

@@ -9,26 +9,24 @@ import sys
 
 PREFIX = "CharacterActionSet/Male/Armor/"
 MODEL = re.compile(
-    r"CharacterActionSet/Male/Armor/([\w-]+)/(model\.yml|rig\.yml|parts\.json|bundle-groups\.json|actions/(\w+)\.(?:action\.yml|render\.json))",
+    r"CharacterActionSet/Male/Armor/([\w-]+)/(model\.yml|rig\.yml|parts\.json|bundle-groups\.json)",
     re.ASCII,
 )
 
 
 def select(paths):
-    scopes = ["bundles", "action", "parts", "full"]
+    scopes = ["bundles", "parts", "full"]
     models = {}
     for path in paths:
         match = MODEL.fullmatch(path)
         if not match:
             continue
-        name, file, action = match.groups()
-        item = models.setdefault(name, dict(scope="bundles", actions=[]))
+        name, file = match.groups()
+        item = models.setdefault(name, dict(scope="bundles"))
         scope = {"bundle-groups.json": "bundles", "parts.json": "parts"}.get(
-            file, "action" if action else "full"
+            file, "full"
         )
         item["scope"] = max(item["scope"], scope, key=scopes.index)
-        if action and action not in item["actions"]:
-            item["actions"].append(action)
     if models and any(
         x.startswith(
             ("CharacterActionSet/Male/Baseline/", "CharacterActionSet/Male/Baseline3D/")
@@ -40,7 +38,7 @@ def select(paths):
         x.startswith((".github/scripts/model_qa/", ".github/workflows/model-qa.yml"))
         for x in paths
     ):
-        models["armor00"] = dict(scope="full", actions=[])
+        models["armor00"] = dict(scope="full")
     return models
 
 

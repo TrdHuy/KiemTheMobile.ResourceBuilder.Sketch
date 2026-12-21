@@ -1,4 +1,4 @@
-"""Tóm tắt từ số đo thực tế. Giữ chi tiết theo pose trong artifact."""
+"""Tóm tắt từ số đo thực tế. Đo tại T-pose."""
 
 from collections import Counter
 import re
@@ -86,13 +86,13 @@ def summary(data, image):
             )
         else:
             lines.append(
-                "Không có vùng cần khoanh ở góc ngang của cổ và cổ tay trong pose minh họa."
+                "Không có vùng cần khoanh ở góc ngang của cổ và cổ tay ở T-pose."
                 if len(review["joints"]) == 5
                 else "Thiếu đường ráp để minh họa đầy đủ. Xem chẩn đoán bên dưới."
             )
         lines += [
             "",
-            f"Cam là mẫu đang kiểm tra, xanh là chuẩn Armor00. FreeNormalStand · pose {review['frame']} (đếm từ 0). Thứ tự ghép là thân + đầu, thân + cánh tay hoặc cánh tay + bàn tay.",
+            "Cam là mẫu đang kiểm tra, xanh là chuẩn Armor00. Đo ở T-pose. Thứ tự ghép là thân + đầu, thân + cánh tay hoặc cánh tay + bàn tay.",
             "",
         ]
         spans = review["spans"]
@@ -135,7 +135,7 @@ def summary(data, image):
                 )
             lines.extend(expand(label, [text, "", image("join-" + key)]))
         numbers += [
-            f"Ngưỡng trung vị từng trục khi nghỉ {number(lim['join'], 3)} BU. P95 đo độ lệch hai đường ráp, ngưỡng thử {number(lim['swap_p95'], 3)} BU. Giá trị này không phải bề rộng khe. Script khoanh tối đa ba vùng lộ nền ở góc ngang từ 4 pixel liên thông."
+            f"Ngưỡng trung vị từng trục khi nghỉ {number(lim['join'], 3)} BU. P95 đo độ lệch hai đường ráp, mốc tham khảo {number(lim['swap_p95'], 3)} BU. Giá trị này không phải bề rộng khe. Script khoanh tối đa ba vùng lộ nền ở góc ngang từ 4 pixel liên thông."
         ]
         lines += expand("Số đo và ngưỡng", numbers)
     else:
@@ -163,7 +163,7 @@ def summary(data, image):
             )
         details += [
             "",
-            "Xem từng lỗi, action và pose trong diagnostics.yml. Số lần phát hiện có thể lặp qua nhiều pose.",
+            "Xem từng vùng và sai số trong diagnostics.yml.",
         ]
         lines += expand(
             f"Kiểm tra kỹ thuật và chẩn đoán · {len(errors)} phát hiện", details

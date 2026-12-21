@@ -7,11 +7,10 @@ class TestRoute(unittest.TestCase):
         a = PREFIX + "armor01/"
         self.assertFalse(select([a + "concept/front.png"]))
         self.assertEqual(select([a + "parts.json"])["armor01"]["scope"], "parts")
+        clips = [a + "actions/Foo.action.yml", a + "actions/Foo.render.json"]
+        self.assertFalse(select(clips))
         self.assertEqual(
-            select([a + "actions/Foo.action.yml", a + "actions/Foo.render.json"])[
-                "armor01"
-            ]["actions"],
-            ["Foo"],
+            select([a + "model.yml", *clips]), {"armor01": {"scope": "full"}}
         )
         self.assertEqual(
             select([a + "rig.yml", a + "bundle-groups.json"])["armor01"]["scope"],
