@@ -941,5 +941,15 @@
         ]
       }
     ]
+  },
+  "hair_motion": {
+    "stiffness": 62,
+    "damping": 8,
+    "gravity": 1.2,
+    "wind": 1.4,
+    "clearance": 0.079
+  },
+  "topology_sha256": {
+    "model": "b874f376ef7ff9dc554f163fbc85a4c534cef3a29a17546f48616b6db5c793f2"
   }
 }
