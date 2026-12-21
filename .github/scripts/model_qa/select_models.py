@@ -39,6 +39,8 @@ def select(paths):
         for x in paths
     ):
         models["armor00"] = dict(scope="full")
+        # Exercise real outfit swaps and the Armor01 fringe at E.
+        models["armor01"] = dict(scope="full")
     return models
 
 
