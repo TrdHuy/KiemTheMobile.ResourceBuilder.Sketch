@@ -6,13 +6,13 @@ assets:
     sha256: 7de94f1e8d7e03a79c24909acc9bd5205e60fae8f980f77ee8f5ccdf10aec51b
   rigged_glb:
     file: rigged.glb
-    sha256: 350fb65216a29bea71eab34d2ddc772fcb894831ecac8fa1aa15053fffbe09b7
+    sha256: ad9258ff9daf24becd24f5f2f53ba24bb3443d66104243dbb71af7d386e3aaa7
   release_repo: TrdHuy/KiemTheMobile.ResourceBuilder.Sketch
   release_tag: models-3d
 rebuild:
   template: kiemthe-character-v1
   blender_version: 5.3.0
-  tools_commit: c41bfd677816432167e206e3e7f51f476d60fb99
+  tools_commit: 70d78f181a6e4dccdee17434a308a2f3b9a0b34d
 character:
   root: CharacterRoot
   rig: Armor00_Rig
@@ -283,3 +283,31 @@ concept:
   commit: 5d3c6cdf97cb9227de2e87358b7d8e58dc520636
   path: CharacterActionSet/Male/Armor/armor01/concept
 client_path: CharacterActionSet/Male/Armor/armor01
+corrections:
+  version: 1
+  baseline: Male/v1
+  steps:
+    - {"region": "neck", "bounds": [[-0.058, -0.008, 0.656], [0.058, 0.075, 0.68]], "falloff": 0.064, "pivot": [0, 0, 0.667], "scale": [1, 1, 1], "translation": [0, 0.009, 0]}
+    - {"region": "face", "bounds": [[-0.105, -0.17, 0.69], [0.105, 0.092, 0.93]], "falloff": 0.084, "pivot": [0, 0.083, 0.73], "scale": [1, 0.88, 1], "translation": [0, 0.002, 0]}
+    - {"region": "nape", "bounds": [[-0.037, 0.07, 0.65], [0.037, 0.081, 0.689]], "falloff": 0.055, "pivot": [0, 0.07, 0.667], "scale": [1, 1, 1], "translation": [0, 0.011, 0]}
+    - {"region": "hand.L", "bounds": [[0.783, -0.13, 0.44], [1, 0.18, 0.63]], "falloff": 0.14, "pivot": [0.715, 0.035, 0.54], "scale": [1, 1.08, 0.85], "translation": [0, 0.024, 0.004]}
+    - {"region": "wrist.L", "bounds": [[0.705, 0.01403269, 0.5243018], [0.725, 0.08406039, 0.58318149]], "falloff": 0.08395244, "pivot": [0.715, 0.046, 0.542], "scale": [1, 1.06010076, 1.00621814], "translation": [0.0005517, 0.00540532, -0.0043155], "rotation_deg": [4.96684946, 9.92014796, 3.72882347]}
+    - {"region": "hand.R", "bounds": [[-1, -0.13, 0.44], [-0.764, 0.18, 0.63]], "falloff": 0.14, "pivot": [-0.715, 0.035, 0.54], "scale": [1, 1.12, 0.92], "translation": [0, -0.023, -0.002]}
+    - {"region": "wrist.R", "bounds": [[-0.725, -0.05, 0.5], [-0.705, 0.11, 0.59]], "falloff": 0.066, "pivot": [-0.715, 0.02, 0.542], "scale": [1, 1.09, 0.97], "translation": [0, 0.00149, -0.00167], "rotation_deg": [4, 0, 0]}
+    - {"region": "neck.front", "bounds": [[-0.046, -0.052, 0.662], [0.046, -0.03, 0.672]], "falloff": 0.038, "pivot": [0, -0.035, 0.667], "scale": [0.96, 1, 1], "translation": [-0.001, 0.009, 0]}
+    - {"region": "neck.back", "bounds": [[-0.018, 0.084, 0.662], [0.022, 0.09, 0.674]], "falloff": 0.032, "pivot": [0, 0.087, 0.667], "scale": [1, 1, 1], "translation": [0, 0.005, 0]}
+    - {"region": "neck.sides", "bounds": [[-0.076, 0.012, 0.663], [0.076, 0.064, 0.67]], "falloff": 0.049, "pivot": [0, 0.02, 0.667], "scale": [0.86, 1, 1], "translation": [0.001, 0, 0]}
+    - {"region": "nape.edge", "bounds": [[-0.063, 0.077, 0.661], [0.063, 0.089, 0.677]], "falloff": 0.046, "pivot": [0, 0.078, 0.667], "scale": [0.87, 1, 1], "translation": [0, -0.003, 0]}
+    - {"region": "wrist.R.thumb", "bounds": [[-0.726, -0.012, 0.55], [-0.704, -0.004, 0.558]], "falloff": 0.03, "pivot": [-0.715, -0.008, 0.554], "scale": [1, 1, 1], "translation": [0, -0.00365, 0.00311]}
+    - {"region": "wrist.R.palm", "bounds": [[-0.726, 0.004, 0.514], [-0.704, 0.012, 0.522]], "falloff": 0.03, "pivot": [-0.715, 0.008, 0.518], "scale": [1, 1, 1], "translation": [0, -0.00059, -0.00273]}
+    - {"region": "wrist.R.outer", "bounds": [[-0.726, 0.034, 0.566], [-0.704, 0.041999999999999996, 0.574]], "falloff": 0.03, "pivot": [-0.715, 0.038, 0.57], "scale": [1, 1, 1], "translation": [0, -0.00142, -0.00187]}
+    - {"region": "wrist.R.base", "bounds": [[-0.726, 0.036000000000000004, 0.516], [-0.704, 0.044, 0.524]], "falloff": 0.03, "pivot": [-0.715, 0.04, 0.52], "scale": [1, 1, 1], "translation": [0, -0.00269, 0.0023]}
+    - {"region": "wrist.R.ulna", "bounds": [[-0.726, 0.06, 0.546], [-0.704, 0.068, 0.554]], "falloff": 0.03, "pivot": [-0.715, 0.064, 0.55], "scale": [1, 1, 1], "translation": [0, 0.00033, 0.0063]}
+    - {"region": "wrist.R.inner", "bounds": [[-0.726, -0.031, 0.528], [-0.704, -0.023, 0.536]], "falloff": 0.03, "pivot": [-0.715, -0.027, 0.532], "scale": [1, 1, 1], "translation": [0, -0.00275, 0.00318]}
+    - {"region": "heel.L", "bounds": [[0.10899999999999999, 0.076, -0.96], [0.299, 0.105, -0.861]], "falloff": 0.135, "pivot": [0.204, 0.04, -0.841], "scale": [1, 1, 1], "translation": [0, 0.018, 0]}
+    - {"region": "heel.R", "bounds": [[-0.299, 0.076, -0.96], [-0.10899999999999999, 0.105, -0.861]], "falloff": 0.135, "pivot": [-0.204, 0.04, -0.841], "scale": [1, 1, 1], "translation": [0, 0.011, 0]}
+    - {"region": "neck.L", "bounds": [[0.044, -0.007, 0.659], [0.069, 0.027, 0.675]], "falloff": 0.031, "pivot": [0.056, 0.01, 0.667], "scale": [0.52091, 0.95328, 1], "translation": [0.002921, 0.000996, 0]}
+    - {"region": "neck.R", "bounds": [[-0.068, -0.007, 0.659], [-0.04, 0.027, 0.675]], "falloff": 0.031, "pivot": [-0.053, 0.01, 0.667], "scale": [0.52094, 0.9379, 1], "translation": [-0.003602, 0.002503, 0]}
+    - {"region": "nape.lower", "bounds": [[-0.035, 0.083, 0.66], [0.04, 0.1, 0.673]], "falloff": 0.03, "pivot": [0, 0.0915, 0.667], "scale": [1.0119, 0.75953, 1], "translation": [0.001636, -0.00943, 0]}
+    - {"region": "nape.center", "bounds": [[0.01233634758975432, 0.08428182805863171, 0.662], [0.01633634758975432, 0.09328182805863171, 0.673]], "falloff": 0.018607283615311988, "pivot": [0.015, 0.08878182805863172, 0.667], "scale": [0.68121, 0.67651, 1], "translation": [0.000265, 0.011996, 0]}
+    - {"region": "chin", "bounds": [[-0.032, -0.08, 0.66], [0.04, -0.025, 0.67]], "falloff": 0.03, "pivot": [0, -0.052500000000000005, 0.667], "scale": [0.91321, 0.92347, 1], "translation": [0.000509, 0.001419, 0]}
