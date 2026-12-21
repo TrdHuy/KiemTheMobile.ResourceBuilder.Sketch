@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import subprocess
 from ruamel.yaml import YAML
+from review import summary
+from send_review import upload
 
 
 def gh(path, *args, body=None):
@@ -15,19 +17,6 @@ def gh(path, *args, body=None):
         subprocess.check_output(
             command, text=True, input=json.dumps({"body": body}) if body else None
         )
-    )
-
-
-def cell(value):
-    if isinstance(value, float):
-        return f"{value:.6g}"
-    return (
-        str(value)
-        .replace("|", "/")
-        .replace("\n", " ")
-        .replace("@", "＠")
-        .replace("<", "&lt;")
-        .replace("‘", "")[:90]
     )
 
 
@@ -52,38 +41,30 @@ def main():
     )
     if not reports:
         rows.append("Không có báo cáo. Xem lỗi đầu vào hoặc môi trường trong log.")
+    failures = []
     for file in reports:
         data = YAML(typ="safe").load(file)
-        rows.extend(
-            [
-                "",
-                f"### {cell(data['asset'])} · {data['status']} · {data['seconds']} s",
-                f"{len(data['errors'])} phát hiện. Mở index.html trong ZIP để xem từng vùng.",
-            ]
-        )
-        if data["errors"]:
-            rows += [
-                "",
-                "|Mức|Mã|Vùng|Chuẩn|Đo|Δ|Ngưỡng|",
-                "|---|---|---|---|---|---|---|",
-            ]
-            for e in data["errors"][:12]:
-                rows.append(
-                    "|"
-                    + "|".join(
-                        cell(e.get(k))
-                        for k in (
-                            "severity",
-                            "id",
-                            "region",
-                            "expected",
-                            "actual",
-                            "delta",
-                            "tolerance",
-                        )
-                    )
-                    + "|"
+
+        def image(name, folder=file.parent):
+            try:
+                url = upload(folder, name)
+            except Exception as exc:
+                failures.append(name)
+                print(f"::warning::Không đính được {name}.png ({type(exc).__name__})")
+                return (
+                    f"Ảnh `{name}.png` nằm trong ZIP."
+                    if env["ARTIFACT"]
+                    else "Chưa tải được ảnh."
                 )
+            return f"![QA-{name}]({url})"
+
+        section = summary(data, image)
+        if len("\n".join(rows + section)) > 64000:
+            rows.append("Các model còn lại nằm trong artifact.")
+            break
+        rows += ["", *section]
+    if failures:
+        rows.insert(2, "⚠️ Thiếu ảnh đính kèm. Kiểm tra bước đăng báo cáo.")
     text = "\n".join(rows)
     Path(env["GITHUB_STEP_SUMMARY"]).write_text(text)
     endpoint = path + "/issues/" + pr + "/comments"
@@ -107,6 +88,8 @@ def main():
             )
         else:
             gh(endpoint, "-X", "POST", body=text)
+        if failures or not reports or not env["ARTIFACT"]:
+            raise RuntimeError("Báo cáo chưa đủ bằng chứng")
 
 
 if __name__ == "__main__":

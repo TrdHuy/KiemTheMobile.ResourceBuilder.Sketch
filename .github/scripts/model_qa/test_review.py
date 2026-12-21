@@ -1,0 +1,33 @@
+import unittest
+from review import summary, span_text
+
+
+class ReviewTest(unittest.TestCase):
+    def test_no_geometry(self):
+        data = dict(
+            asset="armor00", status="PASS", seconds=1, errors=[], scope="bundles"
+        )
+        self.assertNotIn("Lộ nền", " ".join(summary(data, self.fail)))
+
+    def test_one_end(self):
+        for k in ("head", "hand.L", "shoe.R"):
+            s = dict(start=-0.03, end=0.001, title="Vùng", delta=0.031, percent=10)
+            label, note = span_text(k, s, 0.012)
+            self.assertIn("10,0%", label)
+            self.assertIn("trái", note)
+
+    def test_more_than_twelve(self):
+        errors = [
+            dict(
+                severity="BLOCK",
+                id="ID" + str(i),
+                region="arm",
+                file="rig.yml",
+                hint="Xem weight",
+            )
+            for i in range(15)
+        ]
+        data = dict(
+            asset="armor01", status="FAIL", seconds=1, errors=errors, scope="full"
+        )
+        self.assertIn("ID14", " ".join(summary(data, self.fail)))
