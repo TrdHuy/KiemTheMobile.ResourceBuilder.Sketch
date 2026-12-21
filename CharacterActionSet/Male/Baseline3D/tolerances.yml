@@ -1,0 +1,9 @@
+skeleton: 2e-05
+surface: 0.012
+sole: 0.01
+height: 0.01
+reach: 0.01
+tip: 0.015
+join: 0.015
+swap_p95: 0.012
+motion_gap: 1e-05
