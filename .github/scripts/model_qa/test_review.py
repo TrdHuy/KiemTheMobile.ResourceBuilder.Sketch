@@ -35,6 +35,7 @@ class ReviewTest(unittest.TestCase):
     def test_focus_is_from_report(self):
         data = dict(
             asset="armor03",
+            preview={"rig": True, "gif": True},
             status="PASS",
             seconds=1,
             errors=[],
@@ -47,11 +48,22 @@ class ReviewTest(unittest.TestCase):
                 focus=[],
             ),
         )
-        self.assertNotIn("Lộ nền khi ghép", " ".join(summary(data, self.fail)))
+        self.assertNotIn("Lộ nền khi ghép", " ".join(summary(data, str)))
+        data["preview"] = {"rig": True, "gif": False}
+        text = " ".join(summary(data, lambda name: "!" + name))
+        self.assertIn("!skeleton", text)
+        self.assertIn("Chưa dựng được GIF", text)
+        self.assertIn("PASS", text)
+        data["preview"]["gif"] = True
         data["review"]["focus"].append({"title": "Cổ tay trái"})
         result = " ".join(summary(data, lambda name: "![" + name + "]"))
         self.assertIn("Lộ nền khi ghép · cổ tay trái", result)
         self.assertIn("![compare]", result)
+        self.assertIn("03 suit", result)
+        self.assertLess(result.index("![skeleton]"), result.index("![stand]"))
+        self.assertLess(result.index("![stand]"), result.index("![compare]"))
+        data["status"] = "FAIL"
+        self.assertIn("![stand]", " ".join(summary(data, lambda k: "![" + k + "]")))
         self.assertIn("T-pose", result)
-        self.assertNotIn("FreeNormalStand", result)
+        self.assertIn("FreeNormalStand", result)
         self.assertNotIn("cổ tay phải", result)
