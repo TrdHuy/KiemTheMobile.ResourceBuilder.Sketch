@@ -1,0 +1,246 @@
+{
+  "schema": "skill131.landmarks.v2",
+  "views": {
+    "front": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a1c7207a430909b0445c93195bfef7a5d1be86a9fe87e6f1644f7da9875ade7c",
+      "points": {
+        "eyeL": [
+          607,
+          125
+        ],
+        "eyeR": [
+          647,
+          125
+        ],
+        "cheekL": [
+          590,
+          141
+        ],
+        "cheekR": [
+          665,
+          141
+        ],
+        "nose": [
+          627,
+          146
+        ],
+        "chin": [
+          627,
+          187
+        ],
+        "shoulderL": [
+          487,
+          254
+        ],
+        "shoulderR": [
+          766,
+          254
+        ],
+        "elbowL": [
+          346,
+          273
+        ],
+        "elbowR": [
+          906,
+          273
+        ],
+        "wristL": [
+          173,
+          271
+        ],
+        "wristR": [
+          1081,
+          271
+        ],
+        "hipL": [
+          548,
+          574
+        ],
+        "hipR": [
+          706,
+          574
+        ],
+        "kneeL": [
+          525,
+          828
+        ],
+        "kneeR": [
+          724,
+          828
+        ],
+        "ankleL": [
+          500,
+          1132
+        ],
+        "ankleR": [
+          740,
+          1132
+        ],
+        "soleL": [
+          488,
+          1221
+        ],
+        "soleR": [
+          755,
+          1221
+        ]
+      },
+      "estimated": [
+        "shoulderL",
+        "shoulderR",
+        "hipL",
+        "hipR",
+        "kneeL",
+        "kneeR",
+        "ankleL",
+        "ankleR",
+        "elbowL",
+        "elbowR",
+        "wristL",
+        "wristR"
+      ]
+    },
+    "side": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e634be7a06ad5bbf96407a6c4125dcb95afc0448ff55f059a4aa1e97db7e2c74",
+      "points": {
+        "eyeL": [
+          565,
+          125
+        ],
+        "nose": [
+          539,
+          147
+        ],
+        "chin": [
+          554,
+          190
+        ],
+        "shoulderL": [
+          629,
+          263
+        ],
+        "elbowL": [
+          649,
+          283
+        ],
+        "wristL": [
+          666,
+          296
+        ],
+        "hipL": [
+          610,
+          575
+        ],
+        "kneeL": [
+          604,
+          826
+        ],
+        "ankleL": [
+          635,
+          1130
+        ],
+        "soleL": [
+          555,
+          1222
+        ]
+      },
+      "estimated": [
+        "shoulderL",
+        "elbowL",
+        "wristL",
+        "hipL",
+        "kneeL",
+        "ankleL"
+      ]
+    },
+    "back": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "848a9cb090b1f016acb4e953741140f6acbdf406e25fe4e89d6c070167806eca",
+      "points": {
+        "earL": [
+          577,
+          136
+        ],
+        "earR": [
+          679,
+          136
+        ],
+        "shoulderL": [
+          487,
+          254
+        ],
+        "shoulderR": [
+          765,
+          254
+        ],
+        "elbowL": [
+          346,
+          273
+        ],
+        "elbowR": [
+          906,
+          273
+        ],
+        "wristL": [
+          174,
+          272
+        ],
+        "wristR": [
+          1080,
+          272
+        ],
+        "hipL": [
+          549,
+          573
+        ],
+        "hipR": [
+          706,
+          573
+        ],
+        "kneeL": [
+          529,
+          827
+        ],
+        "kneeR": [
+          729,
+          827
+        ],
+        "ankleL": [
+          508,
+          1132
+        ],
+        "ankleR": [
+          746,
+          1132
+        ],
+        "soleL": [
+          499,
+          1221
+        ],
+        "soleR": [
+          750,
+          1221
+        ]
+      },
+      "estimated": [
+        "shoulderL",
+        "shoulderR",
+        "hipL",
+        "hipR",
+        "kneeL",
+        "kneeR",
+        "ankleL",
+        "ankleR",
+        "elbowL",
+        "elbowR",
+        "wristL",
+        "wristR"
+      ]
+    }
+  }
+}
