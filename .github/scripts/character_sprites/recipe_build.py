@@ -52,17 +52,14 @@ def build_recipe(model, action, designer, out, glb, verifier=None, render_worker
         raise ValueError("Tên action trong profile khác tên file")
     assets = info["assets"]
     source = assets["source_glb"]
-    # Đầu vào raw V3 của Armor00 đã phát hành trên repo Sketch.
-    if (
-        info["asset_id"] != "armor00"
-        or assets["release_repo"] != "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
-        or assets["release_tag"] != "models-3d"
-        or source != {
-            "file": "Armor00-Rodin-Raw-45aec61-r01.glb",
-            "sha256": "6c7743095d978a38ebe37708dc67cfad16743b3983d055754b75af8c4cb7f038",
-        }
-    ):
-        raise ValueError("Nguồn GLB khác bản Armor00 raw V3 đã duyệt")
+    if (not re.fullmatch("armor[0-9]+", info["asset_id"]) or info["asset_id"] != model.parent.name
+            or assets["release_repo"] != "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
+            or assets["release_tag"] != "models-3d"
+            or not re.fullmatch(r"[A-Za-z0-9_-]+[.]glb", source["file"])
+            or not re.fullmatch("[0-9a-f]{64}", source["sha256"])):
+        raise ValueError("Nguồn GLB không hợp lệ")
+    from action_refs import materialize
+    recipe, resolved, dependencies = materialize(clip, out / "resolved")
     if glb is None:
         run(
             "gh",
@@ -88,13 +85,13 @@ def build_recipe(model, action, designer, out, glb, verifier=None, render_worker
     if sha(rigged) != assets["rigged_glb"]["sha256"]:
         raise ValueError("SHA GLB đã skin khác model.yml")
     run(
-        sys.executable, pm / "recipe.py", "rebuild", "--model", model, "--action", clip, "--glb", rigged, "--out", blend
+        sys.executable, pm / "recipe.py", "rebuild", "--model", recipe, "--action", resolved, "--glb", rigged, "--out", blend
     )
 
     with tempfile.TemporaryDirectory() as temp:
         sprites = render_skill(skill, verifier, temp) / "kiemthe-render-sprite-parts/scripts"
         render_sprites(sprites, blend, render, parts, profile, render_workers)
-    package_render(model, clip, parts, profile, out, verifier)
+    package_render(model, clip, parts, profile, out, verifier, resolved, dependencies)
 
 
 def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
@@ -125,11 +122,11 @@ def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
     print("Render timing:", json.dumps(config), flush=True)
 
 
-def package_render(model, clip, parts, profile, out, verifier=None):
+def package_render(model, clip, parts, profile, out, verifier=None, resolved=None, dependencies=()):
     info = YAML(typ="safe").load(model)
     assets = info["assets"]
     source = assets["source_glb"]
-    action_info = YAML(typ="safe").load(clip)
+    action_info = YAML(typ="safe").load(resolved or clip)
     settings = json.loads(profile.read_text())
     render = out / "render"
     manifest = json.loads((render / "manifest.json").read_text())
@@ -158,6 +155,9 @@ def package_render(model, clip, parts, profile, out, verifier=None):
         "blender": "5.3.0",
         "config_sha256": {str(p.relative_to(model.parent)): sha(p) for p in (model, rig, clip, parts, profile, config)},
     }
+    if dependencies:
+        provenance["animation_inputs"] = {str(p.relative_to(model.parent.parent)): sha(p) for p in dependencies}
+        provenance["resolved_sha256"] = sha(resolved)
     if verifier is not None:
         provenance["verifier_sha256"] = VERIFIER_SHA256
     pack_sheets(render, info["asset_id"], settings["sex"], manifest, groups, provenance, out)

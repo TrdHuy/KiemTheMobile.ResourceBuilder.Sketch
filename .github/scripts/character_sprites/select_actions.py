@@ -25,10 +25,36 @@ def select(model, changed):
     return [name for name, paths in clips.items() if changed & paths]
 
 
+def select_armors(root, changed):
+    from ruamel.yaml import YAML
+    from action_refs import source_path
+
+    chosen = []
+    for model in sorted(root.glob("armor*/model.yml")):
+        asset = model.parent.name
+        if not re.fullmatch("armor[0-9]+", asset):
+            continue
+        names = set(select(model, changed))
+        for path in (model.parent / "actions").glob("*.action.yml"):
+            if path.stat().st_size > 65536:
+                continue
+            clip = YAML(typ="safe").load(path)
+            if clip["schema_version"] == 1:
+                continue
+            source = source_path(path, clip)
+            deps = {source, source.parents[1] / "model.yml", source.parents[1] / "rig.yml"}
+            if deps & changed:
+                names.add(clip["client_action"])
+        for name in sorted(names):
+            chosen.append(name if asset == "armor00" else f"{asset}.{name}")
+    return chosen
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--base")
+    parser.add_argument("--all-armors", action="store_true")
     args = parser.parse_args()
     changed = set()
     if args.base:
@@ -36,7 +62,7 @@ if __name__ == "__main__":
         changed = {Path(p.decode()).resolve() for p in diff.split(b"\0") if p}
         if not changed:
             raise ValueError("Diff PR trống")
-    names = select(args.model, changed)
+    names = select_armors(args.model.resolve().parents[1], changed) if args.all_armors else select(args.model, changed)
     if not names:
-        raise ValueError("Diff thiếu action hoặc cấu hình Armor00 để build")
+        raise ValueError("Diff thiếu action hoặc cấu hình model để build")
     print("\n".join(names))

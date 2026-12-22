@@ -83,7 +83,7 @@ def main():
         return
     kind = env.get("SPRITE_FORMAT", "bang")
     marker = MARKER if kind == "bang" else "<!-- sketch-sprite-build:yaml -->"
-    lines = [marker, f"## [SPRITE-BUILD] Armor00 · {kind.upper()}", f"Commit `{sha}` · [Nhật ký CI]({run})"]
+    lines = [marker, f"## [SPRITE-BUILD] Sprite · {kind.upper()}", f"Commit `{sha}` · [Nhật ký CI]({run})"]
     error = None
     folder = Path(env["SPRITES_DIR"])
     expected = json.loads(env.get("EXPECTED_ACTIONS", "[]"))
@@ -110,10 +110,12 @@ def main():
             with ZipFile(path) as bundle:
                 meta = json.loads(bundle.read("manifest.json"))
             action = meta["client_action"]
-            if action != path.parent.name:
+            asset = meta.get("asset_id", "armor00")
+            key = action if asset == "armor00" else f"{asset}.{action}"
+            if key != path.parent.name:
                 raise ValueError("ZIP khác action đã chọn")
-            found.add(action)
-            lines.append(f"### {action}")
+            found.add(key)
+            lines.append(f"### {asset} · {action}")
             lines.append(f"A3 · {len(meta['frames'])} frame × {len(meta['directions'])} hướng · "
                          f"{len(meta['roles'])} lớp · ZIP SHA-256 `{hashlib.sha256(path.read_bytes()).hexdigest()}`.")
             if kind == "yaml":
@@ -125,7 +127,7 @@ def main():
             legacy = json.loads(report.read_text()) if report.exists() else {}
             paired = legacy.get("status") == "ok"
             if paired:
-                url = attachment(action + "-Legacy-A3.gif", (path.parent/"compare.gif").read_bytes())
+                url = attachment(key + "-Legacy-A3.gif", (path.parent/"compare.gif").read_bytes())
                 groups = legacy.get("equipment") or sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
                 lines.append(f"**Legacy bên trái · A3 bên phải** · {legacy['frames']} frame Legacy, "
                              f"{len(meta['frames'])} frame A3 · {', '.join(groups)} · resource `{legacy['commit']}`."
