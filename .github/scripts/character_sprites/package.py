@@ -62,7 +62,7 @@ def package(render, model, action, output):
 def write_package(sheets, meta, groups, provenance, output):
     cells, roles = meta["cells"], meta["roles"]
     action = meta["client_action"]
-    if meta["asset_id"] != "armor00" or not re.fullmatch(r"[A-Za-z0-9_]+", action):
+    if not re.fullmatch("armor[0-9]+", meta["asset_id"]) or not re.fullmatch(r"[A-Za-z0-9_]+", action):
         raise ValueError("Asset hoặc Action khác thư mục build")
     if sorted(r for g in groups for r in g["layers"]) != sorted(roles):
         raise ValueError("Nhóm bundle thiếu hoặc trùng layer")

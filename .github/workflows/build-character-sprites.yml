@@ -36,7 +36,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: 57d8c885ed954064576994625c0b6e6400c59e35
+  SKETCH_TOOLS_SHA: 0acd39c538f1f18ab9f57335cfc5831f7b875abc
+  REF_TOOLS_SHA: 986fd0b9dcb8c2effe78070bb0dace647e3f38c5
+  REF_SMOKE: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') && contains(github.event.pull_request.title, '[refs]') }}
   DESIGNER_TOOLS_SHA: 1be58ed600ed515a6dc68c06a2903e9793890cbb
 
 permissions:
@@ -66,7 +68,7 @@ jobs:
       - if: steps.changes.outputs.test == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/test"
-          "$RUNNER_TEMP/test/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4'
+          "$RUNNER_TEMP/test/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4' 'ruamel.yaml==0.19.1'
           "$RUNNER_TEMP/test/bin/python" -m unittest discover -s .github/scripts/character_sprites -v
 
   select:
@@ -99,6 +101,17 @@ jobs:
           path: build-tools
           sparse-checkout: .github/scripts/character_sprites
           persist-credentials: false
+      - name: Lấy bộ đọc tham chiếu đã ghim
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.REF_TOOLS_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: pinned-refs
+          sparse-checkout: /tools/rig-bridge/action_refs.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -m pip install --target "$RUNNER_TEMP/ref-python" 'ruamel.yaml==0.19.1'
       - id: select
         name: Chọn action từ diff của PR
         working-directory: inputs
@@ -111,16 +124,19 @@ jobs:
           BENCHMARK: ${{ inputs.benchmark || false }}
         run: |
           set -euo pipefail
+          export PYTHONPATH="$RUNNER_TEMP/ref-python:$GITHUB_WORKSPACE/pinned-refs/tools/rig-bridge"
           scripts=../build-tools/.github/scripts/character_sprites
           args=()
-          if [[ -n "$REQUEST_ACTIONS" ]]; then
+          if [[ "$REF_SMOKE" == true ]]; then
+            names="armor01.DartThrow armor01.FreeNormalStand armor01.MeleeWRun"
+          elif [[ -n "$REQUEST_ACTIONS" ]]; then
             names=$REQUEST_ACTIONS
           else
-            if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA"); fi
+            if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA" --all-armors); fi
             names=$(python3 "$scripts/select_actions.py" CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}")
           fi
-          plan=()
-          if [[ "$SMOKE" == true ]]; then
+          plan=(--models CharacterActionSet/Male/Armor)
+          if [[ "$SMOKE" == true && "$REF_SMOKE" != true ]]; then
             plan+=(--action JumpFly --benchmark)
           else
             if [[ -n "$REQUEST_ACTION" ]]; then plan+=(--action "$REQUEST_ACTION"); fi
@@ -140,7 +156,7 @@ jobs:
 
   armor00:
     needs: select
-    name: Armor00 · ${{ matrix.id }}
+    name: Sprite · ${{ matrix.id }}
     permissions:
       contents: read
     runs-on: ubuntu-24.04
@@ -164,12 +180,22 @@ jobs:
           path: build-tools
           sparse-checkout: .github/scripts/character_sprites
           persist-credentials: false
+      - name: Lấy bộ đọc tham chiếu đã ghim
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.REF_TOOLS_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: pinned-refs
+          sparse-checkout: /tools/rig-bridge/action_refs.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - id: designer
         name: Lấy Designer Skill đã ghim
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: TrdHuy/KiemTheMobile
-          ref: ${{ env.DESIGNER_TOOLS_SHA }}
+          ref: ${{ matrix.designer }}
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
@@ -216,7 +242,8 @@ jobs:
         env:
           ACTIONS: ${{ matrix.actions }}
           RENDER_WORKERS: ${{ matrix.workers }}
-          MODEL: inputs/CharacterActionSet/Male/Armor/armor00/model.yml
+          MODEL: inputs/CharacterActionSet/Male/Armor/${{ matrix.asset }}/model.yml
+          PYTHONPATH: ${{ github.workspace }}/pinned-refs/tools/rig-bridge
           GH_TOKEN: ${{ github.token }}
           LIBGL_ALWAYS_SOFTWARE: "1"
           EGL_PLATFORM: surfaceless
@@ -225,10 +252,14 @@ jobs:
           options=()
           if [[ "$RENDER_WORKERS" != auto ]]; then options+=(--render-workers "$RENDER_WORKERS"); fi
           failed=0
-          for action in $ACTIONS; do
+          for key in $ACTIONS; do
+            action="${key#*.}"
+            if [[ "$REF_SMOKE" == true ]]; then
+              python3 "$PYTHONPATH/action_refs.py" --source inputs/CharacterActionSet/Male/Armor/armor00 --target "$(dirname "$MODEL")" --action "$action"
+            fi
             if ! python3 build-tools/.github/scripts/character_sprites/build.py \
               --model "$MODEL" --action "$action" --designer pinned-designer \
-              --verifier "$RUNNER_TEMP/verify_sprites.py" --out "$RUNNER_TEMP/sprites/$action" "${options[@]}" < /dev/null; then
+              --verifier "$RUNNER_TEMP/verify_sprites.py" --out "$RUNNER_TEMP/sprites/$key" "${options[@]}" < /dev/null; then
               echo "::error::Render failed for $action"
               failed=1
             fi
@@ -239,7 +270,7 @@ jobs:
         name: Lưu ZIP độc lập ngay khi job render kết thúc
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: armor00-sprites-yaml-${{ matrix.id }}
+          name: ${{ matrix.asset }}-sprites-yaml-${{ matrix.id }}
           path: |
             ${{ runner.temp }}/sprites/*/*-8dir.zip
             ${{ runner.temp }}/sprites/*/render/parallel.json
@@ -270,7 +301,7 @@ jobs:
         with:
           # Benchmark outputs have identical paths: publish only the fixed 2-worker sample.
           name: ${{ needs.select.outputs.mode == 'benchmark' && 'armor00-sprites-yaml-bench-2' || '' }}
-          pattern: armor00-sprites-yaml-*
+          pattern: armor*-sprites-yaml-*
           path: ${{ runner.temp }}/sprites
           merge-multiple: true
       - id: validate
@@ -294,7 +325,7 @@ jobs:
         if: always() && !cancelled() && steps.validate.outputs.has_zips == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/aggregate-python"
-          "$RUNNER_TEMP/aggregate-python/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4'
+          "$RUNNER_TEMP/aggregate-python/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4' 'ruamel.yaml==0.19.1'
           echo "$RUNNER_TEMP/aggregate-python/bin" >> "$GITHUB_PATH"
       - id: legacy
         if: always() && !cancelled() && steps.designer.outcome == 'success' && steps.runtime.outcome == 'success'

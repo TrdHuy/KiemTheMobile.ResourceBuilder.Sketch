@@ -12,10 +12,35 @@ import sys
 from zipfile import ZipFile
 
 
+# Chỉ chạy mã Designer đã duyệt, không checkout SHA tùy ý từ dữ liệu PR.
+PINS = {
+    "1be58ed600ed515a6dc68c06a2903e9793890cbb",
+    "fcf53e664d0a2ab998e25020aa5e85745cdaa052",
+    "efce238fbd0b0f535eb53c9b8b6215b1aacd72d4",
+    "6863f8259ae4865e4401dc7e83151da7e0be9a60",
+    "d6191e4d9dd503d545d9957a55b3d18b2b9f406c",
+}
+
+
+def with_models(plan, root):
+    from ruamel.yaml import YAML
+    for job in plan["matrix"]["include"]:
+        keys = job["actions"].split()
+        assets = {k.partition(".")[0] if "." in k else "armor00" for k in keys}
+        if len(assets) != 1:
+            raise ValueError("Không ghép nhiều model trong cùng job")
+        asset = assets.pop()
+        pin = YAML(typ="safe").load(root / asset / "model.yml")["rebuild"]["tools_commit"]
+        if pin not in PINS:
+            raise ValueError(f"{asset}: SHA Designer chưa được duyệt")
+        job.update(asset=asset, designer=pin)
+    return plan
+
+
 def matrix_plan(names, action=None, workers=None, benchmark=False):
     names = sorted(names)
     if not names or len(names) != len(set(names)) or any(
-        not re.fullmatch(r"[A-Za-z0-9_]+", name) for name in names
+        not re.fullmatch(r"(?:armor[0-9]+[.])?[A-Za-z0-9_]+", name) for name in names
     ):
         raise ValueError("Missing, invalid or duplicate action names")
     if action:
@@ -25,7 +50,7 @@ def matrix_plan(names, action=None, workers=None, benchmark=False):
     if workers is not None and not 1 <= workers <= 8:
         raise ValueError("Invalid worker count")
     if benchmark:
-        if len(names) != 1 or workers is not None:
+        if len(names) != 1 or workers is not None or "." in names[0]:
             raise ValueError("Benchmark requires one action and automatic worker input")
         return {"mode": "benchmark", "expected": names, "matrix": {"include": [
             {"id": f"bench-{n}", "actions": names[0], "workers": str(n), "timeout": 90}
@@ -34,12 +59,20 @@ def matrix_plan(names, action=None, workers=None, benchmark=False):
     # GitHub limits each matrix to 256 jobs. Only group actions beyond that
     # boundary; keep each action in its own runner for normal builds.
     size = math.ceil(len(names) / 256)
+    if size > 1 and any("." in n for n in names):
+        groups = {}
+        for n in names:
+            groups.setdefault(n.partition(".")[0] if "." in n else "armor00", []).append(n)
+        while size <= 4 and sum(math.ceil(len(g) / size) for g in groups.values()) > 256:
+            size += 1
+    else:
+        groups = {"armor00": names}
     if size > 4:
         raise ValueError("Over 1024 actions: split into separate workflow runs (360 minute job limit)")
     entries = []
-    for i in range(0, len(names), size):
-        batch = names[i:i+size]
-        entries.append({"id": batch[0] if len(batch) == 1 else f"batch-{i//size+1:03}",
+    batches = (g[i:i+size] for g in groups.values() for i in range(0, len(g), size))
+    for batch in batches:
+        entries.append({"id": batch[0] if len(batch) == 1 else f"batch-{len(entries)+1:03}",
                         "actions": " ".join(batch), "workers": str(workers) if workers else "auto",
                         "timeout": 90 * len(batch)})
     return {"mode": "build", "expected": names, "matrix": {"include": entries}}
@@ -53,8 +86,10 @@ def check_artifacts(folder, expected):
         try:
             with ZipFile(path) as archive:
                 meta = json.loads(archive.read("manifest.json"))
-            if (name in found or meta["client_action"] != name
-                    or path.name != f"armor00-{name}-8dir.zip"
+            asset, _, action = name.rpartition(".")
+            asset = asset or "armor00"
+            if (name in found or meta["client_action"] != action or meta.get("asset_id", "armor00") != asset
+                    or path.name != f"{asset}-{action}-8dir.zip"
                     or len(meta["cells"]) != len(meta["frames"]) * len(meta["directions"])):
                 raise ValueError("duplicate or inconsistent artifact")
             found.add(name)
@@ -115,6 +150,7 @@ def main():
     sub = p.add_subparsers(dest="command", required=True)
     make = sub.add_parser("plan")
     make.add_argument("--action")
+    make.add_argument("--models", type=Path)
     make.add_argument("--workers", type=int)
     make.add_argument("--benchmark", action="store_true")
     check = sub.add_parser("check")
@@ -125,7 +161,8 @@ def main():
     bench.add_argument("action")
     args = p.parse_args()
     if args.command == "plan":
-        print(json.dumps(matrix_plan(sys.stdin.read().split(), args.action, args.workers, args.benchmark)))
+        plan = matrix_plan(sys.stdin.read().split(), args.action, args.workers, args.benchmark)
+        print(json.dumps(with_models(plan, args.models) if args.models else plan))
     elif args.command == "check":
         report = check_artifacts(args.folder, json.loads(args.expected))
         print(json.dumps(report, indent=2))
