@@ -12,7 +12,7 @@ assets:
 rebuild:
   template: kiemthe-character-v1
   blender_version: 5.3.0
-  tools_commit: 6863f8259ae4865e4401dc7e83151da7e0be9a60
+  tools_commit: d6191e4d9dd503d545d9957a55b3d18b2b9f406c
 character:
   root: CharacterRoot
   rig: Armor00_Rig

@@ -953,67 +953,75 @@
     "model": "b874f376ef7ff9dc554f163fbc85a4c534cef3a29a17546f48616b6db5c793f2"
   },
   "secondary_motion": {
-    "version": 2,
-    "collision": {
-      "method": "mesh",
-      "margin": 0.01,
-      "iterations": 8
-    },
+    "version": 3,
+    "binding": "Head",
+    "max_island_faces": 8,
+    "compression": 0.28,
     "chains": [
       {
+        "id": "guide0",
         "type": "hair",
-        "center": 0.045,
-        "radius": 0.16,
-        "solver": "spring",
+        "solver": "rod",
+        "center": -0.026283713057637215,
+        "radius": 0.09326509479433298,
+        "segments": 7,
+        "stretch": 2e-06,
+        "root": 0.00036,
+        "bend": 0.002,
+        "tipMass": 1,
+        "gravity": 9.81,
+        "air": 0.21,
+        "phase": 0.0,
+        "inertia": 0.29,
+        "damping": 8,
         "collision": [
           "body",
           "arms"
-        ],
-        "id": "back",
-        "segments": 5,
-        "stiffness": [
-          148,
-          116,
-          86,
-          61,
-          43
-        ],
-        "damping": 11,
-        "gravity": 0.85,
-        "inertia": 0.48,
-        "phase": 0.12,
-        "wind": {
-          "method": "multi_frequency",
-          "amplitude": 0.74,
-          "frequencies": [
-            0.72,
-            1.65
-          ],
-          "seed": 155
-        }
+        ]
       },
       {
-        "id": "tie.posX",
-        "segments": 4,
-        "stiffness": [
-          126,
-          91,
-          59,
-          37
-        ],
-        "damping": 9,
-        "gravity": 1.25,
-        "inertia": 0.84,
-        "phase": 0.64,
-        "wind": {
-          "method": "multi_frequency",
-          "amplitude": 1.56,
-          "frequencies": [
-            0.85,
-            1.95
-          ],
-          "seed": 52
-        },
+        "id": "guide1",
+        "type": "hair",
+        "solver": "rod",
+        "center": 0.06698138173669577,
+        "radius": 0.09326509479433298,
+        "segments": 7,
+        "stretch": 2e-06,
+        "root": 0.00036,
+        "bend": 0.002,
+        "tipMass": 1,
+        "gravity": 9.81,
+        "air": 0.21,
+        "phase": 0.45,
+        "inertia": 0.29,
+        "damping": 8,
+        "collision": [
+          "body",
+          "arms"
+        ]
+      },
+      {
+        "id": "guide2",
+        "type": "hair",
+        "solver": "rod",
+        "center": 0.16024647653102875,
+        "radius": 0.09326509479433298,
+        "segments": 7,
+        "stretch": 2e-06,
+        "root": 0.00036,
+        "bend": 0.002,
+        "tipMass": 1,
+        "gravity": 9.81,
+        "air": 0.21,
+        "phase": 0.9,
+        "inertia": 0.29,
+        "damping": 8,
+        "collision": [
+          "body",
+          "arms"
+        ]
+      },
+      {
         "anchor": [
           0.03843,
           0.12436,
@@ -1063,45 +1071,29 @@
             60437
           ]
         ],
+        "id": "tie.posX",
         "type": "ribbon",
-        "solver": "spring_wave",
-        "pin": 0.18,
-        "wave": {
-          "amplitude": 0.011,
-          "speed": 1.32
-        },
-        "twist": {
-          "method": "dynamic",
-          "strength": 0.32
-        },
+        "solver": "strip",
+        "halfWidth": 0.009,
+        "segments": 6,
+        "stretch": 1e-06,
+        "root": 0.00014,
+        "bend": 0.0011,
+        "shear": 9e-06,
+        "tipMass": 1.45,
+        "gravity": 9.81,
+        "air": 0.35,
+        "phase": 0.64,
+        "inertia": 0.27,
+        "damping": 9,
         "collision": [
           "body",
           "arms",
           "hair"
-        ]
+        ],
+        "pin": 0.18
       },
       {
-        "id": "tie.negX",
-        "segments": 4,
-        "stiffness": [
-          142,
-          106,
-          74,
-          48
-        ],
-        "damping": 10,
-        "gravity": 1.05,
-        "inertia": 0.67,
-        "phase": -0.78,
-        "wind": {
-          "method": "multi_frequency",
-          "amplitude": 1.18,
-          "frequencies": [
-            1.05,
-            2.25
-          ],
-          "seed": 83
-        },
         "anchor": [
           -0.01582,
           0.1297,
@@ -1147,23 +1139,33 @@
             67650
           ]
         ],
+        "id": "tie.negX",
         "type": "ribbon",
-        "solver": "spring_wave",
-        "pin": 0.21,
-        "wave": {
-          "amplitude": 0.007,
-          "speed": 1.58
-        },
-        "twist": {
-          "method": "dynamic",
-          "strength": 0.24
-        },
+        "solver": "strip",
+        "halfWidth": 0.009,
+        "segments": 6,
+        "stretch": 1e-06,
+        "root": 0.00014,
+        "bend": 0.0011,
+        "shear": 9e-06,
+        "tipMass": 1.25,
+        "gravity": 9.81,
+        "air": 0.26,
+        "phase": -0.78,
+        "inertia": 0.23,
+        "damping": 10,
         "collision": [
           "body",
           "arms",
           "hair"
-        ]
+        ],
+        "pin": 0.21
       }
-    ]
+    ],
+    "collision": {
+      "method": "mesh",
+      "margin": 0.01,
+      "iterations": 8
+    }
   }
 }
