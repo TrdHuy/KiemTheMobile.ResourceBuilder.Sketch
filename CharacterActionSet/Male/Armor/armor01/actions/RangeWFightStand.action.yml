@@ -1,0 +1,5 @@
+schema_version: 2
+client_action: RangeWFightStand
+model_ref: ../model.yml
+animation_ref:
+  source: ../../armor00/actions/RangeWFightStand.action.yml
