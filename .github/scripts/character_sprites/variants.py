@@ -1,6 +1,6 @@
 """Tên và phụ thuộc của hai loại ZIP. Dùng được trên runner chỉ có Python chuẩn."""
 
-ADAPTER_REVISION = "807c37b8941de0b9d8b17424a6d0f218080ebd54"
+ADAPTER_REVISION = "5c360760f1bd7764148585e2403606f3ba9237b2"
 
 
 def adapter_files(model, action):

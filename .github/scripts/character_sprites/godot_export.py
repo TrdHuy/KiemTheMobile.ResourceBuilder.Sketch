@@ -501,9 +501,9 @@ def main():
             names = sorted(select(args.model, changed & {p for p in changed if p.is_relative_to(data)} or {data}))
             pick = pilot(args.title)
             if pick and names:
-                if pick not in names:
+                names = [name for name in names if name in pick]
+                if not names:
                     raise SystemExit("Action pilot nằm ngoài diff của model")
-                names = [pick]
             # Thư mục vừa được khai báo dùng lại model cần nhận đủ mọi action.
             if any(Path(path, "asset.yml").resolve() in changed for path in places):
                 names = actions(args.model)
