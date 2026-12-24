@@ -20,7 +20,8 @@ import sys
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from legacy_profile import character
-from select_actions import select
+from select_actions import select, pilot
+from variants import ADAPTER_REVISION, variant, adapter_files
 
 # Mã layer của client, trùng PART trong scripts/layer_packs.py của ktmcli.
 PART = {"HEAD": 0, "HAIR": 1, "BODY": 5, "LEFTHAND": 6, "RIGHTHAND": 7, "WEPLEFT": 8, "WEPRIGHT": 9,
@@ -97,23 +98,41 @@ def gh(*args, body=None):
                           input=data, check=True, stdout=subprocess.PIPE).stdout
 
 
-def matches(meta, model):
+def matches(meta, model, mode="auto"):
     """ZIP chỉ dùng lại được khi mọi YAML đầu vào giống hệt checkout hiện tại."""
     used = meta["provenance"]["config_sha256"]
     action = meta["client_action"]
     needed = {"model.yml", "rig.yml", "parts.json", "bundle-groups.json",
               f"actions/{action}.action.yml", f"actions/{action}.render.json"}
-    files = {name: model.parent / name for name in needed | used.keys()}
-    return needed <= used.keys() and all(
+    chosen = variant(model, action, mode)
+    source = meta["provenance"]
+    if source.get("variant", "a3") != chosen or meta.get("asset_id", model.parent.name) != model.parent.name:
+        return False
+    if chosen == "legacy":
+        if source.get("adapter_revision") != ADAPTER_REVISION:
+            return False
+        needed.update(p.relative_to(model.parent).as_posix() for p in adapter_files(model, action))
+    for name, digest in source.get("animation_inputs", {}).items():
+        path = (model.parent.parent / name).resolve()
+        if (not path.is_relative_to(model.parent.parent.resolve()) or not path.is_file()
+                or hashlib.sha256(path.read_bytes()).hexdigest() != digest):
+            return False
+    files = {name: model.parent / name for name in needed}
+    return needed == used.keys() and all(
         p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == used[n] for n, p in files.items())
 
 
-def collect(repo, model, names, out):
+def collect(repo, model, names, out, mode="auto", run_id=None):
     asset = model.parent.name
     missing = []
     for action in names:
-        listing = json.loads(gh(f"repos/{repo}/actions/artifacts?per_page=30&name={asset}-sprites-yaml-{action}"))
-        rows = [r for r in listing["artifacts"] if not r["expired"]
+        chosen = variant(model, action, mode)
+        kind = "legacy" if chosen == "legacy" else "yaml"
+        key = action if asset == "armor00" else f"{asset}.{action}"
+        name = f"{asset}-sprites-{kind}-{key}"
+        listing = json.loads(gh(f"repos/{repo}/actions/artifacts?per_page=30&name={name}"))
+        rows = [r for r in listing["artifacts"] if not r["expired"] and r["name"] == name
+                and (not run_id or str(r["workflow_run"]["id"]) == str(run_id))
                 and r["workflow_run"]["head_repository_id"] == r["workflow_run"]["repository_id"]]
         target = out / f"{asset}-{action}-8dir.zip"
         for row in sorted(rows, key=lambda r: r["created_at"], reverse=True):
@@ -124,9 +143,9 @@ def collect(repo, model, names, out):
                 data = outer.read(inner[0])
             with ZipFile(io.BytesIO(data)) as package:
                 meta = json.loads(package.read("manifest.json"))
-            if meta["client_action"] == action and matches(meta, model):
+            if meta["client_action"] == action and matches(meta, model, chosen):
                 target.write_bytes(data)
-                print(f"{action}: dùng ZIP của lượt {row['workflow_run']['id']}", file=sys.stderr)
+                print(f"{action}: dùng ZIP {chosen} của lượt {row['workflow_run']['id']}", file=sys.stderr)
                 break
         else:
             missing.append(action)
@@ -415,6 +434,12 @@ def export(args):
     names = sorted(images)
     places = ", ".join(f"`{path.replace('CharacterActionSet', 'character', 1)}`" for path in args.folders)
     text = body(places, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
+    kinds = {}
+    for archive in archives:
+        with ZipFile(archive) as z:
+            data = json.loads(z.read("manifest.json"))
+            kinds.setdefault(data["provenance"].get("variant", "a3"), []).append(data["client_action"])
+    text += "\n\n" + "\n".join(f"- ZIP `{kind}` · {', '.join(actions)}" for kind, actions in kinds.items())
     if opened:
         # Tiêu đề cũ chỉ nêu action của lượt đầu.
         pull = json.loads(gh(f"repos/{repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={
@@ -442,10 +467,13 @@ def main():
     command = commands.add_parser("names")
     command.add_argument("--request", help="đường dẫn bộ hoặc action, hoặc all")
     command.add_argument("--model", type=Path, help="bộ cần xét cùng --changed")
+    command.add_argument("--title", default="")
     command.add_argument("--changed", type=Path, help="file chứa danh sách đường dẫn đã đổi")
     command = commands.add_parser("collect")
     command.add_argument("model", type=Path)
     command.add_argument("names", nargs="+")
+    command.add_argument("--variant", choices=["auto", "a3", "legacy"], default="auto")
+    command.add_argument("--run-id", help="Chỉ lấy artifact do lần buộc dựng lại vừa tạo")
     command.add_argument("--repo", required=True)
     command.add_argument("--out", type=Path, required=True)
     command = commands.add_parser("export")
@@ -471,13 +499,18 @@ def main():
             data = args.model.resolve().parent
             # Sửa script dựng không đổi sprite đã duyệt, nên chỉ xét dữ liệu của bộ này.
             names = sorted(select(args.model, changed & {p for p in changed if p.is_relative_to(data)} or {data}))
+            pick = pilot(args.title)
+            if pick:
+                if pick not in names:
+                    raise SystemExit("Action pilot nằm ngoài diff của model")
+                names = [pick]
             # Thư mục vừa được khai báo dùng lại model cần nhận đủ mọi action.
             if any(Path(path, "asset.yml").resolve() in changed for path in places):
                 names = actions(args.model)
         print(f"model={model.as_posix()}\nnames={' '.join(names)}\nfolders={' '.join(places)}")
     elif args.command == "collect":
         args.out.mkdir(parents=True, exist_ok=True)
-        print(" ".join(collect(args.repo, args.model, args.names, args.out)))
+        print(" ".join(collect(args.repo, args.model, args.names, args.out, args.variant, args.run_id)))
     else:
         export(args)
 

@@ -105,7 +105,7 @@ def resolve(index, meta):
     return chosen
 
 
-def compose(meta, entries, sorter, root=None):
+def compose(meta, entries, sorter, root=None, *, armor=None):
     if list(meta["directions"]) != DIRECTIONS:
         raise ValueError("Sai thứ tự tám hướng Legacy")
     sprites = defaultdict(dict)
@@ -155,8 +155,9 @@ def compose(meta, entries, sorter, root=None):
     pad_y = max(-bounds[1], bounds[3] - height)
     w, h = width + 2 * pad_x, height + 2 * pad_y
     boards = []
+    mixed = []
     for t in range(count):
-        row = {}
+        row, hybrid = {}, {}
         for i, direction in enumerate(directions):
             frame_id = ids[i][t]
             parts = sprites[direction, frame_id]
@@ -166,20 +167,51 @@ def compose(meta, entries, sorter, root=None):
                     f"{direction}, frame {frame_id}, thiếu " + ", ".join(sorted(absent))
                 )
             tile = Image.new("RGBA", (w, h))
+            assembled = Image.new("RGBA", (w, h)) if armor else None
+            if armor:
+                pose = t * len(meta["frames"]) // count
+                cell = meta["cells"][i * len(meta["frames"]) + pose]
+                if cell["direction"] != direction or cell["local_frame"] != pose:
+                    raise ValueError("Sai thứ tự ô trong ZIP adapter")
+                left, top, cw, ch = cell["rect"]
             for role in sorter.order(meta["client_action"], i, frame_id):
                 if role in parts:
                     im, x, y = parts[role]
                     tile.alpha_composite(im, (x + pad_x, y + pad_y))
+                if armor and role in armor:
+                    patch = armor[role].crop((left, top, left + cw, top + ch))
+                    assembled.alpha_composite(patch, (pad_x, pad_y))
+                elif armor and role in parts:
+                    assembled.alpha_composite(im, (x + pad_x, y + pad_y))
+            if armor:
+                hybrid[direction] = assembled
             row[direction] = tile
         boards.append(row)
+        mixed.append(hybrid)
+    if armor:
+        return boards, (pad_x, pad_y), mixed
     return boards, (pad_x, pad_y)
 
 
-def render(meta, entries, sorter, sheet, dest, root=None):
-    boards, padding = compose(meta, entries, sorter, root)
-    count = len(boards)
-    save_comparison(dest, meta, boards, sheet, padding)
-    return count
+def render(meta, entries, sorter, sheet, dest, root=None, adapted=None):
+    if adapted:
+        with ZipFile(adapted) as package:
+            other = json.loads(package.read("manifest.json"))
+            for key in ("asset_id", "client_action", "directions", "cells", "canvas", "pivot_px_top_left",
+                        "frames", "cell_duration_ms", "loop"):
+                if other[key] != meta[key]:
+                    raise ValueError(f"ZIP Legacy Adapter khác A3 tại {key}")
+            if other["provenance"]["variant"] != "legacy":
+                raise ValueError("Sai loại ZIP Legacy Adapter")
+            def layer(role):
+                return Image.open(io.BytesIO(package.read(other["sheets"][role]))).convert("RGBA")
+            armor = {k: layer(k) for k in ("BODY", "LEFTHAND", "RIGHTHAND")}
+            boards, padding, mixed = compose(meta, entries, sorter, root, armor=armor)
+            save_comparison(dest, meta, boards, sheet, padding, layer("combined"), mixed)
+    else:
+        boards, padding = compose(meta, entries, sorter, root)
+        save_comparison(dest, meta, boards, sheet, padding)
+    return len(boards)
 
 
 def run(folder, designer, root=None):
@@ -201,12 +233,14 @@ def run(folder, designer, root=None):
             entries = resolve(index, meta)
             report["equipment"] = [item["path"].split("/")[-1] for item in profile["groups"]]
             report["bundles"] = entries
+            adapted = folder / "legacy" / archive.relative_to(folder)
+            report["adapter"] = adapted.is_file()
             report["frames"] = render(
                 meta,
                 entries,
                 client_sorter(designer, meta["sex"]),
                 sheet,
-                archive.parent / "compare.gif", root,
+                archive.parent / "compare.gif", root, adapted if report["adapter"] else None,
             )
             report["status"] = "ok"
         except Missing as exc:
