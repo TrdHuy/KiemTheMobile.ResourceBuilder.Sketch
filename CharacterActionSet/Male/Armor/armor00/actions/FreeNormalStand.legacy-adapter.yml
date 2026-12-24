@@ -1,9 +1,9 @@
 version: 3
 action: FreeNormalStand
-# Căn riêng dáng đứng trong không gian 3D, dùng chung cả tám hướng.
-offset_bu: [-0.014, -0.072, 0.029]
-camera_right_bu: 0.0278
-collar_lift_deg: {Collar.L: 1.0, Collar.R: 2.0}
+fk:
+  Body: {move_bu: [-0.014, -0.072, 0]}
+  Collar.L: {rotate_deg: [1.0, 0, 0]}   # nâng vai, độ
+  Collar.R: {rotate_deg: [2.0, 0, 0]}
 # Mỗi khóa là xương cuối của một chuỗi trong legacy-adapter.yml.
 # Mốc tư thế đầu tiên, trước khi bù tâm camera.
 ik:

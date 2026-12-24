@@ -29,3 +29,5 @@ neck:
     width_factor: 0.95
     blend_bu: 0.08
     rise_bu: 0.034
+# Khung cố định của Client cho mọi action: người dời sang phải và lên, theo BU.
+framing_bu: {right: 0.0278, up: 0.029}
