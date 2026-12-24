@@ -500,7 +500,7 @@ def main():
             # Sửa script dựng không đổi sprite đã duyệt, nên chỉ xét dữ liệu của bộ này.
             names = sorted(select(args.model, changed & {p for p in changed if p.is_relative_to(data)} or {data}))
             pick = pilot(args.title)
-            if pick:
+            if pick and names:
                 if pick not in names:
                     raise SystemExit("Action pilot nằm ngoài diff của model")
                 names = [pick]
