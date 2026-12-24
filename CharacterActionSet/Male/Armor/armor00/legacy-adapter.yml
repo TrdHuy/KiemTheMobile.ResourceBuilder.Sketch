@@ -1,0 +1,31 @@
+version: 3
+source_sha256: 6c7743095d978a38ebe37708dc67cfad16743b3983d055754b75af8c4cb7f038
+rig_sha256: 1e8f3f5686ebae2fa5deb3fab9b575fac91e232351a07b6baa07e0b300fd45b9
+parts_sha256: 3cccf5e9f89e680145835ae0b3fff557d46bd7e1bd1d19d006753f3e9be26622
+# Tỷ lệ dùng chung. Chỉ giải IK nếu action có mốc riêng cho chuỗi đó.
+chains:
+  - bones: [UpperLeg.L, LowerLeg.L, Foot.L]
+  - bones: [UpperLeg.R, LowerLeg.R, Foot.R]
+  - bones: [UpperArm.L, LowerArm.L, Palm.L]
+    length_factor: 0.88
+    hand_factor: 0.90
+  - bones: [UpperArm.R, LowerArm.R, Palm.R]
+    length_factor: 0.88
+    hand_factor: 0.90
+# Đặt xương đòn gần cổ hơn. Giữ nguyên độ dài xương đòn.
+# Mỗi bên dịch 0,011 BU, quy đổi một lần sang trục cục bộ của xương.
+collar_local_bu:
+  Collar.L: [0.0005708469543606043, -0.010906126350164413, -0.0013154959306120872]
+  Collar.R: [-0.0007999942172318697, -0.01096615195274353, -0.0003217265475541353]
+# Cấu hình cổ đã duyệt cho BODY. Lấy mẫu da từ bên cổ trên UVMap của Armor00.
+neck:
+  cut_offset_bu: 0.005
+  close_surface: true
+  remove_head_shadow: true
+  skin_uv: [0.0473, 0.44028]
+  fit:
+    offset_bu: [0.001, 0.005, 0.001]
+    tilt_bu: [0, 0.009]
+    width_factor: 0.95
+    blend_bu: 0.08
+    rise_bu: 0.034
