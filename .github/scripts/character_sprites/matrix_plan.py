@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 # Chỉ chạy mã Designer đã duyệt, không checkout SHA tùy ý từ dữ liệu PR.
 PINS = {
+    "5aa0a4076cfda52db12c6733c3364c72665af67a",
     "1be58ed600ed515a6dc68c06a2903e9793890cbb",
     "fcf53e664d0a2ab998e25020aa5e85745cdaa052",
     "efce238fbd0b0f535eb53c9b8b6215b1aacd72d4",
