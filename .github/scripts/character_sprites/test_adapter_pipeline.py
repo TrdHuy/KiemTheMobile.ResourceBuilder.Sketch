@@ -1,0 +1,123 @@
+"""Kiểm tra tách cấu hình, ZIP từng loại và ghép theo thứ tự Client."""
+from pathlib import Path
+import hashlib
+import io
+import json
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from PIL import Image
+
+from godot_export import collect, matches
+from matrix_plan import check_artifacts, matrix_plan, with_models, PINS
+from select_actions import pilot, select
+from variants import ADAPTER_REVISION, adapter_files, variant
+from compare_preview import save_comparison
+
+
+class AdapterTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.asset = self.folder / "armor00"
+        self.model = self.asset / "model.yml"
+        self.shared = self.asset / "legacy-adapter.yml"
+        self.pose = self.asset / "actions/FreeRun.legacy-adapter.yml"
+        self.pose.parent.mkdir(parents=True)
+        self.paths = ["model.yml", "rig.yml", "parts.json", "bundle-groups.json",
+                      "actions/FreeRun.action.yml", "actions/FreeRun.render.json"]
+        for name in [*self.paths, "actions/JumpFly.action.yml"]:
+            (self.asset / name).write_text(name)
+        self.model.write_text("rebuild: {tools_commit: " + next(iter(PINS)) + "}")
+        self.shared.write_text("version: 3")
+        self.pose.write_text("version: 3")
+
+    def meta(self, kind):
+        files = [self.asset / name for name in self.paths]
+        source = {}
+        if kind == "legacy":
+            files.extend(adapter_files(self.model, "FreeRun"))
+            source.update(variant=kind, adapter_revision=ADAPTER_REVISION)
+        source["config_sha256"] = {
+            p.relative_to(self.asset).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files
+        }
+        return dict(asset_id="armor00", client_action="FreeRun", frames=[1], directions=["S"], cells=[1],
+                    provenance=source)
+
+    def test_select_and_plan(self):
+        self.assertEqual(select(self.model, {self.pose}), ["FreeRun"])
+        self.assertEqual(select(self.model, {self.shared}), ["FreeRun", "JumpFly"])
+        self.assertEqual(pilot("[sprite-build] [pilot:FreeRun] Armor"), "FreeRun")
+        with self.assertRaises(ValueError):
+            pilot("[pilot:../]")
+        for mode, expected in (("a3", []), ("legacy", ["FreeRun"]), ("auto", ["FreeRun"])):
+            self.assertEqual(with_models(matrix_plan(["FreeRun"]), self.folder, mode)["adapted"], expected)
+
+    def test_no_cross_variant_reuse(self):
+        a3, legacy = self.meta("a3"), self.meta("legacy")
+        self.assertTrue(matches(a3, self.model, "a3"))
+        self.assertTrue(matches(legacy, self.model))
+        self.assertFalse(matches(a3, self.model))
+        self.assertFalse(matches(legacy, self.model, "a3"))
+        legacy["provenance"]["adapter_revision"] = "old"
+        self.assertFalse(matches(legacy, self.model))
+
+    def test_change_add_remove(self):
+        a3 = self.meta("a3")
+        for file in (self.pose, self.shared):
+            before = self.meta("legacy")
+            file.write_text("changed")
+            self.assertFalse(matches(before, self.model))
+            self.assertTrue(matches(a3, self.model, "a3"))
+        before = self.meta("legacy")
+        self.pose.unlink()
+        self.assertFalse(matches(before, self.model))
+        before = self.meta("legacy")
+        self.pose.write_text("added")
+        self.assertFalse(matches(before, self.model))
+        self.shared.unlink()
+        with self.assertRaises(ValueError):
+            variant(self.model, "FreeRun")
+        self.pose.unlink()
+        self.assertTrue(matches(a3, self.model))
+        with self.assertRaises(ValueError):
+            variant(self.model, "FreeRun", "legacy")
+
+    def test_collect_and_forced_rebuild(self):
+        root = self.folder / "FreeRun"
+        root.mkdir()
+        path = root / "armor00-FreeRun-8dir.zip"
+        with ZipFile(path, "w") as z:
+            z.writestr("manifest.json", json.dumps(self.meta("legacy")))
+        self.assertFalse(check_artifacts(self.folder, ["FreeRun"], "legacy")["invalid"])
+        self.assertTrue(check_artifacts(self.folder, ["FreeRun"])["invalid"])
+        outer = io.BytesIO()
+        with ZipFile(outer, "w") as z:
+            z.write(path, "FreeRun/" + path.name)
+        listing = json.dumps({"artifacts": [dict(
+            id=12, name="armor00-sprites-legacy-FreeRun", expired=False, created_at="now",
+            workflow_run=dict(id=5, head_repository_id=1, repository_id=1))]})
+        with patch("godot_export.gh", side_effect=[listing, listing, outer.getvalue()]) as api:
+            self.assertEqual(collect("r", self.model, ["FreeRun"], self.folder, run_id="6"), ["FreeRun"])
+            self.assertEqual(collect("r", self.model, ["FreeRun"], self.folder, run_id="5"), [])
+            self.assertIn("name=armor00-sprites-legacy-FreeRun", api.call_args_list[0].args[0])
+        self.assertEqual((self.folder / path.name).read_bytes(), path.read_bytes())
+
+    def test_four_columns_and_timing(self):
+        dirs = "S SW W NW N NE E SE".split()
+        cells = [dict(direction=d, local_frame=i, rect=[0, 0, 8, 8]) for d in dirs for i in range(2)]
+        meta = dict(asset_id="armor00", client_action="FreeRun", frames=[1, 2], directions=dirs,
+                    cells=cells, canvas=[8, 8], cell_duration_ms=100)
+        tile = lambda color: Image.new("RGBA", (8, 8), color)
+        legacy, mixed = [[{d: tile(color) for d in dirs} for _ in range(2)] for color in ("red", "blue")]
+        dest = self.folder / "check.gif"
+        save_comparison(dest, meta, legacy, tile("green"), (0, 0), tile("yellow"), mixed)
+        with Image.open(dest) as im:
+            self.assertEqual(im.n_frames, 2)
+            self.assertEqual(im.info["duration"], 100)
+            pixels = {rgb for _, rgb in im.convert("RGB").getcolors()}
+            for color in ("red", "green", "yellow", "blue"):
+                self.assertIn(tile(color).getpixel((0, 0))[:3], pixels)
