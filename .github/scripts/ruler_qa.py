@@ -19,6 +19,10 @@ SPRITE_WORKFLOW = '.github/workflows/build-character-sprites.yml'
 SPRITE_SCRIPTS = '.github/scripts/character_sprites/'
 # Thư mục dùng lại model của bộ khác, không chứa ảnh.
 ASSET_LINK = re.compile(r'CharacterActionSet(?:/[A-Za-z0-9_-]+){3}/asset\.yml')
+# Adapter Legacy chỉ dùng khi ghép lớp, không phải ảnh concept hay action mới.
+LEGACY_ADAPTER = re.compile(
+    r'CharacterActionSet/Male/Armor/armor[0-9]+/(?:actions/[A-Za-z0-9_]+\.)?legacy-adapter\.yml'
+)
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')
 PNG_LIMIT = 1200 * 1200 * 5
 COMMENT_MARKER = '<!-- sketch-ruler-qa-ci:v1 -->'
@@ -49,6 +53,7 @@ def route(title, files):
     model = re.compile(r'CharacterActionSet/Male/Armor/[A-Za-z0-9_-]+/(?:model\.yml|rig\.yml|parts\.json|bundle-groups\.json|actions/[A-Za-z0-9_]+\.(?:action\.yml|render\.json))')
     paths = {p for p in paths if not model.fullmatch(p) and not p.startswith('.github/scripts/model_qa/')
              and p != '.github/workflows/model-qa.yml'}
+    paths = {p for p in paths if not LEGACY_ADAPTER.fullmatch(p)}
     if not paths:
         return 'infrastructure', []
     if re.match(r'^\[baseline\](?:\s|$)', title):
