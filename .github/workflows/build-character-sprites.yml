@@ -216,7 +216,7 @@ jobs:
           ref: ${{ env.ADAPTER_TOOLS_SHA }}
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
           path: pinned-adapter
-          sparse-checkout: .agents/skills/agent-designer/kiemthe-render-sprite-parts
+          sparse-checkout: .agents/skills/agent-designer
           persist-credentials: false
       - name: Lấy riêng verifier RGB đã ghim từ Designer PR 173
         env:
@@ -255,6 +255,11 @@ jobs:
             sudo apparmor_parser --replace /usr/share/apparmor/extra-profiles/bwrap-userns-restrict
             bwrap --unshare-all --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 /usr/bin/true
           fi
+      - name: Kiểm tra thư viện dựng cổ trước khi render
+        if: matrix.adapted
+        run: |
+          blender -b -Y --factory-startup --python-exit-code 1 --python-expr \
+            'import runpy; runpy.run_path("pinned-adapter/.agents/skills/agent-designer/kiemthe-render-sprite-parts/scripts/legacy_neck.py")'
       - id: render
         name: Dựng model, render tám hướng và đóng artifact
         env:
