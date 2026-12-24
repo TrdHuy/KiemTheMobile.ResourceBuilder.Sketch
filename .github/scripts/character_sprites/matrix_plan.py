@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 # Chỉ chạy mã Designer đã duyệt, không checkout SHA tùy ý từ dữ liệu PR.
 PINS = {
+    "5aa0a4076cfda52db12c6733c3364c72665af67a",
     "1be58ed600ed515a6dc68c06a2903e9793890cbb",
     "fcf53e664d0a2ab998e25020aa5e85745cdaa052",
     "efce238fbd0b0f535eb53c9b8b6215b1aacd72d4",
@@ -22,8 +23,10 @@ PINS = {
 }
 
 
-def with_models(plan, root):
+def with_models(plan, root, mode="auto"):
     from ruamel.yaml import YAML
+    from variants import variant
+    plan["adapted"] = []
     for job in plan["matrix"]["include"]:
         keys = job["actions"].split()
         assets = {k.partition(".")[0] if "." in k else "armor00" for k in keys}
@@ -33,7 +36,12 @@ def with_models(plan, root):
         pin = YAML(typ="safe").load(root / asset / "model.yml")["rebuild"]["tools_commit"]
         if pin not in PINS:
             raise ValueError(f"{asset}: SHA Designer chưa được duyệt")
-        job.update(asset=asset, designer=pin)
+        adapted = [k for k in keys if plan["mode"] != "benchmark" and
+                   variant(root / asset / "model.yml", k.split(".")[-1], mode) == "legacy"]
+        plan["adapted"].extend(adapted)
+        job.update(asset=asset, designer=pin, adapted=bool(adapted))
+        if adapted:
+            job["timeout"] = min(360, job["timeout"] + len(adapted) * 90)
     return plan
 
 
@@ -78,7 +86,7 @@ def matrix_plan(names, action=None, workers=None, benchmark=False):
     return {"mode": "build", "expected": names, "matrix": {"include": entries}}
 
 
-def check_artifacts(folder, expected):
+def check_artifacts(folder, expected, kind="a3"):
     found, invalid = set(), []
     paths = sorted(folder.glob("*/*-8dir.zip"))
     for path in paths:
@@ -88,6 +96,8 @@ def check_artifacts(folder, expected):
                 meta = json.loads(archive.read("manifest.json"))
             asset, _, action = name.rpartition(".")
             asset = asset or "armor00"
+            if meta.get("provenance", {}).get("variant", "a3") != kind:
+                raise ValueError("Sai loại artifact")
             if (name in found or meta["client_action"] != action or meta.get("asset_id", "armor00") != asset
                     or path.name != f"{asset}-{action}-8dir.zip"
                     or len(meta["cells"]) != len(meta["frames"]) * len(meta["directions"])):
@@ -153,18 +163,23 @@ def main():
     make.add_argument("--models", type=Path)
     make.add_argument("--workers", type=int)
     make.add_argument("--benchmark", action="store_true")
+    make.add_argument("--variant", default="auto", choices=["auto","a3","legacy"])
     check = sub.add_parser("check")
     check.add_argument("folder", type=Path)
     check.add_argument("expected")
+    check.add_argument("--adapted", default="[]")
     bench = sub.add_parser("benchmark")
     bench.add_argument("folder", type=Path)
     bench.add_argument("action")
     args = p.parse_args()
     if args.command == "plan":
         plan = matrix_plan(sys.stdin.read().split(), args.action, args.workers, args.benchmark)
-        print(json.dumps(with_models(plan, args.models) if args.models else plan))
+        print(json.dumps(with_models(plan, args.models, args.variant) if args.models else plan))
     elif args.command == "check":
         report = check_artifacts(args.folder, json.loads(args.expected))
+        extra = check_artifacts(args.folder / "legacy", json.loads(args.adapted), "legacy")
+        for field in ("found", "expected", "missing", "unexpected", "invalid"):
+            report[field].extend("legacy/" + key for key in extra[field])
         print(json.dumps(report, indent=2))
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write("has_zips=" + str(report["has_zips"]).lower() + "\n")

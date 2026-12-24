@@ -123,13 +123,20 @@ def main():
                 lines.append(f"Blend R1/R2 duyệt `{source['approved_blend_sha256']}`\n\n"
                              f"Rig tái dựng `{source['rigged_glb_sha256']}` · "
                              f"Blend CI render `{source['rebuilt_blend_sha256']}`.")
+            adapted = folder / "legacy" / path.relative_to(folder)
+            if adapted.is_file():
+                checksum = hashlib.sha256(adapted.read_bytes()).hexdigest()
+                lines.append(f"Legacy Adapter · ZIP SHA-256 `{checksum}`. "
+                             f"[Hai artifact trong lượt chạy]({run}#artifacts).")
             report = path.parent / "legacy.json"
             legacy = json.loads(report.read_text()) if report.exists() else {}
             paired = legacy.get("status") == "ok"
             if paired:
                 url = attachment(key + "-Legacy-A3.gif", (path.parent/"compare.gif").read_bytes())
                 groups = legacy.get("equipment") or sorted({p["path"].split("/")[-2] for p in legacy["bundles"]})
-                lines.append(f"**Legacy bên trái · A3 bên phải** · {legacy['frames']} frame Legacy, "
+                labels = ("Legacy gốc · A3 thuần · A3 đã áp adapter · Áo adapter ghép trang bị Legacy"
+                          if legacy.get("adapter") else "Legacy bên trái · A3 bên phải")
+                lines.append(f"**{labels}** · {legacy['frames']} frame Legacy, "
                              f"{len(meta['frames'])} frame A3 · {', '.join(groups)} · resource `{legacy['commit']}`."
                              f"\n\n![Legacy và A3 · {action}]({url})")
             else:

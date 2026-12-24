@@ -6,14 +6,23 @@ import subprocess
 from pathlib import Path
 
 
+def pilot(title):
+    # Giới hạn lượt nghiệm thu cấu hình chung cho một action chỉ định.
+    match = re.search(r"(?:^|\s)\[pilot:([A-Za-z0-9_]+)\](?=\s|$)", title)
+    if "[pilot:" in title and not match:
+        raise ValueError("Tên action pilot không hợp lệ")
+    return match[1] if match else None
+
+
 def select(model, changed):
     model = model.resolve()
     scripts = Path.cwd() / ".github/scripts/character_sprites"
     workflow = scripts.parents[1] / "workflows/build-character-sprites.yml"
-    shared = {model, workflow, *(model.with_name(name) for name in ("rig.yml", "parts.json", "bundle-groups.json"))}
+    shared = {model, workflow, *(model.with_name(name) for name in ("rig.yml", "parts.json", "bundle-groups.json", "legacy-adapter.yml"))}
     clips = {
         p.name.removesuffix(".action.yml"): {
             p,
+            p.with_name(p.name.removesuffix(".action.yml") + ".legacy-adapter.yml"),
             p.with_name(p.name.removesuffix(".action.yml") + ".render.json"),
         }
         for p in sorted((model.parent / "actions").glob("*.action.yml"))
@@ -54,6 +63,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--base")
+    parser.add_argument("--title", default="")
     parser.add_argument("--all-armors", action="store_true")
     args = parser.parse_args()
     changed = set()
@@ -63,6 +73,9 @@ if __name__ == "__main__":
         if not changed:
             raise ValueError("Diff PR trống")
     names = select_armors(args.model.resolve().parents[1], changed) if args.all_armors else select(args.model, changed)
+    pick = pilot(args.title)
+    if pick:
+        names = [name for name in names if name == pick]
     if not names:
         raise ValueError("Diff thiếu action hoặc cấu hình model để build")
     print("\n".join(names))

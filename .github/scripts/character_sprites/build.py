@@ -21,6 +21,8 @@ def main():
     p.add_argument("--verifier", type=Path, help="Bản QA đã ghim cho render YAML")
     p.add_argument("--glb", type=Path, help="Dùng GLB đã tải, vẫn kiểm SHA")
     p.add_argument("--render-workers", type=int, help="Override YAML render worker count for benchmarking; default auto")
+    p.add_argument("--adapter-tools", type=Path)
+    p.add_argument("--variant", choices=("auto", "legacy", "a3"), default="auto")
     args = p.parse_args()
     model, out = args.model.resolve(), args.out.resolve()
     version = subprocess.check_output(["blender","--version"],text=True).splitlines()[0]
@@ -31,7 +33,8 @@ def main():
         raise ValueError("Chọn thư mục output trống cho fresh build")
     if model.suffix == ".yml":
         from recipe_build import build_recipe
-        build_recipe(model, args.action, args.designer.resolve(), out, args.glb, args.verifier, args.render_workers)
+        build_recipe(model, args.action, args.designer.resolve(), out, args.glb, args.verifier, args.render_workers,
+                     args.adapter_tools, args.variant)
         return
     if args.render_workers is not None:
         p.error("--render-workers chỉ hỗ trợ recipe YAML")
