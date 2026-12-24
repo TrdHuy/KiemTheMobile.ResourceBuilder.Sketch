@@ -7,6 +7,9 @@ on:
         description: "Danh sách action, cách nhau bằng khoảng trắng"
         required: true
         type: string
+      variant:
+        type: string
+        default: auto
       source_sha:
         description: "Commit chứa YAML đầu vào"
         required: true
@@ -36,7 +39,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: f97044ec3989bfd25e1056f2ac774713a565a734
+  SKETCH_TOOLS_SHA: 058510d86ec5310e9238cbe00aef3b14dd1d0a26
+  ADAPTER_TOOLS_SHA: a1ed95f7bc4135b0d13d6eee44009a16ea5c8456
   REF_TOOLS_SHA: 986fd0b9dcb8c2effe78070bb0dace647e3f38c5
   REF_SMOKE: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') && contains(github.event.pull_request.title, '[refs]') }}
   DESIGNER_TOOLS_SHA: 1be58ed600ed515a6dc68c06a2903e9793890cbb
@@ -82,6 +86,7 @@ jobs:
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
       expected: ${{ steps.select.outputs.expected }}
+      adapted: ${{ steps.select.outputs.adapted }}
       mode: ${{ steps.select.outputs.mode }}
       benchmark_action: ${{ steps.select.outputs.benchmark_action }}
     steps:
@@ -118,6 +123,8 @@ jobs:
         env:
           REQUEST_ACTIONS: ${{ inputs.actions || '' }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          VARIANT: ${{ inputs.variant || 'auto' }}
           SMOKE: ${{ !inputs.actions && github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') }}
           REQUEST_ACTION: ${{ inputs.action || '' }}
           REQUEST_WORKERS: ${{ inputs.render_workers || 'auto' }}
@@ -132,10 +139,10 @@ jobs:
           elif [[ -n "$REQUEST_ACTIONS" ]]; then
             names=$REQUEST_ACTIONS
           else
-            if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA" --all-armors); fi
+            if [[ -n "$BASE_SHA" ]]; then args+=(--base "$BASE_SHA" --all-armors --title="$PR_TITLE"); fi
             names=$(python3 "$scripts/select_actions.py" CharacterActionSet/Male/Armor/armor00/model.yml "${args[@]}")
           fi
-          plan=(--models CharacterActionSet/Male/Armor)
+          plan=(--models CharacterActionSet/Male/Armor --variant "$VARIANT")
           if [[ "$SMOKE" == true && "$REF_SMOKE" != true ]]; then
             plan+=(--action JumpFly --benchmark)
           else
@@ -149,6 +156,7 @@ jobs:
           fi
           result=$(printf '%s\n' "$names" | python3 "$scripts/matrix_plan.py" plan "${plan[@]}")
           echo "matrix=$(jq -c .matrix <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "adapted=$(jq -c .adapted <<< "$result")" >> "$GITHUB_OUTPUT"
           echo "expected=$(jq -c .expected <<< "$result")" >> "$GITHUB_OUTPUT"
           echo "mode=$(jq -r .mode <<< "$result")" >> "$GITHUB_OUTPUT"
           echo "benchmark_action=$(jq -r '.expected[0]' <<< "$result")" >> "$GITHUB_OUTPUT"
@@ -200,6 +208,16 @@ jobs:
           path: pinned-designer
           sparse-checkout: .agents/skills/agent-designer
           persist-credentials: false
+      - name: Lấy riêng adapter đã duyệt, giữ nguyên Designer của model
+        if: matrix.adapted
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.ADAPTER_TOOLS_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: pinned-adapter
+          sparse-checkout: .agents/skills/agent-designer/kiemthe-render-sprite-parts
+          persist-credentials: false
       - name: Lấy riêng verifier RGB đã ghim từ Designer PR 173
         env:
           GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
@@ -226,7 +244,7 @@ jobs:
           tar -xf blender.tar.xz
           echo "$PWD/blender-5.3.0-linux-x64" >> "$GITHUB_PATH"
           python3 -m venv sprite-python
-          sprite-python/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1'
+          sprite-python/bin/pip install 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1' 'PyYAML==6.0.3'
           echo "$PWD/sprite-python/bin" >> "$GITHUB_PATH"
       - name: Kiểm sandbox của Blender trên Ubuntu 24.04
         run: |
@@ -241,6 +259,7 @@ jobs:
         name: Dựng model, render tám hướng và đóng artifact
         env:
           ACTIONS: ${{ matrix.actions }}
+          VARIANT: ${{ needs.select.outputs.mode == 'benchmark' && 'a3' || inputs.variant || 'auto' }}
           RENDER_WORKERS: ${{ matrix.workers }}
           MODEL: inputs/CharacterActionSet/Male/Armor/${{ matrix.asset }}/model.yml
           PYTHONPATH: ${{ github.workspace }}/pinned-refs/tools/rig-bridge
@@ -249,7 +268,7 @@ jobs:
           EGL_PLATFORM: surfaceless
         run: |
           set -euo pipefail
-          options=()
+          options=(--variant "$VARIANT" --adapter-tools pinned-adapter)
           if [[ "$RENDER_WORKERS" != auto ]]; then options+=(--render-workers "$RENDER_WORKERS"); fi
           failed=0
           for key in $ACTIONS; do
@@ -262,6 +281,9 @@ jobs:
               --verifier "$RUNNER_TEMP/verify_sprites.py" --out "$RUNNER_TEMP/sprites/$key" "${options[@]}" < /dev/null; then
               echo "::error::Render failed for $action"
               failed=1
+            elif [[ -d "$RUNNER_TEMP/sprites/$key/legacy" ]]; then
+              mkdir -p "$RUNNER_TEMP/adapted/$key"
+              mv "$RUNNER_TEMP/sprites/$key/legacy/"*-8dir.zip "$RUNNER_TEMP/adapted/$key/"
             fi
           done
           exit "$failed"
@@ -274,6 +296,16 @@ jobs:
           path: |
             ${{ runner.temp }}/sprites/*/*-8dir.zip
             ${{ runner.temp }}/sprites/*/render/parallel.json
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+      - name: Lưu riêng ZIP Legacy Adapter
+        if: always() && !cancelled() && matrix.adapted && steps.render.outcome != 'skipped'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ${{ matrix.asset }}-sprites-legacy-${{ matrix.id }}
+          path: ${{ runner.temp }}/adapted/*/*-8dir.zip
           if-no-files-found: error
           compression-level: 0
           overwrite: true
@@ -304,12 +336,21 @@ jobs:
           pattern: armor*-sprites-yaml-*
           path: ${{ runner.temp }}/sprites
           merge-multiple: true
+      - name: Tải ZIP Legacy Adapter để đối chiếu với A3
+        if: needs.select.outputs.adapted != '[]'
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
+        with:
+          pattern: armor*-sprites-legacy-*
+          path: ${{ runner.temp }}/sprites/legacy
+          merge-multiple: true
       - id: validate
         name: Kiểm đủ artifact theo danh sách action đã chọn
         env:
           EXPECTED: ${{ needs.select.outputs.expected }}
+          ADAPTED: ${{ needs.select.outputs.adapted }}
         run: |
-          python3 build-tools/.github/scripts/character_sprites/matrix_plan.py check "$RUNNER_TEMP/sprites" "$EXPECTED"
+          python3 build-tools/.github/scripts/character_sprites/matrix_plan.py check "$RUNNER_TEMP/sprites" "$EXPECTED" --adapted "$ADAPTED"
       - id: designer
         if: always() && !cancelled() && steps.validate.outputs.has_zips == 'true'
         name: Lấy Designer Skill đã ghim để ghép Legacy
