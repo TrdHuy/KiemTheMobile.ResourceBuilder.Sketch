@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 
 from package import sha, write_package
+from variants import ADAPTER_REVISION, adapter_files, variant
 from parallel_render import execute, plan, resources
 from PIL import Image
 from ruamel.yaml import YAML
@@ -35,7 +36,8 @@ def render_skill(skill, verifier, temp):
     return stage
 
 
-def build_recipe(model, action, designer, out, glb, verifier=None, render_workers=None):
+def build_recipe(model, action, designer, out, glb, verifier=None, render_workers=None,
+                 adapter_tools=None, mode="auto"):
     info = YAML(typ="safe").load(model)
     revision = subprocess.check_output(["git", "-C", designer, "rev-parse", "HEAD"], text=True).strip()
     if revision != info["rebuild"]["tools_commit"]:
@@ -88,10 +90,51 @@ def build_recipe(model, action, designer, out, glb, verifier=None, render_worker
         sys.executable, pm / "recipe.py", "rebuild", "--model", recipe, "--action", resolved, "--glb", rigged, "--out", blend
     )
 
+    legacy = variant(model, action, mode) == "legacy"
     with tempfile.TemporaryDirectory() as temp:
         sprites = render_skill(skill, verifier, temp) / "kiemthe-render-sprite-parts/scripts"
         render_sprites(sprites, blend, render, parts, profile, render_workers)
-    package_render(model, clip, parts, profile, out, verifier, resolved, dependencies)
+        package_render(model, clip, parts, profile, out, verifier, resolved, dependencies)
+        if legacy:
+            build_adapter(model, action, adapter_tools, sprites, out, parts, profile, render_workers)
+            package_render(model, clip, parts, profile, out / "legacy", verifier, resolved, dependencies,
+                           adapted=True)
+
+
+def build_adapter(model, action, tools, sprites, out, parts, profile, workers):
+    from types import SimpleNamespace
+    if tools is None or subprocess.check_output(
+        ["git", "-C", tools, "rev-parse", "HEAD"], text=True
+    ).strip() != ADAPTER_REVISION:
+        raise ValueError("Cần checkout adapter đã ghim")
+    scripts = tools.resolve() / ".agents/skills/agent-designer/kiemthe-render-sprite-parts/scripts"
+    run("git", "-C", tools, "diff", "--quiet", "HEAD", "--", str(scripts))
+    sys.path.insert(0, str(scripts))
+    import legacy_adapter as adapter
+
+    shared = adapter_files(model, action)[0]
+    cfg = adapter.profile(shared, action)
+    assets = YAML(typ="safe").load(model)["assets"]
+    if (cfg["version"] != 3 or cfg["source_sha256"] != assets["source_glb"]["sha256"]
+            or cfg["rig_sha256"] != assets["rigged_glb"]["sha256"] or cfg["parts_sha256"] != sha(parts)):
+        raise ValueError("Adapter v3 phải khớp GLB, rig và parts.json")
+    dest = out / "legacy"
+    scene = dest / "scene"
+    adapter.scene(SimpleNamespace(profile=shared, action=action, blend=out / "rebuilt.blend", out=scene))
+    render = dest / "render"
+    render_sprites(sprites, scene / "adapted.blend", render, parts, profile, workers)
+    neck = adapter.neck_settings(cfg, None, parts)
+    if neck:
+        # Chỉ dùng BODY đã dựng lại từ mesh cổ cho ZIP tương thích.
+        neck_dir = dest / "neck"
+        hashes = adapter.render_neck(SimpleNamespace(out=neck_dir, render=render), neck)
+        frames = json.loads((render / "manifest.json").read_text())["frames"]
+        for row in frames:
+            key = f"{row['direction']}/{row['pose']:03}"
+            src = neck_dir / "parts" / key / "BODY.png"
+            if sha(src) != hashes[key]:
+                raise ValueError(f"Sai SHA BODY tại {key}")
+            shutil.copyfile(src, render / "parts" / key / "BODY.png")
 
 
 def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
@@ -122,13 +165,14 @@ def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
     print("Render timing:", json.dumps(config), flush=True)
 
 
-def package_render(model, clip, parts, profile, out, verifier=None, resolved=None, dependencies=()):
+def package_render(model, clip, parts, profile, out, verifier=None, resolved=None, dependencies=(), *, adapted=False):
     info = YAML(typ="safe").load(model)
     assets = info["assets"]
     source = assets["source_glb"]
     action_info = YAML(typ="safe").load(resolved or clip)
     settings = json.loads(profile.read_text())
     render = out / "render"
+    blend = out / "scene/adapted.blend" if adapted else out / "rebuilt.blend"
     manifest = json.loads((render / "manifest.json").read_text())
     if (
         manifest["action"] != action_info["client_action"]
@@ -136,7 +180,7 @@ def package_render(model, clip, parts, profile, out, verifier=None, resolved=Non
         or manifest["client_action"] != settings["client_action"]
         or manifest["duration_ms"] != action_info["playback"]["pose_durations_ms"]
         or manifest["loop"] != action_info["playback"]["loop"]
-        or manifest["input_sha256"][:3] != [sha(out / "rebuilt.blend"), sha(parts), sha(profile)]
+        or manifest["input_sha256"][:3] != [sha(blend), sha(parts), sha(profile)]
     ):
         raise ValueError("Manifest render khác Action, blend hoặc cấu hình đã giao")
     rig = model.with_name("rig.yml")
@@ -155,6 +199,16 @@ def package_render(model, clip, parts, profile, out, verifier=None, resolved=Non
         "blender": "5.3.0",
         "config_sha256": {str(p.relative_to(model.parent)): sha(p) for p in (model, rig, clip, parts, profile, config)},
     }
+    if adapted:
+        provenance.update(variant="legacy", adapter_revision=ADAPTER_REVISION,
+                          rebuilt_blend_sha256=sha(out.parent / "rebuilt.blend"),
+                          adapted_blend_sha256=sha(blend))
+        provenance["config_sha256"].update({
+            str(p.relative_to(model.parent)): sha(p) for p in adapter_files(model, settings["client_action"])
+        })
+        if (out / "neck/neck-hashes.json").is_file():
+            provenance["neck_sha256"] = sha(out / "neck/neck-hashes.json")
+            provenance["qa_scope"] = "before_neck"
     if dependencies:
         provenance["animation_inputs"] = {str(p.relative_to(model.parent.parent)): sha(p) for p in dependencies}
         provenance["resolved_sha256"] = sha(resolved)

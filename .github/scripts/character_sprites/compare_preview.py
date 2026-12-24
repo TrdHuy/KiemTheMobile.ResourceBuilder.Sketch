@@ -8,18 +8,25 @@ from PIL import Image, ImageDraw, ImageFont
 from package import gif_delays
 
 
-def save_comparison(dest, meta, legacy, sheet, padding):
+def save_comparison(dest, meta, legacy, sheet, padding, adapted=None, mixed=None):
     dirs = meta["directions"]
     width, height = meta["canvas"]
     dx, dy = padding
-    a3 = [{} for _ in meta["frames"]]
+    def unpack(source):
+        images = [{} for _ in meta["frames"]]
+        for cell in meta["cells"]:
+            x, y, w, h = cell["rect"]
+            tile = Image.new("RGBA", (width + 2 * dx, height + 2 * dy))
+            tile.paste(source.crop((x, y, x + w, y + h)), (dx, dy))
+            images[cell["local_frame"]][cell["direction"]] = tile
+        return images
+
+    a3 = unpack(sheet)
+    columns = [(legacy, "Legacy"), (a3, "A3")]
+    if adapted is not None:
+        columns += [(unpack(adapted), "Adapter"), (mixed, "Mixed")]
     bounds = []
-    for cell in meta["cells"]:
-        x, y, w, h = cell["rect"]
-        tile = Image.new("RGBA", (width + 2 * dx, height + 2 * dy))
-        tile.paste(sheet.crop((x, y, x + w, y + h)), (dx, dy))
-        a3[cell["local_frame"]][cell["direction"]] = tile
-    for frames in (legacy, a3):
+    for frames, _ in columns:
         for row in frames:
             for image in row.values():
                 box = image.getchannel("A").getbbox()
@@ -35,7 +42,7 @@ def save_comparison(dest, meta, legacy, sheet, padding):
         max(b[3] for b in bounds) + 8,
     )
     tw, th = crop[2] - crop[0], crop[3] - crop[1]
-    cw, ch = 2 * tw + 20, th + 52
+    cw, ch = len(columns) * (tw + 4) + 12, th + 52
     cols = 4 if cw * 4 <= 1080 else 2
     total = len(a3) * meta["cell_duration_ms"]
     ends_a = list(accumulate(gif_delays(len(a3), total / len(a3))))
@@ -56,9 +63,8 @@ def save_comparison(dest, meta, legacy, sheet, padding):
             x, y = i % cols * cw, 35 + i // cols * ch
             draw.rectangle((x + 2, y + 2, x + cw - 3, y + ch - 3), outline="#686975")
             draw.text((x + cw // 2, y + 4), direction, anchor="mt", font=font)
-            for j, (tile, label) in enumerate(
-                ((legacy[li][direction], "Legacy"), (a3[ai][direction], "A3"))
-            ):
+            for j, (images, label) in enumerate(columns):
+                tile = images[li if images is legacy or images is mixed else ai][direction]
                 patch = tile.crop(crop)
                 ox = x + 8 + j * (tw + 4)
                 board.paste(patch, (ox, y + 23), patch)
