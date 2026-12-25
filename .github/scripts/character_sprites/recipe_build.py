@@ -227,7 +227,9 @@ def pack_sheets(render, asset, sex, manifest, groups, provenance, out):
     if [(r["direction"], r["pose"]) for r in rows] != [(d, i) for d in directions for i in range(count)]:
         raise ValueError("Thiếu hoặc trùng frame")
     roles = [role for group in groups for role in group["layers"]]
-    if set(roles) != set(manifest["part_faces"]):
+    # Lớp khai báo absent trong parts.json vẫn có sheet trong suốt, để Client nhận đủ layer.
+    absent = set(manifest.get("absent", [])) & set(roles)
+    if set(roles) - absent != set(manifest["part_faces"]):
         raise ValueError(f"Mapping phải cung cấp đủ các layer của Client: {roles}")
     width, height = manifest["canvas"]
     size = width * count, height * len(directions)
@@ -257,7 +259,7 @@ def pack_sheets(render, asset, sex, manifest, groups, provenance, out):
             }
         )
     for name, sheet in images.items():
-        if sheet.getchannel("A").getbbox() is None:
+        if name not in absent and sheet.getchannel("A").getbbox() is None:
             raise ValueError(f"Sheet {name} trống ở tất cả các hướng")
         sheet.save(sheets / (name + ".png"))
     checks = json.loads((render / "review/qa.json").read_text())
