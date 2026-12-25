@@ -7,11 +7,13 @@ from pathlib import Path
 
 
 def pilot(title):
-    # Giới hạn lượt nghiệm thu cấu hình chung cho một action chỉ định.
-    match = re.search(r"(?:^|\s)\[pilot:([A-Za-z0-9_]+)\](?=\s|$)", title)
+    # Giới hạn lượt nghiệm thu cấu hình chung cho các action chỉ định.
+    # Bộ khác armor00 ghi kèm tên bộ, ví dụ armor01.FreeRun.
+    name = r"(?:armor[0-9]+\.)?[A-Za-z0-9_]+"
+    match = re.search(rf"(?:^|\s)\[pilot:({name}(?:,{name})*)\](?=\s|$)", title)
     if "[pilot:" in title and not match:
         raise ValueError("Tên action pilot không hợp lệ")
-    return match[1] if match else None
+    return match[1].split(",") if match else []
 
 
 def select(model, changed):
@@ -75,7 +77,10 @@ if __name__ == "__main__":
     names = select_armors(args.model.resolve().parents[1], changed) if args.all_armors else select(args.model, changed)
     pick = pilot(args.title)
     if pick:
-        names = [name for name in names if name == pick]
+        missing = set(pick) - set(names)
+        if missing:
+            raise ValueError("Action pilot nằm ngoài diff " + ", ".join(sorted(missing)))
+        names = [name for name in names if name in pick]
     if not names:
         raise ValueError("Diff thiếu action hoặc cấu hình model để build")
     print("\n".join(names))

@@ -33,6 +33,8 @@ adapter model, dừng để sửa cấu hình.
   action của model nằm trong phạm vi. Khi chỉ thay tệp riêng, dựng action đó.
 - Để nghiệm thu thử trên một action Armor00, thêm `[pilot:FreeNormalStand]`
   cùng tag build. Giới hạn này cũng áp dụng cho lần chuyển tự động khi merge.
+  Có thể ghi nhiều action cách nhau bằng dấu phẩy, không có khoảng trắng. Bộ khác
+  Armor00 ghi kèm tên bộ, ví dụ `[pilot:FreeRun,armor01.FreeRun]`.
   Bỏ tag pilot để dựng đầy đủ. Pilot không thay đổi cách kiểm tra cache.
 - Hai artifact `armor00-sprites-yaml-FreeNormalStand` và
   `armor00-sprites-legacy-FreeNormalStand` dùng cùng định dạng ZIP bên trong.
