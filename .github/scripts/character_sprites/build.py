@@ -23,6 +23,7 @@ def main():
     p.add_argument("--render-workers", type=int, help="Override YAML render worker count for benchmarking; default auto")
     p.add_argument("--adapter-tools", type=Path)
     p.add_argument("--variant", choices=("auto", "legacy", "a3"), default="auto")
+    p.add_argument("--adapter-only", action="store_true", help="Chỉ render Legacy Adapter, A3 do job khác render")
     args = p.parse_args()
     model, out = args.model.resolve(), args.out.resolve()
     version = subprocess.check_output(["blender","--version"],text=True).splitlines()[0]
@@ -34,8 +35,10 @@ def main():
     if model.suffix == ".yml":
         from recipe_build import build_recipe
         build_recipe(model, args.action, args.designer.resolve(), out, args.glb, args.verifier, args.render_workers,
-                     args.adapter_tools, args.variant)
+                     args.adapter_tools, args.variant, args.adapter_only)
         return
+    if args.adapter_only:
+        p.error("--adapter-only chỉ hỗ trợ recipe YAML")
     if args.render_workers is not None:
         p.error("--render-workers chỉ hỗ trợ recipe YAML")
     info = json.loads(model.read_text())
