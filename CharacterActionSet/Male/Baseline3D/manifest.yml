@@ -4,7 +4,7 @@ reference: Armor/armor00
 source:
   model.yml: a9dd8d829c5272fbb49584d967918034bcc9f7a3ffc09173dde138dc040a921f
   rig.yml: 27474dec454f1e77bb89ac4d73f3603f1e8377d9d1c7d0981b0a7a0fcc1a071f
-  parts.json: d1824d8101fb85de88cfbaf7ff15a873c7a4f1e92af98b2a11c8e7e5a3c595eb
+  parts.json: 3cccf5e9f89e680145835ae0b3fff557d46bd7e1bd1d19d006753f3e9be26622
   bundle-groups.json: 
     9af1d467c4008f1033d548d467bd9a325edc81b1572bd43c441ce4b9dc97f40f
   actions/FreeNormalStand.action.yml: 
