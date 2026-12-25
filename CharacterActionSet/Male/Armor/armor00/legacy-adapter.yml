@@ -1,7 +1,7 @@
 version: 3
 source_sha256: 6c7743095d978a38ebe37708dc67cfad16743b3983d055754b75af8c4cb7f038
 rig_sha256: 1e8f3f5686ebae2fa5deb3fab9b575fac91e232351a07b6baa07e0b300fd45b9
-parts_sha256: 3cccf5e9f89e680145835ae0b3fff557d46bd7e1bd1d19d006753f3e9be26622
+parts_sha256: d1824d8101fb85de88cfbaf7ff15a873c7a4f1e92af98b2a11c8e7e5a3c595eb
 # Tỷ lệ dùng chung. Chỉ giải IK nếu action có mốc riêng cho chuỗi đó.
 chains:
   - bones: [UpperLeg.L, LowerLeg.L, Foot.L]
