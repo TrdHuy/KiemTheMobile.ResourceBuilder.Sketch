@@ -59,6 +59,31 @@ class AdapterTests(unittest.TestCase):
         for mode, expected in (("a3", []), ("legacy", ["FreeRun"]), ("auto", ["FreeRun"])):
             self.assertEqual(with_models(matrix_plan(["FreeRun"]), self.folder, mode)["adapted"], expected)
 
+    def test_split_jobs(self):
+        (self.asset / "legacy-adapter.yml").unlink()
+        self.pose.unlink()
+        jobs = with_models(matrix_plan(["FreeRun"]), self.folder)["matrix"]["include"]
+        self.assertEqual([(j["part"], j["adapted"], j["timeout"]) for j in jobs], [("a3", False, 90)])
+        self.shared.write_text("version: 3")
+        jobs = with_models(matrix_plan(["FreeRun"], workers=2), self.folder)["matrix"]["include"]
+        self.assertEqual([(j["id"], j["actions"], j["part"], j["adapted"], j["timeout"], j["workers"]) for j in jobs],
+                         [("FreeRun", "FreeRun", "a3", False, 90, "2"), ("FreeRun", "FreeRun", "legacy", True, 90, "2")])
+        self.assertEqual(jobs[0].keys(), jobs[1].keys())
+        plan = with_models(matrix_plan(["FreeRun"], benchmark=True), self.folder)
+        self.assertEqual({j["part"] for j in plan["matrix"]["include"]}, {"a3"})
+
+    def test_split_keeps_github_limit(self):
+        for count, total, part in ((128, 256, {"a3", "legacy"}), (129, 129, {"both"})):
+            with self.subTest(count=count):
+                jobs = with_models(matrix_plan([f"A{i}" for i in range(count)]), self.folder)["matrix"]["include"]
+                self.assertEqual((len(jobs), {j["part"] for j in jobs}), (total, part))
+
+    def test_adapter_only_skips_a3(self):
+        import recipe_build as rb
+        with patch.object(rb, "variant", return_value="a3"), self.assertRaisesRegex(ValueError, "render riêng"):
+            rb.check_adapter_only(self.model, "FreeRun", "auto", True)
+        self.assertTrue(rb.check_adapter_only(self.model, "FreeRun", "auto", True))
+
     def test_no_cross_variant_reuse(self):
         a3, legacy = self.meta("a3"), self.meta("legacy")
         self.assertTrue(matches(a3, self.model, "a3"))

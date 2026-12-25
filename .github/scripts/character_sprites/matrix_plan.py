@@ -39,10 +39,28 @@ def with_models(plan, root, mode="auto"):
         adapted = [k for k in keys if plan["mode"] != "benchmark" and
                    variant(root / asset / "model.yml", k.split(".")[-1], mode) == "legacy"]
         plan["adapted"].extend(adapted)
-        job.update(asset=asset, designer=pin, adapted=bool(adapted))
+        job.update(asset=asset, designer=pin, adapted=bool(adapted), adapted_keys=adapted)
         if adapted:
             job["timeout"] = min(360, job["timeout"] + len(adapted) * 90)
+    split_adapted(plan["matrix"]["include"])
     return plan
+
+
+def split_adapted(jobs):
+    """Tách A3 và Legacy Adapter thành hai job song song khi còn chỗ trong giới hạn 256 job của GitHub."""
+    pairs = [job for job in jobs if job["adapted"]]
+    fits = len(jobs) + len(pairs) <= 256
+    for job in list(jobs):
+        # both: một job dựng cả hai ZIP, như trước khi tách.
+        job["part"] = "both" if job["adapted"] and not fits else "a3"
+        if job["adapted"] and fits:
+            # Job Legacy chỉ nhận action có adapter. Job A3 vẫn dựng đủ mọi action.
+            keys = job["adapted_keys"]
+            job["timeout"] = min(360, 90 * len(job["actions"].split()))
+            jobs.append(dict(job, part="legacy", actions=" ".join(keys), timeout=min(360, 90 * len(keys))))
+            job["adapted"] = False
+    for job in jobs:
+        job.pop("adapted_keys")
 
 
 def matrix_plan(names, action=None, workers=None, benchmark=False):
