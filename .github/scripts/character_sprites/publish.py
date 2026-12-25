@@ -43,7 +43,11 @@ def attachment(name, data):
 
 def previews(archive, meta):
     from PIL import Image
-    paths = [f"preview/{meta['client_action']}.gif", *(f"sprites/{key}.png" for key in ("combined", *LAYERS))]
+    # HAIR vắng khi tóc của model nằm trong HEAD. Thiếu lớp khác là lỗi.
+    if set(LAYERS) - set(meta["roles"]) - {"HAIR"}:
+        raise ValueError("ZIP thiếu lớp của Client")
+    layers = [key for key in LAYERS if key in meta["roles"]]
+    paths = [f"preview/{meta['client_action']}.gif", *(f"sprites/{key}.png" for key in ("combined", *layers))]
     from package import gif_delays
     delays = gif_delays(len(meta["frames"]), meta["cell_duration_ms"])
     size = tuple(max(c["rect"][axis] + c["rect"][axis+2] for c in meta["cells"]) for axis in (0,1))
