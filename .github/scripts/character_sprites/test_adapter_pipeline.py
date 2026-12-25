@@ -50,9 +50,12 @@ class AdapterTests(unittest.TestCase):
     def test_select_and_plan(self):
         self.assertEqual(select(self.model, {self.pose}), ["FreeRun"])
         self.assertEqual(select(self.model, {self.shared}), ["FreeRun", "JumpFly"])
-        self.assertEqual(pilot("[sprite-build] [pilot:FreeRun] Armor"), "FreeRun")
-        with self.assertRaises(ValueError):
-            pilot("[pilot:../]")
+        self.assertEqual(pilot("[sprite-build] [pilot:FreeRun] Armor"), ["FreeRun"])
+        self.assertEqual(pilot("[pilot:FreeRun,armor01.JumpFly]"), ["FreeRun", "armor01.JumpFly"])
+        self.assertEqual(pilot("[sprite-build] Armor"), [])
+        for title in ("[pilot:../]", "[pilot:]", "[pilot:FreeRun,]", "[pilot:FreeRun, JumpFly]"):
+            with self.subTest(title=title), self.assertRaises(ValueError):
+                pilot(title)
         for mode, expected in (("a3", []), ("legacy", ["FreeRun"]), ("auto", ["FreeRun"])):
             self.assertEqual(with_models(matrix_plan(["FreeRun"]), self.folder, mode)["adapted"], expected)
 
