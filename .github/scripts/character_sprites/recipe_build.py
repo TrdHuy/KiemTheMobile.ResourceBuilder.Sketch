@@ -36,8 +36,17 @@ def render_skill(skill, verifier, temp):
     return stage
 
 
+def check_adapter_only(model, action, mode, adapter_only):
+    """Trả về action có Legacy Adapter hay không. Dừng trước khi render nếu yêu cầu riêng bản này mà không có."""
+    legacy = variant(model, action, mode) == "legacy"
+    if adapter_only and not legacy:
+        raise ValueError(f"{action} không có Legacy Adapter để render riêng")
+    return legacy
+
+
 def build_recipe(model, action, designer, out, glb, verifier=None, render_workers=None,
-                 adapter_tools=None, mode="auto"):
+                 adapter_tools=None, mode="auto", adapter_only=False):
+    legacy = check_adapter_only(model, action, mode, adapter_only)
     info = YAML(typ="safe").load(model)
     revision = subprocess.check_output(["git", "-C", designer, "rev-parse", "HEAD"], text=True).strip()
     if revision != info["rebuild"]["tools_commit"]:
@@ -90,11 +99,11 @@ def build_recipe(model, action, designer, out, glb, verifier=None, render_worker
         sys.executable, pm / "recipe.py", "rebuild", "--model", recipe, "--action", resolved, "--glb", rigged, "--out", blend
     )
 
-    legacy = variant(model, action, mode) == "legacy"
     with tempfile.TemporaryDirectory() as temp:
         sprites = render_skill(skill, verifier, temp) / "kiemthe-render-sprite-parts/scripts"
-        render_sprites(sprites, blend, render, parts, profile, render_workers)
-        package_render(model, clip, parts, profile, out, verifier, resolved, dependencies)
+        if not adapter_only:
+            render_sprites(sprites, blend, render, parts, profile, render_workers)
+            package_render(model, clip, parts, profile, out, verifier, resolved, dependencies)
         if legacy:
             build_adapter(model, action, adapter_tools, sprites, out, parts, profile, render_workers)
             package_render(model, clip, parts, profile, out / "legacy", verifier, resolved, dependencies,

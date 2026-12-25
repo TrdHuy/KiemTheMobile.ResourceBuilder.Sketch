@@ -37,7 +37,9 @@ adapter model, dừng để sửa cấu hình.
 - Hai artifact `armor00-sprites-yaml-FreeNormalStand` và
   `armor00-sprites-legacy-FreeNormalStand` dùng cùng định dạng ZIP bên trong.
   GIF gồm Legacy gốc, A3 thuần, A3 đã căn và áo đã căn ghép với phần còn lại
-  của Legacy. Từng lớp dùng pivot và thứ tự Client. Chỉ đăng ảnh đối chiếu,
+  của Legacy. Hai ZIP do hai job song song dựng từ cùng YAML và công cụ đã
+  ghim. Khi tách ra vượt 256 job của GitHub, một job dựng cả hai như cũ.
+  Từng lớp dùng pivot và thứ tự Client. Chỉ đăng ảnh đối chiếu,
   không đưa bundle nguồn vào ZIP. Khi số frame khác nhau, chọn tư thế áo
   theo tỷ lệ thời gian tại đầu frame Legacy.
 - Workflow **Đưa sprite sang Godot** nhận `variant`. Chế độ `auto` chọn Legacy

@@ -164,7 +164,7 @@ jobs:
 
   armor00:
     needs: select
-    name: Sprite · ${{ matrix.id }}
+    name: Sprite · ${{ matrix.id }}${{ matrix.part == 'legacy' && ' · Legacy' || '' }}
     permissions:
       contents: read
     runs-on: ubuntu-24.04
@@ -264,7 +264,8 @@ jobs:
         name: Dựng model, render tám hướng và đóng artifact
         env:
           ACTIONS: ${{ matrix.actions }}
-          VARIANT: ${{ needs.select.outputs.mode == 'benchmark' && 'a3' || inputs.variant || 'auto' }}
+          VARIANT: ${{ matrix.part == 'a3' && 'a3' || inputs.variant || 'auto' }}
+          PART: ${{ matrix.part }}
           RENDER_WORKERS: ${{ matrix.workers }}
           MODEL: inputs/CharacterActionSet/Male/Armor/${{ matrix.asset }}/model.yml
           PYTHONPATH: ${{ github.workspace }}/pinned-refs/tools/rig-bridge
@@ -274,6 +275,7 @@ jobs:
         run: |
           set -euo pipefail
           options=(--variant "$VARIANT" --adapter-tools pinned-adapter)
+          if [[ "$PART" == legacy ]]; then options+=(--adapter-only); fi
           if [[ "$RENDER_WORKERS" != auto ]]; then options+=(--render-workers "$RENDER_WORKERS"); fi
           failed=0
           for key in $ACTIONS; do
@@ -293,7 +295,7 @@ jobs:
           done
           exit "$failed"
       - id: artifact
-        if: always() && !cancelled() && steps.render.outcome != 'skipped'
+        if: always() && !cancelled() && matrix.part != 'legacy' && steps.render.outcome != 'skipped'
         name: Lưu ZIP độc lập ngay khi job render kết thúc
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
