@@ -72,7 +72,7 @@ jobs:
         with:
           repository: TrdHuy/KiemTheMobile
           token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          ref: 7ad2aae0955d9c655a2325354bda2ee10a117c0f
+          ref: 9c2512816ca082479f5d6edbfdc6a1bdd619099d
           path: tools
           sparse-checkout: |
             .agents/skills/agent-designer
