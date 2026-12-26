@@ -24,7 +24,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'fonttools==4.60.1'
+      - name: Cài thư viện kiểm
+        run: |
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'fonttools==4.60.1'
       - name: Kiểm món, lề 9-slice và bảng màn
         run: python UI/ThuyMac/cong-cu/kiem.py
       - name: Kiểm font
