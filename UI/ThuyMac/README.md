@@ -1,0 +1,46 @@
+# UI Thủy Mặc
+
+Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 12 đến 141), dựng theo `concept/`. Nhóm đăng nhập và tạo nhân vật chưa có trong bộ này.
+
+| Thư mục | Nội dung |
+|---|---|
+| `font/` | `ChiTangBong-Title.ttf`, `ChiTangBong-Text.ttf` và script dựng |
+| `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
+| `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
+| `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
+| `xa-hoi/` | Kênh chat, thư, bạn bè, tổ đội, gia tộc, bang hội |
+| `hoat-dong/` | Phúc lợi, chúc phúc, bản đồ, mua bán, hồi sinh, hệ thống |
+
+Trong mỗi nhóm: `mon/` là hình để tích hợp, `ui.json` là thông số, `xem.png` là bảng xem có tên, `tam/` là tấm gốc để cắt lại. Client chỉ cần `mon/`, `ui.json` và hai file `.ttf`.
+
+## Đọc `ui.json`
+
+- `mon.<tên>`: `rong`, `cao` là cỡ ảnh. Phần lớn ảnh lớn gấp đôi cỡ hiện trên khung 2230×1080, nên bật mipmap khi nhập.
+- `lat`: lề trái, trên, phải, dưới của 9-slice, tính theo px của ảnh. Món không có `lat` thì giữ nguyên tỉ lệ khi phóng.
+- Khi lề trên cộng lề dưới bằng chiều cao ảnh, món chỉ co theo chiều ngang. Thu món theo tỉ lệ `chiều cao cần / cao`, rồi mới kéo rộng.
+- `quang`: phần quầng sáng nằm ngoài thân món. Đặt món rộng ra ngoài ô đúng chừng này để dòng đang chọn cao bằng dòng thường.
+- `tb_*` là hình gợi ý cho ô trang bị trống. Đặt độ mờ khoảng 50% để người chơi không nhầm với món đang mặc.
+- `man.<số màn>`: món dùng cho màn đó, đánh số như trong #315. Bảng đọc nhanh ở [BANG-MAN.md](BANG-MAN.md). `chung/o_*` nghĩa là mọi món có tên bắt đầu bằng `o_`.
+
+## Font
+
+| Chỗ dùng | Font | Cỡ trên khung 1080 |
+|---|---|---|
+| Tiêu đề, nút, tab, nhãn chức năng | `ChiTangBong-Title` | từ 28 |
+| Nội dung, số liệu | `ChiTangBong-Text` | từ 22 |
+| Chat và tên trên đầu nhân vật | Font client đang dùng | giữ nguyên |
+
+Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng là 1,46 lần cỡ chữ.
+
+## Dựng lại
+
+```bash
+python cong-cu/gen.py nhan-vat/ngu_hanh --lai   # vẽ lại một tấm bằng Codex CLI, tốn quota
+python cong-cu/cat.py nhan-vat                  # cắt tấm thành món và ghi ui.json
+python cong-cu/xem.py nhan-vat                  # vẽ bảng xem
+python cong-cu/kiem.py                          # kiểm như CI
+```
+
+Mô tả từng món nằm ở `cong-cu/nguon.py`, cỡ xuất, lề và bảng màn ở `cong-cu/lap.py`. Cần Python có `pillow`, `numpy`, `scipy`, `fonttools`.
+
+`cong-cu/smoke.gd` dựng năm màn mẫu trong project ktmcli bằng Godot 4.7.2. Lệnh chạy ghi ở đầu file, ảnh kết quả ở `thu/`.

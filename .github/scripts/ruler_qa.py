@@ -15,6 +15,7 @@ VIEWS = ('front', 'side', 'back')
 BASELINE = 'CharacterActionSet/Male/Baseline'
 BASELINE_FILES = {'manifest.json', *(f'{v}.png' for v in VIEWS)}
 INFRA = {'.github/workflows/ci.yml', '.github/workflows/export-godot.yml', '.github/scripts/ruler_qa.py', 'README.md'}
+UI_WORKFLOW = '.github/workflows/ui-qa.yml'
 SPRITE_WORKFLOW = '.github/workflows/build-character-sprites.yml'
 SPRITE_SCRIPTS = '.github/scripts/character_sprites/'
 # Thư mục dùng lại model của bộ khác, không chứa ảnh.
@@ -35,6 +36,11 @@ def api(path, *flags):
 def route(title, files):
     paths = {path for row in files for field in ('filename', 'previous_filename')
              if (path := row.get(field))}
+    # Bộ UI có gate riêng ở ui-qa.yml, không chứa ảnh concept nhân vật.
+    if re.match(r'^\[ui\](?:\s|$)', title):
+        if not paths or not all(p.startswith('UI/') or p in INFRA or p == UI_WORKFLOW for p in paths):
+            raise ValueError('PR [ui] chỉ được sửa file trong UI/ và hạ tầng QA.')
+        return 'infrastructure', []
     # Baseline 3D có PR riêng, không chứa ảnh concept.
     if paths and all(re.fullmatch(r"CharacterActionSet/Male/Baseline3D/(manifest|measurements|skeleton|tolerances)\.yml", p)
                      or p == ".github/scripts/ruler_qa.py" for p in paths):
