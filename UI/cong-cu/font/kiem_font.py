@@ -4,9 +4,21 @@ import sys,unicodedata as U
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from PIL import Image,ImageDraw,ImageFont
+import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1])); from bo import Bo
 BO=Bo(sys.argv[1]); T='\u0301\u0300\u0309\u0303\u0323'
 VN=[U.normalize('NFC',b+t) for b in 'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY' for t in ['']+list(T)]+list('đĐ')
+def doc_ke(f):
+    """Đọc khoảng cách cặp trong bảng GPOS, không phụ thuộc bộ dàn chữ của máy."""
+    bang=[getattr(t,'ExtSubTable',t) for l in f['GPOS'].table.LookupList.Lookup for t in l.SubTable]; X=lambda v:getattr(v,'XAdvance',0) or 0
+    che=[({g:{r.SecondGlyph:X(r.Value1) for r in ps.PairValueRecord} for g,ps in zip(t.Coverage.glyphs,t.PairSet)} if t.Format==1 else set(t.Coverage.glyphs),t) for t in bang]
+    def ke(a,b):
+        for q,t in che:
+            if a not in q: continue
+            if t.Format==2: return X(t.Class1Record[t.ClassDef1.classDefs.get(a,0)].Class2Record[t.ClassDef2.classDefs.get(b,0)].Value1)
+            if b in q[a]: return q[a][b]
+        return 0
+    return ke
 CAN=set(VN)|{chr(c) for c in range(32,127)}|set('Ð：（）')|set('…•·×−²‹›«»《》“”‘’–—'); hong=0
 for b in ('Title','Text'):
     p=BO.tep_font(b); f=TTFont(p); cm=f.getBestCmap(); gl=f['glyf']; hh=f['hhea']; loi=[]
@@ -21,12 +33,13 @@ for b in ('Title','Text'):
     for c in VN:
         im=Image.new('L',(140,140)); ImageDraw.Draw(im).text((40,20),c,font=F,fill=255); h.setdefault(im.tobytes(),[]).append(c)
     loi+=[f'trung hinh {v}' for v in h.values() if len(v)>1]
-    F=ImageFont.truetype(str(p),120); from scipy.ndimage import label
-    def manh(x): im=Image.new('L',(420,260)); ImageDraw.Draw(im).text((60,60),x,font=F,fill=255); return label(__import__('numpy').asarray(im)>90,[[1]*3]*3)[1]
-    dem={c:manh(c) for c in VN}
+    # dấu không được chạm chữ đứng trước: chỉ xét vùng phía trên thân chữ thường, 1 điểm ảnh = 5 đơn vị font
+    F=ImageFont.truetype(str(p),200,layout_engine=ImageFont.Layout.BASIC); ke=doc_ke(f)
+    def vung(c): im=Image.new('L',(520,300)); ImageDraw.Draw(im).text((100,210),c,font=F,fill=255,anchor='ls'); return np.asarray(im)[:120]>127
+    V={c:vung(c) for c in VN}
     for a in 'BCDĐGHKLMNPQRSTVXYFWbcdđghklmnpqrstvx':
+        r=vung(a); r=np.logical_or.reduce([np.roll(np.roll(r,x,1),y,0) for x in range(-3,4) for y in (-2,0,2)])
         for c in VN:
-            g=U.normalize('NFD',c)[0]
-            if c.islower() and c!=g and c!='đ' and manh(a+c)-dem[c]<manh(a+g)-dem.setdefault(g,manh(g)): loi.append('dau cham chu '+a+c)
+            if c.islower() and U.normalize('NFD',c)[0]!=c and (r&np.roll(V[c],round((f['hmtx'][cm[ord(a)]][0]+ke(cm[ord(a)],cm[ord(c)]))/5),1)).any(): loi.append('dau cham chu '+a+c)
     print(b,'DAT' if not loi else loi[:20],f'| {len(CAN)} ky tu, dong cao {(hh.ascent-hh.descent)/1000:.2f}'); hong+=bool(loi)
 sys.exit(hong)

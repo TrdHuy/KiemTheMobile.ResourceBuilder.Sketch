@@ -103,7 +103,8 @@ def le_quang(b,vung):  # khoảng trống quang học trung bình mỗi bên
     ys=[y for y in range(*vung,20)]; x0=min(b[y][0] for y in b if vung[0]<=y<vung[1]) if any(vung[0]<=y<vung[1] for y in b) else min(v[0] for v in b.values())
     x1=max([b[y][1] for y in b if vung[0]<=y<vung[1]] or [v[1] for v in b.values()]); S=70
     return x0+np.mean([min(S,b[y][0]-x0) if y in b else S for y in ys])*.75, x1-np.mean([min(S,x1-b[y][1]) if y in b else S for y in ys])*.75
-HO=45   # khe tối thiểu giữa dấu và chữ bên cạnh, đơn vị font
+HO=(45,85)   # khe tối thiểu giữa dấu và chữ bên cạnh khi chữ trước là chữ thường, chữ hoa, đơn vị font
+TREN_X=36   # chỉ xét vùng dấu: các hàng nằm trên thân chữ thường
 def G0(c): d=U.normalize('NFD',c); return U.normalize('NFC',d[0]+('\u031b' if '\u031b' in d else ''))
 def ke_dau(tep,nhom,adv,KE):
     """Khoảng cách cặp theo nhóm chỉ xét chữ gốc. Trả các cặp có dấu chạm chữ bên cạnh kèm khoảng cách riêng."""
@@ -120,9 +121,9 @@ def ke_dau(tep,nhom,adv,KE):
         for b in vien:
             ga,gb=G0(a),G0(b)
             if (a==ga and b==gb) or (b.isupper() and a.islower()): continue
-            h=lambda x,y:adv[ga]+KE.get((ga,gb),0)+float((vien[y][1]-vien[x][0]).min())
-            k,k0=h(a,b),h(ga,gb); can=max(25,min(HO,k0))
-            if k<can and k<k0-1: ra[a,b]=round(KE.get((ga,gb),0)+can-k)
+            h=lambda x,y:adv[ga]+KE.get((ga,gb),0)+float((vien[y][1]-vien[x][0])[:TREN_X].min())
+            k,can=h(a,b),HO[a.isupper()]
+            if k<can and k<h(ga,gb)-1: ra[a,b]=round(KE.get((ga,gb),0)+can-k)
     return ra
 BI_DANH={'Ð':'Đ','：':':','（':'(','）':')'}   # dữ liệu game có vài chữ gõ bằng mã khác
 def dung(ban):
