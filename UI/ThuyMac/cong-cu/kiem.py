@@ -25,6 +25,14 @@ for g in sorted({k.split('/')[0] for k in T}):
         l=m.get('lat')
         if (n in LAT)!=bool(l): loi.append(f'{g}/{n}: thiếu hoặc thừa lề')
         if l and (l[0]+l[2]>=w or l[1]+l[3]>h+1): loi.append(f'{g}/{n}: lề {l} vượt {w}x{h}')
+for d in sorted(p.parent for p in (G/'nhan-vat-dong').glob('*/thong_so.json')):      # nhân vật chuyển động
+    c=json.loads((d/'thong_so.json').read_text()); x0,y0,x1,y1,gw,gh=c['truong']; n=(d/'truong.bin').stat().st_size
+    if n!=(2*gw+8)*gh*8: loi.append(f'{d.name}: truong.bin {n} byte, cần {(2*gw+8)*gh*8}')
+    elif not np.isfinite(v:=np.fromfile(d/'truong.bin','<f2')).all() or abs(v).max()>60: loi.append(f'{d.name}: bản đồ chuyển động có giá trị hỏng')
+    for t in ('than','ngoc'):
+        im=Image.open(d/f'{t}.png'); b=c[t]
+        if im.mode!='RGBA' or abs(im.width/im.height-(b[2]-b[0])/(b[3]-b[1]))>.02: loi.append(f'{d.name}/{t}: sai kiểu ảnh hoặc tỉ lệ')
+    if Image.open(d/'nhieu.png').mode!='RGB': loi.append(f'{d.name}/nhieu: phải là RGB')
 nhom={t.split('/')[0] for t in tat}
 for man,v in MAN.items():
     for x in v:

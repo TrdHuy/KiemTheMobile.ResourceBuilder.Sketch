@@ -7,6 +7,7 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 1 đ�
 | `font/` | `ChiTangBong-Title.ttf`, `ChiTangBong-Text.ttf` và script dựng |
 | `icon/` | Icon ứng dụng, hai phương án `kiem` và `hiep` |
 | `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
+| `nhan-vat-dong/` | Nhân vật nam, nữ chuyển động cho màn chọn và tạo nhân vật, xem [README](nhan-vat-dong/README.md) |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
@@ -24,7 +25,7 @@ Trong mỗi nhóm: `mon/` là hình để tích hợp, `ui.json` là thông số
 - `tb_*` là hình gợi ý cho ô trang bị trống. Đặt độ mờ khoảng 50% để người chơi không nhầm với món đang mặc.
 - Bốn nền trong `vao-game/` phóng kín màn hình và cắt phần thừa. Vùng giữa để trống cho logo, biểu mẫu và nhân vật.
 - `the_nv*` có ô tròn bên trái để đặt ảnh chân dung cắt tròn.
-- `nhan_vat_*` là tranh tĩnh một khung, mép dưới ảnh là gót chân. Đặt chân ở khoảng 78% chiều cao màn hình, cao khoảng 710 px trên khung 1080, thêm bóng elip mờ dưới chân.
+- `nhan_vat_*` là tranh gốc đứng yên, dùng để dựng `nhan-vat-dong/`. Trong game dùng bản chuyển động; tranh tĩnh chỉ để dự phòng, mép dưới ảnh là gót chân. Đặt chân ở khoảng 78% chiều cao màn hình, cao khoảng 710 px trên khung 1080, thêm bóng elip mờ dưới chân.
 - `man.<số màn>`: món dùng cho màn đó, đánh số như trong #315. Bảng đọc nhanh ở [BANG-MAN.md](BANG-MAN.md). `chung/o_*` nghĩa là mọi món có tên bắt đầu bằng `o_`.
 
 ## Font
