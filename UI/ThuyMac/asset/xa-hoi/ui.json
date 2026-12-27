@@ -129,6 +129,7 @@
  },
  "man": {
   "54": [
+   "bieu-cam/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/day_treo",
@@ -149,6 +150,7 @@
    "xa-hoi/micro"
   ],
   "55": [
+   "bieu-cam/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/day_treo",

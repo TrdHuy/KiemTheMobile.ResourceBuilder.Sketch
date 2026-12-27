@@ -41,6 +41,7 @@ class Bo:
         self.tam = self._tam()
         lap = self.doc('lap.json')
         self.lat, self.quang, self.co = lap['lat'], set(lap['quang']), {}
+        self.nhan = lap.get('nhan', {})
         for px, ds in lap['co']:                        # dòng sau đè dòng trước
             for x in ds:
                 nhom, _, duoi = x.partition('/')
@@ -51,14 +52,14 @@ class Bo:
         return json.loads((self.cau_hinh / tep).read_bytes())
 
     def _tam(self):
-        """{nhóm/tấm: {kho, luoi, ghi, mon}}. Trống khi style chỉ nộp hình đã cắt."""
+        """{nhóm/tấm: {kho, luoi, ghi, mon, ve}}. Trống khi style chỉ nộp hình đã cắt."""
         ra = {}
         for nhom in self.nhom:
             if (self.cau_hinh / f'tam/{nhom}.json').exists():
                 d = self.doc(f'tam/{nhom}.json')
                 for t in d['tam']:
                     ghi = t.get('ghi', '')
-                    ra[f'{nhom}/{t["ten"]}'] = {**t, 'ghi': d['ghi_chung'][ghi[1:]] if ghi[:1] == '@' else ghi}
+                    ra[f'{nhom}/{t["ten"]}'] = {**t, 've': d.get('ve') or self.__dict__.get('ve'), 'ghi': d['ghi_chung'][ghi[1:]] if ghi[:1] == '@' else ghi}
         return ra
 
     def mon(self, nhom):

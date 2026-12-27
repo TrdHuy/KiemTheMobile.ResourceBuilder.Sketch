@@ -20,10 +20,10 @@ def bang_goc(t,goc,ra):
         im=Image.open(Path(goc)/f'{n}.png').convert('RGBA'); k=270/max(im.size); im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS); W.paste(im,(i%c*o+(o-im.width)//2,i//c*o+(o-im.height)//2),im)
     W.save(ra)
 def chay(b,cap,goc=None):
-    t0=time.time(); d=Path(tempfile.mkdtemp(prefix='ui-')); shutil.copy(b.goc/b.ve['anh_mau'],d/'mau.png'); ten={k:f'tam{i}.png' for i,k in enumerate(cap)}
+    t0=time.time(); d=Path(tempfile.mkdtemp(prefix='ui-')); ve=b.tam[cap[0]]['ve']; shutil.copy(b.goc/ve['anh_mau'],d/'mau.png'); ten={k:f'tam{i}.png' for i,k in enumerate(cap)}
     anh=['mau.png']
     if goc: anh+=[f'goc{i}.png' for i in range(len(cap))]; [bang_goc(b.tam[k],goc,d/f'goc{i}.png') for i,k in enumerate(cap)]
-    p=(b.ve['phong_cach']+' Use the built-in image generation tool exactly once per image below, matching that style precisely, flat front view, NO text, NO letters, NO numbers unless an item asks for exact wording, NO watermark. Do not redraw the reference sheet itself. '
+    p=(ve['phong_cach']+' Use the built-in image generation tool exactly once per image below, matching that style precisely, flat front view, NO text, NO letters, NO numbers unless an item asks for exact wording, NO watermark. Do not redraw the reference sheet itself. '
        'Save the untouched outputs (no resize, no re-encode) in the current directory under the given names, then stop. No inspection steps.\n'+'\n'.join(prompt(b,k,n)+(GIU.format(f'goc{i}.png') if goc else '') for i,(k,n) in enumerate(ten.items())))
     lenh=['codex','exec','--ignore-user-config','-m','gpt-6.2-sol','--effort','low','--skip-git-repo-check','-C',str(d),'-s','workspace-write','--json',*(x for a in anh for x in ('-i',str(d/a))),'--',p]; loi=''
     for _ in range(2):   # công cụ ảnh thỉnh thoảng treo, thử lại một lần
@@ -38,5 +38,5 @@ def chay(b,cap,goc=None):
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('style'); a.add_argument('tam',nargs='*'); a.add_argument('--luong',type=int,default=6); a.add_argument('--lai',action='store_true'); a.add_argument('--goc'); a=a.parse_args(); b=Bo(a.style)
     ks=[k for k in (a.tam or b.tam) if a.lai or not (b.nguon/'tam'/f'{k}.png').exists()]
-    print(len(ks),'tấm'); m=1 if a.goc else 2; caps=[ks[i:i+m] for i in range(0,len(ks),m)]
+    print(len(ks),'tấm'); m=1 if a.goc else 2; nhom={}; [nhom.setdefault(k.split('/')[0],[]).append(k) for k in ks]; caps=[v[i:i+m] for v in nhom.values() for i in range(0,len(v),m)]   # mỗi nhóm có thể có ảnh mẫu riêng
     with ThreadPoolExecutor(a.luong) as e: list(e.map(lambda c:chay(b,c,a.goc),caps))

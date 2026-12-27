@@ -13,7 +13,8 @@
   "icon",
   "chan-dung",
   "ky-nang",
-  "nhan-ten"
+  "nhan-ten",
+  "bieu-cam"
  ],
  "ve": {
   "anh_mau": "nguon/concept/concept-ui.png",
