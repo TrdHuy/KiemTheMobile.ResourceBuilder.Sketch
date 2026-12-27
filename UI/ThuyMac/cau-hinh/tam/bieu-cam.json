@@ -4,7 +4,8 @@
   "phong_cach": "The attached image is OUR OWN approved wuxia chat emoji set: the large portrait on the left is the hero, the small ones show him in use. Style: simple bold emoji, very few strokes, flat colour areas with at most one soft shadow tone, thick dark brown-black ink outline of the same weight as in the attached image, bright clean colours, exaggerated facial features readable at 24 px."
  },
  "ghi_chung": {
-  "chung": "Every hero emoji is the SAME person as in the attached portrait: identical head shape and size, round topknot tied with a red cord, dark hair cap with the same side tufts, crimson headband, light peach skin, small round ears; only expression, hands and props change. The brows follow the emotion: soft, thin and sloping for gentle, sad, shy or tired faces, slanted only for fierce ones. Head only, no neck, no body; hands end in a closed rounded outline. Objects and hands without the hero contain no face. All 18 emojis have the same visual size, about 180 px, with wide clear margins. No white border, no shadow, no glow."
+  "chung": "Every hero emoji is the SAME person as in the attached portrait: identical head shape and size, round topknot tied with a red cord, dark hair cap with the same side tufts, crimson headband, light peach skin, small round ears; only expression, hands and props change. The brows follow the emotion: soft, thin and sloping for gentle, sad, shy or tired faces, slanted only for fierce ones. Head only, no neck, no body; hands end in a closed rounded outline. Objects and hands without the hero contain no face. All 18 emojis have the same visual size, about 180 px, with wide clear margins. No white border, no shadow, no glow.",
+  "chung_2": "Every hero emoji is the SAME person as in the attached portrait: identical head shape and size, round topknot tied with a red cord, dark hair cap with the same side tufts, crimson headband, light peach skin, small round ears; only expression, hands and props change. The brows follow the emotion: soft, thin and sloping for gentle, sad, shy or tired faces, slanted only for fierce ones. Head only, no neck, no body unless the item asks for shoulders; hands end in a closed rounded outline. Objects and hands without the hero contain no face. All emojis have the same visual size, about 230 px, with wide clear margins. No white border, no shadow, no glow."
  },
  "tam": [
   {
@@ -270,6 +271,25 @@
     "bc_139": "the hero up to the nose in a round pool of his own tears: pool with thick dark outline all around, sobbing eyes, two ripples",
     "bc_78": "the hero meditating: serene closed eyes, calm small smile, both palms pressed together in front of the chin, one plain golden halo ring behind the head with dark outline",
     "bc_137": "the hero irritated: one eye twitching half closed, the other a slit, brows lowered unevenly, mouth a wavy grimace, one hand scratching the cheek, three short dark irritation lines above the head"
+   }
+  },
+  {
+   "ten": "sua_2",
+   "kho": "1536x1024",
+   "luoi": [
+    4,
+    3
+   ],
+   "ghi": "@chung_2",
+   "mon": {
+    "bc_128": "the hero yelling in fury: slanted brows knitted together, wide glaring eyes with small pupils, NO blush, skin normal, huge square distorted open mouth showing upper and lower teeth, both hands cupped at the sides of the mouth, three jagged orange-red shout lines on one side",
+    "bc_123": "the hero as a cold cool wanderer: wide yellow conical straw hat pulled down so low that its brim COMPLETELY covers both eyes and the topknot, only nose-less lower face visible: one-sided smirk and a green grass stalk in the mouth, two short side hair locks",
+    "bc_142": "the hero martial salute seen from the front: an upright fist in the centre under the chin, wrapped from the right side by an open palm whose four straight fingers lie across the knuckles, sleeves indigo with red cuffs forming a V shape from both bottom corners, eyes closed, calm small smile",
+    "bc_21": "the hero proud, WITH shoulders and upper chest in an indigo wuxia robe with red collar: winking, toothy grin, one fist placed on the chest, small yellow impact star where it touches",
+    "bc_76": "the hero deeply embarrassed: whole face flushed red, two puffs of steam above the head, very big round glossy sparkling eyes looking down, soft sloping brows, tiny closed mouth",
+    "bc_138": "the hero puzzled: head tilted, one brow raised very high, the other brow flat and horizontal, NOT angry, both round eyes looking up toward one big teal question mark above the head, small o mouth, finger on the cheek",
+    "bc_25": "the hero bored: head tilted, one cheek squashed resting on a fist with three or four finger folds clearly visible, indigo sleeve with a red cuff band next to the hand going straight down to the lower corner, soft sloping brows, half-closed eyes, small flat mouth",
+    "bc_67": "the hero with hurt feelings: head bowed, eyes closed, soft sloping brows, small simple downturned mouth drawn as ONE single short line well inside the chin, no lip, no tongue, one single blue teardrop"
    }
   }
  ]
