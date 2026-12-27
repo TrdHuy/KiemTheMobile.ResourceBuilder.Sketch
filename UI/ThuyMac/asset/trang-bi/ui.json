@@ -1253,6 +1253,1071 @@
    "tam": "vu_khi_xa_1",
    "rong": 160,
    "cao": 146
+  },
+  "belt_f_201": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 141
+  },
+  "belt_f_202": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 147
+  },
+  "belt_f_203": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 139
+  },
+  "belt_f_204": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 144
+  },
+  "belt_f_205": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 124
+  },
+  "belt_f_206": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 140
+  },
+  "belt_f_207": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 127
+  },
+  "belt_f_208": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 132
+  },
+  "belt_f_209": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 106
+  },
+  "belt_f_210": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 141
+  },
+  "belt_f_belt_aoyun2": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 134
+  },
+  "belt_f_belt_aoyun4": {
+   "tam": "giay_dai_1",
+   "rong": 160,
+   "cao": 133
+  },
+  "belt_m_101": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 125
+  },
+  "belt_m_102": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 114
+  },
+  "belt_m_103": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 116
+  },
+  "belt_m_104": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 131
+  },
+  "belt_m_105": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 120
+  },
+  "belt_m_106": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 95
+  },
+  "belt_m_107": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 136
+  },
+  "belt_m_108": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 107
+  },
+  "belt_m_109": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 127
+  },
+  "belt_m_110": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 133
+  },
+  "belt_m_belt_aoyun1": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 140
+  },
+  "belt_m_belt_aoyun3": {
+   "tam": "giay_dai_2",
+   "rong": 160,
+   "cao": 112
+  },
+  "belt_m_tianwen_nv": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 151
+  },
+  "belt_m_zhonghun_nan": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 142
+  },
+  "belt_m_zhonghun_nv": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 144
+  },
+  "boots_f_201": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 115
+  },
+  "boots_f_202": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 154
+  },
+  "boots_f_203": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 141
+  },
+  "boots_f_204": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 131
+  },
+  "boots_f_205": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 148
+  },
+  "boots_f_206": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 149
+  },
+  "boots_f_207": {
+   "tam": "giay_dai_3",
+   "rong": 158,
+   "cao": 160
+  },
+  "boots_f_208": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 118
+  },
+  "boots_f_209": {
+   "tam": "giay_dai_3",
+   "rong": 160,
+   "cao": 150
+  },
+  "boots_f_210": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 149
+  },
+  "boots_f_boots": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 131
+  },
+  "boots_f_gold": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 159
+  },
+  "boots_f_silver": {
+   "tam": "giay_dai_4",
+   "rong": 157,
+   "cao": 160
+  },
+  "boots_m_101": {
+   "tam": "giay_dai_4",
+   "rong": 151,
+   "cao": 160
+  },
+  "boots_m_102": {
+   "tam": "giay_dai_4",
+   "rong": 146,
+   "cao": 160
+  },
+  "boots_m_103": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 150
+  },
+  "boots_m_104": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 160
+  },
+  "boots_m_105": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 155
+  },
+  "boots_m_106": {
+   "tam": "giay_dai_4",
+   "rong": 148,
+   "cao": 160
+  },
+  "boots_m_107": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 156
+  },
+  "boots_m_108": {
+   "tam": "giay_dai_4",
+   "rong": 160,
+   "cao": 145
+  },
+  "boots_m_109": {
+   "tam": "giay_dai_5",
+   "rong": 152,
+   "cao": 160
+  },
+  "boots_m_110": {
+   "tam": "giay_dai_5",
+   "rong": 160,
+   "cao": 153
+  },
+  "boots_m_boots": {
+   "tam": "giay_dai_5",
+   "rong": 160,
+   "cao": 157
+  },
+  "boots_m_gold": {
+   "tam": "giay_dai_5",
+   "rong": 158,
+   "cao": 160
+  },
+  "boots_m_silver": {
+   "tam": "giay_dai_5",
+   "rong": 159,
+   "cao": 160
+  },
+  "cuff_f_201": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 156
+  },
+  "cuff_f_202": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 153
+  },
+  "cuff_f_203": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 157
+  },
+  "cuff_f_204": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 157
+  },
+  "cuff_f_205": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 150
+  },
+  "cuff_f_206": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 153
+  },
+  "cuff_f_207": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 153
+  },
+  "cuff_f_208": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 153
+  },
+  "cuff_f_209": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 143
+  },
+  "cuff_f_210": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 149
+  },
+  "cuff_f_211": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 131
+  },
+  "cuff_f_212": {
+   "tam": "tay_boi_1",
+   "rong": 160,
+   "cao": 131
+  },
+  "cuff_f_cuff": {
+   "tam": "tay_boi_2",
+   "rong": 160,
+   "cao": 152
+  },
+  "cuff_m_101": {
+   "tam": "tay_boi_2",
+   "rong": 155,
+   "cao": 160
+  },
+  "cuff_m_102": {
+   "tam": "tay_boi_2",
+   "rong": 149,
+   "cao": 160
+  },
+  "cuff_m_103": {
+   "tam": "tay_boi_2",
+   "rong": 156,
+   "cao": 160
+  },
+  "cuff_m_104": {
+   "tam": "tay_boi_2",
+   "rong": 132,
+   "cao": 160
+  },
+  "cuff_m_105": {
+   "tam": "tay_boi_2",
+   "rong": 160,
+   "cao": 150
+  },
+  "cuff_m_106": {
+   "tam": "tay_boi_2",
+   "rong": 160,
+   "cao": 156
+  },
+  "cuff_m_107": {
+   "tam": "tay_boi_2",
+   "rong": 153,
+   "cao": 160
+  },
+  "cuff_m_108": {
+   "tam": "tay_boi_2",
+   "rong": 160,
+   "cao": 160
+  },
+  "cuff_m_109": {
+   "tam": "tay_boi_2",
+   "rong": 160,
+   "cao": 153
+  },
+  "cuff_m_110": {
+   "tam": "tay_boi_2",
+   "rong": 160,
+   "cao": 148
+  },
+  "cuff_m_111": {
+   "tam": "tay_boi_2",
+   "rong": 146,
+   "cao": 160
+  },
+  "cuff_m_112": {
+   "tam": "tay_boi_3",
+   "rong": 131,
+   "cao": 160
+  },
+  "cuff_m_cuff": {
+   "tam": "tay_boi_3",
+   "rong": 160,
+   "cao": 159
+  },
+  "pendant_f_201": {
+   "tam": "tay_boi_3",
+   "rong": 108,
+   "cao": 160
+  },
+  "pendant_f_202": {
+   "tam": "tay_boi_3",
+   "rong": 132,
+   "cao": 160
+  },
+  "pendant_f_203": {
+   "tam": "tay_boi_3",
+   "rong": 153,
+   "cao": 160
+  },
+  "pendant_f_204": {
+   "tam": "tay_boi_3",
+   "rong": 148,
+   "cao": 160
+  },
+  "pendant_f_205": {
+   "tam": "tay_boi_3",
+   "rong": 133,
+   "cao": 160
+  },
+  "pendant_f_206": {
+   "tam": "tay_boi_3",
+   "rong": 134,
+   "cao": 160
+  },
+  "pendant_f_207": {
+   "tam": "tay_boi_3",
+   "rong": 160,
+   "cao": 154
+  },
+  "pendant_f_208": {
+   "tam": "tay_boi_3",
+   "rong": 160,
+   "cao": 154
+  },
+  "pendant_f_209": {
+   "tam": "tay_boi_3",
+   "rong": 160,
+   "cao": 152
+  },
+  "pendant_f_210": {
+   "tam": "tay_boi_3",
+   "rong": 160,
+   "cao": 139
+  },
+  "pendant_f_211": {
+   "tam": "tay_boi_4",
+   "rong": 141,
+   "cao": 160
+  },
+  "pendant_f_212": {
+   "tam": "tay_boi_4",
+   "rong": 160,
+   "cao": 154
+  },
+  "pendant_f_necklace": {
+   "tam": "tay_boi_4",
+   "rong": 139,
+   "cao": 160
+  },
+  "pendant_m_101": {
+   "tam": "tay_boi_4",
+   "rong": 154,
+   "cao": 160
+  },
+  "pendant_m_102": {
+   "tam": "tay_boi_4",
+   "rong": 160,
+   "cao": 158
+  },
+  "pendant_m_103": {
+   "tam": "tay_boi_4",
+   "rong": 124,
+   "cao": 160
+  },
+  "pendant_m_104": {
+   "tam": "tay_boi_4",
+   "rong": 146,
+   "cao": 160
+  },
+  "pendant_m_105": {
+   "tam": "tay_boi_4",
+   "rong": 159,
+   "cao": 160
+  },
+  "pendant_m_106": {
+   "tam": "tay_boi_4",
+   "rong": 160,
+   "cao": 149
+  },
+  "pendant_m_107": {
+   "tam": "tay_boi_4",
+   "rong": 160,
+   "cao": 140
+  },
+  "pendant_m_108": {
+   "tam": "tay_boi_4",
+   "rong": 160,
+   "cao": 130
+  },
+  "pendant_m_109": {
+   "tam": "tay_boi_4",
+   "rong": 102,
+   "cao": 160
+  },
+  "pendant_m_110": {
+   "tam": "tay_boi_5",
+   "rong": 133,
+   "cao": 160
+  },
+  "pendant_m_111": {
+   "tam": "tay_boi_5",
+   "rong": 124,
+   "cao": 160
+  },
+  "pendant_m_112": {
+   "tam": "tay_boi_5",
+   "rong": 138,
+   "cao": 160
+  },
+  "pendant_m_necklace": {
+   "tam": "tay_boi_5",
+   "rong": 126,
+   "cao": 160
+  },
+  "horse_View_DichLu": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 140
+  },
+  "horse_View_HoaVuThienHuong": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 140
+  },
+  "horse_View_LinhDuong": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 148
+  },
+  "horse_View_Tho": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 155,
+   "cao": 160
+  },
+  "horse_View_TuyetVuThienHuong": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 139
+  },
+  "horse_baiyangtuoda": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 151,
+   "cao": 160
+  },
+  "horse_gumu_02a0": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 152,
+   "cao": 160
+  },
+  "horse_heianzhiwen": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 153
+  },
+  "horse_hl_baihu": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 149
+  },
+  "horse_hl_baihu2": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 132
+  },
+  "horse_hl_bailu": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 147,
+   "cao": 160
+  },
+  "horse_hongyangtuoda": {
+   "tam": "phi_phong_ngua_1",
+   "rong": 160,
+   "cao": 155
+  },
+  "horse_horse001": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 150
+  },
+  "horse_horse002": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 143
+  },
+  "horse_horse003": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 137
+  },
+  "horse_horse004": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 140
+  },
+  "horse_horse005": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 154
+  },
+  "horse_horse006": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 149
+  },
+  "horse_horse007": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 148
+  },
+  "horse_horse008": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 146
+  },
+  "horse_horse009": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 153
+  },
+  "horse_horse010": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 148
+  },
+  "horse_horse011": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 151
+  },
+  "horse_horse012": {
+   "tam": "phi_phong_ngua_2",
+   "rong": 160,
+   "cao": 149
+  },
+  "horse_horse013": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 132
+  },
+  "horse_horse014": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 131
+  },
+  "horse_horse016": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 136
+  },
+  "horse_huoqilin": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 144
+  },
+  "horse_jueshixueyu": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 138
+  },
+  "horse_lanqilin": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 158,
+   "cao": 160
+  },
+  "horse_lvyangtuoda": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 154,
+   "cao": 160
+  },
+  "horse_ma32a0": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 137
+  },
+  "horse_qiongqi": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 120
+  },
+  "horse_sikui": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 112
+  },
+  "horse_wangliang": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 136
+  },
+  "horse_yuxiaoyao": {
+   "tam": "phi_phong_ngua_3",
+   "rong": 160,
+   "cao": 134
+  },
+  "mantle_fm_mantle01": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 126,
+   "cao": 160
+  },
+  "mantle_fm_mantle02": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 138,
+   "cao": 160
+  },
+  "mantle_fm_mantle03": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 92,
+   "cao": 160
+  },
+  "mantle_fm_mantle04": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 138,
+   "cao": 160
+  },
+  "mantle_fm_mantle05": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 86,
+   "cao": 160
+  },
+  "mantle_fm_mantle06": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 125,
+   "cao": 160
+  },
+  "mantle_fm_mantle07": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 103,
+   "cao": 160
+  },
+  "mantle_fm_mantle08": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 138,
+   "cao": 160
+  },
+  "mantle_fm_mantle09": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 99,
+   "cao": 160
+  },
+  "mantle_fm_mantle10": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 126,
+   "cao": 160
+  },
+  "mantle_ma_mantle01": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 82,
+   "cao": 160
+  },
+  "mantle_ma_mantle02": {
+   "tam": "phi_phong_ngua_4",
+   "rong": 115,
+   "cao": 160
+  },
+  "mantle_ma_mantle03": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 112,
+   "cao": 160
+  },
+  "mantle_ma_mantle04": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 122,
+   "cao": 160
+  },
+  "mantle_ma_mantle05": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 123,
+   "cao": 160
+  },
+  "mantle_ma_mantle06": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 124,
+   "cao": 160
+  },
+  "mantle_ma_mantle07": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 127,
+   "cao": 160
+  },
+  "mantle_ma_mantle08": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 125,
+   "cao": 160
+  },
+  "mantle_ma_mantle09": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 128,
+   "cao": 160
+  },
+  "mantle_ma_mantle10": {
+   "tam": "phi_phong_ngua_5",
+   "rong": 126,
+   "cao": 160
+  },
+  "amulet_hupotianjingfu": {
+   "tam": "trang_suc_1",
+   "rong": 139,
+   "cao": 160
+  },
+  "amulet_linrixinghuanfu": {
+   "tam": "trang_suc_1",
+   "rong": 150,
+   "cao": 160
+  },
+  "amulet_n_101": {
+   "tam": "trang_suc_1",
+   "rong": 120,
+   "cao": 160
+  },
+  "amulet_n_102": {
+   "tam": "trang_suc_1",
+   "rong": 134,
+   "cao": 160
+  },
+  "amulet_n_103": {
+   "tam": "trang_suc_1",
+   "rong": 148,
+   "cao": 160
+  },
+  "amulet_n_104": {
+   "tam": "trang_suc_1",
+   "rong": 144,
+   "cao": 160
+  },
+  "amulet_n_105": {
+   "tam": "trang_suc_1",
+   "rong": 130,
+   "cao": 160
+  },
+  "amulet_n_106": {
+   "tam": "trang_suc_1",
+   "rong": 144,
+   "cao": 160
+  },
+  "amulet_n_107": {
+   "tam": "trang_suc_1",
+   "rong": 137,
+   "cao": 160
+  },
+  "amulet_n_108": {
+   "tam": "trang_suc_1",
+   "rong": 152,
+   "cao": 160
+  },
+  "amulet_n_109": {
+   "tam": "trang_suc_1",
+   "rong": 145,
+   "cao": 160
+  },
+  "amulet_n_110": {
+   "tam": "trang_suc_1",
+   "rong": 119,
+   "cao": 160
+  },
+  "book_gaojimiji": {
+   "tam": "trang_suc_2",
+   "rong": 152,
+   "cao": 160
+  },
+  "book_n_xinshoumiji": {
+   "tam": "trang_suc_2",
+   "rong": 160,
+   "cao": 97
+  },
+  "book_zhongjimiji": {
+   "tam": "trang_suc_2",
+   "rong": 141,
+   "cao": 160
+  },
+  "chop_guanyin1": {
+   "tam": "trang_suc_2",
+   "rong": 117,
+   "cao": 160
+  },
+  "chop_guanyin2": {
+   "tam": "trang_suc_2",
+   "rong": 143,
+   "cao": 160
+  },
+  "chop_guanyin3": {
+   "tam": "trang_suc_2",
+   "rong": 125,
+   "cao": 160
+  },
+  "chop_guanyin4": {
+   "tam": "trang_suc_2",
+   "rong": 146,
+   "cao": 160
+  },
+  "chop_guanyin5": {
+   "tam": "trang_suc_2",
+   "rong": 127,
+   "cao": 160
+  },
+  "chop_guanyin6": {
+   "tam": "trang_suc_2",
+   "rong": 160,
+   "cao": 139
+  },
+  "chop_guanyin7": {
+   "tam": "trang_suc_2",
+   "rong": 133,
+   "cao": 160
+  },
+  "chop_guanyin8": {
+   "tam": "trang_suc_2",
+   "rong": 160,
+   "cao": 155
+  },
+  "necklace_n_101": {
+   "tam": "trang_suc_2",
+   "rong": 148,
+   "cao": 160
+  },
+  "necklace_n_102": {
+   "tam": "trang_suc_3",
+   "rong": 137,
+   "cao": 160
+  },
+  "necklace_n_103": {
+   "tam": "trang_suc_3",
+   "rong": 154,
+   "cao": 160
+  },
+  "necklace_n_104": {
+   "tam": "trang_suc_3",
+   "rong": 140,
+   "cao": 160
+  },
+  "necklace_n_105": {
+   "tam": "trang_suc_3",
+   "rong": 160,
+   "cao": 148
+  },
+  "necklace_n_106": {
+   "tam": "trang_suc_3",
+   "rong": 154,
+   "cao": 160
+  },
+  "necklace_n_107": {
+   "tam": "trang_suc_3",
+   "rong": 147,
+   "cao": 160
+  },
+  "necklace_n_108": {
+   "tam": "trang_suc_3",
+   "rong": 160,
+   "cao": 158
+  },
+  "necklace_n_109": {
+   "tam": "trang_suc_3",
+   "rong": 153,
+   "cao": 160
+  },
+  "necklace_n_110": {
+   "tam": "trang_suc_3",
+   "rong": 153,
+   "cao": 160
+  },
+  "necklace_n_111": {
+   "tam": "trang_suc_3",
+   "rong": 160,
+   "cao": 157
+  },
+  "necklace_n_112": {
+   "tam": "trang_suc_3",
+   "rong": 155,
+   "cao": 160
+  },
+  "ring_n_101": {
+   "tam": "trang_suc_3",
+   "rong": 137,
+   "cao": 160
+  },
+  "ring_n_102": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 137
+  },
+  "ring_n_103": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 140
+  },
+  "ring_n_104": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 138
+  },
+  "ring_n_105": {
+   "tam": "sua_2",
+   "rong": 160,
+   "cao": 121
+  },
+  "ring_n_106": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 138
+  },
+  "ring_n_107": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 146
+  },
+  "ring_n_108": {
+   "tam": "trang_suc_4",
+   "rong": 159,
+   "cao": 160
+  },
+  "ring_n_109": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 136
+  },
+  "ring_n_110": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 158
+  },
+  "ring_n_gold": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 155
+  },
+  "ring_n_silver": {
+   "tam": "trang_suc_4",
+   "rong": 160,
+   "cao": 152
+  },
+  "signet_wuxingyin": {
+   "tam": "trang_suc_4",
+   "rong": 153,
+   "cao": 160
+  },
+  "signet_wuxingyin2": {
+   "tam": "trang_suc_5",
+   "rong": 150,
+   "cao": 160
+  },
+  "zhen_n_xinshoumiji": {
+   "tam": "trang_suc_5",
+   "rong": 160,
+   "cao": 98
+  },
+  "zhen_zhenfatu_104": {
+   "tam": "trang_suc_5",
+   "rong": 160,
+   "cao": 146
+  },
+  "zhen_zhenfatu_108": {
+   "tam": "trang_suc_5",
+   "rong": 160,
+   "cao": 117
   }
  },
  "man": {

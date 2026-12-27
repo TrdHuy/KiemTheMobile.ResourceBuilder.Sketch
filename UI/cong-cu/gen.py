@@ -25,11 +25,15 @@ def chay(b,cap,goc=None):
     if goc: anh+=[f'goc{i}.png' for i in range(len(cap))]; [bang_goc(b.tam[k],goc,d/f'goc{i}.png') for i,k in enumerate(cap)]
     p=(b.ve['phong_cach']+' Use the built-in image generation tool exactly once per image below, matching that style precisely, flat front view, NO text, NO letters, NO numbers unless an item asks for exact wording, NO watermark. Do not redraw the reference sheet itself. '
        'Save the untouched outputs (no resize, no re-encode) in the current directory under the given names, then stop. No inspection steps.\n'+'\n'.join(prompt(b,k,n)+(GIU.format(f'goc{i}.png') if goc else '') for i,(k,n) in enumerate(ten.items())))
-    r=subprocess.run(['codex','exec','--ignore-user-config','-m','gpt-6.2-sol','--effort','low','--skip-git-repo-check','-C',str(d),'-s','workspace-write','--json',*(x for a in anh for x in ('-i',str(d/a))),'--',p],stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=420)
+    lenh=['codex','exec','--ignore-user-config','-m','gpt-6.2-sol','--effort','low','--skip-git-repo-check','-C',str(d),'-s','workspace-write','--json',*(x for a in anh for x in ('-i',str(d/a))),'--',p]; loi=''
+    for _ in range(2):   # công cụ ảnh thỉnh thoảng treo, thử lại một lần
+        try: r=subprocess.run(lenh,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=240); loi=(r.stdout+r.stderr)[-300:]
+        except subprocess.TimeoutExpired: loi='quá 240 giây'
+        if all((d/n).exists() for n in ten.values()): break
     for k,n in ten.items():
         ok=(d/n).exists(); o=b.nguon/'tam'/f'{k}.png'; o.parent.mkdir(parents=True,exist_ok=True)
         if ok: shutil.copy(d/n,o)
-        print(('xong ' if ok else 'HỎNG ')+k,f'{time.time()-t0:.0f}s','' if ok else (r.stdout+r.stderr)[-300:],flush=True)
+        print(('xong ' if ok else 'HỎNG ')+k,f'{time.time()-t0:.0f}s','' if ok else loi,flush=True)
     shutil.rmtree(d)
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('style'); a.add_argument('tam',nargs='*'); a.add_argument('--luong',type=int,default=6); a.add_argument('--lai',action='store_true'); a.add_argument('--goc'); a=a.parse_args(); b=Bo(a.style)

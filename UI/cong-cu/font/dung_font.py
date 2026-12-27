@@ -103,6 +103,7 @@ def le_quang(b,vung):  # khoảng trống quang học trung bình mỗi bên
     ys=[y for y in range(*vung,20)]; x0=min(b[y][0] for y in b if vung[0]<=y<vung[1]) if any(vung[0]<=y<vung[1] for y in b) else min(v[0] for v in b.values())
     x1=max([b[y][1] for y in b if vung[0]<=y<vung[1]] or [v[1] for v in b.values()]); S=70
     return x0+np.mean([min(S,b[y][0]-x0) if y in b else S for y in ys])*.75, x1-np.mean([min(S,x1-b[y][1]) if y in b else S for y in ys])*.75
+BI_DANH={'Ð':'Đ','：':':','（':'(','）':')'}   # dữ liệu game có vài chữ gõ bằng mã khác
 def dung(ban):
     ks=list(g); M=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:ve(g[k],ban),ks))); GL=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:vector(M[k],ban),ks)))
     B={k:bien(M[k]) for k in ks if not (k[0]=='_' and len(k)>1)}; E=62 if ban=='Title' else 74; adv={}; dx={}
@@ -117,6 +118,7 @@ def dung(ban):
         n=ten(k); G_=GL[k]; mk=k[0]=='_' and len(k)>1; o=round(-khit(np.float32(M[k])*255)[0] if mk else dx[k]); G_.coordinates.translate((o,0)); G_.recalcBounds(None)
         glyf[n]=G_; hm[n]=(0 if mk else adv[k],G_.xMin); order.append(n); box[k]=(G_.xMin,G_.yMin,G_.xMax,G_.yMax)
         if not mk: cm[ord(k)]=n
+    for c,k in BI_DANH.items(): cm[ord(c)]=ten(k)
     nhom={k:[k] for k in B}
     for c in VN:
         d=U.normalize('NFD',c); goc=d[0]; ds=[TOM[t] for t in d[1:] if t in TOM]
