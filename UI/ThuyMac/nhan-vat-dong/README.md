@@ -27,6 +27,9 @@ m.position = Vector2(rong / 2, cao * 0.783)         # gốc của node là gót 
 m.scale = Vector2.ONE * cao * 0.657 / m.cfg.cao
 ```
 
+- **Vào bản cài client:** `nhan_vat_dong.gd` và `nhan_vat_dong.gdshader`. Hai file này là code nên không tải từ CDN; thêm lần đầu phải ra bản client mới.
+- **Vào gói nội dung trên CDN:** thư mục `nam/` và `nu/`. Sau này đổi tranh hoặc độ bay chỉ cần đăng gói mới, miễn định dạng dữ liệu không đổi.
+- Client cũ chưa có code này, nên giữ hoạt ảnh cũ trong gói cho tới khi hết hỗ trợ các bản đó.
 - Node tự phát từ đầu khi hiện ra và dừng khi bị ẩn. Gọi `phat()` để phát lại.
 - `nap()` đọc file từ thư mục. Client đọc nội dung từ gói zip thì thay các dòng đọc file trong `nap()`.
 - Nạp `than.png`, `ngoc.png`, `nhieu.png` nguyên dạng, không nén mất dữ liệu. `truong.bin` phải giữ đúng từng byte.
