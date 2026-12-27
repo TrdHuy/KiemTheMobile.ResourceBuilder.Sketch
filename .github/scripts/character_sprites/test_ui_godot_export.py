@@ -94,7 +94,7 @@ class UiExportTests(unittest.TestCase):
                          {"schema": 1, "packs": {"chung": "ui/chung.zip", "hud": "ui/hud.zip"}, "font": "ui/font.zip"})
         self.assertEqual(self.git("show", "sketch/ui-1:README.md").replace(ui.README_ROW, "", 1), README)
         self.assertTrue(self.pulls[0]["draft"])
-        self.assertIn("| `hud` | 2 |", text)
+        self.assertIn("| `hud` | Nhóm mới | 2 |", text)
         self.assertIn("https://anh/hud.png", text)
         first = self.git("rev-parse", "sketch/ui-1")
         # Không đổi hình: không có commit, PR nháp thành sẵn sàng duyệt.
@@ -118,18 +118,25 @@ class UiExportTests(unittest.TestCase):
         del self.items["hud"]["vien"]
         (self.source / "hud/mon/vien.png").unlink()
         self.write()
-        self.assertIn("Bỏ: `vien`", self.export(run="3"))
+        text = self.export(run="3")
+        self.assertIn("Bỏ: `vien`", text)
+        # Gói không đổi chỉ được nêu tên, không có dòng bảng hay ảnh.
+        self.assertIn("Gói không đổi: `chung`, `font`.", text)
+        self.assertNotIn("https://anh/", text)
         self.assertEqual(self.changed("godot", "sketch/ui-3"), ["ui/hud.zip"])
         del self.items["hud"]
         shutil.rmtree(self.source / "hud")
         self.write()
-        self.assertIn("Bỏ cả nhóm", self.export(run="4"))
+        self.assertIn("Bỏ cả gói", self.export(run="4"))
         self.assertEqual(self.git("diff", "--name-status", "godot", "sketch/ui-3").split(),
                          ["M", "index/ui.json", "D", "ui/hud.zip"])
 
     def test_pack_keeps_pixels(self):
         packs = ui.build(self.source)
         shutil.copytree(self.source / "hud", self.source / "icon")  # icon ứng dụng không vào gói
+        self.items["hud"]["nhan_vat_nam"] = {}  # tranh tĩnh cũng không vào gói
+        self.draw("hud", "nhan_vat_nam", "red")
+        self.write()
         self.assertEqual(packs, ui.build(self.source))
         with ZipFile(io.BytesIO(packs["chung"])) as package:
             self.assertEqual(json.loads(package.read("ui.json"))["mon"],

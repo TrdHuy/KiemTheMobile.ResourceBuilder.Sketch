@@ -21,6 +21,8 @@ from publish import attachment
 
 SKETCH = "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
 LIMIT = 64 * 1024 * 1024  # client từ chối gói lớn hơn
+# Tranh tĩnh chỉ là nguồn. Client phát bản chuyển động ở nhan-vat-dong/.
+SKIP = {"nhan_vat_nam", "nhan_vat_nu"}
 README_ROW = "| `ui/<nhóm>.zip`, `ui/font.zip` | Hình và font giao diện Thủy Mặc, CI của repo Sketch tạo từ `UI/ThuyMac` | |\n"
 
 
@@ -42,7 +44,8 @@ def build(source):
         if folder.name == "icon":  # icon ứng dụng nằm trong bản cài, client không tải
             continue
         info = json.loads((folder / "ui.json").read_bytes())
-        items = {name: {k: row[k] for k in ("rong", "cao", "lat", "quang") if k in row} for name, row in info["mon"].items()}
+        items = {name: {k: row[k] for k in ("rong", "cao", "lat", "quang") if k in row} for name, row in info["mon"].items()
+                 if name not in SKIP}
         table = json.dumps({"schema": info["schema"], "mon": items}, ensure_ascii=False, separators=(",", ":"))
         packs[folder.name] = stored([("ui.json", table.encode()),
                                      *((f"{name}.webp", encode(folder / "mon" / f"{name}.png")) for name in items)])
@@ -56,7 +59,7 @@ def run(folder, script, *args):
 
 
 def check(source, packs, work):
-    """Dựng lại cây UI từ gói rồi kiểm như bản gốc. Trả {nhóm: (sai khác lớn nhất, trung bình của món lệch nhất)}."""
+    """Dựng lại cây UI từ gói rồi kiểm như bản gốc. Trả {nhóm: {món: (sai khác lớn nhất, trung bình)}}."""
     for name in ("cong-cu", "font"):
         shutil.copytree(source / name, work / name, ignore=shutil.ignore_patterns("*.ttf", "net-goc", "__pycache__"))
     errors = {}
@@ -69,7 +72,7 @@ def check(source, packs, work):
                 continue
             (work / group / "mon").mkdir(parents=True)
             package.extract("ui.json", work / group)
-            worst = [0, 0.0]
+            errors[group] = {}
             for name in package.namelist()[1:]:
                 before = Image.open(source / group / "mon" / name.replace(".webp", ".png"))
                 after = Image.open(io.BytesIO(package.read(name))).convert(before.mode)
@@ -80,11 +83,14 @@ def check(source, packs, work):
                 high = max(top for _, top in stat.extrema)
                 if before.mode != "RGB" and high:
                     raise SystemExit(f"{group}/{name}: hình có alpha bị đổi khi nén")
-                worst = [max(worst[0], high), max(worst[1], sum(stat.mean) / len(stat.mean))]
-            errors[group] = worst
+                errors[group][Path(name).stem] = high, sum(stat.mean) / len(stat.mean)
+        table = json.loads((work / group / "ui.json").read_bytes())
+        for path in (p for p in (source / group / "mon").glob("*.png") if p.stem in SKIP):  # kiem.py cần đủ món
+            shutil.copy(path, work / group / "mon")
+            table["mon"][path.stem] = json.loads((source / group / "ui.json").read_bytes())["mon"][path.stem]
+        (work / group / "ui.json").write_text(json.dumps(table))
     run(work, "cong-cu/kiem.py")
     run(work, "font/kiem_font.py")
-    run(work, "cong-cu/xem.py", *errors)
     return errors
 
 
@@ -97,12 +103,23 @@ def contents(data):
 
 
 def changes(old, new):
+    """Trả câu mô tả và tên các món thêm hoặc đổi."""
     if old is None:
-        return "Nhóm mới"
+        return "Nhóm mới", set(contents(new))
     old, new = contents(old), contents(new)
     rows = (("Thêm", new.keys() - old.keys()), ("Đổi", {n for n in new.keys() & old.keys() if new[n] != old[n]}),
             ("Bỏ", old.keys() - new.keys()))
-    return " · ".join(f"{label}: " + ", ".join(f"`{n}`" for n in sorted(names)) for label, names in rows if names) or "Không đổi"
+    text = " · ".join(f"{label}: " + ", ".join(f"`{n}`" for n in sorted(names)) for label, names in rows if names)
+    return text or "Chỉ đổi `ui.json`", rows[0][1] | rows[1][1]
+
+
+def sheet(work, group, names):
+    """Vẽ ảnh xem chỉ gồm các món đã cho."""
+    path = work / group / "ui.json"
+    info = json.loads(path.read_bytes())
+    path.write_text(json.dumps({**info, "mon": {n: row for n, row in info["mon"].items() if n in names}}))
+    run(work, "cong-cu/xem.py", group)
+    return (work / group / "xem.png").read_bytes()
 
 
 def output(target, packs):
@@ -118,26 +135,33 @@ def output(target, packs):
             "index/ui.json": (json.dumps(index, ensure_ascii=False, indent=1) + "\n").encode(), "README.md": readme.encode()}
 
 
-def body(target, packs, errors, args, image):
-    """Mô tả PR, so gói với nhánh đích đang đọc. image(nhóm) trả link ảnh xem."""
+def body(target, packs, errors, args, work, image):
+    """Mô tả PR: chỉ ghi phần khác với nhánh đích đang đọc. image(nhóm, ảnh) trả link ảnh xem."""
     paths = {p for p in target.tree if p.startswith("ui/")}
     target.load(paths)
     lines = [f"Giao diện Thủy Mặc từ Sketch, commit nguồn [`{args.sha[:12]}`](https://github.com/{SKETCH}/commit/{args.sha}), "
-             f"do [CI]({args.origin}) tạo.", "", "**Client hiện tại chưa dùng gói này nên game chưa đổi gì.**", ""]
+             f"do [CI]({args.origin}) tạo.", ""]
     if args.draft:
         lines += ["Đây là bản thử từ PR chưa merge. Merge xong CI sẽ cập nhật từ `master` và chuyển sang sẵn sàng duyệt.", ""]
-    lines += ["| Nhóm | Số món | Dung lượng | Sai khác khi nén (lớn nhất / trung bình, thang 255) | So với nhánh `godot` |",
-              "|---|--:|--:|---|---|"]
+    lines += ["| Gói thay đổi | Món thêm, đổi, bỏ | Số món | Dung lượng | Sai khác khi nén của món thêm, đổi (lớn nhất / trung bình, thang 255) |",
+              "|---|---|--:|--:|---|"]
+    pictures, same = [], []
     for group, data in packs.items():
-        high, mean = errors.get(group, (0, 0))
-        lines.append(f"| `{group}` | {len(contents(data))} | {len(data) / 1e6:.2f} MB | "
-                     f"{f'{high} / {mean:.2f}' if high else 'Không'} | {changes(target.read(f'ui/{group}.zip'), data)} |")
-    lines += [f"| `{Path(p).stem}` | 0 | 0 | | Bỏ cả nhóm |" for p in sorted(paths) if Path(p).stem not in packs]
-    lines += [f"| **Tổng** | {sum(len(contents(d)) for d in packs.values())} | {sum(map(len, packs.values())) / 1e6:.2f} MB | | |",
-              "", "Món có alpha được nén không mất dữ liệu. Ảnh nền không alpha nén WebP chất lượng 95.", "",
-              "Ảnh dưới đây vẽ từ hình giải nén trong chính các gói."]
-    for group in errors:
-        lines += ["", f"**{group}**", "", f"![{group}]({image(group)})"]
+        old = target.read(f"ui/{group}.zip")
+        if old == data:
+            same.append(f"`{group}`")
+            continue
+        text, names = changes(old, data)
+        lossy = [errors.get(group, {}).get(n, (0, 0)) for n in names]
+        high, mean = (max(column) for column in zip((0, 0), *lossy))
+        lines.append(f"| `{group}` | {text} | {len(contents(data))} | {len(data) / 1e6:.2f} MB | {f'{high} / {mean:.2f}' if high else 'Không'} |")
+        if group in errors and names:
+            pictures += ["", f"**{group}**", "", f"![{group}]({image(group, sheet(work, group, names))})"]
+    lines += [f"| `{Path(p).stem}` | Bỏ cả gói | 0 | 0 | |" for p in sorted(paths) if Path(p).stem not in packs]
+    if same:
+        lines += ["", "Gói không đổi: " + ", ".join(same) + "."]
+    if pictures:
+        lines += ["", "Ảnh dưới đây chỉ có món thêm hoặc đổi, vẽ từ hình giải nén trong chính các gói.", *pictures]
     return "\n".join([*lines, "", "Refs TrdHuy/KiemTheMobile#315"])
 
 
@@ -146,8 +170,9 @@ def export(args, packs, errors, work):
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
     if args.out:
         target.fetch(args.base)
-        files = {**output(target, packs), "mo-ta.md": body(target, packs, errors, args, lambda g: f"xem-{g}.png").encode(),
-                 **{f"xem-{g}.png": (work / g / "xem.png").read_bytes() for g in errors}}
+        files, images = output(target, packs), {}
+        text = body(target, packs, errors, args, work, lambda g, png: images.update({f"xem-{g}.png": png}) or f"xem-{g}.png")
+        files.update(images, **{"mo-ta.md": text.encode()})
         for path, data in files.items():
             if data is not None:
                 (args.out / path).parent.mkdir(parents=True, exist_ok=True)
@@ -167,7 +192,7 @@ def export(args, packs, errors, work):
         return
     target.fetch(args.base)
     os.environ["REPOSITORY_ID"] = str(json.loads(gh(f"repos/{repo}"))["id"])
-    text = body(target, packs, errors, args, lambda g: attachment(f"{g}.png", (work / g / "xem.png").read_bytes()))
+    text = body(target, packs, errors, args, work, lambda g, png: attachment(f"{g}.png", png))
     if opened:
         pull = json.loads(gh(f"repos/{repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={"body": text}))
         if pull["draft"] and not args.draft:
