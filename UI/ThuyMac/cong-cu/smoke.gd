@@ -16,7 +16,7 @@ func _initialize():
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--bo="): bo = a.substr(5)
 		if a.begins_with("--ra="): ra = a.substr(5)
-	for n in ["chung","hud","nhan-vat","xa-hoi","hoat-dong"]:
+	for n in ["vao-game","chung","hud","nhan-vat","xa-hoi","hoat-dong"]:
 		var d:Dictionary = JSON.parse_string(FileAccess.get_file_as_string(bo+"/"+n+"/ui.json"))
 		for k in d.mon: mon[k] = d.mon[k]; mon[k].tep = bo+"/"+n+"/mon/"+k+".png"
 	for b in ["Title","Text"]:
@@ -61,6 +61,31 @@ func cua_so(ten:String,x:float,y:float,w:float,h:float):
 
 func thanh(ruot:String,x:float,y:float,w:float,h:float,ti:float,s:String):
 	dat("thanh_khung",x,y,w,h); dat(ruot,x+h*.35,y+h*.2,(w-h*.7)*ti,h*.6); chu(s,x+w/2,y+h/2,int(h*.62),Color.WHITE,1,"Text",0,5)
+
+func nen(ten:String):
+	var n := dat(ten,0,0,KHUNG.x,KHUNG.y); n.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; n.clip_contents = true
+
+func man_tai():
+	nen("nen_tai"); dat("logo",715,190,800); chu("Đang đọc dữ liệu, xin đợi giây lát…",1115,850,34,KEM,1,"Text",0,6); dat("tien_do_khung",515,890,1200,56); dat("tien_do_ruot",538,902,700,32); chu("62%",1115,918,30,Color.WHITE,1,"Text",0,6); chu("Phiên bản 1.0.0",2190,1044,24,KEM,2,"Text",0,5)
+
+func man_dang_nhap():
+	nen("nen_dang_nhap"); dat("logo",765,60,700); dat("khung_hop_thoai",640,340,950,600,.7)
+	for i in 3: dat("tab_doc_chon" if i==0 else "tab_doc",690,430+i*104,270,84); chu(["Đăng nhập","Đăng ký","Quên mật khẩu"][i],840,472+i*104,30,MUC if i==0 else KEM,1,"Title")
+	for i in 2: dat("o_nhap_toi",990,430+i*110,530,84); dat(["tai_khoan","mat_khau"][i],1014,446+i*110,0+50,50); chu(["Tên tài khoản","Mật khẩu"][i],1086,472+i*110,30,Color("cfc7b2"))
+	dat("o_tick_co",1000,660,46); chu("Ghi nhớ tài khoản",1062,684,28); nut("nut_chinh","Đăng nhập",1080,760,360,92)
+
+func dau_man():
+	nen("nen_nhan_vat"); dat("nut_quay_lai",24,20,110); dat("logo",1810,16,400)
+
+func man_chon_nhan_vat():
+	dau_man()
+	for i in 4: dat(["the_nv_chon","the_nv","the_nv_moi","the_nv_moi"][i],40,330+i*132,520,112); chu(["Pfull130","Ppoc179a","Nhân vật mới","Nhân vật mới"][i],174,(364 if i<2 else 386)+i*132,32,MUC if i==0 else KEM,0,"Title"); (chu(["Cấp 180  ·  Thiên Vương","Cấp 20  ·  Đường Môn"][i],174,408+i*132,25,MUC if i==0 else KEM) if i<2 else null)
+	nut("nut_nguy_hiem","Thoát game",40,970,280,80); nut("nut_chinh","Chơi ngay",1880,960,310,90)
+
+func man_tao_nhan_vat():
+	dau_man()
+	for i in 2: dat(["gioi_nam","gioi_nu"][i],60,560+i*180,140); chu(["Nam","Nữ"][i],130,720+i*180,30,KEM,1,"Title",0,7)
+	dat("vong_dang_chon",42,542,176,176); dat("o_ten",815,950,600,92); chu("Tên nhân vật",1115,996,32,Color("6a5a42"),1); dat("ngau_nhien",1430,950,92); nut("nut_chinh","Tạo nhân vật",1850,950,340,96)
 
 func man_hud():
 	dat("ruot_mau",0,0,1) .hide()
@@ -145,7 +170,7 @@ func man_hoat_dong():
 
 func chay():
 	root.size = Vector2i(KHUNG); root.content_scale_size = Vector2i(KHUNG); root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	for t in ["hud","nhan_vat","chi_tiet","xa_hoi","hoat_dong"]:
+	for t in ["tai","dang_nhap","chon_nhan_vat","tao_nhan_vat","hud","nhan_vat","chi_tiet","xa_hoi","hoat_dong"]:
 		goc = Control.new(); goc.size = KHUNG; root.add_child(goc); var n := ColorRect.new(); n.color = Color("6d7a63"); n.size = KHUNG; goc.add_child(n)
 		call("man_"+t); goc.move_to_front()
 		for i in 4: await process_frame

@@ -7,11 +7,11 @@ from nguon import NEN,T,prompt
 G=Path(__file__).resolve().parents[1]
 def chay(cap):
     t0=time.time(); d=Path(tempfile.mkdtemp(prefix='ui-')); shutil.copy(G/'concept/concept-ui.png',d/'mau.png'); ten={k:f'tam{i}.png' for i,k in enumerate(cap)}
-    p=(NEN['mau']+' Use the built-in image generation tool exactly once per image below, matching that style precisely, flat front view, NO text, NO letters, NO numbers, NO watermark. Do not redraw the reference sheet itself. '
+    p=(NEN['mau']+' Use the built-in image generation tool exactly once per image below, matching that style precisely, flat front view, NO text, NO letters, NO numbers unless an item asks for exact wording, NO watermark. Do not redraw the reference sheet itself. '
        'Save the untouched outputs (no resize, no re-encode) in the current directory under the given names, then stop. No inspection steps.\n'+'\n'.join(prompt(k,n) for k,n in ten.items()))
     r=subprocess.run(['codex','exec','--ignore-user-config','-m','gpt-6.2-sol','--effort','low','--skip-git-repo-check','-C',str(d),'-s','workspace-write','--json','-i',str(d/'mau.png'),'--',p],stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=420)
     for k,n in ten.items():
-        ok=(d/n).exists(); o=G/k.split('/')[0]/'tam'/(k.split('/')[1]+'.png'); o.parent.mkdir(exist_ok=True)
+        ok=(d/n).exists(); o=G/k.split('/')[0]/'tam'/(k.split('/')[1]+'.png'); o.parent.mkdir(parents=True,exist_ok=True)
         if ok: shutil.copy(d/n,o)
         print(('xong ' if ok else 'HỎNG ')+k,f'{time.time()-t0:.0f}s','' if ok else (r.stdout+r.stderr)[-300:],flush=True)
     shutil.rmtree(d)

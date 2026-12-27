@@ -430,6 +430,33 @@
   }
  },
  "man": {
+  "9": [
+   "chung/nut_chinh",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "hud/huy_hieu_cap",
+   "vao-game/logo",
+   "vao-game/nen_nhan_vat",
+   "vao-game/nut_quay_lai",
+   "vao-game/the_nv*"
+  ],
+  "10": [
+   "chung/nut_chinh",
+   "hud/vong_dang_chon",
+   "vao-game/gioi_*",
+   "vao-game/logo",
+   "vao-game/nen_nhan_vat",
+   "vao-game/ngau_nhien",
+   "vao-game/nut_quay_lai",
+   "vao-game/o_ten"
+  ],
+  "11": [
+   "chung/tien_do_*",
+   "hud/bien_ban_do",
+   "vao-game/logo",
+   "vao-game/nen_ban_do"
+  ],
   "12": [
    "chung/dau_check",
    "chung/nut_cong",
