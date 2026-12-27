@@ -233,6 +233,666 @@
    "tam": "thuoc_3",
    "rong": 147,
    "cao": 160
+  },
+  "11_muomimian": {
+   "tam": "nguyen_lieu_01",
+   "rong": 156,
+   "cao": 160
+  },
+  "11_shatang": {
+   "tam": "nguyen_lieu_01",
+   "rong": 160,
+   "cao": 126
+  },
+  "11_tangyuan": {
+   "tam": "nguyen_lieu_01",
+   "rong": 160,
+   "cao": 148
+  },
+  "baoshi_101_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 120,
+   "cao": 160
+  },
+  "baoshi_103_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 101,
+   "cao": 160
+  },
+  "baoshi_104_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 97,
+   "cao": 160
+  },
+  "baoshi_105_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 143,
+   "cao": 160
+  },
+  "baoshi_106_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 160,
+   "cao": 159
+  },
+  "baoshi_107_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 118,
+   "cao": 160
+  },
+  "baoshi_108_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 152,
+   "cao": 160
+  },
+  "baoshi_110_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 150,
+   "cao": 160
+  },
+  "bazhezhiyin_1": {
+   "tam": "nguyen_lieu_01",
+   "rong": 122,
+   "cao": 160
+  },
+  "bazhezhiyin_2": {
+   "tam": "nguyen_lieu_02",
+   "rong": 98,
+   "cao": 160
+  },
+  "buliao_101_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 149
+  },
+  "buliao_102_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 149
+  },
+  "buliao_104_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 146
+  },
+  "buliao_105_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 135
+  },
+  "buliao_106_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 150
+  },
+  "buliao_107_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 150
+  },
+  "buliao_108_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 109
+  },
+  "buliao_109_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 153
+  },
+  "buliao_110_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 158
+  },
+  "bupi_101_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 140
+  },
+  "bupi_102_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 138
+  },
+  "bupi_103_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 142
+  },
+  "bupi_104_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 115
+  },
+  "bupi_105_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 116
+  },
+  "bupi_106_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 117
+  },
+  "bupi_107_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 114
+  },
+  "bupi_108_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 117
+  },
+  "bupi_109_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 117
+  },
+  "bupi_110_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 136
+  },
+  "caiyao": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 132
+  },
+  "dousha": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 94
+  },
+  "gaizhui_ban": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 151
+  },
+  "gem_ore": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 127
+  },
+  "huangmeiguo": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 146
+  },
+  "huangmeiguozhi": {
+   "tam": "nguyen_lieu_04",
+   "rong": 133,
+   "cao": 160
+  },
+  "jianghuangfuzhi": {
+   "tam": "nguyen_lieu_04",
+   "rong": 111,
+   "cao": 160
+  },
+  "kongbaihuangzhi": {
+   "tam": "nguyen_lieu_04",
+   "rong": 159,
+   "cao": 160
+  },
+  "kongbailingfu": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 156
+  },
+  "kuangding_101_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 117,
+   "cao": 160
+  },
+  "kuangding_102_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 117,
+   "cao": 160
+  },
+  "kuangding_103_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 118,
+   "cao": 160
+  },
+  "kuangding_104_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 150
+  },
+  "kuangding_105_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 158
+  },
+  "kuangding_106_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 157
+  },
+  "kuangding_107_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 155
+  },
+  "kuangding_108_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 158,
+   "cao": 160
+  },
+  "kuangding_109_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 159
+  },
+  "kuangding_110_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 157
+  },
+  "kuangshi_101_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 125
+  },
+  "kuangshi_103_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 108
+  },
+  "kuangshi_104_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 125
+  },
+  "kuangshi_105_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 122
+  },
+  "kuangshi_106_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 115
+  },
+  "kuangshi_107_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 124
+  },
+  "kuangshi_108_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 139,
+   "cao": 160
+  },
+  "kuangshi_109_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 146,
+   "cao": 160
+  },
+  "lianzibingpi": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 120
+  },
+  "lingshoumaopi": {
+   "tam": "nguyen_lieu_06",
+   "rong": 137,
+   "cao": 160
+  },
+  "lingshoupi": {
+   "tam": "nguyen_lieu_06",
+   "rong": 141,
+   "cao": 160
+  },
+  "lingshouxue": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 102
+  },
+  "maopi_101_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 145,
+   "cao": 160
+  },
+  "maopi_102_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 144
+  },
+  "maopi_103_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 159
+  },
+  "maopi_105_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 156
+  },
+  "maopi_107_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 129
+  },
+  "maopi_108_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 144,
+   "cao": 160
+  },
+  "maopi_109_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 140,
+   "cao": 160
+  },
+  "maopi_110_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 138,
+   "cao": 160
+  },
+  "maopi_201_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 158,
+   "cao": 160
+  },
+  "maopi_202_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 146,
+   "cao": 160
+  },
+  "maopi_203_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 122,
+   "cao": 160
+  },
+  "maopi_204_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 158,
+   "cao": 160
+  },
+  "maopi_205_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 145,
+   "cao": 160
+  },
+  "maopi_206_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 158,
+   "cao": 160
+  },
+  "maopi_207_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 159,
+   "cao": 160
+  },
+  "maopi_208_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 146
+  },
+  "maopi_209_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 156,
+   "cao": 160
+  },
+  "maopi_210_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 158,
+   "cao": 160
+  },
+  "muban_101_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 140
+  },
+  "muban_102_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 138
+  },
+  "muban_103_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 136
+  },
+  "muban_104_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 144,
+   "cao": 160
+  },
+  "muban_105_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 143,
+   "cao": 160
+  },
+  "muban_106_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 143,
+   "cao": 160
+  },
+  "muban_107_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 143,
+   "cao": 160
+  },
+  "muban_108_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 155,
+   "cao": 160
+  },
+  "muban_109_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 155,
+   "cao": 160
+  },
+  "muban_110_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 155,
+   "cao": 160
+  },
+  "muban_201_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 146
+  },
+  "muban_202_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 147
+  },
+  "muban_203_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 147
+  },
+  "muban_204_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 150
+  },
+  "muban_205_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 150
+  },
+  "muban_206_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 155
+  },
+  "muban_207_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 132
+  },
+  "muban_208_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 130
+  },
+  "muban_209_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 129
+  },
+  "muban_210_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 125
+  },
+  "mucai_101_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 155
+  },
+  "mucai_103_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 149
+  },
+  "mucai_104_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 142,
+   "cao": 160
+  },
+  "mucai_105_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 153,
+   "cao": 160
+  },
+  "mucai_106_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 149,
+   "cao": 160
+  },
+  "mucai_107_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 151
+  },
+  "mucai_108_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 157
+  },
+  "mucai_109_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 148,
+   "cao": 160
+  },
+  "mucai_110_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 159,
+   "cao": 160
+  },
+  "mucai_201_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 159,
+   "cao": 160
+  },
+  "mucai_202_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 147,
+   "cao": 160
+  },
+  "mucai_203_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 147,
+   "cao": 160
+  },
+  "mucai_204_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 148,
+   "cao": 160
+  },
+  "mucai_205_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 146,
+   "cao": 160
+  },
+  "mucai_206_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 143,
+   "cao": 160
+  },
+  "mucai_207_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 140,
+   "cao": 160
+  },
+  "mucai_208_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 152,
+   "cao": 160
+  },
+  "mucai_209_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 155,
+   "cao": 160
+  },
+  "mucai_210_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 149,
+   "cao": 160
+  },
+  "normal_conch": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 153
+  },
+  "nuomi": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 151
+  },
+  "pi_101_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 154
+  },
+  "pi_102_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 129
+  },
+  "pi_103_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 127
+  },
+  "pi_104_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 139
+  },
+  "pi_105_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 144,
+   "cao": 160
+  },
+  "pi_106_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 147
+  },
+  "pi_107_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 146
+  },
+  "pi_108_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 152
+  },
+  "pi_109_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 150
+  },
+  "pi_110_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 146
   }
  },
  "man": {
