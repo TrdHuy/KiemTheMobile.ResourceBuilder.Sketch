@@ -112,6 +112,16 @@
     64,
     79
    ]
+  },
+  "nhan_vat_nam": {
+   "tam": "nhan_vat_nam",
+   "rong": 733,
+   "cao": 1512
+  },
+  "nhan_vat_nu": {
+   "tam": "nhan_vat_nu",
+   "rong": 757,
+   "cao": 1509
   }
  },
  "man": {
@@ -193,6 +203,7 @@
    "hud/huy_hieu_cap",
    "vao-game/logo",
    "vao-game/nen_nhan_vat",
+   "vao-game/nhan_vat_*",
    "vao-game/nut_quay_lai",
    "vao-game/the_nv*"
   ],
@@ -203,6 +214,7 @@
    "vao-game/logo",
    "vao-game/nen_nhan_vat",
    "vao-game/ngau_nhien",
+   "vao-game/nhan_vat_*",
    "vao-game/nut_quay_lai",
    "vao-game/o_ten"
   ],

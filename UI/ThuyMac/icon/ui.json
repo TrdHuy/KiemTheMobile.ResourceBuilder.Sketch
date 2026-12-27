@@ -1,0 +1,24 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "icon",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "icon_nen": {
+   "tam": "icon_nen",
+   "rong": 1254,
+   "cao": 1254
+  },
+  "icon_kiem": {
+   "tam": "icon_kiem",
+   "rong": 1043,
+   "cao": 986
+  },
+  "icon_hiep": {
+   "tam": "icon_hiep",
+   "rong": 1160,
+   "cao": 1151
+  }
+ },
+ "man": {}
+}
