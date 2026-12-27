@@ -1465,9 +1465,9 @@
    "cao": 160
   },
   "baiyinbaoxiang": {
-   "tam": "khac_01",
+   "tam": "sua_khac_2",
    "rong": 160,
-   "cao": 139
+   "cao": 136
   },
   "huangjbaoxiang": {
    "tam": "sua_khac_1",
@@ -1895,8 +1895,8 @@
    "cao": 154
   },
   "chenxi": {
-   "tam": "khac_08",
-   "rong": 140,
+   "tam": "sua_khac_2",
+   "rong": 150,
    "cao": 160
   },
   "chunlian": {
@@ -2015,8 +2015,8 @@
    "cao": 160
   },
   "haoyue": {
-   "tam": "khac_10",
-   "rong": 155,
+   "tam": "sua_khac_2",
+   "rong": 160,
    "cao": 160
   },
   "hong": {
@@ -2030,9 +2030,9 @@
    "cao": 152
   },
   "huayujiu": {
-   "tam": "khac_10",
+   "tam": "sua_khac_2",
    "rong": 160,
-   "cao": 146
+   "cao": 140
   },
   "huichengfu_s": {
    "tam": "khac_10",
@@ -2085,8 +2085,8 @@
    "cao": 114
   },
   "jh_huatong": {
-   "tam": "sua_khac_1",
-   "rong": 155,
+   "tam": "sua_khac_2",
+   "rong": 142,
    "cao": 160
   },
   "jh_lihua2": {
@@ -2120,9 +2120,9 @@
    "cao": 160
   },
   "jiangnan_6170": {
-   "tam": "khac_11",
+   "tam": "sua_khac_2",
    "rong": 160,
-   "cao": 134
+   "cao": 145
   },
   "giamgia10": {
    "tam": "chu_2",
