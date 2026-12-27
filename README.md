@@ -12,6 +12,10 @@ Ruler QA dùng sự kiện `pull_request` cho PR từ nhánh trong repo Sketch. 
 
 Với PR `[skill125]` và `[skill131]`, đầu mỗi lượt CI đọc HEAD của nhánh mặc định ở `TrdHuy/KiemTheMobile` một lần. Checkout, đo ảnh và kiểm thử dùng đúng SHA đó. Comment QA ghi SHA đầy đủ để có thể checkout lại và tái lập kết quả. Khi skill mới được merge, lượt QA kế tiếp tự dùng revision mới. Sau khi workflow có mặt trên `master`, chạy PR concept thử và đối chiếu kết quả trên SHA PR. Khi Owner duyệt revision và kiểm chứng xong, chọn commit status **Ruler QA** trong quy tắc merge `master`.
 
+## Bộ UI trong game
+
+Đặt `[ui]` đầu tiêu đề PR và chỉ sửa file trong `UI/`. Workflow **UI QA** kiểm đủ món, nền trong suốt, lề 9-slice, bảng màn và font. Ruler QA ghi nhận PR này là hạ tầng vì không có ảnh concept nhân vật. Cách dùng bộ hình và font nằm ở [UI/ThuyMac/README.md](UI/ThuyMac/README.md).
+
 ## Baseline nhân vật nam
 
 PR có tiêu đề bắt đầu bằng `[baseline]` vào `master`. Chỉ thêm/sửa file ở:

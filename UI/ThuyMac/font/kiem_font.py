@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Kiểm hai font: đủ ký tự, đường nét, chiều cao dòng, số cùng bề rộng, chữ có dấu không trùng hình."""
+import sys,unicodedata as U
+from pathlib import Path
+from fontTools.ttLib import TTFont
+from PIL import Image,ImageDraw,ImageFont
+G=Path(__file__).resolve().parent; T='\u0301\u0300\u0309\u0303\u0323'
+VN=[U.normalize('NFC',b+t) for b in 'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY' for t in ['']+list(T)]+list('đĐ')
+CAN=set(VN)|{chr(c) for c in range(32,127)}|set('…•·×−²‹›«»《》“”‘’–—'); hong=0
+for b in ('Title','Text'):
+    p=G/f'ChiTangBong-{b}.ttf'; f=TTFont(p); cm=f.getBestCmap(); gl=f['glyf']; hh=f['hhea']; loi=[]
+    loi+=[f'thieu {c}' for c in sorted(CAN) if ord(c) not in cm]
+    for c in CAN-{' '}:
+        g=gl[cm[ord(c)]]; g.recalcBounds(gl)
+        if g.numberOfContours==0: loi.append(f'rong {c}')
+        if g.yMax>hh.ascent or g.yMin<hh.descent: loi.append(f'tran dong {c}')
+        if not g.isComposite() and len(g.coordinates)>900: loi.append(f'nhieu diem {c} {len(g.coordinates)}')
+    if len({f['hmtx'][cm[ord(c)]][0] for c in '0123456789'})!=1: loi.append('so khong deu')
+    F=ImageFont.truetype(str(p),64); h={}
+    for c in VN:
+        im=Image.new('L',(140,140)); ImageDraw.Draw(im).text((40,20),c,font=F,fill=255); h.setdefault(im.tobytes(),[]).append(c)
+    loi+=[f'trung hinh {v}' for v in h.values() if len(v)>1]
+    print(b,'DAT' if not loi else loi[:20],f'| {len(CAN)} ky tu, dong cao {(hh.ascent-hh.descent)/1000:.2f}'); hong+=bool(loi)
+sys.exit(hong)
