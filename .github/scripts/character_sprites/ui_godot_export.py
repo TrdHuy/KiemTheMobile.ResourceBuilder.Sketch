@@ -1,6 +1,6 @@
 """Đưa UI Thủy Mặc (UI/ThuyMac) vào nhánh godot của Client.Resources_001 qua một PR.
 
-Mỗi nhóm có mon/ và ui.json thành ui/<nhóm>.zip, hai font thành ui/font.zip, index/ui.json trỏ tới các gói.
+Mỗi nhóm có mon/ và ui.json, trừ icon ứng dụng, thành ui/<nhóm>.zip, hai font thành ui/font.zip, index/ui.json trỏ tới các gói.
 Mọi phép kiểm chạy trên hình giải nén từ chính gói vừa tạo. Sai thì dừng trước khi ghi repo đích.
 """
 import argparse
@@ -39,6 +39,8 @@ def encode(path):
 def build(source):
     packs = {}
     for folder in sorted(p.parent for p in source.glob("*/mon") if (p.parent / "ui.json").is_file()):
+        if folder.name == "icon":  # icon ứng dụng nằm trong bản cài, client không tải
+            continue
         info = json.loads((folder / "ui.json").read_bytes())
         items = {name: {k: row[k] for k in ("rong", "cao", "lat", "quang") if k in row} for name, row in info["mon"].items()}
         table = json.dumps({"schema": info["schema"], "mon": items}, ensure_ascii=False, separators=(",", ":"))
