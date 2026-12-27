@@ -1,0 +1,56 @@
+name: Đưa UI sang Godot
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, closed]
+    branches: [master]
+    paths:
+      - 'UI/ThuyMac/**'
+      - '.github/workflows/export-ui-godot.yml'
+      - '.github/scripts/character_sprites/ui_godot_export.py'
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    name: Đóng gói UI, tạo hoặc cập nhật PR
+    # PR đang mở chỉ chạy thử khi tiêu đề có [ui-godot]. Sửa mô tả PR không chạy lại.
+    if: >-
+      github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        ((github.event.action == 'closed' && github.event.pull_request.merged) ||
+         (github.event.pull_request.state == 'open' && contains(github.event.pull_request.title, '[ui-godot]') &&
+          (github.event.action != 'edited' || github.event.changes.title != null)))))
+    # Lượt thử xếp hàng riêng để không đẩy lượt từ master đang chờ ra khỏi hàng.
+    concurrency:
+      group: ui-godot-${{ github.event.pull_request.state == 'open' && github.event.number || 'master' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.state == 'open' && github.event.pull_request.head.sha || 'master' }}
+          sparse-checkout: |
+            UI
+            .github/scripts/character_sprites
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Cài thư viện
+        run: |
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'fonttools==4.60.1'
+      - name: Kiểm, đóng gói và ghi PR
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ORIGIN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DRAFT: ${{ github.event.pull_request.state == 'open' && '--draft' || '' }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
+          gh auth setup-git
+          python .github/scripts/character_sprites/ui_godot_export.py --work "$RUNNER_TEMP/target.git" \
+            --sha "$(git rev-parse HEAD)" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" $DRAFT | tee -a "$GITHUB_STEP_SUMMARY"

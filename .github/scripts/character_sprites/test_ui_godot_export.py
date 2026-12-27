@@ -1,0 +1,155 @@
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+from zipfile import ZipFile
+
+from PIL import Image
+
+import godot_export
+import ui_godot_export as ui
+
+REAL = Path(__file__).resolve().parents[3] / "UI/ThuyMac"
+README = "# Gói\n\n| Thư mục | Nội dung | Unity |\n|---|---|---|\n| `sound/` | Nhạc | |\n| `base/` | Gói chính | |\n"
+REPO = "o/r"
+
+
+class UiExportTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.source, self.repo, self.calls, self.pulls = self.root / "ui", self.root / "repo", [], []
+        ignore = shutil.ignore_patterns("net-goc", "__pycache__")
+        for name in ("cong-cu", "font"):
+            shutil.copytree(REAL / name, self.source / name, ignore=ignore)
+        self.items = {"chung": {"nut": {"lat": [4, 4, 4, 4], "quang": [1, 1, 1, 1]}, "nen": {}}, "hud": {"o": {}, "vien": {}}}
+        for group, items in self.items.items():
+            (self.source / group / "mon").mkdir(parents=True)
+            for name in items:
+                self.draw(group, name, "red")
+        self.write()
+        self.git("init", "-q", "-b", "godot", self.repo, plain=True)
+        for key in ("allowFilter", "allowAnySHA1InWant"):
+            self.git("config", "uploadpack." + key, "true")
+        for path, text in (("README.md", README), ("base/catalog.json", "{}"), ("index/units.json", "{}")):
+            (self.repo / path).parent.mkdir(exist_ok=True)
+            (self.repo / path).write_text(text)
+        self.git("add", "-A")
+        self.git("commit", "-qm", "gốc")
+
+    def git(self, *args, plain=False):
+        where = [] if plain else ["-C", self.repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        return subprocess.run(["git", *where, *args], check=True, stdout=subprocess.PIPE, text=True).stdout
+
+    def draw(self, group, name, color):
+        """nen là ảnh không alpha, món khác có viền trong suốt còn mang màu."""
+        image = Image.new("RGB" if name == "nen" else "RGBA", (20, 16), color)
+        if name != "nen":
+            image.paste((9, 8, 7, 0), (0, 0, 20, 2))
+        image.save(self.source / group / "mon" / f"{name}.png")
+
+    def write(self):
+        """Ghi ui.json cùng khai báo nguồn mà kiem.py đối chiếu."""
+        sheets = {}
+        for group, items in self.items.items():
+            rows = {n: {"tam": "t", "rong": 20, "cao": 16, **row} for n, row in items.items()}
+            (self.source / group / "ui.json").write_text(json.dumps({"schema": "s", "nhom": group, "mon": rows, "man": {}}))
+            for name in items:
+                sheets[f"{group}/{name}"] = {"mon": [[name, ""]], "duc": name == "nen"}
+        (self.source / "cong-cu/nguon.py").write_text(f"T = {sheets!r}\n")
+        (self.source / "cong-cu/lap.py").write_text("LAT = {'nut': 1}\nMAN = {str(i): ['chung/*'] for i in range(1, 142)}\n")
+
+    def gh(self, path, *args, body=None):
+        self.calls.append((path, body))
+        if path.startswith(f"repos/{REPO}/pulls?"):
+            return json.dumps(self.pulls).encode()
+        if path == "graphql":
+            self.pulls[0]["draft"] = False
+        elif path == f"repos/{REPO}/pulls":
+            self.pulls.append({"number": 1, "node_id": "n", "html_url": "u", "draft": body["draft"],
+                               "head": {"ref": body["head"], "repo": {"full_name": REPO}}})
+        return json.dumps(self.pulls[0] if "/pulls" in path else {"id": 1}).encode()
+
+    def export(self, *flags, run="1"):
+        self.calls = []
+        with mock.patch.object(ui, "gh", self.gh), mock.patch.object(godot_export, "gh", self.gh), \
+                mock.patch.object(ui, "attachment", lambda name, data: "https://anh/" + name):
+            ui.main(["--source", str(self.source), "--repo", REPO, "--url", self.repo.as_uri(), "--sha", "a" * 40,
+                     "--origin", "https://ci", "--run", run, "--work", str(self.root / f"work{run}.git"), *flags])
+        return next((body["body"] for path, body in reversed(self.calls) if body and "body" in body), None)
+
+    def changed(self, old, new="sketch/ui-1"):
+        return self.git("diff", "--name-only", old, new).split()
+
+    def test_draft_then_master(self):
+        text = self.export("--draft")
+        self.assertEqual(set(self.changed("godot")),
+                         {"README.md", "index/ui.json", "ui/chung.zip", "ui/hud.zip", "ui/font.zip"})
+        self.assertEqual(json.loads(self.git("show", "sketch/ui-1:index/ui.json")),
+                         {"schema": 1, "packs": {"chung": "ui/chung.zip", "hud": "ui/hud.zip"}, "font": "ui/font.zip"})
+        self.assertEqual(self.git("show", "sketch/ui-1:README.md").replace(ui.README_ROW, "", 1), README)
+        self.assertTrue(self.pulls[0]["draft"])
+        self.assertIn("| `hud` | 2 |", text)
+        self.assertIn("https://anh/hud.png", text)
+        first = self.git("rev-parse", "sketch/ui-1")
+        # Không đổi hình: không có commit, PR nháp thành sẵn sàng duyệt.
+        self.assertNotIn("PR chưa merge", self.export(run="2"))
+        self.assertEqual(self.git("rev-parse", "sketch/ui-1"), first)
+        self.assertFalse(self.pulls[0]["draft"])
+        # Đổi một hình chỉ đổi gói của nhóm đó. Lượt thử không ghi đè PR đang chờ duyệt.
+        self.draw("hud", "o", "blue")
+        with self.assertRaises(SystemExit) as stop:
+            self.export("--draft", run="3")
+        self.assertEqual((stop.exception.code, self.git("rev-parse", "sketch/ui-1")), (0, first))
+        self.export(run="4")
+        self.assertEqual(self.changed(first.strip()), ["ui/hud.zip"])
+
+    def test_removed_item_and_group(self):
+        self.export()
+        self.git("merge", "-q", "sketch/ui-1")
+        self.pulls.clear()
+        self.export(run="2")
+        self.assertEqual(self.pulls, [])
+        del self.items["hud"]["vien"]
+        (self.source / "hud/mon/vien.png").unlink()
+        self.write()
+        self.assertIn("Bỏ: `vien`", self.export(run="3"))
+        self.assertEqual(self.changed("godot", "sketch/ui-3"), ["ui/hud.zip"])
+        del self.items["hud"]
+        shutil.rmtree(self.source / "hud")
+        self.write()
+        self.assertIn("Bỏ cả nhóm", self.export(run="4"))
+        self.assertEqual(self.git("diff", "--name-status", "godot", "sketch/ui-3").split(),
+                         ["M", "index/ui.json", "D", "ui/hud.zip"])
+
+    def test_pack_keeps_pixels(self):
+        packs = ui.build(self.source)
+        self.assertEqual(packs, ui.build(self.source))
+        with ZipFile(io.BytesIO(packs["chung"])) as package:
+            self.assertEqual(json.loads(package.read("ui.json"))["mon"],
+                             {"nut": {"rong": 20, "cao": 16, "lat": [4, 4, 4, 4], "quang": [1, 1, 1, 1]},
+                              "nen": {"rong": 20, "cao": 16}})
+            with Image.open(io.BytesIO(package.read("nut.webp"))) as image:
+                self.assertEqual(image.tobytes(), Image.open(self.source / "chung/mon/nut.png").tobytes())
+
+    def test_bad_input_stops(self):
+        self.items["chung"]["nut"]["lat"] = [12, 4, 12, 4]
+        self.write()
+        with self.assertRaisesRegex(SystemExit, "kiem.py"):
+            self.export()
+        self.assertEqual(self.calls, [])
+        self.items["chung"]["nut"]["lat"] = [4, 4, 4, 4]
+        self.write()
+        (self.source / "font/ChiTangBong-Title.ttf").write_bytes(b"hong")
+        with self.assertRaisesRegex(SystemExit, "kiem_font.py"):
+            self.export()
+        self.assertEqual((self.calls, self.git("branch", "--format=%(refname:short)").split()), ([], ["godot"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -170,6 +170,15 @@ def rows_of(package, bundle, sheets):
     return sorted(result, key=lambda row: row[:2])
 
 
+def stored(files):
+    """Đóng ZIP không nén, giờ cố định, nên cùng nội dung luôn ra cùng byte."""
+    block = io.BytesIO()
+    with ZipFile(block, "w") as package:
+        for name, data in files:
+            package.writestr(ZipInfo(name), data, compress_type=ZIP_STORED)
+    return block.getvalue()
+
+
 def encode(rows):
     """Cùng định dạng clip.png và parts.json với layer_packs.py của ktmcli."""
     from PIL import Image
@@ -183,12 +192,9 @@ def encode(rows):
         x, y = i % columns * width + 1, i // columns * height + 1
         atlas.paste(image, (x, y))
         poses.append([frame, part, x, y, *image.size, dx, dy])
-    png, block = io.BytesIO(), io.BytesIO()
+    png = io.BytesIO()
     atlas.save(png, "PNG", compress_level=2)
-    with ZipFile(block, "w") as package:
-        for name, data in (("clip.png", png.getvalue()), ("parts.json", json.dumps(poses).encode())):
-            package.writestr(ZipInfo(name), data, compress_type=ZIP_STORED)
-    return block.getvalue()
+    return stored((("clip.png", png.getvalue()), ("parts.json", json.dumps(poses).encode())))
 
 
 def decode(data):
@@ -304,21 +310,22 @@ class Target:
         return self.known[self.tree[path]] if path in self.tree else None
 
     def commit(self, files, message):
-        """Tạo commit từ các file đổi nội dung. Trả None khi không có gì đổi."""
+        """Tạo commit từ các file đổi nội dung, None là xóa file. Trả None khi không có gì đổi."""
         env = {"GIT_INDEX_FILE": str(self.folder.resolve() / "export.index"),
                "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
                "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
                "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
         changed = {}
         for path, data in files.items():
-            oid = self.git("hash-object", "-w", "--stdin", data=data).decode().strip()
+            oid = None if data is None else self.git("hash-object", "-w", "--stdin", data=data).decode().strip()
             if self.tree.get(path) != oid:
                 changed[path] = oid
         if not changed:
             return None
         self.git("read-tree", self.parent, env=env)
         self.git("update-index", "-z", "--add", "--index-info", env=env,
-                 data=b"".join(f"100644 {oid}\t{path}".encode() + b"\0" for path, oid in sorted(changed.items())))
+                 data=b"".join((f"100644 {oid}" if oid else "0 " + "0" * 40).encode() + f"\t{path}\0".encode()
+                               for path, oid in sorted(changed.items())))
         tree = self.git("write-tree", "--missing-ok", env=env).decode().strip()
         return self.git("commit-tree", tree, "-p", self.parent, data=message.encode(), env=env).decode().strip()
 
@@ -405,6 +412,21 @@ def body(places, names, warnings, origin, skipped):
     return "\n".join([*lines, "", "Sau khi merge, chạy `./qa sync` trên server QA để lấy asset mới."])
 
 
+def deliver(target, repo, prefix, run, build, message):
+    """Đẩy file của build(PR đang mở) lên nhánh PR đó hoặc nhánh mới. commit là None khi không có gì đổi."""
+    for attempt in range(3):
+        opened = [p for p in json.loads(gh(f"repos/{repo}/pulls?state=open&base={target.base}&per_page=100"))
+                  if p["head"]["ref"].startswith(prefix) and p["head"]["repo"]["full_name"] == repo]
+        branch = opened[0]["head"]["ref"] if opened else prefix + run
+        target.fetch(branch if opened else target.base)
+        files, *extra = build(opened)
+        commit = target.commit(files, message)
+        if not commit or subprocess.run(["git", "--git-dir", target.folder, "push", "-q", "origin",
+                                         f"{commit}:refs/heads/{branch}"]).returncode == 0:
+            return opened, branch, commit, extra
+    raise SystemExit("Không push được lên repo đích. Kiểm quyền Contents của token.")
+
+
 def export(args):
     from publish import attachment
 
@@ -416,21 +438,12 @@ def export(args):
     repo = args.repo
     short = ", ".join(path.removeprefix("CharacterActionSet/") for path in args.folders)
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
-    for attempt in range(3):
-        opened = [p for p in json.loads(gh(f"repos/{repo}/pulls?state=open&base={args.base}&per_page=100"))
-                  if p["head"]["ref"].startswith(prefix) and p["head"]["repo"]["full_name"] == repo]
-        branch = opened[0]["head"]["ref"] if opened else prefix + args.run
-        target.fetch(branch if opened else args.base)
-        files, warnings, images = convert(target, args.model, args.folders, archives)
-        commit = target.commit(files, f"Cập nhật {short} từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
-        if not commit:
-            print("Không có gì mới so với", branch if opened else args.base)
-            return
-        if subprocess.run(["git", "--git-dir", target.folder, "push", "-q", "origin",
-                           f"{commit}:refs/heads/{branch}"]).returncode == 0:
-            break
-    else:
-        raise SystemExit("Không push được lên repo đích. Kiểm quyền Contents của token.")
+    opened, branch, commit, (warnings, images) = deliver(
+        target, repo, prefix, args.run, lambda _: convert(target, args.model, args.folders, archives),
+        f"Cập nhật {short} từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
+    if not commit:
+        print("Không có gì mới so với", branch if opened else args.base)
+        return
     names = sorted(images)
     places = ", ".join(f"`{path.replace('CharacterActionSet', 'character', 1)}`" for path in args.folders)
     text = body(places, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
