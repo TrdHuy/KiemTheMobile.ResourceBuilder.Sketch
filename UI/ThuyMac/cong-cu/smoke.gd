@@ -77,15 +77,18 @@ func man_dang_nhap():
 func dau_man():
 	nen("nen_nhan_vat"); dat("nut_quay_lai",24,20,110); dat("logo",1810,16,400)
 
+func nguoi(ten:String,x:float,chan:float,h:float):
+	var t := hinh(ten); var w := h*t.get_width()/t.get_height(); dat("lop_hoi",x-w*.42,chan-26,w*.84,44,0,.28); dat(ten,x-w/2,chan-h,w,h)
+
 func man_chon_nhan_vat():
-	dau_man()
+	dau_man(); nguoi("nhan_vat_nam",1115,846,710)
 	for i in 4: dat(["the_nv_chon","the_nv","the_nv_moi","the_nv_moi"][i],40,330+i*132,520,112); chu(["Pfull130","Ppoc179a","Nhân vật mới","Nhân vật mới"][i],174,(364 if i<2 else 386)+i*132,32,MUC if i==0 else KEM,0,"Title"); (chu(["Cấp 180  ·  Thiên Vương","Cấp 20  ·  Đường Môn"][i],174,408+i*132,25,MUC if i==0 else KEM) if i<2 else null)
 	nut("nut_nguy_hiem","Thoát game",40,970,280,80); nut("nut_chinh","Chơi ngay",1880,960,310,90)
 
 func man_tao_nhan_vat():
-	dau_man()
+	dau_man(); nguoi("nhan_vat_nu",1115,846,710)
 	for i in 2: dat(["gioi_nam","gioi_nu"][i],60,560+i*180,140); chu(["Nam","Nữ"][i],130,720+i*180,30,KEM,1,"Title",0,7)
-	dat("vong_dang_chon",42,542,176,176); dat("o_ten",815,950,600,92); chu("Tên nhân vật",1115,996,32,Color("6a5a42"),1); dat("ngau_nhien",1430,950,92); nut("nut_chinh","Tạo nhân vật",1850,950,340,96)
+	dat("vong_dang_chon",42,722,176,176); dat("o_ten",815,950,600,92); chu("Tên nhân vật",1115,996,32,Color("6a5a42"),1); dat("ngau_nhien",1430,950,92); nut("nut_chinh","Tạo nhân vật",1850,950,340,96)
 
 func man_hud():
 	dat("ruot_mau",0,0,1) .hide()

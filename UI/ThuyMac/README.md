@@ -5,7 +5,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 1 đ�
 | Thư mục | Nội dung |
 |---|---|
 | `font/` | `ChiTangBong-Title.ttf`, `ChiTangBong-Text.ttf` và script dựng |
-| `vao-game/` | Logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
+| `icon/` | Icon ứng dụng, hai phương án `kiem` và `hiep` |
+| `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
@@ -23,6 +24,7 @@ Trong mỗi nhóm: `mon/` là hình để tích hợp, `ui.json` là thông số
 - `tb_*` là hình gợi ý cho ô trang bị trống. Đặt độ mờ khoảng 50% để người chơi không nhầm với món đang mặc.
 - Bốn nền trong `vao-game/` phóng kín màn hình và cắt phần thừa. Vùng giữa để trống cho logo, biểu mẫu và nhân vật.
 - `the_nv*` có ô tròn bên trái để đặt ảnh chân dung cắt tròn.
+- `nhan_vat_*` là tranh tĩnh một khung, mép dưới ảnh là gót chân. Đặt chân ở khoảng 78% chiều cao màn hình, cao khoảng 710 px trên khung 1080, thêm bóng elip mờ dưới chân.
 - `man.<số màn>`: món dùng cho màn đó, đánh số như trong #315. Bảng đọc nhanh ở [BANG-MAN.md](BANG-MAN.md). `chung/o_*` nghĩa là mọi món có tên bắt đầu bằng `o_`.
 
 ## Font
@@ -35,12 +37,17 @@ Trong mỗi nhóm: `mon/` là hình để tích hợp, `ui.json` là thông số
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng là 1,46 lần cỡ chữ.
 
+## Icon ứng dụng
+
+`icon/xuat/<phương án>/` có đủ file cho Android: `main_192.png`, ba lớp `adaptive_*_432.png` (hình, nền, đơn sắc) và `cua_hang_512.png` cho trang cửa hàng. Hình chính nằm trọn trong vùng tròn 66 dp nên không bị cắt ở mọi kiểu bo góc. Trong Godot, khai báo ở mục Launcher Icons của cấu hình xuất Android.
+
 ## Dựng lại
 
 ```bash
 python cong-cu/gen.py nhan-vat/ngu_hanh --lai   # vẽ lại một tấm bằng Codex CLI, tốn quota
 python cong-cu/cat.py nhan-vat                  # cắt tấm thành món và ghi ui.json
 python cong-cu/xem.py nhan-vat                  # vẽ bảng xem
+python cong-cu/icon.py                          # ghép icon ứng dụng đủ cỡ
 python cong-cu/kiem.py                          # kiểm như CI
 ```
 
