@@ -30,7 +30,7 @@ const KIEU := {"lon":["ten",27],"nho":["ten",22],"qh":["ten",34],"phu":["phu",24
 const CHU_THIEU := {"he_1":["Kim","ffe08a"],"he_2":["Mộc","8fe07a"],"he_3":["Thủy","7ac4ff"],"he_4":["Hỏa","ff8a5a"],"he_5":["Thổ","d8b080"],
 	"doi_truong":["Đ","ffd85e"],"doi_vien":["đ","cfe8f5"],"pk":["PK","ff6a4a"]}
 const VIEN := Color("120e0c")
-const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","vien_phu","chu_qh","chu_lon","chu_nho","chu_phu","sang_qh","sang_lon","sang_nho","quan_ham"]
+const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","vien_phu","chu_qh","chu_lon","chu_nho","chu_phu","sang_qh","sang_lon","sang_nho","quan_ham","quan_ham_du"]
 
 var hinh:Texture2D
 var quan := QuanHam.new()
@@ -65,6 +65,8 @@ func _init():
 
 func _process(delta:float):
 	gio += delta
+	if quan.vat_lieu_du:
+		quan.vat_lieu_du.set_shader_parameter("gio",fposmod(gio,12.0))
 
 func _notification(what:int):
 	if what==NOTIFICATION_PREDELETE:
@@ -105,6 +107,7 @@ func nap_quan_ham(anh:Texture2D,nhieu:Texture2D,thong_so:Dictionary,shader:Shade
 	quan.nap(anh,nhieu,thong_so,shader)
 	for tang in lop:
 		tang.quan_ham.material = quan.vat_lieu
+		tang.quan_ham_du.material = quan.vat_lieu_du
 	dang_hien.clear()
 	xoa_het()
 
@@ -211,10 +214,9 @@ func cap_nhat(khoa:String,row:Dictionary,con:Dictionary):
 	con[khoa] = true
 	var nhan = song.get(khoa)
 	if nhan==null:
-		nhan = {"nd":null,"goc":Vector2.INF,"o":{},"tang":TANG if khoa[0]=="c" else TANG-1,"mo":1.0,"hop":Rect2(),"manh":[],"thanh":[]}
+		nhan = {"nd":null,"pha":khoa.hash()%97/97.0,"goc":Vector2.INF,"o":{},"tang":TANG if khoa[0]=="c" else TANG-1,"mo":1.0,"hop":Rect2(),"manh":[],"thanh":[]}
 		song[khoa] = nhan
 	nhan.khoa = khoa
-	nhan.pha = khoa.hash()%97/97.0
 	nhan.uu_tien = row.get("uu_tien",0)
 	var day := []
 	if khoa[0]=="v":
@@ -262,7 +264,7 @@ func dat_mo(nhan:Dictionary,mo:float):
 			RenderingServer.canvas_item_set_visible(r,mo>0)
 
 # Nhãn không đè ai nằm chung tầng trên cùng, nên cảnh thưa chỉ tốn một tầng. Nhãn bị che lùi xuống tầng dưới và mờ đi,
-# bị nhiều nhãn che quá thì tạm ẩn vì đằng nào cũng không đọc được.
+# bị nhiều nhãn che quá thì ẩn vì đằng nào cũng không đọc được.
 # Trước sau: uu_tien lớn hơn đứng trước (bản thân, mục tiêu), bằng nhau thì ai đứng thấp hơn trên màn hình đứng trước.
 func xep_tang():
 	var ds := []
@@ -490,20 +492,23 @@ func xep_vai(row:Dictionary):
 		chu(row.personal,tam,"lon",Color.WHITE,kieu.muc)
 		y -= 50*ty
 	if row.get("quan_ham"):
-		quan_ham(row.quan_ham.chu,row.quan_ham.get("muc","hoang_de"),y)
+		quan_ham(row.quan_ham.chu,row.quan_ham.get("muc","hoang_de"),y,row.quan_ham.get("day_du",false))
 
 # Quan hàm chỉ có chữ và hiệu ứng, không khung. Thiếu hình hoặc tắt shader thì còn chữ font có viền sáng.
-func quan_ham(noi_dung:String,bac:String,y:float):
+func quan_ham(noi_dung:String,bac:String,y:float,row_du:=false):
 	if quan.co(bac):
 		var f:float = quan.bang.bac[bac].co*ty
-		var tam := Vector2(0,y-(128.0*f+8*ty))
+		var du:bool = row_du and quan.bang.bac[bac].has("day_du")
+		var tam := Vector2(0,y-(128.0*f+8*ty)-(quan.bang.bac[bac].day_du.nang*f if du else 0.0))
 		var nua:float = quan.bang.chu[bac].rong/2.0*f
 		noi(Rect2(tam+Vector2(-nua,-115*f),Vector2(nua*2,235*f)))
 		if quan.bang.bac[bac].trang_tri:
 			noi(Rect2(tam+Vector2(-nua,-280*f),Vector2(nua*2,170*f)))
-		bat.quan = [bac,Transform2D(0,Vector2(f,f),0,tam)]
+		bat.quan = [bac,Transform2D(0,Vector2(f,f),0,tam),du]
 		if xuat_hien and bat.get("bac_cu","")!=bac:
 			dang_hien[bat.khoa] = gio
+			if du:
+				bat.pha = fposmod(-gio/12.0,1.0)   # vòng lặp bắt đầu đúng lúc xuất hiện
 		bat.bac_cu = bac
 		ve_quan(bat,0.0 if dang_hien.has(bat.khoa) else 1.0)
 		return
@@ -514,17 +519,17 @@ func quan_ham(noi_dung:String,bac:String,y:float):
 	chu(noi_dung,tam,"qh",Color.WHITE,bac)
 
 func ve_quan(nhan:Dictionary,tien:float):
-	var r:RID = o("quan_ham")
+	var r:RID = o("quan_ham_du" if nhan.quan[2] else "quan_ham")
 	RenderingServer.canvas_item_clear(r)
-	RenderingServer.canvas_item_add_mesh(r,quan.lay(nhan.quan[0]).get_rid(),nhan.quan[1],quan.ma(nhan.quan[0],tien,nhan.pha),quan.anh.get_rid())
+	RenderingServer.canvas_item_add_mesh(r,quan.lay(nhan.quan[0],nhan.quan[2]).get_rid(),nhan.quan[1],quan.ma(nhan.quan[0],tien,nhan.pha),quan.anh.get_rid())
 
 func chay_man_hien():
 	for khoa in dang_hien.keys():
-		var tien:float = (gio-dang_hien[khoa])/QuanHam.HIEN
 		var nhan = song.get(khoa)
+		var tien:float = (gio-dang_hien[khoa])/(QuanHam.HIEN_DU if nhan and nhan.quan[2] else QuanHam.HIEN)
 		if tien>=1.0 or nhan==null:
 			dang_hien.erase(khoa)
-		if nhan and nhan.o.has("quan_ham"):
+		if nhan and nhan.get("quan"):
 			bat = nhan
 			ve_quan(nhan,tien)
 

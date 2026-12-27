@@ -58,7 +58,15 @@ def chu(ten, tep_font):
     kenh = [np.asarray(Image.fromarray(np.float32(a[..., i])).resize((w, h), Image.BOX)) for i in range(4)]
     # gốc: giữa chữ theo chiều ngang, 256 theo chiều dọc
     tam = (xs[0] + xs[-1]) / 2
-    return np.dstack(kenh), dict(rong=round(float(xs[-1] - xs[0]) * DV, 1), hop=[round(float(v) * DV, 1) for v in (x0 - tam, y0 - H / 2, x1 - x0, y1 - y0)])
+    # đường cắt giữa hai chữ kề nhau, nghiêng theo dáng chữ: [x trên, x dưới]
+    cat, hang = [], np.arange(H)[:, None] / H - .5
+    for i in range(1, len(ten)):
+        if ten[i] == ' ':
+            continue
+        x = W / 2 + (f.getlength(ten[:i]) - (b[0] + b[2]) / 2) / 2
+        tot = min(((net[np.arange(H), np.clip(x + dx - n * hang[:, 0], 0, W - 1).astype(int)].sum() + abs(dx) * .02), dx, n) for dx in range(-40, 41, 2) for n in range(0, 260, 20))
+        cat.append([round(float(x + tot[1] + s * tot[2] / 2 - tam) * DV, 1) for s in (1, -1)])
+    return np.dstack(kenh), dict(rong=round(float(xs[-1] - xs[0]) * DV, 1), hop=[round(float(v) * DV, 1) for v in (x0 - tam, y0 - H / 2, x1 - x0, y1 - y0)], cat=cat)
 
 
 def nhieu(n=256):
@@ -79,7 +87,7 @@ def main(style):
         hinh[ten], bang['chu'][ten] = chu(b['chu'], style / 'asset/font/ChiTangBong-Title.ttf')
     ve = json.loads((style / 'cau-hinh/hinh-ve.json').read_bytes())
     for ten, v in ve['vat'].items():
-        hinh[ten], bang['hinh'][ten] = vat(BoNet(ve), v), {}
+        hinh[ten], bang['hinh'][ten] = vat(BoNet(ve), v), {'khung': [-v['goc'][0] - 60, -v['goc'][1] - 60, v['co'][0] + 120, v['co'][1] + 120]}
     # xếp hàng, hình cao trước
     W, x, y, hang, cho = 1024, 0, 0, 0, {}
     for ten in sorted(hinh, key=lambda t: (-hinh[t].shape[0], -hinh[t].shape[1])):

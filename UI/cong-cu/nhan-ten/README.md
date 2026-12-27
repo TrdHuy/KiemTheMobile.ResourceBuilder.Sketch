@@ -119,6 +119,27 @@ Nằm trên cùng, chỉ có chữ và hiệu ứng, không khung. Bậc cao th�
 - **Số lần lấy mẫu mỗi điểm ảnh:** ánh nền 1, mỗi nét khí 2, chữ 3, vật trang trí 1, hạt và sao 0. Chỗ nhiều nét khí chồng nhau thì cộng dồn.
 - **Vật trang trí:** vương miện, hoa sen, lá trúc vẽ bằng lệnh, khai ở `vat` trong `hinh-ve.json`.
 
+### Hoàng Đế mức đầy đủ
+
+Kiểu dáng là đề xuất, chưa được duyệt. Thêm `day_du = true` vào `quan_ham` của hàng để bật, chỉ có tác dụng với bậc có
+khối `day_du` trong `quan-ham.json`. Đề xuất: bật cho nhân vật của mình và người đang chọn, người khác dùng mức nhẹ. Đổi
+mức lúc đang hiện không chạy lại màn xuất hiện.
+
+| `quan.bat_lop(i, bat)` | Lớp |
+|---|---|
+| 0 | Vàng nóng chảy trong chữ, mép dày |
+| 1 | Lửa bốc từ mép trên nét chữ |
+| 2 | Rồng bay quanh chữ, hai vòng mỗi 12 giây |
+| 3 | Hào quang sau vương miện, đá quý lóe |
+| 4 | Màn xuất hiện 2,4 giây: cột sáng, đóng từng chữ, sóng và mực văng, rồng lượn, vương miện hạ |
+| 5 | Cao trào ở giây 7,5 của mỗi vòng 12 giây |
+
+- **Rồng:** đầu, chân, đuôi là hình vẽ bằng lệnh trong `hinh-ve.json`; thân, vây, râu do shader dựng dọc đường `duong` (x, y, độ sâu). Rồng được vẽ hai lượt, sau chữ và trước chữ, mỗi lượt chỉ tô phần có độ sâu tương ứng.
+- **Chỉnh nhanh trong `day_du`:** `dai`, `day`, `co_rong` là cỡ rồng; `nhip` là giây đóng từng chữ; `dinh` là giây cao trào; `mo_net` là độ mờ khí hai bên; `nang` là độ nâng cả cụm để rồng không đè nhãn dưới.
+- **Mã shader:** cùng tệp `quan_ham.gdshader`. `quan_ham.gd` chèn `#define DAY_DU` cho mức đầy đủ, mức nhẹ không biên dịch phần này.
+- **Số lần lấy mẫu mỗi điểm ảnh:** chữ 5, lửa 12, thân rồng 0, đầu chân đuôi 1. Lửa tự tắt ở khe giữa các chữ và thấp đi khi chữ nhỏ.
+- **Đổi chữ của bậc:** chạy lại `quan_ham.py` để có đường cắt từng chữ, rồi sửa `nhip` cho đủ số chữ.
+
 ## Shader
 
 Phần này nói về hai shader của khung và chữ. Tham số từng khung đi qua màu vẽ nên không cần tạo material riêng.
@@ -155,14 +176,28 @@ Quầng sáng nằm sẵn trong atlas, cỡ và độ đậm ở `muc.hao`. Shad
 | Lệnh vẽ, 50 người đè nhau, không quan hàm | 36 | |
 | Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 43 | |
 | Cả 50 người có quan hàm (32 người hiện) | 68 | 450 |
-| CPU mỗi khung khi mọi nhãn di chuyển | 0,6 đến 0,7 ms | 1,5 đến 1,7 ms |
+| CPU mỗi khung khi mọi nhãn di chuyển | 0,5 đến 0,8 ms | 1,5 đến 1,7 ms |
 | CPU mỗi khung khi mọi thanh máu đổi | 0,8 đến 1,1 ms | |
 | CPU mỗi khung khi 10 quan hàm đang xuất hiện | 0,4 đến 0,6 ms | |
 | CPU một lần xếp tầng, dồn cục | khoảng 0,45 ms | |
 | Dựng 50 nhãn lần đầu | 20 đến 29 ms | |
-| Bộ nhớ hình, gồm font | 10,8 MB, trong đó quan hàm 3,5 MB | 4,9 MB |
+| Bộ nhớ hình, gồm font | 11,2 MB, trong đó quan hàm khoảng 3,8 MB | 4,9 MB |
 
-Vòng lặp quan hàm: khung đầu và khung sau 6 giây lệch trung bình 0,001/255.
+Mức đầy đủ của Hoàng Đế so với mức nhẹ, cùng điều kiện trên:
+
+| | Mức nhẹ | Mức đầy đủ |
+|---|---|---|
+| Lệnh vẽ mỗi người | 1 | 1 |
+| Lệnh vẽ, 50 người trong đó 10 có quan hàm, 1 hoặc 2 người đổi mức | 43 | 43 |
+| CPU mỗi khung khi mọi nhãn di chuyển | 0,6 ms | 0,6 ms |
+| Lưới | 1.810 đỉnh | 2.388 đỉnh |
+| Dựng lưới lần đầu | 3 đến 5 ms | 3 đến 5 ms |
+| Tô một nhãn ở cỡ thật, llvmpipe | 2,8 ms | 3,6 ms |
+| Bộ nhớ hình | dùng chung | dùng chung, hình rồng thêm khoảng 0,4 MB cho cả hai mức |
+
+Vòng lặp 12 giây của mức đầy đủ: ba khung thử trùng hoàn toàn với khung sau 12 giây.
+
+Vòng lặp quan hàm mức nhẹ: khung đầu và khung sau 6 giây lệch trung bình 0,001/255.
 
 ## Client còn thiếu và dữ liệu lệch
 
