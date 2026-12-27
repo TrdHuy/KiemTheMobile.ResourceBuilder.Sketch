@@ -26,6 +26,7 @@ LEGACY_ADAPTER = re.compile(
     r'CharacterActionSet/Male/Armor/armor[0-9]+/(?:actions/[A-Za-z0-9_]+\.)?legacy-adapter\.yml'
 )
 CONCEPT = re.compile(r'(CharacterActionSet/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/concept)/[^/]+')
+DRAWING = re.compile(r'CharacterActionSet/(?:Male/Baseline/|.*/concept/|.*\.(?:png|jpe?g|webp)$|.*landmarks\.json$)', re.I)
 PNG_LIMIT = 1200 * 1200 * 5
 COMMENT_MARKER = '<!-- sketch-ruler-qa-ci:v1 -->'
 
@@ -42,10 +43,9 @@ def route(title, files):
         if not paths or not all(p.startswith('UI/') or p in INFRA or p == UI_WORKFLOW for p in paths):
             raise ValueError('PR [ui] chỉ được sửa file trong UI/ và hạ tầng QA.')
         return 'infrastructure', []
-    # Baseline 3D có PR riêng, không chứa ảnh concept.
-    if paths and all(re.fullmatch(r"CharacterActionSet/Male/Baseline3D/(manifest|measurements|skeleton|tolerances)\.yml", p)
-                     or p == ".github/scripts/ruler_qa.py" for p in paths):
-        return "infrastructure", []
+    # Chỉ đo concept 2D: PR có ảnh, landmarks, file trong concept/ hay Baseline/, hoặc tự nhận nhãn concept.
+    if not re.search(r'\[(?:skill|baseline\])', title) and not any(map(DRAWING.match, paths)):
+        return 'infrastructure', []
     if '[sprite-build]' in title.lower().split():
         # Chỉ loại đầu vào/build script sprite khỏi danh sách ảnh cần đo.
         recipe = re.compile(r'CharacterActionSet/Male/Armor/armor00/(?:model\.yml|rig\.yml|parts\.json|bundle-groups\.json|actions/[A-Za-z0-9_]+\.(?:action\.yml|render\.json))')
