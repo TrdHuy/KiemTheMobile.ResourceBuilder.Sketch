@@ -103,6 +103,28 @@ def le_quang(b,vung):  # khoảng trống quang học trung bình mỗi bên
     ys=[y for y in range(*vung,20)]; x0=min(b[y][0] for y in b if vung[0]<=y<vung[1]) if any(vung[0]<=y<vung[1] for y in b) else min(v[0] for v in b.values())
     x1=max([b[y][1] for y in b if vung[0]<=y<vung[1]] or [v[1] for v in b.values()]); S=70
     return x0+np.mean([min(S,b[y][0]-x0) if y in b else S for y in ys])*.75, x1-np.mean([min(S,x1-b[y][1]) if y in b else S for y in ys])*.75
+HO=(45,85)   # khe tối thiểu giữa dấu và chữ bên cạnh khi chữ trước là chữ thường, chữ hoa, đơn vị font
+TREN_X=36   # chỉ xét vùng dấu: các hàng nằm trên thân chữ thường
+def G0(c): d=U.normalize('NFD',c); return U.normalize('NFC',d[0]+('\u031b' if '\u031b' in d else ''))
+def ke_dau(tep,nhom,adv,KE):
+    """Khoảng cách cặp theo nhóm chỉ xét chữ gốc. Trả các cặp có dấu chạm chữ bên cạnh kèm khoảng cách riêng."""
+    from PIL import Image,ImageDraw,ImageFont
+    F=ImageFont.truetype(str(tep),500); vien={}
+    for c in {x for v in nhom.values() for x in v if x.isalpha()}:
+        im=Image.new('L',(900,760)); ImageDraw.Draw(im).text((200,560),c,font=F,fill=255,anchor='ls'); m=np.asarray(im)>127; r=np.full(76,-1e4); l=np.full(76,1e4)
+        for y in range(76):
+            x=np.flatnonzero(m[y*10:y*10+10].any(0))
+            if len(x): r[y],l[y]=(x[-1]-200)*2,(x[0]-200)*2
+        q=[np.concatenate([[k],r[:-1]]) for k in (-1e4,)]+[np.concatenate([r[1:],[-1e4]])]; vien[c]=(np.maximum.reduce([r,*q]),l)
+    ra={}
+    for a in vien:
+        for b in vien:
+            ga,gb=G0(a),G0(b)
+            if (a==ga and b==gb) or (b.isupper() and a.islower()): continue
+            h=lambda x,y:adv[ga]+KE.get((ga,gb),0)+float((vien[y][1]-vien[x][0])[:TREN_X].min())
+            k,can=h(a,b),HO[a.isupper()]
+            if k<can and k<h(ga,gb)-1: ra[a,b]=round(KE.get((ga,gb),0)+can-k)
+    return ra
 BI_DANH={'Ð':'Đ','：':':','（':'(','）':')'}   # dữ liệu game có vài chữ gõ bằng mã khác
 def dung(ban):
     ks=list(g); M=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:ve(g[k],ban),ks))); GL=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:vector(M[k],ban),ks)))
@@ -153,12 +175,16 @@ def dung(ban):
             if r is not None and l is not None: v.append(adv[a]+l-r)
         return min(v) if v else 200
     chuan=float(np.median([khe(a,b) for a in 'nhmuaoe' for b in 'nhmuaoe']))
+    KE={}
     for a in chu:
         for b in chu:
             if b.isupper() and a.islower(): continue
             d=khe(a,b)-chuan; v=-min(130 if a.isupper() else 60,(d-22)*.8) if d>22 else (min(60,-d-12) if d<-12 else 0)
+            KE[a,b]=round(v) if abs(v)>=8 else 0
             if abs(v)>=8: q=lambda c:'['+' '.join(ten(t) for t in nhom.get(c,[c]))+']'; fea.append(f' enum pos {q(a)} {q(b)} {round(v)};' if 0 else f' pos {q(a)} {q(b)} {round(v)};'); nk+=1
-    fea.append('} kern;'); addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea)); o=BO.tep_font(ban); o.parent.mkdir(parents=True,exist_ok=True); fb.save(o)
+    fea.append('} kern;'); o=BO.tep_font(ban); o.parent.mkdir(parents=True,exist_ok=True); fb.save(o)
+    rieng=ke_dau(o,nhom,adv,KE); fea[3:3]=[f' pos {ten(a)} {ten(b)} {v};' for (a,b),v in rieng.items()]   # cặp riêng phải đứng trước nhóm
+    addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea)); fb.save(o); print(ban,len(rieng),'cặp giãn vì dấu, nhiều nhất',max((v-KE.get((G0(a),G0(b)),0) for (a,b),v in rieng.items()),default=0))
     print(ban,'ky tu',len(cm),'asc',asc,'des',des,'cap kern',nk,'net hoa/thuong/so %.0f %.0f %.0f'%tuple(np.median([net(M[c]) for c in s]) for s in ('HNOE','nohe','0358')),'KB',o.stat().st_size//1024,flush=True)
 if __name__=='__main__':
     print('xheight',XH,'k',round(kH,2),round(kS,2)); 

@@ -1,0 +1,2729 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "vat-pham",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "food_111_s": {
+   "tam": "thuoc_1",
+   "rong": 160,
+   "cao": 158
+  },
+  "food_112_s": {
+   "tam": "thuoc_1",
+   "rong": 154,
+   "cao": 160
+  },
+  "food_113_s": {
+   "tam": "thuoc_1",
+   "rong": 160,
+   "cao": 122
+  },
+  "food_114_s": {
+   "tam": "thuoc_1",
+   "rong": 160,
+   "cao": 141
+  },
+  "food_115_s": {
+   "tam": "thuoc_1",
+   "rong": 160,
+   "cao": 140
+  },
+  "food_211_s": {
+   "tam": "thuoc_1",
+   "rong": 105,
+   "cao": 160
+  },
+  "food_212_s": {
+   "tam": "thuoc_1",
+   "rong": 120,
+   "cao": 160
+  },
+  "food_213_s": {
+   "tam": "thuoc_1",
+   "rong": 75,
+   "cao": 160
+  },
+  "food_214_s": {
+   "tam": "thuoc_1",
+   "rong": 138,
+   "cao": 160
+  },
+  "food_215_s": {
+   "tam": "thuoc_1",
+   "rong": 135,
+   "cao": 160
+  },
+  "food_311_s": {
+   "tam": "thuoc_1",
+   "rong": 160,
+   "cao": 113
+  },
+  "food_312_s": {
+   "tam": "thuoc_1",
+   "rong": 160,
+   "cao": 149
+  },
+  "food_313_s": {
+   "tam": "thuoc_2",
+   "rong": 160,
+   "cao": 154
+  },
+  "food_314_s": {
+   "tam": "thuoc_2",
+   "rong": 160,
+   "cao": 107
+  },
+  "food_315_s": {
+   "tam": "thuoc_2",
+   "rong": 160,
+   "cao": 119
+  },
+  "medicine_111_s": {
+   "tam": "thuoc_2",
+   "rong": 76,
+   "cao": 160
+  },
+  "medicine_112_s": {
+   "tam": "thuoc_2",
+   "rong": 90,
+   "cao": 160
+  },
+  "medicine_113_s": {
+   "tam": "thuoc_2",
+   "rong": 137,
+   "cao": 160
+  },
+  "medicine_114_s": {
+   "tam": "thuoc_2",
+   "rong": 139,
+   "cao": 160
+  },
+  "medicine_115_s": {
+   "tam": "thuoc_2",
+   "rong": 160,
+   "cao": 153
+  },
+  "medicine_116_s": {
+   "tam": "thuoc_2",
+   "rong": 160,
+   "cao": 127
+  },
+  "medicine_211_s": {
+   "tam": "thuoc_2",
+   "rong": 77,
+   "cao": 160
+  },
+  "medicine_212_s": {
+   "tam": "thuoc_2",
+   "rong": 91,
+   "cao": 160
+  },
+  "medicine_213_s": {
+   "tam": "thuoc_2",
+   "rong": 133,
+   "cao": 160
+  },
+  "medicine_414_s": {
+   "tam": "thuoc_4",
+   "rong": 146,
+   "cao": 160
+  },
+  "medicine_415_s": {
+   "tam": "thuoc_4",
+   "rong": 131,
+   "cao": 160
+  },
+  "medicine_511_s": {
+   "tam": "thuoc_4",
+   "rong": 91,
+   "cao": 160
+  },
+  "medicine_512_s": {
+   "tam": "thuoc_4",
+   "rong": 107,
+   "cao": 160
+  },
+  "medicine_513_s": {
+   "tam": "thuoc_4",
+   "rong": 139,
+   "cao": 160
+  },
+  "medicine_514_s": {
+   "tam": "thuoc_4",
+   "rong": 152,
+   "cao": 160
+  },
+  "medicine_515_s": {
+   "tam": "thuoc_4",
+   "rong": 134,
+   "cao": 160
+  },
+  "zc_611_s": {
+   "tam": "thuoc_4",
+   "rong": 160,
+   "cao": 117
+  },
+  "zc_621_s": {
+   "tam": "thuoc_4",
+   "rong": 160,
+   "cao": 139
+  },
+  "zc_631_s": {
+   "tam": "thuoc_4",
+   "rong": 160,
+   "cao": 157
+  },
+  "medicine_214_s": {
+   "tam": "thuoc_3",
+   "rong": 108,
+   "cao": 160
+  },
+  "medicine_215_s": {
+   "tam": "thuoc_3",
+   "rong": 147,
+   "cao": 160
+  },
+  "medicine_216_s": {
+   "tam": "thuoc_3",
+   "rong": 160,
+   "cao": 143
+  },
+  "medicine_311_s": {
+   "tam": "thuoc_3",
+   "rong": 79,
+   "cao": 160
+  },
+  "medicine_312_s": {
+   "tam": "thuoc_3",
+   "rong": 91,
+   "cao": 160
+  },
+  "medicine_313_s": {
+   "tam": "thuoc_3",
+   "rong": 125,
+   "cao": 160
+  },
+  "medicine_314_s": {
+   "tam": "thuoc_3",
+   "rong": 121,
+   "cao": 160
+  },
+  "medicine_315_s": {
+   "tam": "thuoc_3",
+   "rong": 155,
+   "cao": 160
+  },
+  "medicine_316_s": {
+   "tam": "thuoc_3",
+   "rong": 160,
+   "cao": 139
+  },
+  "medicine_411_s": {
+   "tam": "thuoc_3",
+   "rong": 89,
+   "cao": 160
+  },
+  "medicine_412_s": {
+   "tam": "thuoc_3",
+   "rong": 84,
+   "cao": 160
+  },
+  "medicine_413_s": {
+   "tam": "thuoc_3",
+   "rong": 147,
+   "cao": 160
+  },
+  "11_muomimian": {
+   "tam": "nguyen_lieu_01",
+   "rong": 156,
+   "cao": 160
+  },
+  "11_shatang": {
+   "tam": "nguyen_lieu_01",
+   "rong": 160,
+   "cao": 126
+  },
+  "11_tangyuan": {
+   "tam": "nguyen_lieu_01",
+   "rong": 160,
+   "cao": 148
+  },
+  "baoshi_101_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 120,
+   "cao": 160
+  },
+  "baoshi_103_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 101,
+   "cao": 160
+  },
+  "baoshi_104_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 97,
+   "cao": 160
+  },
+  "baoshi_105_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 143,
+   "cao": 160
+  },
+  "baoshi_106_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 160,
+   "cao": 159
+  },
+  "baoshi_107_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 118,
+   "cao": 160
+  },
+  "baoshi_108_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 152,
+   "cao": 160
+  },
+  "baoshi_110_s": {
+   "tam": "nguyen_lieu_01",
+   "rong": 150,
+   "cao": 160
+  },
+  "bazhezhiyin_1": {
+   "tam": "nguyen_lieu_01",
+   "rong": 122,
+   "cao": 160
+  },
+  "bazhezhiyin_2": {
+   "tam": "nguyen_lieu_02",
+   "rong": 98,
+   "cao": 160
+  },
+  "buliao_101_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 149
+  },
+  "buliao_102_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 149
+  },
+  "buliao_104_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 146
+  },
+  "buliao_105_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 135
+  },
+  "buliao_106_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 150
+  },
+  "buliao_107_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 150
+  },
+  "buliao_108_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 109
+  },
+  "buliao_109_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 153
+  },
+  "buliao_110_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 158
+  },
+  "bupi_101_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 140
+  },
+  "bupi_102_s": {
+   "tam": "nguyen_lieu_02",
+   "rong": 160,
+   "cao": 138
+  },
+  "bupi_103_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 142
+  },
+  "bupi_104_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 115
+  },
+  "bupi_105_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 116
+  },
+  "bupi_106_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 117
+  },
+  "bupi_107_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 114
+  },
+  "bupi_108_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 117
+  },
+  "bupi_109_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 117
+  },
+  "bupi_110_s": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 136
+  },
+  "caiyao": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 132
+  },
+  "dousha": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 94
+  },
+  "gaizhui_ban": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 151
+  },
+  "gem_ore": {
+   "tam": "nguyen_lieu_03",
+   "rong": 160,
+   "cao": 127
+  },
+  "huangmeiguo": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 146
+  },
+  "huangmeiguozhi": {
+   "tam": "nguyen_lieu_04",
+   "rong": 133,
+   "cao": 160
+  },
+  "jianghuangfuzhi": {
+   "tam": "nguyen_lieu_04",
+   "rong": 111,
+   "cao": 160
+  },
+  "kongbaihuangzhi": {
+   "tam": "nguyen_lieu_04",
+   "rong": 159,
+   "cao": 160
+  },
+  "kongbailingfu": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 156
+  },
+  "kuangding_101_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 117,
+   "cao": 160
+  },
+  "kuangding_102_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 117,
+   "cao": 160
+  },
+  "kuangding_103_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 118,
+   "cao": 160
+  },
+  "kuangding_104_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 150
+  },
+  "kuangding_105_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 158
+  },
+  "kuangding_106_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 157
+  },
+  "kuangding_107_s": {
+   "tam": "nguyen_lieu_04",
+   "rong": 160,
+   "cao": 155
+  },
+  "kuangding_108_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 158,
+   "cao": 160
+  },
+  "kuangding_109_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 159
+  },
+  "kuangding_110_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 157
+  },
+  "kuangshi_101_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 125
+  },
+  "kuangshi_103_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 108
+  },
+  "kuangshi_104_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 125
+  },
+  "kuangshi_105_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 122
+  },
+  "kuangshi_106_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 115
+  },
+  "kuangshi_107_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 124
+  },
+  "kuangshi_108_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 139,
+   "cao": 160
+  },
+  "kuangshi_109_s": {
+   "tam": "nguyen_lieu_05",
+   "rong": 146,
+   "cao": 160
+  },
+  "lianzibingpi": {
+   "tam": "nguyen_lieu_05",
+   "rong": 160,
+   "cao": 120
+  },
+  "lingshoumaopi": {
+   "tam": "nguyen_lieu_06",
+   "rong": 137,
+   "cao": 160
+  },
+  "lingshoupi": {
+   "tam": "nguyen_lieu_06",
+   "rong": 141,
+   "cao": 160
+  },
+  "lingshouxue": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 102
+  },
+  "maopi_101_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 145,
+   "cao": 160
+  },
+  "maopi_102_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 144
+  },
+  "maopi_103_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 159
+  },
+  "maopi_105_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 156
+  },
+  "maopi_107_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 160,
+   "cao": 129
+  },
+  "maopi_108_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 144,
+   "cao": 160
+  },
+  "maopi_109_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 140,
+   "cao": 160
+  },
+  "maopi_110_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 138,
+   "cao": 160
+  },
+  "maopi_201_s": {
+   "tam": "nguyen_lieu_06",
+   "rong": 158,
+   "cao": 160
+  },
+  "maopi_202_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 146,
+   "cao": 160
+  },
+  "maopi_203_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 122,
+   "cao": 160
+  },
+  "maopi_204_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 158,
+   "cao": 160
+  },
+  "maopi_205_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 145,
+   "cao": 160
+  },
+  "maopi_206_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 158,
+   "cao": 160
+  },
+  "maopi_207_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 159,
+   "cao": 160
+  },
+  "maopi_208_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 146
+  },
+  "maopi_209_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 156,
+   "cao": 160
+  },
+  "maopi_210_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 158,
+   "cao": 160
+  },
+  "muban_101_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 140
+  },
+  "muban_102_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 138
+  },
+  "muban_103_s": {
+   "tam": "nguyen_lieu_07",
+   "rong": 160,
+   "cao": 136
+  },
+  "muban_104_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 144,
+   "cao": 160
+  },
+  "muban_105_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 143,
+   "cao": 160
+  },
+  "muban_106_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 143,
+   "cao": 160
+  },
+  "muban_107_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 143,
+   "cao": 160
+  },
+  "muban_108_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 155,
+   "cao": 160
+  },
+  "muban_109_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 155,
+   "cao": 160
+  },
+  "muban_110_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 155,
+   "cao": 160
+  },
+  "muban_201_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 146
+  },
+  "muban_202_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 147
+  },
+  "muban_203_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 147
+  },
+  "muban_204_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 150
+  },
+  "muban_205_s": {
+   "tam": "nguyen_lieu_08",
+   "rong": 160,
+   "cao": 150
+  },
+  "muban_206_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 155
+  },
+  "muban_207_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 132
+  },
+  "muban_208_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 130
+  },
+  "muban_209_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 129
+  },
+  "muban_210_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 125
+  },
+  "mucai_101_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 155
+  },
+  "mucai_103_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 149
+  },
+  "mucai_104_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 142,
+   "cao": 160
+  },
+  "mucai_105_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 153,
+   "cao": 160
+  },
+  "mucai_106_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 149,
+   "cao": 160
+  },
+  "mucai_107_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 151
+  },
+  "mucai_108_s": {
+   "tam": "nguyen_lieu_09",
+   "rong": 160,
+   "cao": 157
+  },
+  "mucai_109_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 148,
+   "cao": 160
+  },
+  "mucai_110_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 159,
+   "cao": 160
+  },
+  "mucai_201_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 159,
+   "cao": 160
+  },
+  "mucai_202_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 147,
+   "cao": 160
+  },
+  "mucai_203_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 147,
+   "cao": 160
+  },
+  "mucai_204_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 148,
+   "cao": 160
+  },
+  "mucai_205_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 146,
+   "cao": 160
+  },
+  "mucai_206_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 143,
+   "cao": 160
+  },
+  "mucai_207_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 140,
+   "cao": 160
+  },
+  "mucai_208_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 152,
+   "cao": 160
+  },
+  "mucai_209_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 155,
+   "cao": 160
+  },
+  "mucai_210_s": {
+   "tam": "nguyen_lieu_10",
+   "rong": 149,
+   "cao": 160
+  },
+  "normal_conch": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 153
+  },
+  "nuomi": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 151
+  },
+  "pi_101_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 154
+  },
+  "pi_102_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 129
+  },
+  "pi_103_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 127
+  },
+  "pi_104_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 139
+  },
+  "pi_105_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 144,
+   "cao": 160
+  },
+  "pi_106_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 147
+  },
+  "pi_107_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 146
+  },
+  "pi_108_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 152
+  },
+  "pi_109_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 150
+  },
+  "pi_110_s": {
+   "tam": "nguyen_lieu_11",
+   "rong": 160,
+   "cao": 146
+  },
+  "pi_201_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 129
+  },
+  "pi_202_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 146
+  },
+  "pi_203_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 142,
+   "cao": 160
+  },
+  "pi_204_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 149
+  },
+  "pi_205_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 149
+  },
+  "pi_206_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 153
+  },
+  "pi_207_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 142,
+   "cao": 160
+  },
+  "pi_208_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 145
+  },
+  "pi_209_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 151
+  },
+  "pi_210_s": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 154
+  },
+  "qinling_arm2_1": {
+   "tam": "nguyen_lieu_12",
+   "rong": 151,
+   "cao": 160
+  },
+  "qinling_refine1_1": {
+   "tam": "nguyen_lieu_12",
+   "rong": 160,
+   "cao": 150
+  },
+  "qinling_refine1_2": {
+   "tam": "nguyen_lieu_13",
+   "rong": 125,
+   "cao": 160
+  },
+  "qinling_refine2_2": {
+   "tam": "nguyen_lieu_13",
+   "rong": 104,
+   "cao": 160
+  },
+  "qinling_refine3_1": {
+   "tam": "nguyen_lieu_13",
+   "rong": 157,
+   "cao": 160
+  },
+  "qinling_refine3_2": {
+   "tam": "nguyen_lieu_13",
+   "rong": 154,
+   "cao": 160
+  },
+  "qinling_yemingzhu_1": {
+   "tam": "nguyen_lieu_13",
+   "rong": 160,
+   "cao": 124
+  },
+  "qinling_yemingzhu_2": {
+   "tam": "nguyen_lieu_13",
+   "rong": 151,
+   "cao": 160
+  },
+  "quest_0010_s": {
+   "tam": "nguyen_lieu_13",
+   "rong": 160,
+   "cao": 135
+  },
+  "quest_0055_s": {
+   "tam": "nguyen_lieu_13",
+   "rong": 160,
+   "cao": 138
+  },
+  "quest_0061_s": {
+   "tam": "nguyen_lieu_13",
+   "rong": 160,
+   "cao": 147
+  },
+  "quest_0062_s": {
+   "tam": "nguyen_lieu_13",
+   "rong": 134,
+   "cao": 160
+  },
+  "quest_0065_s": {
+   "tam": "nguyen_lieu_13",
+   "rong": 160,
+   "cao": 136
+  },
+  "quest_0077_s": {
+   "tam": "sua_nl_1",
+   "rong": 156,
+   "cao": 160
+  },
+  "quest_0091_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 142,
+   "cao": 160
+  },
+  "quest_0132_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 153,
+   "cao": 160
+  },
+  "quest_0133_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 79,
+   "cao": 160
+  },
+  "sichou_101_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 140
+  },
+  "sichou_102_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 138
+  },
+  "sichou_103_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 136
+  },
+  "sichou_104_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 129
+  },
+  "sichou_105_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 130
+  },
+  "sichou_106_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 136
+  },
+  "sichou_108_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 129
+  },
+  "sichou_109_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 132
+  },
+  "sichou_110_s": {
+   "tam": "nguyen_lieu_14",
+   "rong": 160,
+   "cao": 132
+  },
+  "sixian_101_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 105
+  },
+  "sixian_102_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 103
+  },
+  "sixian_103_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 103
+  },
+  "sixian_104_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 157
+  },
+  "sixian_105_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 160
+  },
+  "sixian_107_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 159
+  },
+  "sixian_108_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 153,
+   "cao": 160
+  },
+  "sixian_109_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 153,
+   "cao": 160
+  },
+  "sixian_110_s": {
+   "tam": "nguyen_lieu_15",
+   "rong": 153,
+   "cao": 160
+  },
+  "sptongyou": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 142
+  },
+  "tdousha": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 123
+  },
+  "tieding": {
+   "tam": "nguyen_lieu_15",
+   "rong": 160,
+   "cao": 158
+  },
+  "tiekuai": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 107
+  },
+  "tongyou": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 126
+  },
+  "xianlingguo": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 144
+  },
+  "xianlingguofen": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 127
+  },
+  "xianlingmu": {
+   "tam": "nguyen_lieu_16",
+   "rong": 156,
+   "cao": 160
+  },
+  "xianlingyuanmu": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 152
+  },
+  "xingxing": {
+   "tam": "nguyen_lieu_16",
+   "rong": 150,
+   "cao": 160
+  },
+  "xuantiemu": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 155
+  },
+  "xuantieyuanmu": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 144
+  },
+  "yaocai_101_s": {
+   "tam": "nguyen_lieu_16",
+   "rong": 159,
+   "cao": 160
+  },
+  "yaocai_104_s": {
+   "tam": "nguyen_lieu_16",
+   "rong": 125,
+   "cao": 160
+  },
+  "yaocai_105_s": {
+   "tam": "nguyen_lieu_16",
+   "rong": 160,
+   "cao": 158
+  },
+  "yaocai_106_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 158
+  },
+  "yaocai_107_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 159,
+   "cao": 160
+  },
+  "yaocai_108_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 147
+  },
+  "yaocai_109_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 156,
+   "cao": 160
+  },
+  "yaocai_110_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 157
+  },
+  "yaocai_201_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 128
+  },
+  "yaocai_202_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 155
+  },
+  "yaocai_203_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 146
+  },
+  "yaocai_204_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 136,
+   "cao": 160
+  },
+  "yaocai_205_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 117
+  },
+  "yaocai_206_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 160,
+   "cao": 96
+  },
+  "yaocai_207_s": {
+   "tam": "nguyen_lieu_17",
+   "rong": 135,
+   "cao": 160
+  },
+  "yaocai_208_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 159
+  },
+  "yaocai_209_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 133,
+   "cao": 160
+  },
+  "yaocai_210_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 144
+  },
+  "yaofen_101_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 108
+  },
+  "yaofen_102_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 113
+  },
+  "yaofen_103_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 112
+  },
+  "yaofen_104_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 113
+  },
+  "yaofen_105_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 110
+  },
+  "yaofen_106_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 115
+  },
+  "yaofen_107_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 105
+  },
+  "yaofen_109_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 86
+  },
+  "yaofen_110_s": {
+   "tam": "nguyen_lieu_18",
+   "rong": 160,
+   "cao": 85
+  },
+  "yaofen_201_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 117
+  },
+  "yaofen_202_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 117
+  },
+  "yaofen_203_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 118
+  },
+  "yaofen_204_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 119
+  },
+  "yaofen_205_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 120
+  },
+  "yaofen_206_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 121
+  },
+  "yaofen_207_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 120
+  },
+  "yaofen_209_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 91
+  },
+  "yaofen_210_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 92
+  },
+  "yuanshi_101_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 129
+  },
+  "yuanshi_103_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 157
+  },
+  "yuanshi_104_s": {
+   "tam": "nguyen_lieu_19",
+   "rong": 160,
+   "cao": 144
+  },
+  "yuanshi_108_s": {
+   "tam": "nguyen_lieu_20",
+   "rong": 118,
+   "cao": 160
+  },
+  "yuanshi_109_s": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 142
+  },
+  "yunshan": {
+   "tam": "nguyen_lieu_20",
+   "rong": 149,
+   "cao": 160
+  },
+  "yunshanban": {
+   "tam": "nguyen_lieu_20",
+   "rong": 153,
+   "cao": 160
+  },
+  "zhanhumaopi": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 158
+  },
+  "zhanhupi": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 138
+  },
+  "zhenpoyuanshi": {
+   "tam": "nguyen_lieu_20",
+   "rong": 159,
+   "cao": 160
+  },
+  "zijingshi": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 119
+  },
+  "zijingyuanshi": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 131
+  },
+  "Icon_Bac": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 99
+  },
+  "Icon_BacKhoa": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 108
+  },
+  "Icon_DanhVong": {
+   "tam": "nguyen_lieu_20",
+   "rong": 160,
+   "cao": 159
+  },
+  "Icon_Dong": {
+   "tam": "nguyen_lieu_21",
+   "rong": 160,
+   "cao": 101
+  },
+  "Icon_DongKhoa": {
+   "tam": "nguyen_lieu_21",
+   "rong": 160,
+   "cao": 108
+  },
+  "Icon_HoatLuc_1000": {
+   "tam": "nguyen_lieu_21",
+   "rong": 108,
+   "cao": 160
+  },
+  "Icon_HoatLuc_500": {
+   "tam": "nguyen_lieu_21",
+   "rong": 95,
+   "cao": 160
+  },
+  "Icon_TinhLuc_1000": {
+   "tam": "nguyen_lieu_21",
+   "rong": 108,
+   "cao": 160
+  },
+  "Icon_TinhLuc_500": {
+   "tam": "nguyen_lieu_21",
+   "rong": 97,
+   "cao": 160
+  }
+ },
+ "man": {
+  "24": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "25": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "26": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_hop_thoai",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/nut_them",
+   "chung/nut_tru",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "27": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "28": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "29": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "30": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "31": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hud/ruot_*",
+   "hud/thanh_khung",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "33": [
+   "chung/dau_muc*",
+   "chung/khung_chi_tiet",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/quang_ba",
+   "chung/sao_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "34": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "hud/nut_len_ngua",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "35": [
+   "chung/dau_muc*",
+   "chung/khung_chi_tiet",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/quang_ba",
+   "chung/sao_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "36": [
+   "chung/dau_muc*",
+   "chung/khung_chi_tiet",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/quang_ba",
+   "chung/sao_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "37": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "38": [
+   "chung/dau_muc*",
+   "chung/khung_chi_tiet",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/quang_ba",
+   "chung/sao_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "41": [
+   "chung/dau_muc*",
+   "chung/khung_chi_tiet",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/quang_ba",
+   "chung/sao_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "44": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "45": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "46": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "47": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cong_tac_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_tick*",
+   "chung/o_tron*",
+   "nhan-vat/bua_ren",
+   "nhan-vat/he_*",
+   "nhan-vat/huyen_tinh",
+   "nhan-vat/ket_qua_*",
+   "nhan-vat/lo_luyen",
+   "nhan-vat/mui_ten_luyen",
+   "nhan-vat/tb_an",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "48": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cong_tac_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_tick*",
+   "chung/o_tron*",
+   "nhan-vat/bua_ren",
+   "nhan-vat/he_*",
+   "nhan-vat/huyen_tinh",
+   "nhan-vat/ket_qua_*",
+   "nhan-vat/lo_luyen",
+   "nhan-vat/mui_ten_luyen",
+   "nhan-vat/tb_an",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "49": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cong_tac_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_tick*",
+   "chung/o_tron*",
+   "nhan-vat/bua_ren",
+   "nhan-vat/he_*",
+   "nhan-vat/huyen_tinh",
+   "nhan-vat/ket_qua_*",
+   "nhan-vat/lo_luyen",
+   "nhan-vat/mui_ten_luyen",
+   "nhan-vat/tb_an",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "50": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cong_tac_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_tick*",
+   "chung/o_tron*",
+   "nhan-vat/bua_ren",
+   "nhan-vat/he_*",
+   "nhan-vat/huyen_tinh",
+   "nhan-vat/ket_qua_*",
+   "nhan-vat/lo_luyen",
+   "nhan-vat/mui_ten_luyen",
+   "nhan-vat/tb_an",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "51": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cong_tac_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_tick*",
+   "chung/o_tron*",
+   "nhan-vat/bua_ren",
+   "nhan-vat/he_*",
+   "nhan-vat/huyen_tinh",
+   "nhan-vat/ket_qua_*",
+   "nhan-vat/lo_luyen",
+   "nhan-vat/mui_ten_luyen",
+   "nhan-vat/tb_an",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "52": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cong_tac_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_tick*",
+   "chung/o_tron*",
+   "nhan-vat/bua_ren",
+   "nhan-vat/he_*",
+   "nhan-vat/huyen_tinh",
+   "nhan-vat/ket_qua_*",
+   "nhan-vat/lo_luyen",
+   "nhan-vat/mui_ten_luyen",
+   "nhan-vat/tb_an",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "53": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "60": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khoa",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "trang-bi/*",
+   "vat-pham/*",
+   "xa-hoi/thu_*"
+  ],
+  "61": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khoa",
+   "chung/khung",
+   "chung/khung_noi_dung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "trang-bi/*",
+   "vat-pham/*",
+   "xa-hoi/thu_*"
+  ],
+  "66": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/quang_ba",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "68": [
+   "chan-dung/*",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_dong",
+   "chung/o_*",
+   "nhan-vat/san_khau",
+   "nhan-vat/tb_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "90": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/mui_len",
+   "chung/mui_xuong",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "91": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/dau_muc*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/mui_len",
+   "chung/mui_xuong",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "92": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_ngang*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "93": [
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_ngang*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "94": [
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hoat-dong/phao_hoa",
+   "hoat-dong/ruong_*",
+   "hoat-dong/ve_quay",
+   "hoat-dong/vo_so",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "97": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "98": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "99": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "100": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "101": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "102": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "103": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "104": [
+   "chung/bien_tieu_de",
+   "chung/cham_do",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tien_do_*",
+   "hoat-dong/bieu_ngu",
+   "hoat-dong/dau_*",
+   "hoat-dong/den_long",
+   "hoat-dong/dong_ho",
+   "hoat-dong/hop_ngay",
+   "hoat-dong/len_cap",
+   "hoat-dong/lich",
+   "hoat-dong/qua_dao",
+   "hoat-dong/ruong_*",
+   "hoat-dong/the_hang_vip",
+   "hoat-dong/the_thang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "112": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/mui_*_doi",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tab_ngang*",
+   "hoat-dong/gio_hang",
+   "hoat-dong/nap_*",
+   "hoat-dong/nhan_giam_gia",
+   "hoat-dong/the_hang*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "113": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/khung_hop_thoai",
+   "chung/mui_*_doi",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/nut_them",
+   "chung/nut_tru",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tab_doc*",
+   "chung/tab_ngang*",
+   "hoat-dong/gio_hang",
+   "hoat-dong/nap_*",
+   "hoat-dong/nhan_giam_gia",
+   "hoat-dong/the_hang*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "114": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/mui_*_doi",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "chung/tab_ngang*",
+   "hoat-dong/gio_hang",
+   "hoat-dong/nap_*",
+   "hoat-dong/nhan_giam_gia",
+   "hoat-dong/the_hang*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "115": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hoat-dong/the_hang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "116": [
+   "chung/bien_tieu_de",
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/nut_them",
+   "chung/nut_tru",
+   "chung/o_*",
+   "chung/o_nhap",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "117": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/o_*",
+   "chung/tab_doc*",
+   "hoat-dong/the_hang",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "118": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "hoat-dong/bang_hieu",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "119": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "hoat-dong/bang_hieu",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "120": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/dau_muc*",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/khung_chi_tiet",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/quang_ba",
+   "chung/sao_*",
+   "hoat-dong/bang_hieu",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "121": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "hoat-dong/bang_hieu",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "123": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/dau_check",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "hoat-dong/can_tien",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "124": [
+   "chung/bac",
+   "chung/bien_tieu_de",
+   "chung/dau_check",
+   "chung/day_treo",
+   "chung/dong",
+   "chung/khoa",
+   "chung/khung",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_cong",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "hoat-dong/can_tien",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "135": [
+   "chung/bien_tieu_de",
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/nut_them",
+   "chung/nut_tru",
+   "chung/o_*",
+   "chung/o_nhap",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "136": [
+   "chung/o_*",
+   "chung/toast",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "140": [
+   "chung/o_*",
+   "chung/toast",
+   "trang-bi/*",
+   "vat-pham/*"
+  ]
+ }
+}
