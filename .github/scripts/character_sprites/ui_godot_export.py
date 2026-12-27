@@ -21,6 +21,8 @@ from publish import attachment
 
 SKETCH = "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
 LIMIT = 64 * 1024 * 1024  # client từ chối gói lớn hơn
+# Tranh tĩnh chỉ là nguồn. Client phát bản chuyển động ở nhan-vat-dong/.
+SKIP = {"nhan_vat_nam", "nhan_vat_nu"}
 README_ROW = "| `ui/<nhóm>.zip`, `ui/font.zip` | Hình và font giao diện Thủy Mặc, CI của repo Sketch tạo từ `UI/ThuyMac` | |\n"
 
 
@@ -42,7 +44,8 @@ def build(source):
         if folder.name == "icon":  # icon ứng dụng nằm trong bản cài, client không tải
             continue
         info = json.loads((folder / "ui.json").read_bytes())
-        items = {name: {k: row[k] for k in ("rong", "cao", "lat", "quang") if k in row} for name, row in info["mon"].items()}
+        items = {name: {k: row[k] for k in ("rong", "cao", "lat", "quang") if k in row} for name, row in info["mon"].items()
+                 if name not in SKIP}
         table = json.dumps({"schema": info["schema"], "mon": items}, ensure_ascii=False, separators=(",", ":"))
         packs[folder.name] = stored([("ui.json", table.encode()),
                                      *((f"{name}.webp", encode(folder / "mon" / f"{name}.png")) for name in items)])
@@ -81,6 +84,11 @@ def check(source, packs, work):
                 if before.mode != "RGB" and high:
                     raise SystemExit(f"{group}/{name}: hình có alpha bị đổi khi nén")
                 errors[group][Path(name).stem] = high, sum(stat.mean) / len(stat.mean)
+        table = json.loads((work / group / "ui.json").read_bytes())
+        for path in (p for p in (source / group / "mon").glob("*.png") if p.stem in SKIP):  # kiem.py cần đủ món
+            shutil.copy(path, work / group / "mon")
+            table["mon"][path.stem] = json.loads((source / group / "ui.json").read_bytes())["mon"][path.stem]
+        (work / group / "ui.json").write_text(json.dumps(table))
     run(work, "cong-cu/kiem.py")
     run(work, "font/kiem_font.py")
     return errors
