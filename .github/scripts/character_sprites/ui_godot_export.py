@@ -20,8 +20,9 @@ from godot_export import Target, deliver, gh, stored
 from publish import attachment
 
 SKETCH = "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
+TOOLS = Path(__file__).resolve().parents[3] / "UI/cong-cu"
 LIMIT = 64 * 1024 * 1024  # client từ chối gói lớn hơn
-# Tranh tĩnh chỉ là nguồn. Client phát bản chuyển động ở nhan-vat-dong/.
+# Tranh tĩnh chỉ là nguồn. Client phát bản chuyển động ở asset/nhan-vat-dong/.
 SKIP = {"nhan_vat_nam", "nhan_vat_nu"}
 README_ROW = "| `ui/<nhóm>.zip`, `ui/font.zip` | Hình và font giao diện Thủy Mặc, CI của repo Sketch tạo từ `UI/ThuyMac` | |\n"
 
@@ -38,8 +39,8 @@ def encode(path):
     return stream.getvalue()
 
 
-def build(source):
-    packs = {}
+def build(style):
+    packs, source = {}, style / "asset"
     for folder in sorted(p.parent for p in source.glob("*/mon") if (p.parent / "ui.json").is_file()):
         if folder.name == "icon":  # icon ứng dụng nằm trong bản cài, client không tải
             continue
@@ -53,15 +54,16 @@ def build(source):
     return packs
 
 
-def run(folder, script, *args):
-    if subprocess.run([sys.executable, folder / script, *args]).returncode:
+def run(script, *args):
+    if subprocess.run([sys.executable, TOOLS / script, *args]).returncode:
         raise SystemExit(f"{script} báo lỗi, không tạo PR.")
 
 
-def check(source, packs, work):
-    """Dựng lại cây UI từ gói rồi kiểm như bản gốc. Trả {nhóm: {món: (sai khác lớn nhất, trung bình)}}."""
-    for name in ("cong-cu", "font"):
-        shutil.copytree(source / name, work / name, ignore=shutil.ignore_patterns("*.ttf", "net-goc", "__pycache__"))
+def check(style, packs, copy):
+    """Dựng lại bộ UI ở copy từ gói rồi kiểm như bản gốc. Trả {nhóm: {món: (sai khác lớn nhất, trung bình)}}."""
+    shutil.copytree(style.parent / "quy-uoc", copy.parent / "quy-uoc")
+    shutil.copytree(style / "cau-hinh", copy / "cau-hinh")
+    source, work = style / "asset", copy / "asset"
     errors = {}
     for group, data in packs.items():
         if len(data) >= LIMIT:
@@ -89,8 +91,8 @@ def check(source, packs, work):
             shutil.copy(path, work / group / "mon")
             table["mon"][path.stem] = json.loads((source / group / "ui.json").read_bytes())["mon"][path.stem]
         (work / group / "ui.json").write_text(json.dumps(table))
-    run(work, "cong-cu/kiem.py")
-    run(work, "font/kiem_font.py")
+    run("kiem.py", copy, "--nhom", ",".join(errors))
+    run("font/kiem_font.py", copy)
     return errors
 
 
@@ -113,13 +115,13 @@ def changes(old, new):
     return text or "Chỉ đổi `ui.json`", rows[0][1] | rows[1][1]
 
 
-def sheet(work, group, names):
+def sheet(copy, group, names):
     """Vẽ ảnh xem chỉ gồm các món đã cho."""
-    path = work / group / "ui.json"
+    path = copy / "asset" / group / "ui.json"
     info = json.loads(path.read_bytes())
     path.write_text(json.dumps({**info, "mon": {n: row for n, row in info["mon"].items() if n in names}}))
-    run(work, "cong-cu/xem.py", group)
-    return (work / group / "xem.png").read_bytes()
+    run("xem.py", copy, group)
+    return (copy / "xem" / f"{group}.png").read_bytes()
 
 
 def output(target, packs):
@@ -135,7 +137,7 @@ def output(target, packs):
             "index/ui.json": (json.dumps(index, ensure_ascii=False, indent=1) + "\n").encode(), "README.md": readme.encode()}
 
 
-def body(target, packs, errors, args, work, image):
+def body(target, packs, errors, args, copy, image):
     """Mô tả PR: chỉ ghi phần khác với nhánh đích đang đọc. image(nhóm, ảnh) trả link ảnh xem."""
     paths = {p for p in target.tree if p.startswith("ui/")}
     target.load(paths)
@@ -156,7 +158,7 @@ def body(target, packs, errors, args, work, image):
         high, mean = (max(column) for column in zip((0, 0), *lossy))
         lines.append(f"| `{group}` | {text} | {len(contents(data))} | {len(data) / 1e6:.2f} MB | {f'{high} / {mean:.2f}' if high else 'Không'} |")
         if group in errors and names:
-            pictures += ["", f"**{group}**", "", f"![{group}]({image(group, sheet(work, group, names))})"]
+            pictures += ["", f"**{group}**", "", f"![{group}]({image(group, sheet(copy, group, names))})"]
     lines += [f"| `{Path(p).stem}` | Bỏ cả gói | 0 | 0 | |" for p in sorted(paths) if Path(p).stem not in packs]
     if same:
         lines += ["", "Gói không đổi: " + ", ".join(same) + "."]
@@ -165,13 +167,13 @@ def body(target, packs, errors, args, work, image):
     return "\n".join([*lines, "", "Refs TrdHuy/KiemTheMobile#315"])
 
 
-def export(args, packs, errors, work):
+def export(args, packs, errors, copy):
     repo = args.repo
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
     if args.out:
         target.fetch(args.base)
         files, images = output(target, packs), {}
-        text = body(target, packs, errors, args, work, lambda g, png: images.update({f"xem-{g}.png": png}) or f"xem-{g}.png")
+        text = body(target, packs, errors, args, copy, lambda g, png: images.update({f"xem-{g}.png": png}) or f"xem-{g}.png")
         files.update(images, **{"mo-ta.md": text.encode()})
         for path, data in files.items():
             if data is not None:
@@ -192,7 +194,7 @@ def export(args, packs, errors, work):
         return
     target.fetch(args.base)
     os.environ["REPOSITORY_ID"] = str(json.loads(gh(f"repos/{repo}"))["id"])
-    text = body(target, packs, errors, args, work, lambda g, png: attachment(f"{g}.png", png))
+    text = body(target, packs, errors, args, copy, lambda g, png: attachment(f"{g}.png", png))
     if opened:
         pull = json.loads(gh(f"repos/{repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={"body": text}))
         if pull["draft"] and not args.draft:
@@ -218,10 +220,11 @@ def main(argv=None):
     parser.add_argument("--draft", action="store_true", help="bản thử từ PR chưa merge")
     parser.add_argument("--out", type=Path, help="chỉ ghi kết quả ra thư mục này, không gọi GitHub")
     args = parser.parse_args(argv)
-    run(args.source, "cong-cu/kiem.py")
+    run("kiem.py", args.source)
     packs = build(args.source)
     with tempfile.TemporaryDirectory() as work:
-        export(args, packs, check(args.source, packs, Path(work)), Path(work))
+        copy = Path(work) / args.source.name
+        export(args, packs, check(args.source, packs, copy), copy)
 
 
 if __name__ == "__main__":

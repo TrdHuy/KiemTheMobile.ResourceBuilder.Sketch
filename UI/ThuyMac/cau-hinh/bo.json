@@ -1,0 +1,37 @@
+{
+ "ten": "Thủy Mặc",
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": [
+  "chung",
+  "hud",
+  "nhan-vat",
+  "xa-hoi",
+  "hoat-dong",
+  "vao-game",
+  "icon",
+  "chan-dung",
+  "ky-nang"
+ ],
+ "ve": {
+  "anh_mau": "nguon/concept/concept-ui.png",
+  "phong_cach": "The attached image is the approved style reference (Chinese ink-wash wuxia game UI: hand-painted ink outlines, dark weathered wood, indigo-black lacquer, aged gold trim, rice-paper parchment, muted jade and crimson accents)."
+ },
+ "font": {
+  "Title": "ChiTangBong-Title",
+  "Text": "ChiTangBong-Text",
+  "ho": "Chi Tang Bong",
+  "nghieng": 0.32
+ },
+ "mau_chu": {
+  "tren_giay": "#23282d",
+  "tren_muc": "#f6e7c1"
+ },
+ "icon": {
+  "nen": "icon_nen",
+  "phuong_an": {
+   "kiem": "icon_kiem",
+   "hiep": "icon_hiep"
+  },
+  "chon": "hiep"
+ }
+}

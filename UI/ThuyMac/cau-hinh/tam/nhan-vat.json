@@ -1,0 +1,39 @@
+{
+ "ghi_chung": {},
+ "tam": [
+  {"ten": "o_trang_bi", "kho": "1536x1024", "luoi": [6, 3], "ghi": "Each is a clean-edged opaque silhouette drawing in pale bronze grey with a dark ink outline, used as the hint picture inside an empty equipment slot. Absolutely no backdrop, no paper, no haze, no smoke and no glow between the objects: every pixel outside the objects has alpha 0.", "mon": {
+   "tb_mu": "helmet",
+   "tb_ao": "armor robe",
+   "tb_lung": "belt",
+   "tb_vu_khi": "sword",
+   "tb_giay": "boots",
+   "tb_tay": "bracers",
+   "tb_phu": "paper talisman",
+   "tb_nhan": "ring",
+   "tb_lien": "necklace",
+   "tb_boi": "jade waist pendant",
+   "tb_ngua": "horse head",
+   "tb_mat_na": "mask",
+   "tb_mat_tich": "secret manual book",
+   "tb_tran": "eight-trigram formation plate",
+   "tb_an": "five-element seal stamp",
+   "tb_phi_phong": "cape",
+   "tb_quan_an": "official seal with tassel",
+   "tb_khoa": "padlock"}},
+  {"ten": "san_khau", "kho": "1024x1024", "luoi": [1, 1], "mon": {
+   "san_khau": "character display stage background: dark indigo ink-wash night mist, faint moon circle in the centre, faint mountains at the bottom, soft stone platform at the lower centre, empty, no people"}},
+  {"ten": "luyen_hoa", "kho": "1536x1024", "luoi": [3, 2], "mon": {
+   "lo_luyen": "large round bronze alchemy furnace dial seen from the top with eight trigrams and a glowing ember rim, dark empty centre",
+   "mui_ten_luyen": "bold jade brush arrow curving up to the right",
+   "huyen_tinh": "blue-violet faceted crystal cluster",
+   "ket_qua_thanh_cong": "golden lotus burst emblem",
+   "ket_qua_that_bai": "cracked grey stone emblem",
+   "bua_ren": "blacksmith hammer with sparks"}},
+  {"ten": "ngu_hanh", "kho": "1536x1024", "luoi": [5, 1], "ghi": "Five round element emblems with a thin gold ring, about 260 px wide each.", "mon": {
+   "he_kim": "Metal: golden disc with a crossed blades symbol",
+   "he_moc": "Wood: green disc with a leaf branch symbol",
+   "he_thuy": "Water: blue disc with a wave symbol",
+   "he_hoa": "Fire: red disc with a flame symbol",
+   "he_tho": "Earth: brown disc with a mountain symbol"}}
+ ]
+}

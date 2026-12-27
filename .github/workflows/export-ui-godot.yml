@@ -5,7 +5,10 @@ on:
     types: [opened, reopened, synchronize, edited, closed]
     branches: [master]
     paths:
-      - 'UI/ThuyMac/**'
+      - 'UI/ThuyMac/asset/**'
+      - 'UI/ThuyMac/cau-hinh/**'
+      - 'UI/quy-uoc/**'
+      - 'UI/cong-cu/**'
       - '.github/workflows/export-ui-godot.yml'
       - '.github/scripts/character_sprites/ui_godot_export.py'
 
