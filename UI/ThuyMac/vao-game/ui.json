@@ -196,6 +196,7 @@
    "vao-game/nen_dang_nhap"
   ],
   "9": [
+   "chan-dung/*",
    "chung/nut_chinh",
    "chung/nut_khoa",
    "chung/nut_nguy_hiem",

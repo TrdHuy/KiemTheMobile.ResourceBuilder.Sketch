@@ -340,6 +340,7 @@
    "hoat-dong/vo_so"
   ],
   "95": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/day_treo",
@@ -354,6 +355,7 @@
    "hoat-dong/hang_*"
   ],
   "96": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/day_treo",
@@ -974,7 +976,8 @@
    "chung/tab_ngang*",
    "hoat-dong/nhat_do",
    "hoat-dong/thuoc_*",
-   "hud/vong_ky_nang"
+   "hud/vong_ky_nang",
+   "ky-nang/*"
   ],
   "128": [
    "chung/bien_tieu_de",
@@ -994,7 +997,8 @@
    "chung/tab_ngang*",
    "hoat-dong/nhat_do",
    "hoat-dong/thuoc_*",
-   "hud/vong_ky_nang"
+   "hud/vong_ky_nang",
+   "ky-nang/*"
   ],
   "129": [
    "chung/bien_tieu_de",
@@ -1014,7 +1018,8 @@
    "chung/tab_ngang*",
    "hoat-dong/nhat_do",
    "hoat-dong/thuoc_*",
-   "hud/vong_ky_nang"
+   "hud/vong_ky_nang",
+   "ky-nang/*"
   ],
   "130": [
    "chung/bien_tieu_de",
@@ -1034,7 +1039,8 @@
    "chung/tab_ngang*",
    "hoat-dong/nhat_do",
    "hoat-dong/thuoc_*",
-   "hud/vong_ky_nang"
+   "hud/vong_ky_nang",
+   "ky-nang/*"
   ],
   "138": [
    "chung/bien_tieu_de",

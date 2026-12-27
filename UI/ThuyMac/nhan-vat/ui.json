@@ -157,6 +157,7 @@
  },
  "man": {
   "21": [
+   "chan-dung/*",
    "hud/bien_ten",
    "hud/dau_lau",
    "hud/khung_muc_tieu",
@@ -173,6 +174,7 @@
    "nhan-vat/he_*"
   ],
   "24": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -195,6 +197,7 @@
    "nhan-vat/tb_*"
   ],
   "25": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -217,6 +220,7 @@
    "nhan-vat/tb_*"
   ],
   "26": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -243,6 +247,7 @@
    "nhan-vat/tb_*"
   ],
   "27": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -265,6 +270,7 @@
    "nhan-vat/tb_*"
   ],
   "28": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -287,6 +293,7 @@
    "nhan-vat/tb_*"
   ],
   "29": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -309,6 +316,7 @@
    "nhan-vat/tb_*"
   ],
   "30": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -331,6 +339,7 @@
    "nhan-vat/tb_*"
   ],
   "31": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/dau_muc",
@@ -509,6 +518,7 @@
    "nhan-vat/tb_an"
   ],
   "68": [
+   "chan-dung/*",
    "chung/bien_tieu_de",
    "chung/day_treo",
    "chung/khung",
