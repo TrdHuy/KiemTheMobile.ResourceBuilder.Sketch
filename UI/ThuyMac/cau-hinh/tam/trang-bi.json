@@ -1,0 +1,31 @@
+{
+ "ghi_chung": {"vat_pham": "Each object is a single inventory item icon seen on its own, large, filling most of its cell, readable at 90 px: bold clear silhouette, confident dark ink outline, painterly ink-wash shading with a few crisp highlights, muted natural colours with one clear accent colour per item. Solid opaque object with a clean edge. NO frame, NO slot, NO backdrop disc, NO smoke, NO glow, NO aura, NO sparkles, NO drop shadow, NO loose particles; every pixel outside the object has alpha 0."},
+ "tam": [
+  {"ten": "vu_khi_thu", "kho": "1536x1024", "luoi": [4, 3], "ghi": "@vat_pham", "mon": {
+   "meleeweapon_n_dao_201": "plain broad steel sabre, black wrapped grip, small brass guard, blade pointing to the lower left, grip at the upper right",
+   "meleeweapon_n_dao_204": "slender sabre with bronze-gold blade spine, ornate gilded guard and red grip, blade pointing to the lower left",
+   "meleeweapon_n_dao_206": "flame-shaped crimson sabre with wavy notched edge and gold vein lines, blade pointing to the lower left",
+   "meleeweapon_n_dao_210": "heavy crescent-moon golden sabre with jagged spikes along the back and coiled engraving, blade pointing to the lower left",
+   "meleeweapon_n_dao_bronze": "ancient broad jade-green stone and steel great sabre with carved cloud pattern, blade pointing to the lower left",
+   "meleeweapon_n_dao_gold": "legendary great sabre with burnished gold blade, winged spikes and swallow-tail tip, blade pointing to the lower left",
+   "meleeweapon_n_chanshou_601": "forearm hand-wrap of plain off-white linen bandage strips with a loose tail",
+   "meleeweapon_n_chanshou_606": "forearm gauntlet of copper-orange metal shaped like a dragon head biting a blue orb",
+   "meleeweapon_n_chanshou_610": "forearm gauntlet shaped like a jade-green horned azure dragon head with gold scales",
+   "meleeweapon_n_chui_501": "simple war mace with a smooth round grey iron ball head on a short handle, head at the upper right",
+   "meleeweapon_n_chui_509": "war mace with a black iron ball head shaped as a horned demon-dragon face with red eyes and golden horns, head at the upper right",
+   "meleeweapon_n_chui_gold": "legendary war mace whose golden ball head is a roaring lion wreathed in curling clouds, head at the upper right"}},
+  {"ten": "ao_mu_thu", "kho": "1536x1024", "luoi": [4, 3], "ghi": "@vat_pham", "mon": {
+   "armor_m_changpao_401": "men's coarse cloth robe, blue and cream crossed collar, short dark blue sleeves, brown sash, front view, empty garment",
+   "armor_m_jiayi_306": "men's fitted dark leather armour coat with layered brown shoulder plates and rust-red sash, front view, empty garment",
+   "armor_m_kai_210": "men's heavy lamellar plate armour, dark green and crimson with bronze beast-face belt and spiked pauldrons, front view, empty garment",
+   "armor_f_ruqun_803": "women's flowing pale white and teal silk dress with very wide sleeves and purple ribbons, narrow waist, front view, empty garment",
+   "armor_f_jiayi_705": "women's short fitted leather jacket dress, brown and magenta with white fur trim and red sash, narrow waist, front view, empty garment",
+   "armor_f_kai_610": "women's fitted phoenix plate armour, crimson and gold with phoenix-wing pauldrons, narrow waist, skirt panels, front view, empty garment",
+   "helm_m_bupi_401": "scholar's plain blue cloth headband ribbon, softly curled",
+   "helm_m_kui_204": "men's silver steel war helmet with beast visor and a long teal horsehair plume, three-quarter view",
+   "helm_m_pige_301": "round wide bamboo rain hat with dark leather rim, tilted",
+   "helm_f_bupi_803": "women's silver hairpin with two prongs, butterfly head and hanging bead tassels",
+   "helm_f_kui_609": "women's golden phoenix crown with two tall spread wings and red gems, front view",
+   "helm_f_pige_703": "women's rose cloth headband with a blue enamel wave ornament at the front"}}
+ ]
+}

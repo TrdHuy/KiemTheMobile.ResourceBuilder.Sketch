@@ -1,0 +1,129 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "trang-bi",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "meleeweapon_n_dao_201": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 144
+  },
+  "meleeweapon_n_dao_204": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 151
+  },
+  "meleeweapon_n_dao_206": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 148
+  },
+  "meleeweapon_n_dao_210": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 145
+  },
+  "meleeweapon_n_dao_bronze": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 149
+  },
+  "meleeweapon_n_dao_gold": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 147
+  },
+  "meleeweapon_n_chanshou_601": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 153
+  },
+  "meleeweapon_n_chanshou_606": {
+   "tam": "vu_khi_thu",
+   "rong": 154,
+   "cao": 160
+  },
+  "meleeweapon_n_chanshou_610": {
+   "tam": "vu_khi_thu",
+   "rong": 160,
+   "cao": 160
+  },
+  "meleeweapon_n_chui_501": {
+   "tam": "vu_khi_thu",
+   "rong": 149,
+   "cao": 160
+  },
+  "meleeweapon_n_chui_509": {
+   "tam": "vu_khi_thu",
+   "rong": 158,
+   "cao": 160
+  },
+  "meleeweapon_n_chui_gold": {
+   "tam": "vu_khi_thu",
+   "rong": 158,
+   "cao": 160
+  },
+  "armor_m_changpao_401": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 159
+  },
+  "armor_m_jiayi_306": {
+   "tam": "ao_mu_thu",
+   "rong": 142,
+   "cao": 160
+  },
+  "armor_m_kai_210": {
+   "tam": "ao_mu_thu",
+   "rong": 155,
+   "cao": 160
+  },
+  "armor_f_ruqun_803": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 151
+  },
+  "armor_f_jiayi_705": {
+   "tam": "ao_mu_thu",
+   "rong": 144,
+   "cao": 160
+  },
+  "armor_f_kai_610": {
+   "tam": "ao_mu_thu",
+   "rong": 142,
+   "cao": 160
+  },
+  "helm_m_bupi_401": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 119
+  },
+  "helm_m_kui_204": {
+   "tam": "ao_mu_thu",
+   "rong": 157,
+   "cao": 160
+  },
+  "helm_m_pige_301": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 94
+  },
+  "helm_f_bupi_803": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 152
+  },
+  "helm_f_kui_609": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 125
+  },
+  "helm_f_pige_703": {
+   "tam": "ao_mu_thu",
+   "rong": 160,
+   "cao": 111
+  }
+ },
+ "man": {}
+}
