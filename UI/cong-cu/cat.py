@@ -43,6 +43,7 @@ def nhom(b,ten):
         elif b.dac(ten,ds_ten[0]): ra=[(ds_ten[0],im.convert('RGB'))]
         else:
             A=np.array(im.convert('RGBA'))
+            if (A[...,3]<16).mean()<.1: raise SystemExit(f'LỖI {k}: nền tấm không trong suốt, cần vẽ lại')
             try: lab,ds,_=gan_o(A[...,3],*t['luoi'],len(ds_ten))
             except SystemExit as e: print('LỖI',k,e); continue
             ra=[]
