@@ -12,7 +12,8 @@
   "vat-pham",
   "icon",
   "chan-dung",
-  "ky-nang"
+  "ky-nang",
+  "nhan-ten"
  ],
  "ve": {
   "anh_mau": "nguon/concept/concept-ui.png",

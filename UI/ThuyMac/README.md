@@ -27,7 +27,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 |---|---|---|
 | Tiêu đề, nút, tab, nhãn chức năng | `ChiTangBong-Title` | từ 28 |
 | Nội dung, số liệu | `ChiTangBong-Text` | từ 22 |
-| Chat và tên trên đầu nhân vật | Font client đang dùng | giữ nguyên |
+| Chat | Font client đang dùng | giữ nguyên |
+| Nhãn trên đầu nhân vật (đề xuất, chưa duyệt) | Title cho tên, Text cho chữ phụ | xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng là 1,46 lần cỡ chữ.
 

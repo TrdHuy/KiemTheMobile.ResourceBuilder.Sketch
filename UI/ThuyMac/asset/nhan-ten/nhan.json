@@ -1,0 +1,849 @@
+{
+ "schema": "kiemthe.ui.nhan.v2",
+ "atlas": [
+  1024,
+  556
+ ],
+ "ti_le": 2,
+ "khung": {
+  "dh_ca_nhan": {
+   "le": 24,
+   "trai": 280,
+   "phai": 134,
+   "chu": [
+    202,
+    112
+   ],
+   "tam": 94.8,
+   "muc": "danh_hieu",
+   "o": [
+    2,
+    2,
+    518,
+    195
+   ]
+  },
+  "tp_sieu_pham": {
+   "le": 0,
+   "trai": 48,
+   "phai": 48,
+   "chu": [
+    48,
+    48
+   ],
+   "tam": 36.0,
+   "muc": "sieu_pham",
+   "o": [
+    729,
+    345,
+    140,
+    72
+   ]
+  },
+  "tp_vo_song": {
+   "le": 34,
+   "trai": 145,
+   "phai": 145,
+   "chu": [
+    136,
+    136
+   ],
+   "tam": 36.5,
+   "muc": "vo_song",
+   "o": [
+    524,
+    2,
+    402,
+    141
+   ]
+  },
+  "dong_bang": {
+   "le": 0,
+   "trai": 97,
+   "phai": 97,
+   "chu": [
+    44,
+    53
+   ],
+   "tam": 37.5,
+   "o": [
+    381,
+    345,
+    344,
+    75
+   ]
+  },
+  "nen_ten": {
+   "le": 0,
+   "trai": 106,
+   "phai": 106,
+   "chu": [
+    53,
+    53
+   ],
+   "tam": 25.0,
+   "o": [
+    98,
+    502,
+    362,
+    50
+   ]
+  },
+  "npc_ten": {
+   "le": 0,
+   "trai": 106,
+   "phai": 106,
+   "chu": [
+    53,
+    53
+   ],
+   "tam": 32.5,
+   "o": [
+    2,
+    433,
+    362,
+    65
+   ]
+  },
+  "npc_chuc": {
+   "le": 0,
+   "trai": 30,
+   "phai": 30,
+   "chu": [
+    30,
+    30
+   ],
+   "tam": 27.0,
+   "o": [
+    851,
+    433,
+    116,
+    54
+   ]
+  },
+  "o_cap": {
+   "le": 0,
+   "trai": 41,
+   "phai": 41,
+   "chu": [
+    27,
+    27
+   ],
+   "tam": 27.5,
+   "o": [
+    731,
+    433,
+    116,
+    55
+   ]
+  },
+  "thanh_boss": {
+   "le": 14,
+   "trai": 66,
+   "phai": 66,
+   "chu": [
+    0,
+    0
+   ],
+   "tam": 47.4,
+   "lan": [
+    51.0,
+    34.8,
+    51.0,
+    61.6
+   ],
+   "muc": "boss",
+   "o": [
+    531,
+    201,
+    220,
+    107
+   ]
+  },
+  "co_bang": {
+   "le": 0,
+   "o": [
+    417,
+    201,
+    110,
+    112
+   ]
+  },
+  "nv_nhan": {
+   "le": 14,
+   "muc": "nhiem_vu",
+   "o": [
+    273,
+    201,
+    140,
+    139
+   ]
+  },
+  "nv_tra": {
+   "le": 14,
+   "muc": "nhiem_vu",
+   "o": [
+    2,
+    201,
+    140,
+    140
+   ]
+  },
+  "tinh_anh": {
+   "le": 10,
+   "muc": "tinh_anh",
+   "o": [
+    755,
+    201,
+    132,
+    102
+   ]
+  },
+  "boss": {
+   "le": 14,
+   "muc": "boss",
+   "o": [
+    146,
+    201,
+    123,
+    140
+   ]
+  },
+  "he_1": {
+   "le": 0,
+   "o": [
+    435,
+    433,
+    56,
+    56
+   ]
+  },
+  "he_2": {
+   "le": 0,
+   "o": [
+    495,
+    433,
+    55,
+    56
+   ]
+  },
+  "he_3": {
+   "le": 0,
+   "o": [
+    554,
+    433,
+    55,
+    56
+   ]
+  },
+  "he_4": {
+   "le": 0,
+   "o": [
+    613,
+    433,
+    55,
+    56
+   ]
+  },
+  "he_5": {
+   "le": 0,
+   "o": [
+    672,
+    433,
+    55,
+    56
+   ]
+  },
+  "doi_truong": {
+   "le": 0,
+   "o": [
+    2,
+    502,
+    92,
+    52
+   ]
+  },
+  "doi_vien": {
+   "le": 0,
+   "o": [
+    319,
+    345,
+    58,
+    76
+   ]
+  },
+  "pk": {
+   "le": 0,
+   "o": [
+    368,
+    433,
+    63,
+    64
+   ]
+  },
+  "bien_ban": {
+   "le": 0,
+   "trai": 81,
+   "phai": 81,
+   "chu": [
+    62,
+    62
+   ],
+   "tam": 42.0,
+   "o": [
+    2,
+    345,
+    225,
+    84
+   ]
+  },
+  "tiem": {
+   "le": 0,
+   "o": [
+    891,
+    201,
+    88,
+    92
+   ]
+  },
+  "bong_bong": {
+   "le": 0,
+   "chin": 30,
+   "o": [
+    231,
+    345,
+    84,
+    84
+   ]
+  },
+  "thanh_hp": {
+   "le": 0,
+   "trai": 20,
+   "phai": 20,
+   "chu": [
+    0,
+    0
+   ],
+   "tam": 20.0,
+   "lan": [
+    14.399999999999999,
+    6,
+    14.399999999999999,
+    34
+   ],
+   "o": [
+    464,
+    502,
+    64,
+    40
+   ]
+  },
+  "thanh_mp": {
+   "le": 0,
+   "trai": 16,
+   "phai": 16,
+   "chu": [
+    0,
+    0
+   ],
+   "tam": 16.0,
+   "lan": [
+    11.52,
+    6,
+    11.52,
+    26
+   ],
+   "o": [
+    532,
+    502,
+    56,
+    32
+   ]
+  },
+  "ruot": {
+   "le": 0,
+   "o": [
+    592,
+    502,
+    16,
+    16
+   ]
+  },
+  "bong": {
+   "le": 0,
+   "o": [
+    612,
+    502,
+    16,
+    16
+   ]
+  }
+ },
+ "muc": {
+  "danh_hieu": {
+   "sang": "#ffd257",
+   "quet": 0.75,
+   "giay": 4,
+   "tho": 0.35,
+   "tren": "#fff6cf",
+   "duoi": "#ffc23d",
+   "vien": "#4a0d08",
+   "hao": [
+    24,
+    0.85
+   ]
+  },
+  "dh_kiem": {
+   "sang": "#6fd0ff",
+   "quet": 0.7,
+   "giay": 4,
+   "tho": 0.35,
+   "tren": "#f2fbff",
+   "duoi": "#8fd4ff",
+   "vien": "#0a2440",
+   "hao": [
+    16,
+    0.7
+   ]
+  },
+  "dh_hoa": {
+   "sang": "#ff9ecb",
+   "quet": 0.5,
+   "giay": 5,
+   "tho": 0.3,
+   "tren": "#fff4f8",
+   "duoi": "#ffb8d6",
+   "vien": "#3c1030",
+   "hao": [
+    14,
+    0.55
+   ]
+  },
+  "dh_may": {
+   "sang": "#f2d48a",
+   "quet": 0.3,
+   "giay": 6,
+   "tho": 0.15,
+   "tren": "#fff8e0",
+   "duoi": "#f0cf7c",
+   "vien": "#2a1c0a",
+   "hao": [
+    10,
+    0.35
+   ]
+  },
+  "sieu_pham": {
+   "sang": "#dfe6ea",
+   "quet": 0,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#f3f5f6",
+   "duoi": "#b9c1c7",
+   "vien": "#14181b",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "xuat_tran": {
+   "sang": "#e8b98a",
+   "quet": 0.1,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#ffeeda",
+   "duoi": "#dba877",
+   "vien": "#23140a",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "lang_tuyet": {
+   "sang": "#8ff0b0",
+   "quet": 0.2,
+   "giay": 6,
+   "tho": 0.1,
+   "tren": "#eafff0",
+   "duoi": "#8fe0a8",
+   "vien": "#08240f",
+   "hao": [
+    6,
+    0.2
+   ]
+  },
+  "kinh_the": {
+   "sang": "#7fc4ff",
+   "quet": 0.3,
+   "giay": 5,
+   "tho": 0.15,
+   "tren": "#eef8ff",
+   "duoi": "#8cc8ff",
+   "vien": "#081c38",
+   "hao": [
+    8,
+    0.3
+   ]
+  },
+  "ngu_khong": {
+   "sang": "#7ff2f0",
+   "quet": 0.35,
+   "giay": 5,
+   "tho": 0.2,
+   "tren": "#eaffff",
+   "duoi": "#7fe6e4",
+   "vien": "#052a2e",
+   "hao": [
+    9,
+    0.38
+   ]
+  },
+  "hon_thien": {
+   "sang": "#c79bff",
+   "quet": 0.45,
+   "giay": 5,
+   "tho": 0.25,
+   "tren": "#f8f0ff",
+   "duoi": "#caa2ff",
+   "vien": "#200a3c",
+   "hao": [
+    11,
+    0.48
+   ]
+  },
+  "so_phuong": {
+   "sang": "#ff9a5a",
+   "quet": 0.55,
+   "giay": 4,
+   "tho": 0.3,
+   "tren": "#fff0dc",
+   "duoi": "#ffa866",
+   "vien": "#3a1004",
+   "hao": [
+    13,
+    0.58
+   ]
+  },
+  "tiem_long": {
+   "sang": "#8fb0ff",
+   "quet": 0.65,
+   "giay": 4,
+   "tho": 0.35,
+   "tren": "#fff6d0",
+   "duoi": "#ffd468",
+   "vien": "#0a1440",
+   "hao": [
+    20,
+    0.72
+   ]
+  },
+  "chi_ton": {
+   "sang": "#ffe08a",
+   "quet": 0.8,
+   "giay": 3,
+   "tho": 0.4,
+   "tren": "#ffffff",
+   "duoi": "#ffe08a",
+   "vien": "#1c1204",
+   "hao": [
+    28,
+    0.9
+   ]
+  },
+  "vo_song": {
+   "sang": "#ffc53a",
+   "quet": 0.95,
+   "giay": 3,
+   "tho": 0.45,
+   "tren": "#fff3b8",
+   "duoi": "#ffb52e",
+   "vien": "#3a0a08",
+   "hao": [
+    34,
+    1.0
+   ]
+  },
+  "tri_su": {
+   "sang": "#cfd6da",
+   "quet": 0,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#f4f4ee",
+   "duoi": "#c3c6c2",
+   "vien": "#16181a",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "tu_ma": {
+   "sang": "#d9dfe2",
+   "quet": 0.15,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#ffffff",
+   "duoi": "#d2d6d4",
+   "vien": "#14171a",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "thai_thu": {
+   "sang": "#eceadf",
+   "quet": 0.3,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#ffffff",
+   "duoi": "#e4dfcf",
+   "vien": "#15171a",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "thieu_khanh": {
+   "sang": "#5fe08a",
+   "quet": 0.4,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#f6fff0",
+   "duoi": "#a5eeb2",
+   "vien": "#06261a",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "thuong_khanh": {
+   "sang": "#4aa8ff",
+   "quet": 0.5,
+   "giay": 6,
+   "tho": 0,
+   "tren": "#ffffff",
+   "duoi": "#a4d6ff",
+   "vien": "#06203f",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "quoc_cong": {
+   "sang": "#ff5a2a",
+   "quet": 0.6,
+   "giay": 3,
+   "tho": 0,
+   "tren": "#fff6d8",
+   "duoi": "#ffb46a",
+   "vien": "#3c0904",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "thua_tuong": {
+   "sang": "#b45cff",
+   "quet": 0.7,
+   "giay": 3,
+   "tho": 0,
+   "tren": "#ffffff",
+   "duoi": "#e2bcff",
+   "vien": "#240a40",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "hoang_de": {
+   "sang": "#ffc02e",
+   "quet": 0.95,
+   "giay": 3,
+   "tho": 0,
+   "tren": "#fffbe0",
+   "duoi": "#ffcf45",
+   "vien": "#4a2404",
+   "hao": [
+    0,
+    0
+   ]
+  },
+  "nhiem_vu": {
+   "sang": "#ffd85e",
+   "quet": 0.5,
+   "giay": 2,
+   "tho": 0.6,
+   "tren": "#ffffff",
+   "duoi": "#ffd85e",
+   "vien": "#1a1206",
+   "hao": [
+    14,
+    0.8
+   ]
+  },
+  "tinh_anh": {
+   "sang": "#ff6a3a",
+   "quet": 0.5,
+   "giay": 5,
+   "tho": 0.3,
+   "tren": "#ffd9b0",
+   "duoi": "#ff8a4a",
+   "vien": "#360806",
+   "hao": [
+    10,
+    0.6
+   ]
+  },
+  "boss": {
+   "sang": "#ff4a30",
+   "quet": 0.7,
+   "giay": 4,
+   "tho": 0.5,
+   "tren": "#ffe2c0",
+   "duoi": "#ff5a3c",
+   "vien": "#360404",
+   "hao": [
+    14,
+    0.8
+   ]
+  }
+ },
+ "bac": {
+  "tai_phu": [
+   {
+    "moc": 600,
+    "ten": "Siêu Phàm",
+    "khung": "tp_sieu_pham",
+    "muc": "sieu_pham"
+   },
+   {
+    "moc": 1000,
+    "ten": "Xuất Trần",
+    "khung": "tp_sieu_pham",
+    "muc": "xuat_tran"
+   },
+   {
+    "moc": 1500,
+    "ten": "Lăng Tuyệt",
+    "khung": "tp_sieu_pham",
+    "muc": "lang_tuyet"
+   },
+   {
+    "moc": 3000,
+    "ten": "Kinh Thế",
+    "khung": "tp_sieu_pham",
+    "muc": "kinh_the"
+   },
+   {
+    "moc": 6000,
+    "ten": "Ngự Không",
+    "khung": "tp_sieu_pham",
+    "muc": "ngu_khong"
+   },
+   {
+    "moc": 12000,
+    "ten": "Hỗn Thiên",
+    "khung": "tp_vo_song",
+    "muc": "hon_thien"
+   },
+   {
+    "moc": 24000,
+    "ten": "Sồ Phượng",
+    "khung": "tp_vo_song",
+    "muc": "so_phuong"
+   },
+   {
+    "moc": 60000,
+    "ten": "Tiềm Long",
+    "khung": "tp_vo_song",
+    "muc": "tiem_long"
+   },
+   {
+    "moc": 120000,
+    "ten": "Chí Tôn",
+    "khung": "tp_vo_song",
+    "muc": "chi_ton"
+   },
+   {
+    "moc": 300000,
+    "ten": "Vô Song",
+    "khung": "tp_vo_song",
+    "muc": "vo_song"
+   }
+  ],
+  "quan_ham": [
+   {
+    "moc": 1,
+    "ten": "Trí Sự",
+    "khi": "tri_su",
+    "muc": "tri_su"
+   },
+   {
+    "moc": 2,
+    "ten": "Tư Mã",
+    "khi": "tu_ma",
+    "muc": "tu_ma"
+   },
+   {
+    "moc": 3,
+    "ten": "Thái Thú",
+    "khi": "thai_thu",
+    "muc": "thai_thu"
+   },
+   {
+    "moc": 4,
+    "ten": "Thiếu Khanh",
+    "khi": "thieu_khanh",
+    "muc": "thieu_khanh"
+   },
+   {
+    "moc": 5,
+    "ten": "Thượng Khanh",
+    "khi": "thuong_khanh",
+    "muc": "thuong_khanh"
+   },
+   {
+    "moc": 6,
+    "ten": "Quốc Công",
+    "khi": "quoc_cong",
+    "muc": "quoc_cong"
+   },
+   {
+    "moc": 7,
+    "ten": "Thừa Tướng",
+    "khi": "thua_tuong",
+    "muc": "thua_tuong"
+   },
+   {
+    "moc": 8,
+    "ten": "Hoàng Đế",
+    "khi": "hoang_de",
+    "muc": "hoang_de"
+   }
+  ],
+  "danh_hieu": [
+   {
+    "tu": 1,
+    "den": 3,
+    "khung": "dh_ca_nhan",
+    "muc": "danh_hieu"
+   },
+   {
+    "tu": 100,
+    "den": 111,
+    "khung": "dh_ca_nhan",
+    "muc": "dh_hoa"
+   },
+   {
+    "tu": 112,
+    "den": 115,
+    "khung": "dh_ca_nhan",
+    "muc": "dh_kiem"
+   },
+   {
+    "tu": 0,
+    "den": 999999,
+    "khung": "dh_ca_nhan",
+    "muc": "dh_may"
+   }
+  ]
+ }
+}

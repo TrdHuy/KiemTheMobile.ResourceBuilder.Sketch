@@ -1,0 +1,89 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "nhan-ten",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "dh_ca_nhan": {
+   "tam": "khung",
+   "rong": 560,
+   "cao": 147
+  },
+  "dong_bang": {
+   "tam": "khung",
+   "rong": 440,
+   "cao": 75
+  },
+  "tp_sieu_pham": {
+   "tam": "khung",
+   "rong": 370,
+   "cao": 72
+  },
+  "tp_vo_song": {
+   "tam": "khung",
+   "rong": 440,
+   "cao": 73
+  },
+  "nen_ten": {
+   "tam": "khung",
+   "rong": 440,
+   "cao": 50
+  },
+  "npc_ten": {
+   "tam": "khung",
+   "rong": 440,
+   "cao": 65
+  },
+  "npc_chuc": {
+   "tam": "khung",
+   "rong": 370,
+   "cao": 54
+  },
+  "co_bang": {
+   "tam": "nho",
+   "rong": 110,
+   "cao": 112
+  },
+  "nv_nhan": {
+   "tam": "nho",
+   "rong": 112,
+   "cao": 111
+  },
+  "nv_tra": {
+   "tam": "nho",
+   "rong": 112,
+   "cao": 112
+  },
+  "tinh_anh": {
+   "tam": "nho",
+   "rong": 112,
+   "cao": 82
+  },
+  "boss": {
+   "tam": "nho",
+   "rong": 95,
+   "cao": 112
+  },
+  "o_cap": {
+   "tam": "nho",
+   "rong": 170,
+   "cao": 55
+  },
+  "thanh_doi": {
+   "tam": "nho",
+   "rong": 300,
+   "cao": 52
+  },
+  "thanh_don": {
+   "tam": "nho",
+   "rong": 300,
+   "cao": 25
+  },
+  "thanh_boss": {
+   "tam": "nho",
+   "rong": 300,
+   "cao": 79
+  }
+ },
+ "man": {}
+}
