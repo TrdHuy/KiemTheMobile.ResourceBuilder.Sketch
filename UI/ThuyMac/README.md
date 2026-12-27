@@ -1,10 +1,11 @@
 # UI Thủy Mặc
 
-Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 12 đến 141), dựng theo `concept/`. Nhóm đăng nhập và tạo nhân vật chưa có trong bộ này.
+Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 1 đến 141), dựng theo `concept/`.
 
 | Thư mục | Nội dung |
 |---|---|
 | `font/` | `ChiTangBong-Title.ttf`, `ChiTangBong-Text.ttf` và script dựng |
+| `vao-game/` | Logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
@@ -20,6 +21,8 @@ Trong mỗi nhóm: `mon/` là hình để tích hợp, `ui.json` là thông số
 - Khi lề trên cộng lề dưới bằng chiều cao ảnh, món chỉ co theo chiều ngang. Thu món theo tỉ lệ `chiều cao cần / cao`, rồi mới kéo rộng.
 - `quang`: phần quầng sáng nằm ngoài thân món. Đặt món rộng ra ngoài ô đúng chừng này để dòng đang chọn cao bằng dòng thường.
 - `tb_*` là hình gợi ý cho ô trang bị trống. Đặt độ mờ khoảng 50% để người chơi không nhầm với món đang mặc.
+- Bốn nền trong `vao-game/` phóng kín màn hình và cắt phần thừa. Vùng giữa để trống cho logo, biểu mẫu và nhân vật.
+- `the_nv*` có ô tròn bên trái để đặt ảnh chân dung cắt tròn.
 - `man.<số màn>`: món dùng cho màn đó, đánh số như trong #315. Bảng đọc nhanh ở [BANG-MAN.md](BANG-MAN.md). `chung/o_*` nghĩa là mọi món có tên bắt đầu bằng `o_`.
 
 ## Font
@@ -43,4 +46,4 @@ python cong-cu/kiem.py                          # kiểm như CI
 
 Mô tả từng món nằm ở `cong-cu/nguon.py`, cỡ xuất, lề và bảng màn ở `cong-cu/lap.py`. Cần Python có `pillow`, `numpy`, `scipy`, `fonttools`.
 
-`cong-cu/smoke.gd` dựng năm màn mẫu trong project ktmcli bằng Godot 4.7.2. Lệnh chạy ghi ở đầu file, ảnh kết quả ở `thu/`.
+`cong-cu/smoke.gd` dựng chín màn mẫu trong project ktmcli bằng Godot 4.7.2. Lệnh chạy ghi ở đầu file, ảnh kết quả ở `thu/`.

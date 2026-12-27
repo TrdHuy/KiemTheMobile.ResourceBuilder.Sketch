@@ -1,0 +1,216 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "vao-game",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "nen_tai": {
+   "tam": "nen_tai",
+   "rong": 1774,
+   "cao": 887
+  },
+  "nen_dang_nhap": {
+   "tam": "nen_dang_nhap",
+   "rong": 1774,
+   "cao": 887
+  },
+  "nen_nhan_vat": {
+   "tam": "nen_nhan_vat",
+   "rong": 1774,
+   "cao": 887
+  },
+  "nen_ban_do": {
+   "tam": "nen_ban_do",
+   "rong": 1774,
+   "cao": 887
+  },
+  "logo": {
+   "tam": "logo",
+   "rong": 1375,
+   "cao": 352
+  },
+  "nut_quay_lai": {
+   "tam": "bieu_tuong",
+   "rong": 175,
+   "cao": 180
+  },
+  "gioi_nam": {
+   "tam": "bieu_tuong",
+   "rong": 175,
+   "cao": 180
+  },
+  "gioi_nu": {
+   "tam": "bieu_tuong",
+   "rong": 176,
+   "cao": 180
+  },
+  "ngau_nhien": {
+   "tam": "bieu_tuong",
+   "rong": 175,
+   "cao": 180
+  },
+  "tai_khoan": {
+   "tam": "bieu_tuong",
+   "rong": 153,
+   "cao": 180
+  },
+  "mat_khau": {
+   "tam": "bieu_tuong",
+   "rong": 150,
+   "cao": 180
+  },
+  "email": {
+   "tam": "bieu_tuong",
+   "rong": 180,
+   "cao": 124
+  },
+  "dien_thoai": {
+   "tam": "bieu_tuong",
+   "rong": 142,
+   "cao": 180
+  },
+  "the_nv": {
+   "tam": "the",
+   "rong": 800,
+   "cao": 152,
+   "lat": [
+    192,
+    76,
+    48,
+    76
+   ]
+  },
+  "the_nv_chon": {
+   "tam": "the",
+   "rong": 800,
+   "cao": 155,
+   "lat": [
+    192,
+    78,
+    48,
+    78
+   ]
+  },
+  "the_nv_moi": {
+   "tam": "the",
+   "rong": 800,
+   "cao": 152,
+   "lat": [
+    192,
+    76,
+    48,
+    76
+   ]
+  },
+  "o_ten": {
+   "tam": "the",
+   "rong": 800,
+   "cao": 158,
+   "lat": [
+    64,
+    79,
+    64,
+    79
+   ]
+  }
+ },
+ "man": {
+  "1": [
+   "vao-game/logo"
+  ],
+  "2": [
+   "chung/tien_do_*",
+   "vao-game/logo",
+   "vao-game/nen_tai"
+  ],
+  "3": [
+   "chung/tien_do_*",
+   "vao-game/logo",
+   "vao-game/nen_tai"
+  ],
+  "4": [
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/o_nhap_toi",
+   "chung/o_tick*",
+   "chung/tab_doc*",
+   "vao-game/logo",
+   "vao-game/mat_khau",
+   "vao-game/nen_dang_nhap",
+   "vao-game/tai_khoan"
+  ],
+  "5": [
+   "chung/cuon_*",
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/o_nhap_toi",
+   "chung/tab_doc*",
+   "vao-game/dien_thoai",
+   "vao-game/email",
+   "vao-game/logo",
+   "vao-game/mat_khau",
+   "vao-game/nen_dang_nhap",
+   "vao-game/tai_khoan"
+  ],
+  "6": [
+   "chung/cuon_*",
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/o_nhap_toi",
+   "chung/tab_doc*",
+   "vao-game/dien_thoai",
+   "vao-game/email",
+   "vao-game/logo",
+   "vao-game/mat_khau",
+   "vao-game/nen_dang_nhap",
+   "vao-game/tai_khoan"
+  ],
+  "7": [
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/o_nhap_toi",
+   "chung/tab_doc*",
+   "vao-game/email",
+   "vao-game/logo",
+   "vao-game/mat_khau",
+   "vao-game/nen_dang_nhap",
+   "vao-game/tai_khoan"
+  ],
+  "8": [
+   "chung/bien_tieu_de",
+   "chung/khung_hop_thoai",
+   "chung/nut_chinh",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "vao-game/nen_dang_nhap"
+  ],
+  "9": [
+   "chung/nut_chinh",
+   "chung/nut_khoa",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "hud/huy_hieu_cap",
+   "vao-game/logo",
+   "vao-game/nen_nhan_vat",
+   "vao-game/nut_quay_lai",
+   "vao-game/the_nv*"
+  ],
+  "10": [
+   "chung/nut_chinh",
+   "hud/vong_dang_chon",
+   "vao-game/gioi_*",
+   "vao-game/logo",
+   "vao-game/nen_nhan_vat",
+   "vao-game/ngau_nhien",
+   "vao-game/nut_quay_lai",
+   "vao-game/o_ten"
+  ],
+  "11": [
+   "chung/tien_do_*",
+   "hud/bien_ban_do",
+   "vao-game/logo",
+   "vao-game/nen_ban_do"
+  ]
+ }
+}

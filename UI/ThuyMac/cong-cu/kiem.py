@@ -29,5 +29,5 @@ nhom={t.split('/')[0] for t in tat}
 for man,v in MAN.items():
     for x in v:
         if x.split('/')[0] in nhom and not any(fnmatch(t,x) for t in tat): loi.append(f'màn {man}: không có món {x}')
-if [m for m in range(12,142) if str(m) not in MAN]: loi.append('bảng màn chưa đủ 12-141')
+if [m for m in range(1,142) if str(m) not in MAN]: loi.append('bảng màn chưa đủ 1-141')
 print('\n'.join(loi) or 'ĐẠT',f'| {len(tat)} món, {nang/1e6:.1f} MB'); sys.exit(bool(loi))

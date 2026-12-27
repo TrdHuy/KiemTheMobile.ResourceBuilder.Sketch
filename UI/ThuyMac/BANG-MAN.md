@@ -4,6 +4,17 @@ Số màn theo KiemTheMobile#315. Cùng dữ liệu với khóa `man` trong các
 
 | Màn | Tên | Món |
 |---|---|---|
+| 1 | Màn khởi động của engine | `vao-game/logo` |
+| 2 | Đang đọc dữ liệu (thanh tiến độ) | `chung/tien_do_*`, `vao-game/logo`, `vao-game/nen_tai` |
+| 3 | Tải dữ liệu hoàn tất | `chung/tien_do_*`, `vao-game/logo`, `vao-game/nen_tai` |
+| 4 | Đăng nhập, thẻ Đăng nhập | `chung/khung_hop_thoai`, `chung/nut_chinh`, `chung/o_nhap_toi`, `chung/o_tick*`, `chung/tab_doc*`, `vao-game/logo`, `vao-game/mat_khau`, `vao-game/nen_dang_nhap`, `vao-game/tai_khoan` |
+| 5 | Đăng ký (đầu biểu mẫu) | `chung/cuon_*`, `chung/khung_hop_thoai`, `chung/nut_chinh`, `chung/o_nhap_toi`, `chung/tab_doc*`, `vao-game/dien_thoai`, `vao-game/email`, `vao-game/logo`, `vao-game/mat_khau`, `vao-game/nen_dang_nhap`, `vao-game/tai_khoan` |
+| 6 | Đăng ký (cuộn xuống: Email, SĐT) | `chung/cuon_*`, `chung/khung_hop_thoai`, `chung/nut_chinh`, `chung/o_nhap_toi`, `chung/tab_doc*`, `vao-game/dien_thoai`, `vao-game/email`, `vao-game/logo`, `vao-game/mat_khau`, `vao-game/nen_dang_nhap`, `vao-game/tai_khoan` |
+| 7 | Quên mật khẩu | `chung/khung_hop_thoai`, `chung/nut_chinh`, `chung/o_nhap_toi`, `chung/tab_doc*`, `vao-game/email`, `vao-game/logo`, `vao-game/mat_khau`, `vao-game/nen_dang_nhap`, `vao-game/tai_khoan` |
+| 8 | Hộp báo lỗi đăng nhập | `chung/bien_tieu_de`, `chung/khung_hop_thoai`, `chung/nut_chinh`, `chung/nut_khoa`, `chung/nut_nguy_hiem`, `chung/nut_phu`, `vao-game/nen_dang_nhap` |
+| 9 | Chọn nhân vật | `chung/nut_chinh`, `chung/nut_khoa`, `chung/nut_nguy_hiem`, `chung/nut_phu`, `hud/huy_hieu_cap`, `vao-game/logo`, `vao-game/nen_nhan_vat`, `vao-game/nut_quay_lai`, `vao-game/the_nv*` |
+| 10 | Tạo nhân vật (chọn Nữ thì đổi hình, cùng bố cục) | `chung/nut_chinh`, `hud/vong_dang_chon`, `vao-game/gioi_*`, `vao-game/logo`, `vao-game/nen_nhan_vat`, `vao-game/ngau_nhien`, `vao-game/nut_quay_lai`, `vao-game/o_ten` |
+| 11 | Màn tải bản đồ | `chung/tien_do_*`, `hud/bien_ban_do`, `vao-game/logo`, `vao-game/nen_ban_do` |
 | 12 | Màn chính, toàn cảnh HUD | `chung/dau_check`, `chung/nut_cong`, `chung/o_thuong`, `hud/auto_*`, `hud/bang_muc`, `hud/bang_muc_chat`, `hud/bien_ban_do`, `hud/bien_ten`, `hud/can_*`, `hud/cn_*`, `hud/huy_hieu_*`, `hud/khung_ban_do`, `hud/khung_chan_dung`, `hud/lop_hoi`, `hud/nen_ky_nang_trong`, `hud/nut_auto`, `hud/nut_chat`, `hud/nut_doi_*`, `hud/nut_gan`, `hud/nut_khinh_cong`, `hud/nut_khoa_di_chuyen`, `hud/nut_len_ngua`, `hud/nut_mo_rong`, `hud/nut_muc_tieu_*`, `hud/nut_ngoi`, `hud/nut_pk`, `hud/nut_thu_gon`, `hud/ruot_*`, `hud/ruot_mau`, `hud/thanh_khung`, `hud/the_muc*`, `hud/vong_*`, `hud/vuong_mien` |
 | 13 | Khung nhân vật, máu nội thể lực, trạng thái (cắt từ toàn cảnh) | `hud/bien_ten`, `hud/huy_hieu_*`, `hud/khung_chan_dung`, `hud/nut_gan`, `hud/nut_pk`, `hud/ruot_*`, `hud/thanh_khung` |
 | 14 | Bản đồ nhỏ, tọa độ, hàng nút chức năng trên (cắt) | `hud/bien_ban_do`, `hud/cn_*`, `hud/khung_ban_do`, `hud/nut_mo_rong` |
