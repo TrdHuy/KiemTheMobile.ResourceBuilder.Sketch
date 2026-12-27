@@ -96,6 +96,21 @@ Nhiều đường dẫn của cùng một bộ cách nhau bằng dấu phẩy.
 - Nếu PR trước còn mở, workflow thêm commit vào PR đó. Không có gì đổi thì không tạo PR.
 - `KIEMTHE_PROJECT_TOKEN` cần thêm quyền Contents và Pull requests (đọc và ghi) ở `Client.Resources_001`.
 
+### Đưa UI sang client Godot
+
+Workflow **Đưa UI sang Godot** (`export-ui-godot.yml`) tạo một PR vào nhánh `godot` của `Client.Resources_001`, gồm `ui/<nhóm>.zip`, `ui/font.zip` và `index/ui.json`.
+
+| Cách chạy | Kết quả |
+|---|---|
+| Merge PR có đổi `UI/ThuyMac/` vào `master` | PR lấy hình từ `master` mới nhất, sẵn sàng duyệt |
+| **Run workflow** trên `master` | Như trên |
+| PR đang mở có đổi `UI/ThuyMac/` và có `[ui-godot]` trong tiêu đề | PR nháp lấy hình từ PR đó. Nếu PR từ `master` đang chờ duyệt thì không ghi đè |
+
+- Nhóm là thư mục có `mon/` và `ui.json`. Thêm nhóm mới không phải sửa workflow.
+- Món có alpha nén WebP không mất dữ liệu, ảnh nền không alpha nén chất lượng 95.
+- Hình giải nén từ gói phải qua `kiem.py` và `kiem_font.py` thì mới tạo PR.
+- Đổi một hình chỉ đổi gói của nhóm đó. Không có gì đổi thì không có commit mới.
+
 ### Dùng lại model cho bộ khác
 
 Bộ dùng chung model và action với bộ khác chỉ cần một file `asset.yml`, không chép `model.yml`, `rig.yml` hay `actions/`:

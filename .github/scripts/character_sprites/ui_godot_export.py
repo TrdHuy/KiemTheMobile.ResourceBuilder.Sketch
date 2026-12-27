@@ -1,0 +1,201 @@
+"""Đưa UI Thủy Mặc (UI/ThuyMac) vào nhánh godot của Client.Resources_001 qua một PR.
+
+Mỗi nhóm có mon/ và ui.json thành ui/<nhóm>.zip, hai font thành ui/font.zip, index/ui.json trỏ tới các gói.
+Mọi phép kiểm chạy trên hình giải nén từ chính gói vừa tạo. Sai thì dừng trước khi ghi repo đích.
+"""
+import argparse
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+
+from PIL import Image, ImageChops, ImageStat
+
+from godot_export import Target, deliver, gh, stored
+from publish import attachment
+
+SKETCH = "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
+LIMIT = 64 * 1024 * 1024  # client từ chối gói lớn hơn
+README_ROW = "| `ui/<nhóm>.zip`, `ui/font.zip` | Hình và font giao diện Thủy Mặc, CI của repo Sketch tạo từ `UI/ThuyMac` | |\n"
+
+
+def encode(path):
+    """Món có alpha giữ nguyên từng điểm ảnh, kể cả màu dưới vùng trong suốt để viền không bị đen khi lọc.
+
+    Đo trên bộ đầu tiên: bảy ảnh nền không mất dữ liệu nặng 14,3 MB, chất lượng 95 còn 4,3 MB và lệch trung bình 1,7/255.
+    """
+    stream = io.BytesIO()
+    with Image.open(path) as image:
+        lossy = image.mode == "RGB"
+        image.save(stream, "WEBP", method=6, **({"quality": 95} if lossy else {"lossless": True, "exact": True}))
+    return stream.getvalue()
+
+
+def build(source):
+    packs = {}
+    for folder in sorted(p.parent for p in source.glob("*/mon") if (p.parent / "ui.json").is_file()):
+        info = json.loads((folder / "ui.json").read_bytes())
+        items = {name: {k: row[k] for k in ("rong", "cao", "lat", "quang") if k in row} for name, row in info["mon"].items()}
+        table = json.dumps({"schema": info["schema"], "mon": items}, ensure_ascii=False, separators=(",", ":"))
+        packs[folder.name] = stored([("ui.json", table.encode()),
+                                     *((f"{name}.webp", encode(folder / "mon" / f"{name}.png")) for name in items)])
+    packs["font"] = stored((p.name, p.read_bytes()) for p in sorted((source / "font").glob("*.ttf")))
+    return packs
+
+
+def run(folder, script, *args):
+    if subprocess.run([sys.executable, folder / script, *args]).returncode:
+        raise SystemExit(f"{script} báo lỗi, không tạo PR.")
+
+
+def check(source, packs, work):
+    """Dựng lại cây UI từ gói rồi kiểm như bản gốc. Trả {nhóm: (sai khác lớn nhất, trung bình của món lệch nhất)}."""
+    for name in ("cong-cu", "font"):
+        shutil.copytree(source / name, work / name, ignore=shutil.ignore_patterns("*.ttf", "net-goc", "__pycache__"))
+    errors = {}
+    for group, data in packs.items():
+        if len(data) >= LIMIT:
+            raise SystemExit(f"{group}: gói {len(data)} byte, vượt 64 MB")
+        with ZipFile(io.BytesIO(data)) as package:
+            if group == "font":
+                package.extractall(work / "font")
+                continue
+            (work / group / "mon").mkdir(parents=True)
+            package.extract("ui.json", work / group)
+            worst = [0, 0.0]
+            for name in package.namelist()[1:]:
+                before = Image.open(source / group / "mon" / name.replace(".webp", ".png"))
+                after = Image.open(io.BytesIO(package.read(name))).convert(before.mode)
+                after.save(work / group / "mon" / name.replace(".webp", ".png"), compress_level=1)
+                if before.size != after.size:
+                    raise SystemExit(f"{group}/{name}: sai cỡ sau khi nén")
+                stat = ImageStat.Stat(ImageChops.difference(before, after))
+                high = max(top for _, top in stat.extrema)
+                if before.mode != "RGB" and high:
+                    raise SystemExit(f"{group}/{name}: hình có alpha bị đổi khi nén")
+                worst = [max(worst[0], high), max(worst[1], sum(stat.mean) / len(stat.mean))]
+            errors[group] = worst
+    run(work, "cong-cu/kiem.py")
+    run(work, "font/kiem_font.py")
+    run(work, "cong-cu/xem.py", *errors)
+    return errors
+
+
+def contents(data):
+    """{tên món: (byte hình, thông số)} của một gói."""
+    with ZipFile(io.BytesIO(data)) as package:
+        names = set(package.namelist())
+        table = json.loads(package.read("ui.json"))["mon"] if "ui.json" in names else {}
+        return {Path(n).stem: (package.read(n), table.get(Path(n).stem)) for n in names - {"ui.json"}}
+
+
+def changes(old, new):
+    if old is None:
+        return "Nhóm mới"
+    old, new = contents(old), contents(new)
+    rows = (("Thêm", new.keys() - old.keys()), ("Đổi", {n for n in new.keys() & old.keys() if new[n] != old[n]}),
+            ("Bỏ", old.keys() - new.keys()))
+    return " · ".join(f"{label}: " + ", ".join(f"`{n}`" for n in sorted(names)) for label, names in rows if names) or "Không đổi"
+
+
+def output(target, packs):
+    """Mọi file cần ghi so với cây đang đọc. None là gói của nhóm đã bỏ."""
+    target.load(["README.md"])
+    readme = target.read("README.md").decode()
+    if "| `ui/" not in readme:
+        if readme.count("\n| `base/` |") != 1:
+            raise SystemExit("README nhánh đích không còn dòng base/ trong bảng cấu trúc")
+        readme = readme.replace("\n| `base/` |", "\n" + README_ROW + "| `base/` |")
+    index = {"schema": 1, "packs": {g: f"ui/{g}.zip" for g in packs if g != "font"}, "font": "ui/font.zip"}
+    return {**{p: None for p in target.tree if p.startswith("ui/")}, **{f"ui/{g}.zip": d for g, d in packs.items()},
+            "index/ui.json": (json.dumps(index, ensure_ascii=False, indent=1) + "\n").encode(), "README.md": readme.encode()}
+
+
+def body(target, packs, errors, args, image):
+    """Mô tả PR, so gói với nhánh đích đang đọc. image(nhóm) trả link ảnh xem."""
+    paths = {p for p in target.tree if p.startswith("ui/")}
+    target.load(paths)
+    lines = [f"Giao diện Thủy Mặc từ Sketch, commit nguồn [`{args.sha[:12]}`](https://github.com/{SKETCH}/commit/{args.sha}), "
+             f"do [CI]({args.origin}) tạo.", "", "**Client hiện tại chưa dùng gói này nên game chưa đổi gì.**", ""]
+    if args.draft:
+        lines += ["Đây là bản thử từ PR chưa merge. Merge xong CI sẽ cập nhật từ `master` và chuyển sang sẵn sàng duyệt.", ""]
+    lines += ["| Nhóm | Số món | Dung lượng | Sai khác khi nén (lớn nhất / trung bình, thang 255) | So với nhánh `godot` |",
+              "|---|--:|--:|---|---|"]
+    for group, data in packs.items():
+        high, mean = errors.get(group, (0, 0))
+        lines.append(f"| `{group}` | {len(contents(data))} | {len(data) / 1e6:.2f} MB | "
+                     f"{f'{high} / {mean:.2f}' if high else 'Không'} | {changes(target.read(f'ui/{group}.zip'), data)} |")
+    lines += [f"| `{Path(p).stem}` | 0 | 0 | | Bỏ cả nhóm |" for p in sorted(paths) if Path(p).stem not in packs]
+    lines += [f"| **Tổng** | {sum(len(contents(d)) for d in packs.values())} | {sum(map(len, packs.values())) / 1e6:.2f} MB | | |",
+              "", "Món có alpha được nén không mất dữ liệu. Ảnh nền không alpha nén WebP chất lượng 95.", "",
+              "Ảnh dưới đây vẽ từ hình giải nén trong chính các gói."]
+    for group in errors:
+        lines += ["", f"**{group}**", "", f"![{group}]({image(group)})"]
+    return "\n".join([*lines, "", "Refs TrdHuy/KiemTheMobile#315"])
+
+
+def export(args, packs, errors, work):
+    repo = args.repo
+    target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
+    if args.out:
+        target.fetch(args.base)
+        files = {**output(target, packs), "mo-ta.md": body(target, packs, errors, args, lambda g: f"xem-{g}.png").encode(),
+                 **{f"xem-{g}.png": (work / g / "xem.png").read_bytes() for g in errors}}
+        for path, data in files.items():
+            if data is not None:
+                (args.out / path).parent.mkdir(parents=True, exist_ok=True)
+                (args.out / path).write_bytes(data)
+        return
+
+    def files(opened):
+        if args.draft and opened and not opened[0]["draft"]:
+            print(f"::notice::{opened[0]['html_url']} lấy từ master và đang chờ duyệt, lượt thử không ghi đè.")
+            raise SystemExit(0)
+        return [output(target, packs)]
+
+    opened, branch, commit, _ = deliver(target, repo, "sketch/ui-", args.run, files,
+                                        f"Cập nhật giao diện Thủy Mặc từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
+    print("Commit mới:", commit or "không có, nội dung không đổi")
+    if not commit and not opened:
+        return
+    target.fetch(args.base)
+    os.environ["REPOSITORY_ID"] = str(json.loads(gh(f"repos/{repo}"))["id"])
+    text = body(target, packs, errors, args, lambda g: attachment(f"{g}.png", (work / g / "xem.png").read_bytes()))
+    if opened:
+        pull = json.loads(gh(f"repos/{repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={"body": text}))
+        if pull["draft"] and not args.draft:
+            gh("graphql", body={"query": "mutation($id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: $id}) "
+                                         "{ clientMutationId } }", "variables": {"id": pull["node_id"]}})
+    else:
+        pull = json.loads(gh(f"repos/{repo}/pulls", "-X", "POST", body={
+            "title": "[sketch] Giao diện Thủy Mặc cho client Godot", "head": branch, "base": args.base,
+            "body": text, "draft": args.draft}))
+    print(pull["html_url"])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--source", type=Path, default=Path("UI/ThuyMac"))
+    parser.add_argument("--repo", default="TrdHuy/KiemTheMobile.Client.Resources_001")
+    parser.add_argument("--url")
+    parser.add_argument("--base", default="godot")
+    parser.add_argument("--work", type=Path, required=True, help="repo git tạm")
+    parser.add_argument("--sha", required=True)
+    parser.add_argument("--origin", required=True, help="link lượt CI")
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--draft", action="store_true", help="bản thử từ PR chưa merge")
+    parser.add_argument("--out", type=Path, help="chỉ ghi kết quả ra thư mục này, không gọi GitHub")
+    args = parser.parse_args(argv)
+    run(args.source, "cong-cu/kiem.py")
+    packs = build(args.source)
+    with tempfile.TemporaryDirectory() as work:
+        export(args, packs, check(args.source, packs, Path(work)), Path(work))
+
+
+if __name__ == "__main__":
+    main()
