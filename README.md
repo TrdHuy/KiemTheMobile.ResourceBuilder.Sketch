@@ -14,7 +14,7 @@ Với PR `[skill125]` và `[skill131]`, đầu mỗi lượt CI đọc HEAD củ
 
 ## Bộ UI trong game
 
-Đặt `[ui]` đầu tiêu đề PR và chỉ sửa file trong `UI/`. Workflow **UI QA** kiểm đủ món, nền trong suốt, lề 9-slice, bảng màn và font. Ruler QA ghi nhận PR này là hạ tầng vì không có ảnh concept nhân vật. Cách dùng bộ hình và font nằm ở [UI/ThuyMac/README.md](UI/ThuyMac/README.md).
+Đặt `[ui]` đầu tiêu đề PR và chỉ sửa file trong `UI/`. Workflow **UI QA** kiểm đủ món, nền trong suốt, lề 9-slice, bảng màn và font. Ruler QA ghi nhận PR này là hạ tầng vì không có ảnh concept nhân vật. Mỗi style là một thư mục trong `UI/` chỉ có hình và cấu hình, code dùng chung ở `UI/cong-cu/`. Cách dùng và cách thêm style mới ở [UI/README.md](UI/README.md).
 
 ## Baseline nhân vật nam
 
@@ -102,11 +102,11 @@ Workflow **Đưa UI sang Godot** (`export-ui-godot.yml`) tạo một PR vào nh�
 
 | Cách chạy | Kết quả |
 |---|---|
-| Merge PR có đổi `UI/ThuyMac/` vào `master` | PR lấy hình từ `master` mới nhất, sẵn sàng duyệt |
+| Merge PR có đổi hình hoặc cấu hình `UI/ThuyMac/`, `UI/quy-uoc/`, `UI/cong-cu/` vào `master` | PR lấy hình từ `master` mới nhất, sẵn sàng duyệt |
 | **Run workflow** trên `master` | Như trên |
-| PR đang mở có đổi `UI/ThuyMac/` và có `[ui-godot]` trong tiêu đề | PR nháp lấy hình từ PR đó. Nếu PR từ `master` đang chờ duyệt thì không ghi đè |
+| PR đang mở có đổi các thư mục trên và có `[ui-godot]` trong tiêu đề | PR nháp lấy hình từ PR đó. Nếu PR từ `master` đang chờ duyệt thì không ghi đè |
 
-- Nhóm là thư mục có `mon/` và `ui.json`. Thêm nhóm mới không phải sửa workflow.
+- Nhóm là thư mục trong `asset/` có `mon/` và `ui.json`. Thêm nhóm mới không phải sửa workflow.
 - Món có alpha nén WebP không mất dữ liệu, ảnh nền không alpha nén chất lượng 95.
 - Hình giải nén từ gói phải qua `kiem.py` và `kiem_font.py` thì mới tạo PR.
 - Đổi một hình chỉ đổi gói của nhóm đó. Không có gì đổi thì không có commit mới.

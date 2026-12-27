@@ -13,7 +13,7 @@ from PIL import Image
 import godot_export
 import ui_godot_export as ui
 
-REAL = Path(__file__).resolve().parents[3] / "UI/ThuyMac"
+REAL = Path(__file__).resolve().parents[3] / "UI"
 README = "# Gói\n\n| Thư mục | Nội dung | Unity |\n|---|---|---|\n| `sound/` | Nhạc | |\n| `base/` | Gói chính | |\n"
 REPO = "o/r"
 
@@ -23,10 +23,11 @@ class UiExportTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.source, self.repo, self.calls, self.pulls = self.root / "ui", self.root / "repo", [], []
-        ignore = shutil.ignore_patterns("net-goc", "__pycache__")
-        for name in ("cong-cu", "font"):
-            shutil.copytree(REAL / name, self.source / name, ignore=ignore)
+        self.style, self.repo, self.calls, self.pulls = self.root / "UI/Moi", self.root / "repo", [], []
+        self.source = self.style / "asset"
+        shutil.copytree(REAL / "ThuyMac/asset/font", self.source / "font")
+        (self.style / "cau-hinh").mkdir()
+        (self.root / "UI/quy-uoc").mkdir()
         self.items = {"chung": {"nut": {"lat": [4, 4, 4, 4], "quang": [1, 1, 1, 1]}, "nen": {}}, "hud": {"o": {}, "vien": {}}}
         for group, items in self.items.items():
             (self.source / group / "mon").mkdir(parents=True)
@@ -54,15 +55,18 @@ class UiExportTests(unittest.TestCase):
         image.save(self.source / group / "mon" / f"{name}.png")
 
     def write(self):
-        """Ghi ui.json cùng khai báo nguồn mà kiem.py đối chiếu."""
-        sheets = {}
+        """Ghi ui.json cùng quy ước và cấu hình mà kiem.py đối chiếu."""
         for group, items in self.items.items():
             rows = {n: {"tam": "t", "rong": 20, "cao": 16, **row} for n, row in items.items()}
             (self.source / group / "ui.json").write_text(json.dumps({"schema": "s", "nhom": group, "mon": rows, "man": {}}))
-            for name in items:
-                sheets[f"{group}/{name}"] = {"mon": [[name, ""]], "duc": name == "nen"}
-        (self.source / "cong-cu/nguon.py").write_text(f"T = {sheets!r}\n")
-        (self.source / "cong-cu/lap.py").write_text("LAT = {'nut': 1}\nMAN = {str(i): ['chung/*'] for i in range(1, 142)}\n")
+        config = json.loads((REAL / "ThuyMac/cau-hinh/bo.json").read_bytes())
+        for path, data in {
+                "Moi/cau-hinh/bo.json": {**config, "nhom": list(self.items)},
+                "Moi/cau-hinh/lap.json": {"co": [], "lat": {"nut": [.2, .25, .2, .25]}, "quang": ["nut"]},
+                "quy-uoc/mon.json": {"nhom": {group: list(items) for group, items in self.items.items()},
+                                     "nen_dac": ["chung/nen"], "long_trong": [], "dia_tron": []},
+                "quy-uoc/man.json": {"ten": {"1": "Màn"}, "cum": {}, "mon": [["1", ["chung/*"]]]}}.items():
+            (self.root / "UI" / path).write_text(json.dumps(data))
 
     def gh(self, path, *args, body=None):
         self.calls.append((path, body))
@@ -79,7 +83,7 @@ class UiExportTests(unittest.TestCase):
         self.calls = []
         with mock.patch.object(ui, "gh", self.gh), mock.patch.object(godot_export, "gh", self.gh), \
                 mock.patch.object(ui, "attachment", lambda name, data: "https://anh/" + name):
-            ui.main(["--source", str(self.source), "--repo", REPO, "--url", self.repo.as_uri(), "--sha", "a" * 40,
+            ui.main(["--source", str(self.style), "--repo", REPO, "--url", self.repo.as_uri(), "--sha", "a" * 40,
                      "--origin", "https://ci", "--run", run, "--work", str(self.root / f"work{run}.git"), *flags])
         return next((body["body"] for path, body in reversed(self.calls) if body and "body" in body), None)
 
@@ -132,12 +136,12 @@ class UiExportTests(unittest.TestCase):
                          ["M", "index/ui.json", "D", "ui/hud.zip"])
 
     def test_pack_keeps_pixels(self):
-        packs = ui.build(self.source)
+        packs = ui.build(self.style)
         shutil.copytree(self.source / "hud", self.source / "icon")  # icon ứng dụng không vào gói
         self.items["hud"]["nhan_vat_nam"] = {}  # tranh tĩnh cũng không vào gói
         self.draw("hud", "nhan_vat_nam", "red")
         self.write()
-        self.assertEqual(packs, ui.build(self.source))
+        self.assertEqual(packs, ui.build(self.style))
         with ZipFile(io.BytesIO(packs["chung"])) as package:
             self.assertEqual(json.loads(package.read("ui.json"))["mon"],
                              {"nut": {"rong": 20, "cao": 16, "lat": [4, 4, 4, 4], "quang": [1, 1, 1, 1]},

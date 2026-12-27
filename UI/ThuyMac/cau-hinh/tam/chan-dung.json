@@ -1,0 +1,18 @@
+{
+ "ghi_chung": {"chan_dung": "Each object is one perfectly round opaque painted disc about 430 px across, all exactly the same size, painted right to its clean circular edge, NO frame, NO ring, NO border. Inside: head and shoulders bust of one adult character, face large and centred, eyes at the same height in every disc, head fully inside the disc, behind it a very pale misty ink mountain on rice paper. Hand-painted ink outline with soft muted watercolour, elegant clearly distinct faces that stay recognisable at 90 px, modest layered wuxia clothing."},
+ "tam": [
+  {"ten": "nam", "kho": "1536x1024", "luoi": [3, 2], "ghi": "@chan_dung", "mon": {
+   "Male_1": "young serene shaven-headed warrior monk, large dark wooden prayer beads, ash-grey robe",
+   "Male_2": "confident young swordsman, high black ponytail, indigo robe with a silver shoulder guard",
+   "Male_3": "stern middle-aged abbot, shaven head with ordination dots, thick moustache and short beard, saffron and brown robe",
+   "Male_4": "rugged warrior in his forties, crimson headband, black topknot, moustache and goatee, olive scarf and leather collar",
+   "Male_5": "aloof charismatic man, long loose dark hair, small crimson flame mark on the forehead, plum-black robe with gold trim",
+   "Male_6": "cold elegant swordsman in his thirties, long white hair, pale blue-white robe, sword hilt with red tassel behind his shoulder"}},
+  {"ten": "nu", "kho": "1536x1024", "luoi": [3, 2], "ghi": "@chan_dung", "mon": {
+   "Female_1": "gentle adult woman, black hair in a low bun with white plum blossoms, off-white high-collared robe",
+   "Female_2": "noble adult woman, ornate golden phoenix hairpiece, neat fringe, white and indigo high-collared robe",
+   "Female_3": "mysterious adult sorceress, long wavy dark violet hair, silver forehead chain, plum-purple high-collared robe",
+   "Female_4": "graceful mature woman, chestnut hair in an elegant updo with an amber comb, three-quarter view, ochre high-collared robe",
+   "Female_5": "bold adult heroine, shoulder-length black hair with one indigo streak, dark leather collar and teal scarf"}}
+ ]
+}

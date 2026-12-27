@@ -1,0 +1,29 @@
+{
+ "ghi_chung": {},
+ "tam": [
+  {"ten": "bieu_tuong", "kho": "1536x1024", "luoi": [6, 3], "ghi": "Bold small icons, dark indigo ink with muted jade, crimson and gold accents and a thin cream outline, readable at 48 px, no text or percent signs.", "mon": {
+   "kenh_tat_ca": "globe",
+   "kenh_lan_can": "two footprints",
+   "kenh_doi": "three heads",
+   "kenh_phai": "martial school gate",
+   "kenh_toc": "ancestral hall",
+   "kenh_bang": "war banner",
+   "micro": "microphone",
+   "thu_dong": "sealed envelope",
+   "thu_mo": "opened letter",
+   "them_ban": "person with plus sign",
+   "chan": "person with a prohibition sign",
+   "ke_thu": "two clashing daggers",
+   "dong_gop": "hand giving a gold coin",
+   "loi_tuc": "coin stack with percent-like twin beads",
+   "ton_chi": "rolled imperial scroll",
+   "bo_phieu": "ballot box with slip",
+   "lanh_tho": "flag planted on a mountain",
+   "roi_bang": "door with an exit arrow"}},
+  {"ten": "the_doi", "kho": "1536x1024", "luoi": [4, 1], "ghi": "Each about 320 px wide; the three cards are about 760 px tall and identical in shape.", "mon": {
+   "the_thanh_vien": "tall vertical team member card: parchment fill with dark indigo ink lower quarter, thin bronze border, ornate corners, empty",
+   "the_thanh_vien_chon": "the same tall card with a glowing gold border",
+   "the_trong": "the same tall card, dark indigo ink wash fill with a large faint plus sign in the middle",
+   "gia_huy": "ornate shield-shaped guild crest frame with crossed banners, empty centre"}}
+ ]
+}

@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   ui:
-    name: Kiểm bộ UI Thủy Mặc
+    name: Kiểm các bộ UI
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -27,7 +27,14 @@ jobs:
       - name: Cài thư viện kiểm
         run: |
           python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'fonttools==4.60.1'
-      - name: Kiểm món, lề 9-slice và bảng màn
-        run: python UI/ThuyMac/cong-cu/kiem.py
-      - name: Kiểm font
-        run: python UI/ThuyMac/font/kiem_font.py
+      - name: Bảng màn khớp quy ước
+        run: python UI/cong-cu/bang_man.py --kiem
+      - name: Kiểm món, lề 9-slice, bảng màn và font của mọi style
+        run: |
+          hong=0
+          for bo in UI/*/cau-hinh/bo.json; do
+            style=${bo%/cau-hinh/bo.json}
+            python UI/cong-cu/kiem.py "$style" || hong=1
+            python UI/cong-cu/font/kiem_font.py "$style" || hong=1
+          done
+          exit $hong
