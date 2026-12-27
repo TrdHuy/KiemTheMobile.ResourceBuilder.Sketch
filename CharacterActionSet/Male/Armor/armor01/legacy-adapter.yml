@@ -1,20 +1,8 @@
 version: 3
-# Dùng lại hình thể, khung và toàn bộ tệp căn dáng trong armor00/actions.
+# Dùng lại toàn bộ hình thể, khung và tệp căn dáng của armor00. Dưới đây chỉ ghi phần khác.
 base: armor00
-source_sha256: 7de94f1e8d7e03a79c24909acc9bd5205e60fae8f980f77ee8f5ccdf10aec51b
-rig_sha256: ad9258ff9daf24becd24f5f2f53ba24bb3443d66104243dbb71af7d386e3aaa7
-parts_sha256: b847018fe25b25f5774a5bccbe14aa670b074186c001d1912156ce0cc6e1cbd1
-# Cổ khai riêng vì điểm lấy màu da nằm trên texture của Armor01.
 neck:
-  cut_offset_bu: 0.005
-  close_surface: true
-  remove_head_shadow: true
-  # Búi tóc A3 che trước vai, nên lấy cả lớp tay từ lượt vẽ không có tóc.
-  redraw_hands: true
+  # Điểm lấy màu da cổ trên texture của armor01.
   skin_uv: [0.71156, 0.92064]
-  fit:
-    offset_bu: [0.001, 0.005, 0.001]
-    tilt_bu: [0, 0.009]
-    width_factor: 0.95
-    blend_bu: 0.08
-    rise_bu: 0.034
+  # Đuôi tóc A3 đè lên vai và tay, nên vẽ lại tay khi không có tóc.
+  redraw_hands: true
