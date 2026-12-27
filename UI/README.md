@@ -36,6 +36,7 @@ Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `ca
 | `bo.json` | `ten`, `schema`, `nhom` (các nhóm style có), `font` (tên file, họ font, độ nghiêng), `mau_chu`; `ve` (ảnh mẫu và câu tả phong cách) chỉ cần khi dùng `gen.py`; `icon` chỉ cần khi có nhóm `icon` |
 | `lap.json` | `co`: cạnh dài nhất khi xuất, dòng sau đè dòng trước. `lat`: lề 9-slice theo tỉ lệ cạnh trái, trên, phải, dưới. `quang`: món có quầng sáng ngoài thân |
 | `tam/<nhóm>.json` | Từng tấm: `kho` khổ ảnh, `luoi` cột và hàng, `ghi` câu thêm cho cả tấm (`@tên` lấy từ `ghi_chung`), `mon` tên và mô tả món theo thứ tự đọc. Tấm sau đè hình cùng tên của tấm trước |
+| `chu.json` | Chỉ cần khi có món mang chữ. `kieu`: màu chữ, màu viền, độ dày viền. `tam`: mỗi dòng gồm chữ, tâm x, tâm y, cao, rộng tối đa (tỉ lệ theo khung bao của món) và kiểu. Nền trống ở `nguon/tam-trong/` |
 
 ## Lệnh
 
@@ -43,6 +44,7 @@ Chạy trong `UI/`. Cần Python có `pillow`, `numpy`, `scipy`, `fonttools`; d�
 
 ```bash
 python cong-cu/gen.py ThuyMac nhan-vat/ngu_hanh --lai   # vẽ lại một tấm bằng Codex CLI, tốn quota
+python cong-cu/ghep_chu.py ThuyMac                      # ghép chữ, số lên tấm nền trống theo chu.json, chạy trước cat.py
 python cong-cu/cat.py ThuyMac nhan-vat                  # cắt tấm thành món và ghi ui.json
 python cong-cu/xem.py ThuyMac nhan-vat                  # vẽ bảng xem
 python cong-cu/icon.py ThuyMac                          # ghép icon ứng dụng đủ cỡ
