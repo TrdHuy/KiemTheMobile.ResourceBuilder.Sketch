@@ -17,6 +17,7 @@
   [800, ["vao-game/the"]],
   [320, ["chan-dung/nam", "chan-dung/nu"]],
   [200, ["ky-nang/*"]],
+  [160, ["vat-pham/*"]],
   [160, ["trang-bi/*"]]
  ],
  "lat": {
