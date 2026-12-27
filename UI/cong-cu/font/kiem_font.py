@@ -21,5 +21,12 @@ for b in ('Title','Text'):
     for c in VN:
         im=Image.new('L',(140,140)); ImageDraw.Draw(im).text((40,20),c,font=F,fill=255); h.setdefault(im.tobytes(),[]).append(c)
     loi+=[f'trung hinh {v}' for v in h.values() if len(v)>1]
+    F=ImageFont.truetype(str(p),120); from scipy.ndimage import label
+    def manh(x): im=Image.new('L',(420,260)); ImageDraw.Draw(im).text((60,60),x,font=F,fill=255); return label(__import__('numpy').asarray(im)>90,[[1]*3]*3)[1]
+    dem={c:manh(c) for c in VN}
+    for a in 'BCDĐGHKLMNPQRSTVXYFWbcdđghklmnpqrstvx':
+        for c in VN:
+            g=U.normalize('NFD',c)[0]
+            if c.islower() and c!=g and c!='đ' and manh(a+c)-dem[c]<manh(a+g)-dem.setdefault(g,manh(g)): loi.append('dau cham chu '+a+c)
     print(b,'DAT' if not loi else loi[:20],f'| {len(CAN)} ky tu, dong cao {(hh.ascent-hh.descent)/1000:.2f}'); hong+=bool(loi)
 sys.exit(hong)
