@@ -9,6 +9,8 @@ neck:
   cut_offset_bu: 0.005
   close_surface: true
   remove_head_shadow: true
+  # Búi tóc A3 che trước vai, nên lấy cả lớp tay từ lượt vẽ không có tóc.
+  redraw_hands: true
   skin_uv: [0.71156, 0.92064]
   fit:
     offset_bu: [0.001, 0.005, 0.001]
