@@ -1,0 +1,11 @@
+{
+ "ghi_chung": {},
+ "tam": [
+  {"ten": "icon_nen", "kho": "1024x1024", "luoi": [1, 1], "mon": {
+   "icon_nen": "square app icon background: large pale crimson sun disc centred, faint indigo ink mountains and mist along the bottom, warm rice-paper tone, slightly darker towards the corners, very simple with no small details, no border"}},
+  {"ten": "icon_kiem", "kho": "1024x1024", "luoi": [1, 1], "ghi": "About 800 px across, centred.", "mon": {
+   "icon_kiem": "app icon emblem: one bold dynamic dry-brush letter C in the same calligraphy as the title on the reference sheet, black ink turning crimson at the lower stroke, with a gleaming straight wuxia sword with gold guard and a jade-and-crimson tassel crossing diagonally through its opening; thick simple shapes readable at 48 px, thin cream outline"}},
+  {"ten": "icon_hiep", "kho": "1024x1024", "luoi": [1, 1], "ghi": "About 850 px across, centred.", "mon": {
+   "icon_hiep": "app icon emblem: head and shoulders of a determined adult wuxia swordsman in three-quarter view, high topknot with flowing indigo ribbon, sword hilt with gold guard behind his shoulder, bold simplified ink shapes readable at 48 px, thin cream outline; the lower edge of the shoulders ends in a dry-brush ink stroke"}}
+ ]
+}
