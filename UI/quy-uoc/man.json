@@ -145,7 +145,7 @@
  "cum": {
   "vo_cua_so": ["chung/khung", "chung/nen", "chung/bien_tieu_de", "chung/nut_dong", "chung/day_treo"],
   "nut": ["chung/nut_chinh", "chung/nut_phu", "chung/nut_nguy_hiem", "chung/nut_khoa"],
-  "o_vat_pham": ["chung/o_*"],
+  "o_vat_pham": ["chung/o_*", "trang-bi/*"],
   "tab_ngang": ["chung/tab_ngang*"],
   "hop_thoai": ["chung/khung_hop_thoai", "chung/bien_tieu_de", "@nut"],
   "thanh_cuon": ["chung/cuon_*"],
