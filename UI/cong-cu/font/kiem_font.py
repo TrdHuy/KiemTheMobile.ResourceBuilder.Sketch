@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 sys.path.insert(0,str(Path(__file__).resolve().parents[1])); from bo import Bo
 BO=Bo(sys.argv[1]); T='\u0301\u0300\u0309\u0303\u0323'
 VN=[U.normalize('NFC',b+t) for b in 'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY' for t in ['']+list(T)]+list('đĐ')
-CAN=set(VN)|{chr(c) for c in range(32,127)}|set('…•·×−²‹›«»《》“”‘’–—'); hong=0
+CAN=set(VN)|{chr(c) for c in range(32,127)}|set('Ð：（）')|set('…•·×−²‹›«»《》“”‘’–—'); hong=0
 for b in ('Title','Text'):
     p=BO.tep_font(b); f=TTFont(p); cm=f.getBestCmap(); gl=f['glyf']; hh=f['hhea']; loi=[]
     loi+=[f'thieu {c}' for c in sorted(CAN) if ord(c) not in cm]
