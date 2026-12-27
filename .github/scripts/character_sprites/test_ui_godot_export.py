@@ -129,6 +129,7 @@ class UiExportTests(unittest.TestCase):
 
     def test_pack_keeps_pixels(self):
         packs = ui.build(self.source)
+        shutil.copytree(self.source / "hud", self.source / "icon")  # icon ứng dụng không vào gói
         self.assertEqual(packs, ui.build(self.source))
         with ZipFile(io.BytesIO(packs["chung"])) as package:
             self.assertEqual(json.loads(package.read("ui.json"))["mon"],
