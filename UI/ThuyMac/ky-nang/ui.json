@@ -778,6 +778,576 @@
    "tam": "thuy-yen-dao",
    "rong": 200,
    "cao": 200
+  },
+  "313-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "309-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "312-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "311-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "314-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "317-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "323-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "315-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "307-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "319-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "316-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "322-1": {
+   "tam": "cai-bang-chuong",
+   "rong": 200,
+   "cao": 200
+  },
+  "321-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "308-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "320-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "302-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "306-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "303-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "318-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "304-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "305-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "310-1": {
+   "tam": "cai-bang-con",
+   "rong": 200,
+   "cao": 200
+  },
+  "622-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "644-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "627-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "629-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "630-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "621-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "636-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "642-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "647-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "635-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "625-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "648-1": {
+   "tam": "thien-nhan-chien",
+   "rong": 200,
+   "cao": 200
+  },
+  "641-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "633-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "631-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "646-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "628-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "638-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "623-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "645-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "634-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "640-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "632-1": {
+   "tam": "thien-nhan-ma",
+   "rong": 200,
+   "cao": 200
+  },
+  "329-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "336-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "350-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "343-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "334-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "333-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "352-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "346-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "324-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "344-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "349-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "327-1": {
+   "tam": "con-lon-dao",
+   "rong": 200,
+   "cao": 200
+  },
+  "335-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "337-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "345-1": {
+   "tam": "sua-ba-phai",
+   "rong": 200,
+   "cao": 200
+  },
+  "339-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "326-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "347-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "338-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "330-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "340-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "331-1": {
+   "tam": "con-lon-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "359-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "365-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "361-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "362-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "369-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "357-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "377-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "378-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "364-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "360-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "358-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "355-1": {
+   "tam": "minh-giao-chuy",
+   "rong": 200,
+   "cao": 200
+  },
+  "371-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "366-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "367-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "368-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "376-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "370-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "375-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "363-1": {
+   "tam": "sua-ba-phai",
+   "rong": 200,
+   "cao": 200
+  },
+  "372-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "374-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "373-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "356-1": {
+   "tam": "minh-giao-kiem",
+   "rong": 200,
+   "cao": 200
+  },
+  "81-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "67-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "85-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "73-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "86-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "64-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "82-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "71-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "78-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "77-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "76-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "87-1": {
+   "tam": "doan-thi-chi",
+   "rong": 200,
+   "cao": 200
+  },
+  "68-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "66-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "63-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "84-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "70-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "74-1": {
+   "tam": "sua-ba-phai",
+   "rong": 200,
+   "cao": 200
+  },
+  "83-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "75-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "65-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "69-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
+  },
+  "79-1": {
+   "tam": "doan-thi-khi",
+   "rong": 200,
+   "cao": 200
   }
  },
  "man": {

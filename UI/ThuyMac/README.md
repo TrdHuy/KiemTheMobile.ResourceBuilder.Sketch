@@ -9,7 +9,7 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 1 đ�
 | `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `nhan-vat-dong/` | Nhân vật nam, nữ chuyển động cho màn chọn và tạo nhân vật, xem [README](nhan-vat-dong/README.md) |
 | `chan-dung/` | 11 chân dung người chơi, tên trùng `SpriteName` của client (`Male_1`, `Female_1`...) |
-| `ky-nang/` | Icon kỹ năng, tên là mã icon của client (`708-1`...). Có Võ Đang, Thiếu Lâm, Thiên Vương, Đường Môn, Ngũ Độc, Nga My, Thúy Yên |
+| `ky-nang/` | Icon kỹ năng, tên là mã icon của client (`708-1`...). Đủ 269 icon của 12 phái |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |

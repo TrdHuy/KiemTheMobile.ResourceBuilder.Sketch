@@ -145,6 +145,130 @@ thuy-yen-dao
 57 B endless frozen landscape with icy peaks
 53 B wild goose flying home toward the moon
 49 G two red love-beans tied by a silk thread
+cai-bang-chuong
+313 R fist striking out from a ragged sleeve
+309 B strong open palm with wind lines
+312 B hand deflecting an arrow
+311 G slippery eel-like swirl escaping a grasping hand
+314 R palm releasing a roaring dragon head
+317 G dragon spiralling upward through clouds
+323 B dancing drunken figure with a gourd and a butterfly
+315 B dragon submerged in a deep pool
+307 R flying dragon diving through the sky
+319 B dragon wrapped around a forearm
+316 B dragon claw gripping
+322 B figure tumbling, robe flung open
+cai-bang-con
+321 R beggar's bowl flying with an impact flash
+308 B green bamboo staff upright
+320 B beggar resting carefree on a cloud with a straw hat
+302 R bamboo staff striking down on a snarling dog
+306 R snarling dog blocked by a horizontal staff
+303 B river rushing into the sea
+318 R bamboo staff spinning a huge vortex
+304 B bamboo staff crossed over a dog paw print
+305 R several bamboo staffs forming a fence formation
+310 G crane launching upward from a hand
+thien-nhan-chien
+622 R blood-red setting sun crossed by a spear
+644 B barbed long pike upright
+627 R spear with ghostly afterimages
+629 B golden cicada leaving its shell
+630 R pillar of flame shooting into the sky
+621 B poisonous breeze blowing over withered grass
+636 R howling demon mouth with sound waves
+642 B demon body splitting apart into smoke
+647 R spear thrust with a cloud dragon coiling around it
+635 B black flame burning in the sky
+625 R wild swan streaking past leaving no trace
+648 B dragon appearing in three gaps of a cloud
+thien-nhan-ma
+641 R finger flicking a small fireball
+633 B wide demonic sabre with a horned guard
+631 B clawed ghost hand pulling out a wisp of soul
+646 R two palms pushing a mountain
+628 R fire lotus in full bloom
+638 R hypnotic spiral inside an evil eye
+623 B winged shape made of dark fire
+645 R flaming meteor crashing down
+634 B demonic face made of flames
+640 B paper talisman bound with chains
+632 G dark sabre swallowing a glowing spirit orb
+con-lon-dao
+329 R tornado conjured by a raised hand
+336 B upright curved sabre with cloud engraving
+350 B dark night sky with a bright polar star
+343 G paper talisman surrounded by gentle breeze
+334 R storm wind and lightning crossing
+333 G glowing third eye on a calm forehead
+352 G three white breath streams rising from an incense burner
+346 B sky and earth divided by one horizontal brush stroke
+324 R proud figure laughing in a blizzard with a sabre
+344 B snow-covered pine tree on a cliff
+349 G empty robe floating with no person inside
+327 B willow branches bending in returning wind
+con-lon-kiem
+335 R lightning striking and cracking the ground
+337 B upright straight sword with a small lightning mark
+345 R spear-straight lightning racing across the horizon
+339 R toppled wine jar with a crumbling bone
+326 G old immortal riding a crane
+347 B ring of five small drums with lightning
+338 R great drum of thunder above clouds
+330 B heaven and earth trigram disc
+340 G hand holding a ball of lightning
+331 B majestic towering mountain peak
+minh-giao-chuy
+359 R giant hammer splitting the sky open
+365 B single heavy spiked hammer upright
+361 G caged tiger behind bars of cloud
+362 B dark sun with a glowing rim
+369 R hammer smashing the ground into cracks
+357 G armoured cavalry rider with a golden spear
+377 B galloping horse with rider's reins
+378 B prison gate broken by a fist
+364 R dragon jaws swallowing
+360 B empty circle drawn with one dry brush stroke
+358 B sun and moon overlapping
+355 B raging flames rising to the sky
+minh-giao-kiem
+371 R burning heart in holy fire
+366 B straight sword with a flame-shaped guard
+367 B breath stream drifting sideways leaving footsteps
+368 B one large light feather wing
+376 R everything burning, trees and hills in flames
+370 R two hands rotating heaven and earth in opposite spirals
+375 G hand stealing the sun from the sky and leaving a moon
+363 B flame trigram symbol made of three brush lines
+372 R wildfire sweeping over a grassland
+374 B holy fire brazier
+373 G flame-shaped metal command tablet
+356 B jade disc cracking in fire
+doan-thi-chi
+81 R finger pressing a glowing acupoint on a human silhouette
+67 B hand with one finger extended
+85 G single finger with a bright sunlight point at its tip
+73 G light footsteps walking over water waves
+86 R fingertip shooting a beam through a trigram ring
+64 B weeping compassionate Buddha face
+82 B glowing core breaking in two
+71 B hand of gold and jade with a pointing finger
+78 R fingertip firing a scorching sun ray
+77 B finger pointing up at the heavens
+76 B two fingers holding a lotus bud
+87 R fingertip shooting an ice spike
+doan-thi-khi
+68 R storm wind and clouds twisting together
+66 B noble meditating in front of an old half-withered tree
+63 G giant dark sea fish swallowing glowing energy
+84 G figure gliding over southern mountains
+70 R burst of gold coins and jade shards
+74 B six thin rays of sword energy leaving an open hand
+83 B celestial dragon circling a pearl
+75 R invisible sword rays fired from spread fingertips
+65 B sword made only of flowing air
+69 R one colossal sword falling from the sky
+79 R sparse plum branch shadow with a hidden blade
 '''
 LOAI={'R':'RED','B':'BLUE','G':'GOLD'}
 BO={}

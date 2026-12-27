@@ -70,6 +70,7 @@ from ky_nang import BO
 for ten,mon in BO.items(): ky_nang(ten,W,(4,3),mon)
 # vẽ lại các icon sai ở tấm trên; tấm khai sau đè lên hình cùng tên
 tam('ky-nang','sua-ngu-doc',V,(1,1),[('756-1','RED (strictly deep crimson background, not gold): two trees exchanging glowing roots, one withered and one blooming')],KN)
+tam('ky-nang','sua-ba-phai',W,(3,1),[('74-1', 'BLUE: open hand pointing straight up in the centre with exactly SIX thin glowing swords above it: three fanned to the left, three fanned to the right, symmetrical'),('363-1', 'BLUE: the Li fire trigram made of three thick horizontal brush lines: top line solid, MIDDLE line broken in two halves with a clear gap, bottom line solid, small flames around'),('345-1', 'RED: one huge thick bright lightning bolt shooting horizontally across the whole disc above a dark horizon')],KN)
 NEN=dict(mau='The attached image is the approved style reference (Chinese ink-wash wuxia game UI: hand-painted ink outlines, dark weathered wood, indigo-black lacquer, aged gold trim, rice-paper parchment, muted jade and crimson accents).')
 def prompt(khoa,tep):
     t=T[khoa]; c,r=t['luoi']; co=t['co']
