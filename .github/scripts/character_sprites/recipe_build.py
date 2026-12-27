@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 
 from package import sha, write_package
-from variants import ADAPTER_REVISION, adapter_files, variant
+from variants import ADAPTER_REVISION, adapter_files, config_key, variant
 from parallel_render import execute, plan, resources
 from PIL import Image
 from ruamel.yaml import YAML
@@ -213,7 +213,7 @@ def package_render(model, clip, parts, profile, out, verifier=None, resolved=Non
                           rebuilt_blend_sha256=sha(out.parent / "rebuilt.blend"),
                           adapted_blend_sha256=sha(blend))
         provenance["config_sha256"].update({
-            str(p.relative_to(model.parent)): sha(p) for p in adapter_files(model, settings["client_action"])
+            config_key(p, model): sha(p) for p in adapter_files(model, settings["client_action"])
         })
         if (out / "neck/neck-hashes.json").is_file():
             provenance["neck_sha256"] = sha(out / "neck/neck-hashes.json")

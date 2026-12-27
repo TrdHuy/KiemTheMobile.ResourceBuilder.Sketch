@@ -13,7 +13,7 @@ from PIL import Image
 from godot_export import collect, matches
 from matrix_plan import check_artifacts, matrix_plan, with_models, PINS
 from select_actions import pilot, select
-from variants import ADAPTER_REVISION, adapter_files, variant
+from variants import ADAPTER_REVISION, adapter_files, config_key, variant
 from compare_preview import save_comparison
 
 
@@ -58,6 +58,31 @@ class AdapterTests(unittest.TestCase):
                 pilot(title)
         for mode, expected in (("a3", []), ("legacy", ["FreeRun"]), ("auto", ["FreeRun"])):
             self.assertEqual(with_models(matrix_plan(["FreeRun"]), self.folder, mode)["adapted"], expected)
+
+    def test_model_inherits_adapter(self):
+        model = self.folder / "armor01/model.yml"
+        (model.parent / "actions").mkdir(parents=True)
+        for name in [*self.paths, "actions/JumpFly.action.yml"]:
+            (model.parent / name).write_text(name)
+        own = model.with_name("legacy-adapter.yml")
+        own.write_text("version: 3\nbase: armor00  # dùng lại dáng\n")
+        self.assertEqual(adapter_files(model, "FreeRun"), [own, self.shared, self.pose])
+        self.assertEqual(adapter_files(model, "JumpFly"), [own, self.shared])
+        self.assertEqual(variant(model, "FreeRun"), "legacy")
+        # Sửa adapter gốc thì model kế thừa cũng phải dựng lại.
+        self.assertEqual(select(model, {self.pose}), ["FreeRun"])
+        self.assertEqual(select(model, {self.shared}), ["FreeRun", "JumpFly"])
+        files = [*(model.parent / name for name in self.paths), *adapter_files(model, "FreeRun")]
+        meta = dict(asset_id="armor01", client_action="FreeRun", provenance=dict(
+            variant="legacy", adapter_revision=ADAPTER_REVISION,
+            config_sha256={config_key(p, model): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}))
+        self.assertIn("../armor00/actions/FreeRun.legacy-adapter.yml", meta["provenance"]["config_sha256"])
+        self.assertTrue(matches(meta, model))
+        self.pose.write_text("version: 3\naction: FreeRun")
+        self.assertFalse(matches(meta, model))
+        own.write_text("base: armor09")
+        with self.assertRaisesRegex(ValueError, "Thiếu"):
+            adapter_files(model, "FreeRun")
 
     def test_split_jobs(self):
         (self.asset / "legacy-adapter.yml").unlink()

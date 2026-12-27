@@ -1,16 +1,43 @@
 """Tên và phụ thuộc của hai loại ZIP. Dùng được trên runner chỉ có Python chuẩn."""
 
-ADAPTER_REVISION = "00a7cbeb7f2365d70b72769e7157881917fb51b2"
+import os
+from pathlib import Path
+import re
+
+ADAPTER_REVISION = "935407136d964871f9f27f6e5ec1fa7020b2a38d"
+
+
+def base_adapter(shared):
+    """Tệp adapter của model được kế thừa qua khóa base, hoặc None."""
+    match = re.search(r"^base:[ \t]*([A-Za-z0-9_-]+)[ \t]*(?:#.*)?$", shared.read_text(encoding="utf-8"), re.M)
+    if not match:
+        return None
+    base = shared.parent.with_name(match[1]) / shared.name
+    if not base.is_file():
+        raise ValueError(f"Thiếu {base} cho {shared}")
+    return base
 
 
 def adapter_files(model, action):
+    """Tệp adapter của action: của model, của model gốc nếu có kế thừa, rồi tệp căn dáng."""
     shared = model.with_name("legacy-adapter.yml")
-    pose = model.parent / "actions" / f"{action}.legacy-adapter.yml"
+    name = f"actions/{action}.legacy-adapter.yml"
     if not shared.is_file():
-        if pose.exists():
-            raise ValueError(f"Thiếu {shared} cho {pose}")
+        if (model.parent / name).exists():
+            raise ValueError(f"Thiếu {shared} cho {model.parent / name}")
         return []
-    return [shared, pose] if pose.is_file() else [shared]
+    base = base_adapter(shared)
+    files = [shared, base] if base else [shared]
+    for file in list(files):
+        # Tệp riêng của model thay hẳn tệp cùng tên của model gốc.
+        if (file.parent / name).is_file():
+            return [*files, file.parent / name]
+    return files
+
+
+def config_key(path, model):
+    """Tên tệp cấu hình ghi trong ZIP, tính từ thư mục model. Tệp kế thừa bắt đầu bằng ../"""
+    return Path(os.path.relpath(path, model.parent)).as_posix()
 
 
 def variant(model, action, mode="auto"):
