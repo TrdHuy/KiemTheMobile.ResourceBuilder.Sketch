@@ -5,7 +5,7 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 1 đ�
 | Thư mục | Nội dung |
 |---|---|
 | `font/` | `ChiTangBong-Title.ttf`, `ChiTangBong-Text.ttf` và script dựng |
-| `icon/` | Icon ứng dụng, hai phương án `kiem` và `hiep` |
+| `icon/` | Icon ứng dụng. Owner chọn `hiep`: lắp các file trong `icon/xuat/hiep/`. `kiem` là phương án không dùng, giữ để tham khảo |
 | `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `nhan-vat-dong/` | Nhân vật nam, nữ chuyển động cho màn chọn và tạo nhân vật, xem [README](nhan-vat-dong/README.md) |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
