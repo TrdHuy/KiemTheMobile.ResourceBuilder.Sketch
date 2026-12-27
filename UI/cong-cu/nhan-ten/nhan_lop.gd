@@ -327,13 +327,17 @@ func do_chu(kieu:String,noi_dung:String) -> float:
 func ma(ten:String,trai:float,day:=0.0) -> Color:
 	return Color(so.get(ten,0)/32.0,fposmod(-trai/(DAI*ty),1.0),(day+512)/1024.0,1)
 
+# Chiều cao thân hình trên khung 2230x1080. Khung vẽ bằng lệnh tự ghi chiều cao trong nhan.json.
+func cao_goc(ten:String) -> float:
+	return bang.get("khung",{}).get(ten,{}).get("cao",CAO.get(ten,34))
+
 # Đặt khung sao cho vùng chữ có bề rộng `rong`, tâm chữ ở `tam`. Trả về vùng thân khung.
 func khung(ten:String,tam:Vector2,rong:float,bac:="") -> Rect2:
-	var cao:float = CAO[ten]*ty
+	var cao:float = cao_goc(ten)*ty
 	var k:Dictionary = bang.get("khung",{}).get(ten,{})
 	if not hinh or not k:
 		var le := 12*ty
-		var h:float = {"dh_ca_nhan":36.0,"thanh_boss":20.0}.get(ten,CAO[ten]*1.0)*ty
+		var h:float = {"dh_ca_nhan":36.0,"thanh_boss":20.0}.get(ten,cao_goc(ten))*ty
 		var than := Rect2(tam-Vector2(rong/2+le,h/2),Vector2(rong+le*2,h)).abs()
 		if ten.begins_with("thanh"):
 			than = Rect2(tam-Vector2(rong,h)/2,Vector2(rong,h))
@@ -379,7 +383,7 @@ func bieu_tuong(ten:String,tam:Vector2,cao_rieng:=0.0):
 		elif CHU_THIEU.has(ten):
 			chu(CHU_THIEU[ten][0],tam,"nho",Color(CHU_THIEU[ten][1]))
 		return
-	var cao:float = (cao_rieng if cao_rieng else CAO[ten])*ty
+	var cao:float = (cao_rieng if cao_rieng else cao_goc(ten))*ty
 	var f:float = cao/(k.o[3]-2*k.le)
 	noi(Rect2(tam-Vector2(k.o[2]-2*k.le,k.o[3]-2*k.le)*f/2,Vector2(k.o[2]-2*k.le,k.o[3]-2*k.le)*f))
 	var r := Rect2(tam-Vector2(k.o[2],k.o[3])*f/2,Vector2(k.o[2],k.o[3])*f)
@@ -433,7 +437,7 @@ func ruot(t:Array,day:float):
 # Lề từ vùng chữ tới mép phải của khung.
 func le_phai(ten:String) -> float:
 	var k:Dictionary = bang.get("khung",{}).get(ten,{})
-	return k.chu[1]*CAO[ten]*ty/(k.o[3]-2*k.le) if hinh and k else 12*ty
+	return k.chu[1]*cao_goc(ten)*ty/(k.o[3]-2*k.le) if hinh and k else 12*ty
 
 func xep_vai(row:Dictionary):
 	var y := -43*ty
@@ -541,7 +545,7 @@ func xep_quai(row:Dictionary):
 		return
 	var bac:String = row.get("bac","")
 	var ten := "thanh_boss" if bac=="boss" else "thanh_hp"
-	var cao:float = CAO[ten]*ty
+	var cao:float = cao_goc(ten)*ty
 	var than := thanh(ten,Vector2(0,-cao/2),RONG_THANH[bac]*ty,row.percent,MAU_QUAI)
 	if row.get("cap"):
 		var nhan := "Lv.%d"%row.cap

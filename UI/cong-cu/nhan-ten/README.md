@@ -14,12 +14,14 @@ bong bóng chat. Kiểu dáng là đề xuất, chưa được duyệt.
 | `nhan_lop.gd` | Lớp vẽ mẫu, chép vào client hoặc viết lại theo cùng cách |
 | `ThuyMac/cau-hinh/nhan-ten.json` | Vùng cắt, màu và hiệu ứng từng bậc, bậc nào dùng khung nào |
 | `ThuyMac/cau-hinh/quan-ham.json` | Chữ, màu, nét khí và mức hiệu ứng của 8 quan hàm |
-| `ThuyMac/cau-hinh/cho-ve/nhan-ten.json` | Các hình chưa vẽ |
+| `ThuyMac/cau-hinh/hinh-ve.json` | Hình dáng 11 khung và ba vật trang trí quan hàm vẽ bằng lệnh |
+| `hinh.py` | Bộ nét vẽ dùng chung: nét bút, mây cuộn, cánh, ngọc, vát cạnh, chất liệu |
 | `dong_goi.py` | Ghép atlas: `python UI/cong-cu/nhan-ten/dong_goi.py UI/ThuyMac` |
 | `quan_ham.py` | Dựng hình quan hàm: `python UI/cong-cu/nhan-ten/quan_ham.py UI/ThuyMac` |
 | `thu.gd` | Cảnh thử bằng Godot |
 
 Sửa màu, quầng sáng hay kiểu danh hiệu thì sửa `cau-hinh/nhan-ten.json` rồi chạy lại `dong_goi.py`.
+Sửa hình dáng khung, vương miện, sen, trúc thì sửa `cau-hinh/hinh-ve.json` rồi chạy lại cả hai lệnh.
 Sửa quan hàm thì sửa `cau-hinh/quan-ham.json` rồi chạy lại `quan_ham.py`.
 
 ## Gắn vào client
@@ -49,12 +51,12 @@ Tính trên khung hình 2230x1080, lớp vẽ tự co theo cỡ màn hình. Ngư
 | Phần | Cao | Rộng | Chữ |
 |---|---|---|---|
 | Thanh MP, thanh HP | 16, 20 | 170 | |
-| Tài phú (bên trái thanh) | 32 đến 36 | theo chữ | Title 22 |
+| Tài phú (bên trái thanh) | 32 đến 54 cả hoạ tiết | theo chữ | Title 22 |
 | Đội, PK (bên phải thanh) | 26 đến 36, 32 | theo hình | số PK Title 22 |
 | Tên | 34 | theo chữ | Title 27 |
 | Bang | 36, cờ 42 | theo chữ | Text 24 |
 | Danh hiệu thường | 32 | theo chữ | Text 24, `a9e6a0` |
-| Danh hiệu cá nhân | 70 cả đầu rồng | theo chữ | Title 27 |
+| Danh hiệu cá nhân | 48 đến 70 cả hoạ tiết | theo chữ | Title 27 |
 | Quan hàm | 38 (Trí Sự) đến 110 (Hoàng Đế, gồm vương miện) | theo chữ, thêm khí hai bên | hình dựng từ font Title |
 | Quái: thanh thường, tinh anh, boss | 20, 20, 44 | 140, 180, 220 | cấp Title 22, tên Title 27 |
 | NPC: tên, chức | 38, 30 | theo chữ | Title 27, Title 22 |
@@ -81,8 +83,19 @@ hai màu này chưa thử trên ảnh. MP là `3d9dff`, máu quái `f2402c`.
 | 112 đến 115 | Quán Quân Liên Đấu | `dh_kiem` kiếm xanh |
 | còn lại | | `dh_may` mây vàng |
 
-`dh_hoa`, `dh_kiem`, `dh_may` và 8 bậc tài phú chưa có hình. `dong_goi.py` trỏ tạm sang khung có sẵn, chữ vẫn đúng màu
-của bậc. Khi có hình, thêm số đo vào `khung` và chạy lại, client không phải sửa.
+## Khung vẽ bằng lệnh
+
+Tám khung tài phú từ Xuất Trần đến Chí Tôn và ba khung danh hiệu kiếm, hoa, mây khai trong `hinh-ve.json`. `dong_goi.py`
+vẽ thẳng vào atlas nên không có tệp hình riêng. Siêu Phàm, Vô Song và đầu rồng vẫn dùng hình có sẵn.
+
+| Bậc | Chất liệu, hoạ tiết |
+|---|---|
+| Xuất Trần, Lăng Tuyệt | đồng, đinh thoi; đồng xanh, ba lá |
+| Kinh Thế, Ngự Không | bạc, sóng cuộn; ngọc, cánh lông vũ |
+| Hỗn Thiên, Sồ Phượng | bạc tím, trăng khuyết; vàng đỏ, cánh phượng |
+| Tiềm Long, Chí Tôn | vàng, sừng rồng và mây; vàng trắng khảm vàng, kim cương |
+
+Chiều cao mỗi khung nằm ở trường `cao` trong `nhan.json`, bằng nửa số px trong atlas.
 
 ## Quan hàm
 
@@ -104,7 +117,7 @@ Nằm trên cùng, chỉ có chữ và hiệu ứng, không khung. Bậc cao th�
 - **Màn xuất hiện:** dài 1,3 giây, chạy khi người chơi vừa hiện ra hoặc vừa đổi bậc. Đặt `lop.xuat_hien = false` để tắt. Client cần giữ `id` ổn định, nếu không màn này sẽ chạy lại.
 - **Tắt hiệu ứng hoặc thiếu hình:** gọi `nap_quan_ham(null, null, {}, null)`. Quan hàm còn chữ font Title cỡ 34 có viền sáng.
 - **Số lần lấy mẫu mỗi điểm ảnh:** ánh nền 1, mỗi nét khí 2, chữ 3, vật trang trí 1, hạt và sao 0. Chỗ nhiều nét khí chồng nhau thì cộng dồn.
-- **Hình tạm:** vương miện, hoa sen, lá trúc đang vẽ bằng lệnh. Có `mon/qh_mien.png`, `qh_sen.png`, `qh_truc.png` thì `quan_ham.py` tự dùng.
+- **Vật trang trí:** vương miện, hoa sen, lá trúc vẽ bằng lệnh, khai ở `vat` trong `hinh-ve.json`.
 
 ## Shader
 
@@ -142,12 +155,12 @@ Quầng sáng nằm sẵn trong atlas, cỡ và độ đậm ở `muc.hao`. Shad
 | Lệnh vẽ, 50 người đè nhau, không quan hàm | 36 | |
 | Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 43 | |
 | Cả 50 người có quan hàm (32 người hiện) | 68 | 450 |
-| CPU mỗi khung khi mọi nhãn di chuyển | 0,5 đến 0,6 ms | 1,5 đến 1,7 ms |
+| CPU mỗi khung khi mọi nhãn di chuyển | 0,6 đến 0,7 ms | 1,5 đến 1,7 ms |
 | CPU mỗi khung khi mọi thanh máu đổi | 0,8 đến 1,1 ms | |
 | CPU mỗi khung khi 10 quan hàm đang xuất hiện | 0,4 đến 0,6 ms | |
 | CPU một lần xếp tầng, dồn cục | khoảng 0,45 ms | |
 | Dựng 50 nhãn lần đầu | 20 đến 29 ms | |
-| Bộ nhớ hình, gồm font | 7,5 MB, trong đó quan hàm 3,5 MB | 4,9 MB |
+| Bộ nhớ hình, gồm font | 10,8 MB, trong đó quan hàm 3,5 MB | 4,9 MB |
 
 Vòng lặp quan hàm: khung đầu và khung sau 6 giây lệch trung bình 0,001/255.
 

@@ -1,5 +1,5 @@
 {
- "ghi": "Tỉ lệ theo cạnh của hình. cat: phần đầu, cuối giữ nguyên. giua: đoạn trơn kéo dài. chu: lề vùng chữ. tam: tâm chữ theo chiều cao. lan: lòng thanh [trái, trên, phải, dưới]. tu, cao: mượn hình nhóm khác, thu về chiều cao này. chin: lề 9 mảnh, px. muc.hao: quầng sáng [bán kính px, độ đậm]; quet: vệt sáng; giay: chu kỳ; tho: viền thở. bac: bậc nào dùng khung nào. thay: khung tạm khi hình chưa có. Quan hàm: xem quan-ham.json.",
+ "ghi": "Tỉ lệ theo cạnh của hình. cat: phần đầu, cuối giữ nguyên. giua: đoạn trơn kéo dài. chu: lề vùng chữ. tam: tâm chữ theo chiều cao. lan: lòng thanh [trái, trên, phải, dưới]. tu, cao: mượn hình nhóm khác, thu về chiều cao này. chin: lề 9 mảnh, px. muc.hao: quầng sáng [bán kính px, độ đậm]; quet: vệt sáng; giay: chu kỳ; tho: viền thở. bac: bậc nào dùng khung nào. Khung vẽ bằng lệnh và vật trang trí: xem hinh-ve.json. Quan hàm: xem quan-ham.json.",
  "ti_le": 2,
  "khung": {
   "dh_ca_nhan": {"cat": [0.5, 0.24], "giua": [0.52, 0.62], "chu": [0.36, 0.2], "tam": 0.645, "muc": "danh_hieu"},
@@ -84,6 +84,5 @@
    {"tu": 112, "den": 115, "khung": "dh_kiem"},
    {"tu": 0, "den": 999999, "khung": "dh_may"}
   ]
- },
- "thay": {"tp_": ["tp_sieu_pham", "tp_vo_song"], "dh_": ["dh_ca_nhan"]}
+ }
 }

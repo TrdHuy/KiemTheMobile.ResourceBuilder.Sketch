@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""Ghép hình nhãn tên thành một atlas: dong_goi.py UI/<Style>. Đọc cau-hinh/nhan-ten.json và asset/, ghi asset/nhan-ten/nhan.png và nhan.json. Cần pillow numpy scipy."""
+"""Ghép hình nhãn tên thành một atlas: dong_goi.py UI/<Style>. Đọc cau-hinh/nhan-ten.json, hinh-ve.json và asset/, ghi asset/nhan-ten/nhan.png và nhan.json. Cần pillow numpy scipy."""
 import json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
+from hinh import BoNet, khung, rgb
 
 LE = 4  # khoảng trống giữa các hình, tránh lem màu khi thu nhỏ
-
-
-def mau(s):
-    return [int(s[i:i + 2], 16) for i in (1, 3, 5)]
 
 
 def gon(im, k):
@@ -41,8 +38,8 @@ def quang(im, hao, sang):
     xa = np.minimum.reduce([ys, xs, a.shape[0] - 1 - ys, a.shape[1] - 1 - xs]) / (r * .45)   # tắt hẳn ở mép
     h = np.clip(m, 0, 1) ** .65 * dam * np.clip(xa, 0, 1)
     al = a[..., 3] + h * (1 - a[..., 3])
-    rgb = (a[..., :3] * a[..., 3:] + np.array(mau(sang)) / 255 * (h * (1 - a[..., 3]))[..., None]) / np.maximum(al, 1e-4)[..., None]
-    return Image.fromarray(np.uint8(np.round(np.clip(np.dstack([rgb, al]), 0, 1) * 255)))
+    c = (a[..., :3] * a[..., 3:] + rgb(sang) * (h * (1 - a[..., 3]))[..., None]) / np.maximum(al, 1e-4)[..., None]
+    return Image.fromarray(np.uint8(np.round(np.clip(np.dstack([c, al]), 0, 1) * 255)))
 
 
 def ve_thanh(cao, giua=24):
@@ -96,6 +93,12 @@ def main(style):
         if 'muc' in k:
             d['muc'] = k['muc']
         bang[ten] = d
+    ve = json.loads((style / 'cau-hinh/hinh-ve.json').read_bytes())
+    for ten, k in ve['khung'].items():
+        im, d = khung(BoNet(ve), k)
+        m = ch['muc'][k['muc_bac']]
+        hinh[ten] = quang(im, m['hao'], m['sang'])
+        bang[ten] = {'le': m['hao'][0], **d, 'cao': im.height / ch['ti_le'], 'muc': k['muc_bac']}
     for ten, cao in (('thanh_hp', 40), ('thanh_mp', 32)):
         hinh[ten], n, lan = ve_thanh(cao)
         bang[ten] = {'le': 0, 'trai': n, 'phai': n, 'chu': [0, 0], 'tam': cao / 2, 'lan': lan}
@@ -131,27 +134,15 @@ def main(style):
     i = nd.distance_transform_edt(a[..., 3] < 8, return_distances=False, return_indices=True)
     gan = nd.binary_dilation(a[..., 3] >= 8, iterations=12)[..., None]
     a[..., :3] = a[..., :3][tuple(i)] * gan
-    # khung chưa vẽ thì trỏ tạm sang khung có sẵn
-    thieu, bac = [], json.loads(json.dumps(ch['bac']))
-    for ds in bac.values():
-        for i, x in enumerate(ds):
-            if 'khi' in x:
-                x['muc'] = x['khi']
-                continue
-            ten = x['khung']
-            x['muc'] = next(m for m in (ten, ten[3:], ch['khung'].get(ten, {}).get('muc')) if m in ch['muc'])
-            if ten not in bang:
-                thieu.append(ten)
-                thay = ch['thay'][ten[:3]]
-                x['khung'] = thay[i * len(thay) // len(ds)]
+    bac = json.loads(json.dumps(ch['bac']))
+    for x in (x for ds in bac.values() for x in ds):
+        x['muc'] = x.pop('khi') if 'khi' in x else bang[x['khung']]['muc']
     ra = style / 'asset/nhan-ten'
     Image.fromarray(a).save(ra / 'nhan.png', optimize=True)
     json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
               open(ra / 'nhan.json', 'w'), ensure_ascii=False, indent=1)
     dung = sum(h.width * h.height for h in hinh.values()) / (W * H)
     print(f'atlas {W}x{H}, dùng {dung:.0%}, {(ra / "nhan.png").stat().st_size // 1024} KB')
-    if thieu:
-        print('chưa có hình, đang dùng khung thay:', ', '.join(dict.fromkeys(thieu)))
 
 
 if __name__ == '__main__':

@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
-"""Dựng hình cho quan hàm từ cấu hình: quan_ham.py UI/<Style>. Đọc cau-hinh/quan-ham.json và font Title, ghi asset/nhan-ten/quan-ham.png (chữ dạng khoảng cách và vật trang trí), quan-ham.json, nhieu.png. Đổi tên bậc hay font thì chạy lại. Cần pillow numpy scipy."""
+"""Dựng hình cho quan hàm từ cấu hình: quan_ham.py UI/<Style>. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title, ghi asset/nhan-ten/quan-ham.png (chữ dạng khoảng cách và vật trang trí), quan-ham.json, nhieu.png. Đổi tên bậc hay font thì chạy lại. Cần pillow numpy scipy."""
 import heapq, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
+from hinh import BoNet, vat
 
 CO = 300           # cỡ chữ lúc dựng; mọi khoảng cách tính theo cỡ này
 THU = .26          # thu lại khi cất vào atlas
 LAN = 96           # khoảng cách tối đa ghi trong ảnh
 DV = 800 / 1141    # đổi px lúc dựng sang đơn vị của quan-ham.json
-
-
-def rgb(s):
-    return np.array([int(s[i:i + 2], 16) for i in (1, 3, 5)]) / 255
 
 
 def chu(ten, tep_font):
@@ -64,127 +61,6 @@ def chu(ten, tep_font):
     return np.dstack(kenh), dict(rong=round(float(xs[-1] - xs[0]) * DV, 1), hop=[round(float(v) * DV, 1) for v in (x0 - tam, y0 - H / 2, x1 - x0, y1 - y0)])
 
 
-def cong(P, n=14):
-    P, R = np.array(P, float), []
-    for i in range(len(P) - 1):
-        a, b, c, e = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
-        for t in np.linspace(0, 1, n, endpoint=False):
-            R.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - e) * t * t + (3 * b - a - 3 * c + e) * t ** 3))
-    return np.array(R + [P[-1]])
-
-
-class Tranh:
-    """Vẽ vật trang trí bằng đa giác, vát cạnh theo khoảng cách tới mép. Bản tạm, chờ hình vẽ thật."""
-    S = 2
-
-    def __init__(self, w, h):
-        self.w, self.h = w, h
-        self.c, self.a = np.zeros((h * 2, w * 2, 3)), np.zeros((h * 2, w * 2))
-
-    def mat(self, ds):
-        i = Image.new('L', (self.w * 2, self.h * 2))
-        for p in ds:
-            ImageDraw.Draw(i).polygon([(x * 2, y * 2) for x, y in p], fill=255)
-        return np.asarray(i) > 127
-
-    def phu(self, m, c):
-        m = np.asarray(m, float)
-        self.c = self.c * (1 - m[..., None]) + c * m[..., None]
-        self.a = np.maximum(self.a, m)
-
-    def khoi(self, ds, tren, duoi, vien, sang, day=5, vat=16):
-        m = self.mat(ds)
-        d = nd.distance_transform_edt(m) / 2
-        self.phu(nd.binary_dilation(m, iterations=day), vien)
-        gy, gx = np.gradient(nd.gaussian_filter(np.minimum(d, vat), 3))
-        L = np.clip(.5 + (gy * 1.3 + gx * .5) * .55, 0, 1)[..., None]
-        y = np.flatnonzero(m.any(1))
-        k = np.clip((np.arange(self.h * 2) - y[0]) / max(1, y[-1] - y[0]), 0, 1)[:, None, None]
-        c = tren * (1 - k) + duoi * k
-        c = c * (.72 + .4 * L) + (sang - c) * np.clip((L - .7) / .3, 0, 1) * .7
-        c = c + (sang - c) * np.exp(-((d - 4) / 2.2) ** 2)[..., None] * .85
-        self.phu(m, np.clip(c, 0, 1))
-
-    def ngoc(self, cx, cy, rx, ry, mau):
-        y, x = np.mgrid[:self.h * 2, :self.w * 2] / 2
-        r = np.abs(x - cx) / rx + np.abs(y - cy) / ry
-        self.phu(r < 1.34, np.array([.45, .15, .02]))
-        self.phu(r < 1.26, np.array([1, .96, .78]) * np.clip(1.25 - (y - cy + ry)[..., None] / (3 * ry), .5, 1))
-        mat = np.where(x < cx, np.where(y < cy, 1.25, .8), np.where(y < cy, .95, .5))[..., None]
-        den = np.clip(1 - np.hypot(x - cx + rx * .3, y - cy + ry * .35) / (rx * .5), 0, 1)[..., None]
-        self.phu(r < 1, np.clip(np.array(mau) * mat + .25 * den, 0, 1))
-
-    def xuat(self, hao, cao):
-        """Trả hình có quầng sáng, thu về chiều cao `cao`."""
-        return them_quang(np.dstack([self.c * self.a[..., None], self.a]).reshape(self.h, 2, self.w, 2, 4).mean((1, 3)), hao, cao)
-
-
-def them_quang(o, hao, cao):
-    """Quầng sáng quanh vật trang trí, màu nhân sẵn alpha."""
-    o = np.pad(o, ((60, 60), (60, 60), (0, 0)))
-    m = (o[..., 3] > .5).astype(float)
-    q = np.clip(nd.gaussian_filter(m, 7) + .9 * nd.gaussian_filter(m, 18), 0, 1) * .75
-    y, x = np.mgrid[:o.shape[0], :o.shape[1]]
-    q *= np.clip(np.minimum.reduce([x, y, o.shape[1] - 1 - x, o.shape[0] - 1 - y]) / 40, 0, 1)
-    o = np.dstack([o[..., :3] + hao * (q * (1 - o[..., 3]))[..., None], o[..., 3] + q * (1 - o[..., 3]) * .45])
-    w = round(o.shape[1] * cao / o.shape[0])
-    return np.dstack([np.asarray(Image.fromarray(np.float32(o[..., i])).resize((w, cao), Image.LANCZOS)) for i in range(4)]).clip(0, 1)
-
-
-def mien():
-    T = Tranh(720, 460)
-    lat = lambda p: [(720 - x, y) for x, y in p]
-    giua = [*cong([(360, 18), (346, 62), (322, 104)]), *cong([(322, 104), (300, 116), (296, 140), (314, 158), (330, 160)]), *cong([(330, 160), (318, 196), (290, 232), (262, 262)]), (262, 330), (360, 352)]
-    giua += lat(giua[::-1])
-    canh = [*cong([(28, 78), (70, 118), (120, 136), (150, 150)]), *cong([(150, 150), (152, 176), (166, 204), (182, 216)]), *cong([(182, 216), (196, 190), (204, 166), (206, 140)]), *cong([(206, 140), (222, 196), (252, 236), (290, 262)]), (300, 340), *cong([(170, 336), (140, 250), (100, 170), (28, 78)])]
-    de = [*cong([(136, 318), (230, 344), (300, 352), (360, 372)]), *cong([(360, 372), (420, 352), (490, 344), (584, 318)]), *cong([(590, 346), (610, 372)]), *cong([(610, 372), (500, 384), (420, 396), (360, 428)]), *cong([(360, 428), (300, 396), (220, 384), (110, 372)]), (130, 346)]
-    vang = [rgb(s) for s in ('#ffe27a', '#ef8a14', '#782804', '#fff7c8')]
-    for ds in ([canh, lat(canh)], [giua], [de]):
-        T.khoi(ds, *vang)
-    T.ngoc(360, 276, 34, 48, (.93, .12, .07))
-    T.ngoc(360, 96, 11, 19, (1, .75, .3))
-    for s in (-1, 1):
-        T.ngoc(360 + s * 122, 278, 15, 22, (.95, .3, .06))
-        T.ngoc(360 + s * 190, 254, 10, 16, (.95, .3, .06))
-    return T.xuat(np.array([1, .5, .06]), 216)
-
-
-def canh_sen(cx, cy, goc, dai, rong):
-    t = np.linspace(0, 1, 40)
-    r = rong * np.sin(np.pi * t ** .8) ** .9
-    p = np.concatenate([np.stack([r, -dai * t], 1), np.stack([-r, -dai * t], 1)[::-1]])
-    c, s = np.cos(goc), np.sin(goc)
-    return [(cx + x * c - y * s, cy + x * s + y * c) for x, y in p]
-
-
-def sen():
-    T = Tranh(520, 380)
-    vien, sang = rgb('#4a1290'), rgb('#ffffff')
-    for goc, dai, rong, tren, duoi in ((1.32, 215, 36, '#d9a2ff', '#8a35e0'), (.98, 225, 44, '#e6b8ff', '#9a45ea'), (.62, 240, 50, '#efcaff', '#a855f2')):
-        for s in (-1, 1):
-            T.khoi([canh_sen(260, 318, s * goc, dai, rong)], rgb(tren), rgb(duoi), vien, sang, 4, 12)
-    T.khoi([canh_sen(260, 322, 0, 285, 60)], rgb('#fbe6ff'), rgb('#b868f8'), vien, sang, 4, 12)
-    for s in (-1, 1):
-        T.khoi([canh_sen(260 + s * 14, 338, s * .42, 205, 48)], rgb('#fff0ff'), rgb('#c27cfa'), vien, sang, 4, 12)
-        T.khoi([canh_sen(260 + s * 8, 342, s * 1.12, 150, 34)], rgb('#f5d8ff'), rgb('#a24cf0'), vien, sang, 4, 12)
-    return T.xuat(np.array([.62, .2, 1]), 176)
-
-
-def truc():
-    """Nhánh trúc mọc từ dưới phải lên trên trái."""
-    T = Tranh(460, 420)
-    vien, sang = rgb('#06331d'), rgb('#f0ffd8')
-    than = cong([(440, 405), (345, 320), (265, 225), (185, 120)], 20)
-    d = np.gradient(than, axis=0)
-    n = np.stack([-d[:, 1], d[:, 0]], 1) / np.hypot(*d.T)[:, None]
-    day = np.linspace(6, 2, len(than))[:, None]
-    T.khoi([[*map(tuple, than + n * day), *map(tuple, (than - n * day)[::-1])]], rgb('#9be08a'), rgb('#3c9a50'), vien, sang, 3, 6)
-    for i, goc, dai in ((16, -1.75, 170), (18, -.55, 150), (30, -2.0, 190), (32, -.2, 185), (44, -1.55, 165), (46, .25, 170), (59, -.75, 150), (58, -1.3, 110)):
-        x, y = than[min(i, len(than) - 1)]
-        T.khoi([canh_sen(x, y, goc, dai, dai * .105)], rgb('#c9f59a'), rgb('#2f9a4c'), vien, sang, 3, 8)
-    return T.xuat(np.array([.15, .85, .4]), 192)
-
-
 def nhieu(n=256):
     f, ra = np.hypot(*np.meshgrid(np.fft.fftfreq(n) * n, np.fft.fftfreq(n) * n)), []
     for hat, c in ((1, 9), (2, 22), (3, 5)):
@@ -201,16 +77,9 @@ def main(style):
     hinh, bang = {}, {'chu': {}, 'hinh': {}}
     for ten, b in ch['bac'].items():
         hinh[ten], bang['chu'][ten] = chu(b['chu'], style / 'asset/font/ChiTangBong-Title.ttf')
-    for ten, ve, bac, cao in (('mien', mien, 'hoang_de', 216), ('sen', sen, 'thua_tuong', 176), ('truc', truc, 'thieu_khanh', 192)):
-        tep = style / f'asset/nhan-ten/mon/qh_{ten}.png'      # có hình vẽ thật thì dùng, chưa có thì vẽ tạm
-        if tep.exists():
-            im = Image.open(tep).convert('RGBA')
-            im = im.resize((round(im.width * 420 / im.height), 420), Image.LANCZOS)
-            a = np.asarray(im) / 255.
-            hinh[ten] = them_quang(np.dstack([a[..., :3] * a[..., 3:], a[..., 3]]), rgb(ch['bac'][bac]['mau']['hao']), cao)
-        else:
-            hinh[ten] = ve()
-        bang['hinh'][ten] = {}
+    ve = json.loads((style / 'cau-hinh/hinh-ve.json').read_bytes())
+    for ten, v in ve['vat'].items():
+        hinh[ten], bang['hinh'][ten] = vat(BoNet(ve), v), {}
     # xếp hàng, hình cao trước
     W, x, y, hang, cho = 1024, 0, 0, 0, {}
     for ten in sorted(hinh, key=lambda t: (-hinh[t].shape[0], -hinh[t].shape[1])):

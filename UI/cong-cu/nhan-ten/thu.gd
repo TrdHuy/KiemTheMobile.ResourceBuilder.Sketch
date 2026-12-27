@@ -2,6 +2,7 @@ extends SceneTree
 # Cảnh thử nhãn bằng Godot thật. Chạy từ project trống dùng gl_compatibility:
 #   godot --path <project> --resolution 2230x1080 --script thu.gd -- --style=<UI/Style> --ra=<thư mục> --viec=<ghep|phim|bac|bang_chu> [--nen=<ảnh>] [--hang=<json>] [--ten=<tên>] [--khong-shader] [--khong-goi]
 const Lop = preload("nhan_lop.gd")
+const GOC := Lop.GOC
 var ra := ""
 var lop
 var hang := {}
@@ -60,9 +61,11 @@ func doc_hang(ti:float):
 		r.merge({200108:{"doi":"truong","uu_tien":1,"chat":"Tổ đội đánh Bạch Hổ Vương, còn thiếu hai người, ai rảnh vào nhé!"},4001:{"pk":3,"doi":"vien"},4002:{"pk":1}}.get(int(r.id),{}))
 		r.tai_phu = lop.bac_cua("tai_phu",r.mantle)
 		r.quan_ham = lop.bac_cua("quan_ham",r.office)
+		r.danh_hieu = lop.bac_cua("danh_hieu",112 if r.personal.begins_with("Quán Quân") else 111 if r.personal.begins_with("Tân nhân") else 3)
 		if not lop.hinh:   # client tự có tên bậc nên thiếu gói vẫn hiện chữ
 			r.tai_phu = {300000:{"khung":"tp_vo_song","chu":"Vô Song"},600:{"khung":"tp_sieu_pham","chu":"Siêu Phàm"}}.get(int(r.mantle),{})
 			r.quan_ham = {"chu":"Hoàng Đế"} if r.office==8 else {}
+			r.erase("danh_hieu")
 	hang.khac = [{"id":1,"kieu":"roi","point":Vector2(1010,600)*ti,"name":"Huyền Tinh (cấp 7)","color":Color("ffb35a"),"quy":true},{"id":2,"kieu":"roi","point":Vector2(1190,640)*ti,"name":"Kim Sang Dược","color":Color("f4f1e8")},
 		{"id":3,"kieu":"bien","point":Vector2(1230,420)*ti,"name":"Bán đồ xanh giá rẻ"}]
 	for r in hang.quai:
@@ -111,23 +114,22 @@ func phim():
 	await cho(int(chon("khung","120")))
 	quit()
 
-# Mọi bậc tài phú, quan hàm và bốn kiểu danh hiệu cạnh nhau, đúng cỡ khi chơi.
+# Mọi bậc tài phú, quan hàm và bốn kiểu danh hiệu cạnh nhau, đúng cỡ khi chơi. --phong=2 để soi, cửa sổ phải rộng 2230 x phong.
 func bac():
 	RenderingServer.set_default_clear_color(Color(chon("mau","#5a6152")))
 	dung()
+	var phong := float(chon("phong","1"))
+	lop.size = GOC*phong
 	var vai := []
 	for i in 10:
-		vai.append({"id":i,"point":Vector2(300+(i%5)*430,230+floori(i/5.0)*190),"hp":100-i*7,"mp":80,"name":"NguoiChoi%d"%i,"guild":"","personal":"","color":Color("f4f1e8"),"hp_color":Color("3ddc62"),
+		vai.append({"id":i,"point":phong*Vector2(300+(i%5)*430,230+floori(i/5.0)*190),"hp":100-i*7,"mp":80,"name":"NguoiChoi%d"%i,"guild":"","personal":"","color":Color("f4f1e8"),"hp_color":Color("3ddc62"),
 			"tai_phu":lop.bac_cua("tai_phu",lop.bang.bac.tai_phu[i].moc),"quan_ham":lop.bac_cua("quan_ham",i+1) if i<8 else {}})
 	for i in 4:
 		var x:Array = [["Võ Công Cái Thế",3],["Quán Quân Liên Đấu - Đơn Đấu",112],["Tân nhân vương - Thúy Yên",111],["Danh hiệu khác",9]][i]
-		for b in lop.bang.bac.danh_hieu:
-			if x[1]>=b.tu and x[1]<=b.den:
-				vai.append({"id":20+i,"point":Vector2(330+i*530,720),"hp":80,"mp":-1,"name":"MãDanhHiệu%d"%x[1],"guild":"","personal":x[0],"danh_hieu":b,"color":Color("f4f1e8"),"hp_color":Color("3ddc62")})
-				break
+		vai.append({"id":20+i,"point":phong*Vector2(330+i*530,720),"hp":80,"mp":-1,"name":"MãDanhHiệu%d"%x[1],"guild":"","personal":x[0],"danh_hieu":lop.bac_cua("danh_hieu",x[1]),"color":Color("f4f1e8"),"hp_color":Color("3ddc62")})
 	lop.dat(vai,[])
 	await cho(5)
-	await chup("bac")
+	await chup(chon("ten","bac"))
 	quit()
 
 # Tám bậc quan hàm: --phong=1.8 để soi, 1 là cỡ khi chơi. --hien chạy cả màn xuất hiện. Quay thì thêm --khung=<số khung>.
