@@ -841,7 +841,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "25": [
    "chan-dung/*",
@@ -864,7 +865,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "26": [
    "chan-dung/*",
@@ -891,7 +893,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "27": [
    "chan-dung/*",
@@ -914,7 +917,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "28": [
    "chan-dung/*",
@@ -937,7 +941,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "29": [
    "chan-dung/*",
@@ -960,7 +965,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "30": [
    "chan-dung/*",
@@ -983,7 +989,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "31": [
    "chan-dung/*",
@@ -1006,7 +1013,8 @@
    "hud/ruot_*",
    "hud/thanh_khung",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "32": [
    "chan-dung/*",
@@ -1025,7 +1033,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/quang_ba",
-   "chung/sao_*"
+   "chung/sao_*",
+   "trang-bi/*"
   ],
   "34": [
    "chung/bac",
@@ -1043,7 +1052,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "hud/nut_len_ngua"
+   "hud/nut_len_ngua",
+   "trang-bi/*"
   ],
   "35": [
    "chung/dau_muc*",
@@ -1055,7 +1065,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/quang_ba",
-   "chung/sao_*"
+   "chung/sao_*",
+   "trang-bi/*"
   ],
   "36": [
    "chung/dau_muc*",
@@ -1067,7 +1078,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/quang_ba",
-   "chung/sao_*"
+   "chung/sao_*",
+   "trang-bi/*"
   ],
   "37": [
    "chung/bac",
@@ -1085,7 +1097,8 @@
    "chung/nut_khoa",
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
-   "chung/o_*"
+   "chung/o_*",
+   "trang-bi/*"
   ],
   "38": [
    "chung/dau_muc*",
@@ -1097,7 +1110,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/quang_ba",
-   "chung/sao_*"
+   "chung/sao_*",
+   "trang-bi/*"
   ],
   "39": [
    "chung/bien_tieu_de",
@@ -1147,7 +1161,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/quang_ba",
-   "chung/sao_*"
+   "chung/sao_*",
+   "trang-bi/*"
   ],
   "42": [
    "chung/bien_tieu_de",
@@ -1192,7 +1207,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "chung/tien_do_*"
+   "chung/tien_do_*",
+   "trang-bi/*"
   ],
   "45": [
    "chung/bien_tieu_de",
@@ -1211,7 +1227,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "chung/tien_do_*"
+   "chung/tien_do_*",
+   "trang-bi/*"
   ],
   "46": [
    "chung/bien_tieu_de",
@@ -1230,7 +1247,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "chung/tien_do_*"
+   "chung/tien_do_*",
+   "trang-bi/*"
   ],
   "47": [
    "chung/bac",
@@ -1256,7 +1274,8 @@
    "nhan-vat/ket_qua_*",
    "nhan-vat/lo_luyen",
    "nhan-vat/mui_ten_luyen",
-   "nhan-vat/tb_an"
+   "nhan-vat/tb_an",
+   "trang-bi/*"
   ],
   "48": [
    "chung/bac",
@@ -1282,7 +1301,8 @@
    "nhan-vat/ket_qua_*",
    "nhan-vat/lo_luyen",
    "nhan-vat/mui_ten_luyen",
-   "nhan-vat/tb_an"
+   "nhan-vat/tb_an",
+   "trang-bi/*"
   ],
   "49": [
    "chung/bac",
@@ -1308,7 +1328,8 @@
    "nhan-vat/ket_qua_*",
    "nhan-vat/lo_luyen",
    "nhan-vat/mui_ten_luyen",
-   "nhan-vat/tb_an"
+   "nhan-vat/tb_an",
+   "trang-bi/*"
   ],
   "50": [
    "chung/bac",
@@ -1334,7 +1355,8 @@
    "nhan-vat/ket_qua_*",
    "nhan-vat/lo_luyen",
    "nhan-vat/mui_ten_luyen",
-   "nhan-vat/tb_an"
+   "nhan-vat/tb_an",
+   "trang-bi/*"
   ],
   "51": [
    "chung/bac",
@@ -1360,7 +1382,8 @@
    "nhan-vat/ket_qua_*",
    "nhan-vat/lo_luyen",
    "nhan-vat/mui_ten_luyen",
-   "nhan-vat/tb_an"
+   "nhan-vat/tb_an",
+   "trang-bi/*"
   ],
   "52": [
    "chung/bac",
@@ -1386,7 +1409,8 @@
    "nhan-vat/ket_qua_*",
    "nhan-vat/lo_luyen",
    "nhan-vat/mui_ten_luyen",
-   "nhan-vat/tb_an"
+   "nhan-vat/tb_an",
+   "trang-bi/*"
   ],
   "53": [
    "chung/bien_tieu_de",
@@ -1405,7 +1429,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "chung/tien_do_*"
+   "chung/tien_do_*",
+   "trang-bi/*"
   ],
   "54": [
    "chung/bien_tieu_de",
@@ -1554,6 +1579,7 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
+   "trang-bi/*",
    "xa-hoi/thu_*"
   ],
   "61": [
@@ -1575,6 +1601,7 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
+   "trang-bi/*",
    "xa-hoi/thu_*"
   ],
   "62": [
@@ -1659,7 +1686,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "chung/quang_ba"
+   "chung/quang_ba",
+   "trang-bi/*"
   ],
   "67": [
    "chan-dung/*",
@@ -1681,7 +1709,8 @@
    "chung/nut_dong",
    "chung/o_*",
    "nhan-vat/san_khau",
-   "nhan-vat/tb_*"
+   "nhan-vat/tb_*",
+   "trang-bi/*"
   ],
   "69": [
    "chan-dung/*",
@@ -2120,7 +2149,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "chung/tab_doc*"
+   "chung/tab_doc*",
+   "trang-bi/*"
   ],
   "91": [
    "chung/bien_tieu_de",
@@ -2139,7 +2169,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "chung/tab_doc*"
+   "chung/tab_doc*",
+   "trang-bi/*"
   ],
   "92": [
    "chung/bien_tieu_de",
@@ -2155,7 +2186,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "chung/tab_ngang*"
+   "chung/tab_ngang*",
+   "trang-bi/*"
   ],
   "93": [
    "chung/bien_tieu_de",
@@ -2171,7 +2203,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "chung/tab_ngang*"
+   "chung/tab_ngang*",
+   "trang-bi/*"
   ],
   "94": [
    "chung/bien_tieu_de",
@@ -2188,7 +2221,8 @@
    "hoat-dong/phao_hoa",
    "hoat-dong/ruong_*",
    "hoat-dong/ve_quay",
-   "hoat-dong/vo_so"
+   "hoat-dong/vo_so",
+   "trang-bi/*"
   ],
   "95": [
    "chan-dung/*",
@@ -2247,7 +2281,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "98": [
    "chung/bien_tieu_de",
@@ -2276,7 +2311,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "99": [
    "chung/bien_tieu_de",
@@ -2305,7 +2341,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "100": [
    "chung/bien_tieu_de",
@@ -2334,7 +2371,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "101": [
    "chung/bien_tieu_de",
@@ -2363,7 +2401,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "102": [
    "chung/bien_tieu_de",
@@ -2392,7 +2431,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "103": [
    "chung/bien_tieu_de",
@@ -2421,7 +2461,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "104": [
    "chung/bien_tieu_de",
@@ -2450,7 +2491,8 @@
    "hoat-dong/qua_dao",
    "hoat-dong/ruong_*",
    "hoat-dong/the_hang_vip",
-   "hoat-dong/the_thang"
+   "hoat-dong/the_thang",
+   "trang-bi/*"
   ],
   "105": [
    "chung/bien_tieu_de",
@@ -2598,7 +2640,8 @@
    "hoat-dong/gio_hang",
    "hoat-dong/nap_*",
    "hoat-dong/nhan_giam_gia",
-   "hoat-dong/the_hang*"
+   "hoat-dong/the_hang*",
+   "trang-bi/*"
   ],
   "113": [
    "chung/bac",
@@ -2625,7 +2668,8 @@
    "hoat-dong/gio_hang",
    "hoat-dong/nap_*",
    "hoat-dong/nhan_giam_gia",
-   "hoat-dong/the_hang*"
+   "hoat-dong/the_hang*",
+   "trang-bi/*"
   ],
   "114": [
    "chung/bac",
@@ -2648,7 +2692,8 @@
    "hoat-dong/gio_hang",
    "hoat-dong/nap_*",
    "hoat-dong/nhan_giam_gia",
-   "hoat-dong/the_hang*"
+   "hoat-dong/the_hang*",
+   "trang-bi/*"
   ],
   "115": [
    "chung/bac",
@@ -2662,7 +2707,8 @@
    "chung/nut_dong",
    "chung/o_*",
    "chung/tab_doc*",
-   "hoat-dong/the_hang"
+   "hoat-dong/the_hang",
+   "trang-bi/*"
   ],
   "116": [
    "chung/bien_tieu_de",
@@ -2674,7 +2720,8 @@
    "chung/nut_them",
    "chung/nut_tru",
    "chung/o_*",
-   "chung/o_nhap"
+   "chung/o_nhap",
+   "trang-bi/*"
   ],
   "117": [
    "chung/bac",
@@ -2688,7 +2735,8 @@
    "chung/nut_dong",
    "chung/o_*",
    "chung/tab_doc*",
-   "hoat-dong/the_hang"
+   "hoat-dong/the_hang",
+   "trang-bi/*"
   ],
   "118": [
    "chung/bac",
@@ -2706,7 +2754,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "hoat-dong/bang_hieu"
+   "hoat-dong/bang_hieu",
+   "trang-bi/*"
   ],
   "119": [
    "chung/bac",
@@ -2724,7 +2773,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "hoat-dong/bang_hieu"
+   "hoat-dong/bang_hieu",
+   "trang-bi/*"
   ],
   "120": [
    "chung/bac",
@@ -2746,7 +2796,8 @@
    "chung/o_nhap",
    "chung/quang_ba",
    "chung/sao_*",
-   "hoat-dong/bang_hieu"
+   "hoat-dong/bang_hieu",
+   "trang-bi/*"
   ],
   "121": [
    "chung/bac",
@@ -2764,7 +2815,8 @@
    "chung/nut_phu",
    "chung/o_*",
    "chung/o_nhap",
-   "hoat-dong/bang_hieu"
+   "hoat-dong/bang_hieu",
+   "trang-bi/*"
   ],
   "122": [
    "chung/bien_tieu_de",
@@ -2790,7 +2842,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "hoat-dong/can_tien"
+   "hoat-dong/can_tien",
+   "trang-bi/*"
   ],
   "124": [
    "chung/bac",
@@ -2808,7 +2861,8 @@
    "chung/nut_nguy_hiem",
    "chung/nut_phu",
    "chung/o_*",
-   "hoat-dong/can_tien"
+   "hoat-dong/can_tien",
+   "trang-bi/*"
   ],
   "125": [
    "chung/cham_do",
@@ -2965,11 +3019,13 @@
    "chung/nut_them",
    "chung/nut_tru",
    "chung/o_*",
-   "chung/o_nhap"
+   "chung/o_nhap",
+   "trang-bi/*"
   ],
   "136": [
    "chung/o_*",
-   "chung/toast"
+   "chung/toast",
+   "trang-bi/*"
   ],
   "137": [
    "chung/loa",
@@ -2994,7 +3050,8 @@
   ],
   "140": [
    "chung/o_*",
-   "chung/toast"
+   "chung/toast",
+   "trang-bi/*"
   ],
   "141": [
    "chung/bien_tieu_de",

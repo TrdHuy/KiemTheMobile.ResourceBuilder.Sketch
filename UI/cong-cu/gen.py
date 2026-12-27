@@ -1,26 +1,38 @@
 #!/usr/bin/env python3
-"""Tạo tấm hình bằng công cụ ảnh có sẵn của Codex CLI. Dùng: gen.py UI/<Style> [<nhóm/tấm> ...] [--luong 6]. Bỏ qua tấm đã có, trừ khi thêm --lai."""
+"""Tạo tấm hình bằng công cụ ảnh có sẵn của Codex CLI. Dùng: gen.py UI/<Style> [<nhóm/tấm> ...] [--luong 6]. Bỏ qua tấm đã có, trừ khi thêm --lai.
+--goc <thư mục>: vẽ lại theo hình gốc <tên món>.png, giữ dáng, màu và chi tiết của từng món. Không commit hình gốc của game."""
 import argparse,re,shutil,subprocess,sys,tempfile,time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from PIL import Image
 from bo import Bo
 def prompt(b,khoa,tep):
     t=b.tam[khoa]; c,r=t['luoi']; ds=list(t['mon'].items())
     if b.dac(khoa.split('/')[0],ds[0][0]): return f'{tep} - {t["kho"]}, OPAQUE full-bleed painting: {ds[0][1]}. {t["ghi"]}'
     mo='; '.join(f'({i+1}) {m}' for i,(_,m) in enumerate(ds))
     return (f'{tep} - {t["kho"]} sprite sheet with a genuinely transparent background (real alpha). Strict grid of {c} columns x {r} rows, exactly {len(ds)} separate objects in reading order, each centred in its cell with at least 40 px of empty transparent space around it, never touching a neighbour or the canvas edge: {mo}. {t["ghi"]}')
-def chay(b,cap):
+GIU=(' The attached image {} shows the ORIGINAL items on a grey backdrop, in the same grid order as this sheet. Each new object must be recognisably THE SAME ITEM redrawn: identical silhouette, pose, orientation, proportions, number and placement of parts, and the same colour on the same part. '
+     'Missing pieces stay missing, bare gaps between parts stay open. Do not add tassels, ribbons, sleeves, wings, faces, gems or ornaments that the original lacks, and do not drop any it has. Only the rendering changes to the reference style. Ignore the backdrop and any soft glow around an original. The short texts only help to read the small original; when text and picture differ, follow the picture.')
+def bang_goc(t,goc,ra):
+    """Xếp hình gốc thành lưới đúng thứ tự của tấm."""
+    c,r=t['luoi']; o=340; W=Image.new('RGB',(c*o,r*o),'#7d8286')
+    for i,n in enumerate(t['mon']):
+        im=Image.open(Path(goc)/f'{n}.png').convert('RGBA'); k=270/max(im.size); im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS); W.paste(im,(i%c*o+(o-im.width)//2,i//c*o+(o-im.height)//2),im)
+    W.save(ra)
+def chay(b,cap,goc=None):
     t0=time.time(); d=Path(tempfile.mkdtemp(prefix='ui-')); shutil.copy(b.goc/b.ve['anh_mau'],d/'mau.png'); ten={k:f'tam{i}.png' for i,k in enumerate(cap)}
+    anh=['mau.png']
+    if goc: anh+=[f'goc{i}.png' for i in range(len(cap))]; [bang_goc(b.tam[k],goc,d/f'goc{i}.png') for i,k in enumerate(cap)]
     p=(b.ve['phong_cach']+' Use the built-in image generation tool exactly once per image below, matching that style precisely, flat front view, NO text, NO letters, NO numbers unless an item asks for exact wording, NO watermark. Do not redraw the reference sheet itself. '
-       'Save the untouched outputs (no resize, no re-encode) in the current directory under the given names, then stop. No inspection steps.\n'+'\n'.join(prompt(b,k,n) for k,n in ten.items()))
-    r=subprocess.run(['codex','exec','--ignore-user-config','-m','gpt-6.2-sol','--effort','low','--skip-git-repo-check','-C',str(d),'-s','workspace-write','--json','-i',str(d/'mau.png'),'--',p],stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=420)
+       'Save the untouched outputs (no resize, no re-encode) in the current directory under the given names, then stop. No inspection steps.\n'+'\n'.join(prompt(b,k,n)+(GIU.format(f'goc{i}.png') if goc else '') for i,(k,n) in enumerate(ten.items())))
+    r=subprocess.run(['codex','exec','--ignore-user-config','-m','gpt-6.2-sol','--effort','low','--skip-git-repo-check','-C',str(d),'-s','workspace-write','--json',*(x for a in anh for x in ('-i',str(d/a))),'--',p],stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=420)
     for k,n in ten.items():
         ok=(d/n).exists(); o=b.nguon/'tam'/f'{k}.png'; o.parent.mkdir(parents=True,exist_ok=True)
         if ok: shutil.copy(d/n,o)
         print(('xong ' if ok else 'HỎNG ')+k,f'{time.time()-t0:.0f}s','' if ok else (r.stdout+r.stderr)[-300:],flush=True)
     shutil.rmtree(d)
 if __name__=='__main__':
-    a=argparse.ArgumentParser(); a.add_argument('style'); a.add_argument('tam',nargs='*'); a.add_argument('--luong',type=int,default=6); a.add_argument('--lai',action='store_true'); a=a.parse_args(); b=Bo(a.style)
+    a=argparse.ArgumentParser(); a.add_argument('style'); a.add_argument('tam',nargs='*'); a.add_argument('--luong',type=int,default=6); a.add_argument('--lai',action='store_true'); a.add_argument('--goc'); a=a.parse_args(); b=Bo(a.style)
     ks=[k for k in (a.tam or b.tam) if a.lai or not (b.nguon/'tam'/f'{k}.png').exists()]
-    print(len(ks),'tấm'); caps=[ks[i:i+2] for i in range(0,len(ks),2)]
-    with ThreadPoolExecutor(a.luong) as e: list(e.map(lambda c:chay(b,c),caps))
+    print(len(ks),'tấm'); m=1 if a.goc else 2; caps=[ks[i:i+m] for i in range(0,len(ks),m)]
+    with ThreadPoolExecutor(a.luong) as e: list(e.map(lambda c:chay(b,c,a.goc),caps))
