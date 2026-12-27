@@ -140,10 +140,15 @@ def build_adapter(model, action, tools, sprites, out, parts, profile, workers):
         frames = json.loads((render / "manifest.json").read_text())["frames"]
         for row in frames:
             key = f"{row['direction']}/{row['pose']:03}"
-            src = neck_dir / "parts" / key / "BODY.png"
-            if sha(src) != hashes[key]:
-                raise ValueError(f"Sai SHA BODY tại {key}")
-            shutil.copyfile(src, render / "parts" / key / "BODY.png")
+            # Model có tóc A3 rủ trước vai lấy thêm hai lớp tay từ lượt vẽ không có tóc.
+            for role in ("BODY", "LEFTHAND", "RIGHTHAND"):
+                name = key if role == "BODY" else f"{key}/{role}"
+                if role != "BODY" and name not in hashes:
+                    continue
+                src = neck_dir / "parts" / key / f"{role}.png"
+                if sha(src) != hashes[name]:
+                    raise ValueError(f"Sai SHA {role} tại {key}")
+                shutil.copyfile(src, render / "parts" / key / f"{role}.png")
 
 
 def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
