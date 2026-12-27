@@ -8,6 +8,8 @@ def co(px,*k):
 co(128,'chung/bieu_tuong','xa-hoi/bieu_tuong','hoat-dong/ban_do'); co(160,'hud/pk','nhan-vat/ngu_hanh'); co(180,'hud/hanh_dong','nhan-vat/o_trang_bi','hoat-dong/he_thong')
 co(216,'chung/o','hoat-dong/phuc_loi','hoat-dong/mua_ban'); co(220,'hud/menu','hud/chuc_nang'); co(320,'hud/ky_nang'); co(140,'chung/nhap','nut_dong','nut_cong','dong','bac','khoa','truot_num','nut_thu_gon','nut_mo_rong','huy_hieu_cap','huy_hieu_he','vuong_mien','dau_lau')
 co(280,'cong_tac_tat','cong_tac_bat','day_treo'); co(440,'o_nhap','o_nhap_toi','the_hang','the_hang_vip','bang_hieu'); co(260,'khung_chan_dung','khung_muc_tieu','the_muc','the_muc_chon','nut_nho','huyen_tinh','mui_ten_luyen','bua_ren'); co(420,'khung_ban_do','ket_qua_thanh_cong','ket_qua_that_bai'); co(400,'can_nen','bien_ten'); co(1100,'banh_xe'); co(180,'vao-game/bieu_tuong'); co(800,'vao-game/the')
+co(320,'chan-dung/nam','chan-dung/nu'); co(200,*(k for k in T if k.startswith('ky-nang/')))
+TRON={'chan-dung','ky-nang'}   # nhóm hình tròn đặc: cắt đúng đường tròn, mọi món cùng cỡ
 # Lề không co giãn, theo tỉ lệ cạnh: trái, trên, phải, dưới. Tổng hai phía bằng 1 nghĩa là không co chiều đó.
 LAT={**{n:(.24,.5,.06,.5) for n in('the_nv','the_nv_chon','the_nv_moi')},'o_ten':(.08,.5,.08,.5),
  'khung':(.16,.16,.16,.16),'bien_tieu_de':(.2,.5,.2,.5),**{n:(.14,.5,.14,.5) for n in('nut_chinh','nut_phu','nut_nguy_hiem','nut_khoa')},**{n:(.16,.16,.16,.16) for n in('o_thuong','o_tot','o_hiem','o_tran_quy','o_tuyet_pham','o_dang_chon')},
@@ -42,4 +44,6 @@ def so(s):
 MAN={}
 for s,mon in _:
     for m in so(s): MAN[str(m)]=sorted(set(MAN.get(str(m),[]))|set(mon))
+for s,x in (('9 12 13 21 24-32 56-59 62-74 77-89 95 96','chan-dung/*'),('12 17 39 40 42 43 127-130','ky-nang/*')):
+    for m in so(s): MAN[str(m)]=sorted({*MAN[str(m)],x})
 MAN=dict(sorted(MAN.items(),key=lambda i:int(i[0])))

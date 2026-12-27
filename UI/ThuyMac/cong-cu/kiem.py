@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from nguon import T
-from lap import LAT,MAN
+from lap import LAT,MAN,TRON
 G=Path(__file__).resolve().parents[1]; loi=[]; tat=set(); nang=0
 for g in sorted({k.split('/')[0] for k in T}):
     if not (G/g/'ui.json').exists(): print('bỏ qua nhóm chưa nộp:',g); continue
@@ -22,6 +22,9 @@ for g in sorted({k.split('/')[0] for k in T}):
         if (a>200).sum()<.02*a.size: loi.append(f'{g}/{n}: gần như rỗng')
         if n.startswith(('khung_chan','khung_muc','khung_ban','vong_')) or n=='khung':
             if a[h*9//20:h*11//20,w*9//20:w*11//20].max()>20: loi.append(f'{g}/{n}: lòng khung không trong suốt')
+        if g in TRON:   # đĩa tròn đặc: vuông cạnh, góc trống, phần trong đường tròn kín
+            y,x=np.mgrid[:h,:w]+.5; q=np.hypot(x-w/2,y-h/2)
+            if h!=w or a[q>w/2+1].max()>0 or a[q<w/2-2].min()<255: loi.append(f'{g}/{n}: không phải đĩa tròn đặc')
         l=m.get('lat')
         if (n in LAT)!=bool(l): loi.append(f'{g}/{n}: thiếu hoặc thừa lề')
         if l and (l[0]+l[2]>=w or l[1]+l[3]>h+1): loi.append(f'{g}/{n}: lề {l} vượt {w}x{h}')

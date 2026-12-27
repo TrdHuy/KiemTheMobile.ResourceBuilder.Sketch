@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 from nguon import T
-from lap import CO,LAT,MAN,QUANG
+from lap import CO,LAT,MAN,QUANG,TRON
 G=Path(__file__).resolve().parents[1]
 def gan_o(a,c,r,n):
     """Gán từng mảng liền vào ô lưới gần nhất theo hàng rồi cột; tránh phụ thuộc vào lưới đều tuyệt đối."""
@@ -29,6 +29,12 @@ def gan_o(a,c,r,n):
                 for i in set(to)-set(xep): min(phu,key=lambda p:np.hypot(*np.subtract(tam(p[0]),tam(i)))).append(i)
                 return lab,phu,m
     raise SystemExit(f'không tách đủ {n} món')
+def tron(i,cao):
+    """Đĩa tròn: lấy đường tròn nội tiếp phần đặc, bỏ mép nham nhở, xuất đúng cao x cao."""
+    m=np.asarray(i)[...,3]>200; ys,xs=np.flatnonzero(m.any(1)),np.flatnonzero(m.any(0)); cy,cx=(ys[0]+ys[-1]+1)/2,(xs[0]+xs[-1]+1)/2
+    r=nd.distance_transform_edt(np.pad(nd.binary_fill_holes(m),1))[round(cy)+1,round(cx)+1]-2
+    A=np.array(i.convert('RGB').crop((round(cx-r),round(cy-r),round(cx+r),round(cy+r))).resize((cao,cao),Image.LANCZOS)); y,x=np.mgrid[:cao,:cao]+.5
+    return Image.fromarray(np.dstack([A,np.uint8(np.clip(cao/2-.5-np.hypot(x-cao/2,y-cao/2)+.5,0,1)*255)]),'RGBA')
 def nhom(ten):
     kho={}; (G/ten/'mon').mkdir(parents=True,exist_ok=True); [p.unlink() for p in (G/ten/'mon').glob('*.png')]
     for k,t in T.items():
@@ -42,6 +48,7 @@ def nhom(ten):
             ra=[]
             for (n,_),ids in zip(t['mon'],ds):
                 q=np.isin(lab,[i+1 for i in ids]); B=A.copy(); B[~q]=0; ys,xs=np.flatnonzero(q.any(1)),np.flatnonzero(q.any(0)); ra.append((n,Image.fromarray(B[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1])))
+        if ten in TRON: ra=[(n,tron(i,CO[n])) for n,i in ra]
         for n,i in ra:
             cao=CO.get(n)   # thu về cỡ dùng (gấp đôi cỡ hiện trên khung 2230x1080 để nét trên máy màn hình lớn)
             if cao and max(i.size)>cao: s=cao/max(i.size); i=i.resize((max(1,round(i.width*s)),max(1,round(i.height*s))),Image.LANCZOS)

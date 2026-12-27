@@ -8,6 +8,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315 (màn 1 đ�
 | `icon/` | Icon ứng dụng. Owner chọn `hiep`: lắp các file trong `icon/xuat/hiep/`. `kiem` là phương án không dùng, giữ để tham khảo |
 | `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `nhan-vat-dong/` | Nhân vật nam, nữ chuyển động cho màn chọn và tạo nhân vật, xem [README](nhan-vat-dong/README.md) |
+| `chan-dung/` | 11 chân dung người chơi, tên trùng `SpriteName` của client (`Male_1`, `Female_1`...) |
+| `ky-nang/` | Icon kỹ năng, tên là mã icon của client (`708-1`...). Hiện có phái Võ Đang |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
@@ -26,6 +28,8 @@ Trong mỗi nhóm: `mon/` là hình để tích hợp, `ui.json` là thông số
 - Bốn nền trong `vao-game/` phóng kín màn hình và cắt phần thừa. Vùng giữa để trống cho logo, biểu mẫu và nhân vật.
 - `the_nv*` có ô tròn bên trái để đặt ảnh chân dung cắt tròn.
 - `nhan_vat_*` là tranh gốc đứng yên, dùng để dựng `nhan-vat-dong/`. Trong game dùng bản chuyển động; tranh tĩnh chỉ để dự phòng, mép dưới ảnh là gót chân. Đặt chân ở khoảng 78% chiều cao màn hình, cao khoảng 710 px trên khung 1080, thêm bóng elip mờ dưới chân.
+- `chan-dung/` và `ky-nang/` là đĩa tròn đặc, vẽ dưới khung. Đường kính và tâm tính theo khung: `khung_chan_dung` 0,70 chiều rộng, tâm (0,506; 0,492); `khung_muc_tieu` 0,69, tâm (0,498; 0,522); `vong_ky_nang` 0,84, tâm (0,497; 0,508); `vong_dang_chon` 0,71, tâm (0,503; 0,512).
+- Màu nền icon kỹ năng cho biết loại chiêu: đỏ là đòn đánh, xanh mực là bị động, vàng là hỗ trợ và vòng sáng. Icon chưa có trong `ky-nang/` thì dùng hình cũ.
 - `man.<số màn>`: món dùng cho màn đó, đánh số như trong #315. Bảng đọc nhanh ở [BANG-MAN.md](BANG-MAN.md). `chung/o_*` nghĩa là mọi món có tên bắt đầu bằng `o_`.
 
 ## Font
