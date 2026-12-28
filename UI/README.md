@@ -1,6 +1,39 @@
 # Bộ giao diện trong game
 
-Mỗi style là một thư mục chỉ gồm hình và cấu hình. Code và quy ước tên món dùng chung cho mọi style, theo KiemTheMobile#315.
+Mỗi style là một thư mục riêng. Công cụ và quy ước tên món dùng chung cho mọi style, theo KiemTheMobile#315.
+
+## Đặt file ở đâu
+
+Hỏi một câu: **làm một style khác thì file này có phải viết lại không?** Có thì đặt ở `UI/<Style>/`. Không thì đặt ở `UI/cong-cu/` hoặc `UI/quy-uoc/`.
+
+| Loại file | Chỗ đặt | Ví dụ |
+|---|---|---|
+| Hình client dùng | `<Style>/asset/<nhóm>/mon/` | `ThuyMac/asset/nhan-ten/mon/dh_ca_nhan.png` |
+| Font | `<Style>/asset/font/` | `ThuyMac/asset/font/ChiTangBong-Title.ttf` |
+| Shader | `<Style>/asset/<nhóm>/` | `ThuyMac/asset/nhan-ten/quan-ham.gdshader` |
+| File do công cụ dựng ra cho client | `<Style>/asset/<nhóm>/` | `ThuyMac/asset/nhan-ten/hoang-de-nhe.luoi`, `hieu-ung.json` |
+| Code dựng lưới, dựng ảnh riêng của thiết kế | `<Style>/nguon/<nhóm>/` | `ThuyMac/nguon/nhan-ten/dung_luoi.gd` |
+| Cấu hình, màu, cỡ, nhịp | `<Style>/cau-hinh/` | `ThuyMac/cau-hinh/quan-ham.json` |
+| Concept, tấm gốc, nét gốc | `<Style>/nguon/` | `ThuyMac/nguon/net-goc-nhan-ten/` |
+| Ảnh để người xem | `<Style>/xem/` | `ThuyMac/xem/font-nhan-ten.png` |
+| Công cụ chung: cắt, đóng gói, kiểm | `cong-cu/` | `cong-cu/nhan-ten/dung_hieu_ung.py` |
+| Code chép vào app | `cong-cu/<nhóm>/` | `cong-cu/nhan-ten/hieu_ung.gd` |
+| Tên món, bảng màn | `quy-uoc/` | `quy-uoc/mon.json` |
+
+- **Mỗi file nguồn chỉ có một bản.** Shader sửa thẳng ở `asset/` của style; công cụ chỉ đọc, không chép.
+- Không sửa tay file do công cụ dựng ra. Sửa cấu hình hoặc phần riêng của style rồi dựng lại.
+- Code trong `cong-cu/` nhận style qua đối số, không ghi tên style.
+- `kiem.py` chặn shader, lưới, ảnh, font và tên style nằm trong `cong-cu/`. CI chạy phép kiểm này.
+
+**Thêm một style mới:** làm theo mục [Thêm style mới](#thêm-style-mới). Không sửa `cong-cu/`.
+
+**Thêm một hiệu ứng mới cho nhãn tên:**
+
+1. Đặt shader vào `<Style>/asset/nhan-ten/`.
+2. Thêm phần dựng ảnh và lưới vào `<Style>/nguon/nhan-ten/`, số liệu vào `<Style>/cau-hinh/`.
+3. Chạy `dung_hieu_ung.py`, xem bằng `thu.gd`. Chi tiết ở [README nhãn tên](cong-cu/nhan-ten/README.md).
+
+## Thư mục
 
 | Thư mục | Nội dung |
 |---|---|
@@ -16,18 +49,24 @@ Trong mỗi style:
 | `asset/font/` | Font khai trong `bo.json`: `Title`, `Text`, và hai font nhãn tên `NhanVat`, `BangHoi` nếu có | Có |
 | `asset/nhan-vat-dong/` | Dữ liệu nhân vật chuyển động, xem [README](cong-cu/nhan-vat-dong/README.md) | Có |
 | `asset/icon/` | Icon ứng dụng, `xuat/` là file đủ cỡ cho Android | Trong bản cài |
+| `asset/nhan-ten/` | Gói nhãn trên đầu nhân vật: atlas, shader, lưới, bảng kê, xem [README](cong-cu/nhan-ten/README.md) | Có |
 | `cau-hinh/` | Cấu hình JSON của style | Không |
-| `nguon/` | Tấm gốc, concept, nét chữ gốc, mô tả chuyển động nhân vật | Không |
+| `nguon/` | Tấm gốc, concept, nét chữ gốc, mô tả chuyển động nhân vật, code dựng riêng của style | Không |
 | `xem/` | Bảng xem từng nhóm, `man/` là ảnh màn mẫu | Không |
 
 ## Thêm style mới
 
-Ví dụ `UI/NewStyle`. Không phải viết hay sửa code, CI tự kiểm mọi thư mục có `cau-hinh/bo.json`.
+Ví dụ `UI/NewStyle`. Không phải sửa `cong-cu/`, CI tự kiểm mọi thư mục có `cau-hinh/bo.json`.
 
 1. Đặt hình vào `asset/<nhóm>/mon/<tên>.png`, tên lấy từ `quy-uoc/mon.json`. Nhóm nào đã khai trong `bo.json` thì phải đủ món.
 2. Đặt font `Title` và `Text` vào `asset/font/`.
 3. Viết `cau-hinh/bo.json` và `cau-hinh/lap.json`, có thể chép từ `ThuyMac` rồi sửa.
 4. Chạy `cat.py` để ghi `ui.json`, `xem.py` để vẽ bảng xem, `kiem.py` để kiểm.
+
+Style có nhãn tên thì thêm:
+
+- `cau-hinh/nhan-ten.json`, ba shader `nhan-khung`, `nhan-chu` và shader hiệu ứng trong `asset/nhan-ten/`.
+- `nguon/nhan-ten/dung_anh.py`, `dung_luoi.gd` nếu có hiệu ứng, `dung_khung.py` nếu có khung vẽ bằng lệnh. Cách viết ở [README nhãn tên](cong-cu/nhan-ten/README.md#phần-riêng-của-style).
 
 Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `cat.py` cắt hình từ tấm trong `nguon/tam/` thay cho bước 1. Workflow đưa UI sang Godot hiện chỉ xuất `ThuyMac`.
 
@@ -52,6 +91,8 @@ python cong-cu/icon.py ThuyMac                          # ghép icon ứng dụn
 python cong-cu/kiem.py ThuyMac                          # kiểm món như CI
 python cong-cu/font/dung_font.py ThuyMac NhanVat        # dựng một font từ nét gốc, bỏ tên thì dựng tất cả
 python cong-cu/font/kiem_font.py ThuyMac                # kiểm font như CI
+python cong-cu/nhan-ten/dong_goi.py ThuyMac             # ghép atlas khung nhãn tên
+python cong-cu/nhan-ten/dung_hieu_ung.py ThuyMac godot  # dựng gói hiệu ứng nhãn tên, godot là đường dẫn Godot 4.7
 python cong-cu/bang_man.py                              # ghi lại BANG-MAN.md sau khi sửa quy-uoc/
 ```
 

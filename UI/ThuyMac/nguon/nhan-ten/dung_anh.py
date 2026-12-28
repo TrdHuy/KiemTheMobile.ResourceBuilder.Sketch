@@ -1,12 +1,10 @@
-#!/usr/bin/env python3
-"""Dựng gói hiệu ứng quan hàm: quan_ham.py UI/<Style> [godot]. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title, ghi vào asset/nhan-ten/
-hieu-ung.json, các tệp .luoi, quan-ham.gdshader, quan-ham.png (chữ dạng khoảng cách và vật trang trí), nhieu.png. Cần pillow numpy scipy và Godot 4.7."""
-import heapq, json, subprocess, sys, tempfile
-from pathlib import Path
+"""Ảnh của 8 quan hàm Thủy Mặc: chữ dạng khoảng cách, vật trang trí, nhiễu. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title.
+Các kênh màu theo đúng cách quan-ham.gdshader đọc. cong-cu/nhan-ten/dung_hieu_ung.py gọi anh()."""
+import heapq, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
-from hinh import BoNet, vat
+from hinh import BoNet, Tranh, rgb
 
 CO = 300           # cỡ chữ lúc dựng; mọi khoảng cách tính theo cỡ này
 THU = .26          # thu lại khi cất vào atlas
@@ -80,12 +78,32 @@ def nhieu(n=256):
     return Image.fromarray(np.uint8(np.dstack(ra) * 255))
 
 
-def main(style, godot='godot'):
-    style = Path(style).resolve()
-    ch, ra = json.loads((style / 'cau-hinh/quan-ham.json').read_bytes()), style / 'asset/nhan-ten'
+def vat(bo, v):
+    """Vật trang trí quan hàm, có quầng sáng, màu nhân sẵn alpha."""
+    T = Tranh(*v['co'], 2, 0, 5, v['net_vien'], v['vat'], .095)
+    bo.ve(T, v['net'], v['chat'], np.array([[1, 0, v['goc'][0]], [0, 1, v['goc'][1]]], float), 1.)
+    return quang_nhan(T.anh(), rgb(v['hao']), v['cao'])
+
+
+def quang_nhan(o, hao, cao):
+    """Thêm quầng sáng quanh vật trang trí, thu về chiều cao `cao`; màu nhân sẵn alpha."""
+    o = np.pad(np.dstack([o[..., :3] * o[..., 3:], o[..., 3]]), ((60, 60), (60, 60), (0, 0)))
+    m = (o[..., 3] > .5).astype(float)
+    q = np.clip(nd.gaussian_filter(m, 7) + .9 * nd.gaussian_filter(m, 18), 0, 1) * .75
+    y, x = np.mgrid[:o.shape[0], :o.shape[1]]
+    q *= np.clip(np.minimum.reduce([x, y, o.shape[1] - 1 - x, o.shape[0] - 1 - y]) / 40, 0, 1)
+    o = np.dstack([o[..., :3] + hao * (q * (1 - o[..., 3]))[..., None], o[..., 3] + q * (1 - o[..., 3]) * .45])
+    w = round(o.shape[1] * cao / o.shape[0])
+    return np.dstack([np.asarray(Image.fromarray(np.float32(o[..., i])).resize((w, cao), Image.LANCZOS)) for i in range(4)]).clip(0, 1)
+
+
+def anh(style):
+    """Trả (các ảnh, số liệu cho dung_luoi.gd). Mỗi ảnh là (tên trong bảng kê, tên tệp, ảnh, có mipmap không)."""
+    ch = json.loads((style / 'cau-hinh/quan-ham.json').read_bytes())
+    tep_font = style / 'asset/font' / (json.loads((style / 'cau-hinh/bo.json').read_bytes())['font']['Title'] + '.ttf')
     hinh, bang = {}, {'chu': {}, 'hinh': {}}
     for ten, b in ch['bac'].items():
-        hinh[ten], bang['chu'][ten] = chu(b['chu'], style / 'asset/font/ChiTangBong-Title.ttf')
+        hinh[ten], bang['chu'][ten] = chu(b['chu'], tep_font)
     ve = json.loads((style / 'cau-hinh/hinh-ve.json').read_bytes())
     for ten, v in ve['vat'].items():
         hinh[ten], bang['hinh'][ten] = vat(BoNet(ve), v), {'khung': [-v['goc'][0] - 60, -v['goc'][1] - 60, v['co'][0] + 120, v['co'][1] + 120]}
@@ -103,22 +121,6 @@ def main(style, godot='godot'):
         h, w = hinh[ten].shape[:2]
         A[y:y + h, x:x + w] = hinh[ten]
         (bang['chu'] if ten in bang['chu'] else bang['hinh'])[ten]['o'] = [x, y, w, h]
-    Image.fromarray(np.uint8(A * 255 + .5)).save(ra / 'quan-ham.png', optimize=True)
-    nhieu().save(ra / 'nhieu.png', optimize=True)
-    day = Path(__file__).resolve().parent
-    with tempfile.TemporaryDirectory() as tam:
-        (Path(tam) / 'project.godot').write_text('config_version=5\n')
-        (Path(tam) / 'o-anh.json').write_text(json.dumps({'atlas': [W, H], **bang}))
-        log = subprocess.run([godot, '--headless', '--path', tam, '--script', day / 'dung_hieu_ung.gd', '--', f'--cau-hinh={style}/cau-hinh/quan-ham.json',
-                              f'--o-anh={tam}/o-anh.json', f'--shader={day}/quan_ham.gdshader', f'--ra={ra}'], capture_output=True, text=True, timeout=120)
-    print(log.stdout)
-    if 'XONG' not in log.stdout or 'ERROR' in log.stderr:
-        raise SystemExit(log.stderr)
-    dung = {f'{t.replace("_", "-")}-{m}.luoi' for t, b in ch['bac'].items() for m in ('nhe', 'day-du')[:1 + ('day_du' in b)]}
-    if thua := {p.name for p in ra.glob('*.luoi')} - dung:
-        raise SystemExit(f'lưới thừa, xóa tay: {sorted(thua)}')
     print(f'quan-ham.png {W}x{H}', {t: v['rong'] for t, v in bang['chu'].items()})
-
-
-if __name__ == '__main__':
-    main(*sys.argv[1:])
+    return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False)],
+            {**ch, 'atlas': [W, H], **bang})

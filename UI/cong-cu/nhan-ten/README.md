@@ -21,21 +21,42 @@ Script chép vào client:
 | `hieu_ung.gd` | Phát gói hiệu ứng. Không biết gì về từng hiệu ứng |
 | `nhan_lop.gd` | Xếp và vẽ cả cụm nhãn, gọi `hieu_ung.gd`. Chép vào client hoặc viết lại theo cùng cách |
 
-Chỉ dùng trên máy dựng:
+Công cụ chung, chỉ dùng trên máy dựng:
 
 | Tệp | Dùng để |
 |---|---|
-| `ThuyMac/cau-hinh/nhan-ten.json` | Vùng cắt, chiều cao, màu và hiệu ứng từng bậc, bậc nào dùng khung nào |
-| `ThuyMac/cau-hinh/quan-ham.json` | Chữ, màu, nét khí và mức hiệu ứng của 8 quan hàm |
-| `ThuyMac/cau-hinh/hinh-ve.json` | Hình dáng 11 khung và ba vật trang trí quan hàm vẽ bằng lệnh |
-| `dong_goi.py` | Ghép atlas khung, chép hai shader: `python UI/cong-cu/nhan-ten/dong_goi.py UI/ThuyMac` |
-| `quan_ham.py`, `dung_hieu_ung.gd` | Dựng gói hiệu ứng: `python UI/cong-cu/nhan-ten/quan_ham.py UI/ThuyMac <đường dẫn Godot 4.7>` |
-| `nhan_khung.gdshader`, `nhan_chu.gdshader`, `quan_ham.gdshader` | Bản gốc của ba shader trong gói |
-| `hinh.py` | Bộ nét vẽ dùng chung: nét bút, mây cuộn, cánh, ngọc, vát cạnh, chất liệu |
+| `dong_goi.py` | Ghép atlas khung: `python UI/cong-cu/nhan-ten/dong_goi.py UI/ThuyMac` |
+| `dung_hieu_ung.py`, `dung_hieu_ung.gd` | Dựng gói hiệu ứng, ghi mã băm rồi nạp thử bằng `hieu_ung.gd`: `python UI/cong-cu/nhan-ten/dung_hieu_ung.py UI/ThuyMac <đường dẫn Godot 4.7>` |
+| `hinh.py` | Bộ nét vẽ: nét bút, mây cuộn, cánh, ngọc, vát cạnh, chất liệu |
 | `thu.gd` | Cảnh thử bằng Godot, nạp từ gói như client |
 
-Sửa ở `cau-hinh/` hoặc ở shader gốc rồi chạy lại lệnh dựng, không sửa tay trong `asset/`. Sửa `hinh-ve.json` thì chạy cả hai lệnh.
+Riêng Thủy Mặc:
+
+| Tệp trong `ThuyMac/` | Dùng để |
+|---|---|
+| `asset/nhan-ten/*.gdshader` | Ba shader. Sửa thẳng ở đây rồi dựng lại gói để cập nhật mã băm |
+| `nguon/nhan-ten/dung_luoi.gd` | Lưới và tham số quan hàm: khí, chữ, hạt, vương miện, sen, trúc, rồng |
+| `nguon/nhan-ten/dung_anh.py` | Chữ dạng khoảng cách, vật trang trí, nhiễu |
+| `nguon/nhan-ten/dung_khung.py` | Khung sơn mài, khung và ruột thanh máu |
+| `cau-hinh/nhan-ten.json` | Vùng cắt, chiều cao, màu và hiệu ứng từng bậc, bậc nào dùng khung nào |
+| `cau-hinh/quan-ham.json` | Chữ, màu, nét khí và mức hiệu ứng của 8 quan hàm |
+| `cau-hinh/hinh-ve.json` | Hình dáng 11 khung và các vật trang trí quan hàm |
+
+File mới đặt ở đâu: xem [Đặt file ở đâu](../../README.md#đặt-file-ở-đâu). Sửa `hinh-ve.json` thì chạy cả hai lệnh.
 Dựng lại từ cùng nguồn cho ra tệp giống hệt.
+
+## Phần riêng của style
+
+Công cụ tìm ba tệp theo tên cố định trong `UI/<Style>/nguon/nhan-ten/`:
+
+| Tệp | Hàm phải có |
+|---|---|
+| `dung_khung.py` (tùy chọn) | `khung_ve(style, ch)` trả lần lượt tên, ảnh RGBA, số đo của từng khung. `ch` là `nhan-ten.json`. Không có tệp này thì mọi khung lấy từ hình trong `mon/` |
+| `dung_anh.py` | `anh(style)` trả danh sách (tên trong bảng kê, tên tệp, ảnh, có mipmap không) và số liệu cho `dung_luoi.gd` |
+| `dung_luoi.gd` | `dung(goi, so_lieu)`, gọi `goi.vat_lieu`, `goi.hieu_ung`, rồi `goi.muc` cho từng mức |
+
+Khung phải đủ các tên mà `nhan_lop.gd` dùng, kể cả `thanh_hp`, `thanh_mp`. Thiếu một khung trong khi vẫn có atlas và shader thì ô đó hiện nền trắng.
+Đã thử bằng một style giả ngoài repo, chỉ có một khung và một hiệu ứng: dựng và vẽ được mà không sửa công cụ.
 
 ## Ghép vào client
 
@@ -65,8 +86,8 @@ lop.dat(nguoi, vat, khac)        # gọi mỗi khung hình
 
 ### Thêm hoặc sửa hiệu ứng
 
-1. **Đổi màu, chữ, nét khí, nhịp của quan hàm:** sửa `cau-hinh/quan-ham.json`. Đổi cách chuyển động thì sửa `quan_ham.gdshader`.
-2. **Hiệu ứng mới với shader khác hẳn:** thêm vào `dung_hieu_ung.gd` phần dựng lưới và mục tương ứng của `hieu-ung.json`, theo định dạng ở mục Gói hiệu ứng. Tệp này ghi lại cả bảng kê nên không thêm tay vào `asset/`.
+1. **Đổi màu, chữ, nét khí, nhịp của quan hàm:** sửa `cau-hinh/quan-ham.json`. Đổi cách chuyển động thì sửa `asset/nhan-ten/quan-ham.gdshader`.
+2. **Hiệu ứng mới với shader khác hẳn:** đặt shader vào `asset/nhan-ten/`, thêm ảnh vào `dung_anh.py` và lưới vào `dung_luoi.gd` của style. Công cụ ghi lại cả bảng kê nên không sửa tay `hieu-ung.json`.
 3. **Gắn vào quan hàm:** trong `bac.quan_ham` của `cau-hinh/nhan-ten.json`, trường `khi` là tên hiệu ứng. Khai cùng tên ở `muc` để chữ thay thế có màu.
 4. Chạy lệnh dựng, xem bằng `thu.gd`, đẩy gói lên server.
 
@@ -230,7 +251,7 @@ Nằm trên cùng, chỉ có chữ và hiệu ứng, không khung. Bậc cao th�
 | 1 | Trí Sự | mực xám, gạch chân | 0, 0 |
 
 - **Cách chạy:** mỗi bậc có một lưới dựng sẵn trong gói. Shader lo toàn bộ chuyển động, lặp mỗi 6 giây; CPU không tính lại hình. Mỗi người có quan hàm tốn một lệnh vẽ.
-- **Chữ:** `quan_ham.py` dựng 8 tên thành ảnh khoảng cách, nên đổi tên hay font phải chạy lại. Trường `chu` trong hàng dữ liệu chỉ dùng khi thiếu hình.
+- **Chữ:** `dung_anh.py` dựng 8 tên thành ảnh khoảng cách, nên đổi tên hay font phải chạy lại. Trường `chu` trong hàng dữ liệu chỉ dùng khi thiếu hình.
 - **Màn xuất hiện:** dài 1,3 giây, chạy khi người chơi vừa hiện ra hoặc vừa đổi bậc. Đặt `lop.xuat_hien = false` để tắt. Client cần giữ `id` ổn định, nếu không màn này sẽ chạy lại.
 - **Tắt hiệu ứng hoặc thiếu gói:** gọi `nap_hieu_ung({})`. Quan hàm còn chữ font Title cỡ 34 có viền sáng.
 - **Số lần lấy mẫu mỗi điểm ảnh:** ánh nền 1, mỗi nét khí 2, chữ 3, vật trang trí 1, hạt và sao 0. Chỗ nhiều nét khí chồng nhau thì cộng dồn.
@@ -255,9 +276,9 @@ Tắt lớp nào thì ghi số của lớp đó vào `tat` trong `day_du`, ví d
 
 - **Rồng:** đầu, chân, đuôi là hình vẽ bằng lệnh trong `hinh-ve.json`; thân, vây, râu do shader dựng dọc đường `duong` (x, y, độ sâu). Rồng được vẽ hai lượt, sau chữ và trước chữ, mỗi lượt chỉ tô phần có độ sâu tương ứng.
 - **Chỉnh nhanh trong `day_du`:** `dai`, `day`, `co_rong` là cỡ rồng; `nhip` là giây đóng từng chữ; `dinh` là giây cao trào; `mo_net` là độ mờ khí hai bên; `nang` là độ nâng cả cụm để rồng không đè nhãn dưới.
-- **Mã shader:** cùng tệp `quan_ham.gdshader`. Bảng kê ghi biến thể `DAY_DU` cho mức đầy đủ, mức nhẹ không biên dịch phần này.
+- **Mã shader:** cùng tệp `quan-ham.gdshader`. Bảng kê ghi biến thể `DAY_DU` cho mức đầy đủ, mức nhẹ không biên dịch phần này.
 - **Số lần lấy mẫu mỗi điểm ảnh:** chữ 5, lửa 12, thân rồng 0, đầu chân đuôi 1. Lửa tự tắt ở khe giữa các chữ và thấp đi khi chữ nhỏ.
-- **Đổi chữ của bậc:** chạy lại `quan_ham.py` để có đường cắt từng chữ, rồi sửa `nhip` cho đủ số chữ.
+- **Đổi chữ của bậc:** chạy lại `dung_hieu_ung.py` để có đường cắt từng chữ, rồi sửa `nhip` cho đủ số chữ.
 
 ## Shader
 
