@@ -37,5 +37,14 @@ python pkg.py && python pkg46.py                              # gói cho harness
 python score.py && python gif.py                              # chấm và dựng GIF từ ảnh Godot chụp
 ```
 
+Bảng byte và phần kiểm clip:
+
+```bash
+python assets.py          # out/assets.csv; đổi out/clip/*.png sang ASTC bằng convert.gd của ktmcli rồi chạy lại lần hai
+python sequence.py <ảnh do sequence.tscn của ktmcli chụp>   # vòng lặp, chuyển clip, đổi hướng, điểm gắn part
+python zoom.py Tx <thư mục>   # phóng 4 lần đủ 144 ô để soi bằng mắt
+python residue.py Tx          # lệch màu còn lại, mức nháy màu giữa hai frame, APNG cận cảnh
+```
+
 Cần `numpy`, `scipy`, `pillow`. `iso.py` và `blender_geometry.py` chạy bên trong Blender.
 Harness Godot và script đo tablet nằm ở `scripts/poc_360` của repo `ktmcli`.
