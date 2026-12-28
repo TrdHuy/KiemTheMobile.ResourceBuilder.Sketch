@@ -5,6 +5,7 @@
 Mỗi gói nguồn cho một gói ở <out>/<profile>/<đường dẫn cũ> và một biên nhận ở <out>/receipts/<profile>/. Gói chỉ được
 ghi sau khi đã đọc lại từ chính byte sắp ghi và so với nguồn. Chạy lại thì chỉ dựng gói có nguồn, cấu hình hoặc công cụ
 đã đổi, nên lượt bị ngắt giữa chừng chạy tiếp được. Có gói lỗi thì mã thoát là 1 và manifest.json ghi complete: false.
+Gói nguồn đã xếp chặt sẵn thì giữ nguyên atlas và từng byte PNG, chỉ dựng ASTC.
 Bước phát hành lấy đúng các gói trong manifest.json, không quét thư mục. Gói đang có trên nhánh godot của
 Client.Resources_001 đều lấy từ bundle ETC2 nên chuyển với --align source.
 
@@ -46,8 +47,8 @@ def tool_version():
 
 
 def check_pack(source, pixels, rows, atlas):
-    """Ghép lại phải ra đúng từng điểm ảnh của nguồn, kể cả màu dưới alpha 0, đủ viền trống và đúng ô của block nén."""
-    padding, block = atlas["padding"], atlas["block"]
+    """Ghép lại phải ra đúng từng điểm ảnh của nguồn, kể cả màu dưới alpha 0, đủ viền trống."""
+    padding = atlas["padding"]
     used = np.zeros(pixels.shape[:2], np.int32)
     if len(source) != len(rows):
         raise ValueError(f"Atlas có {len(rows)} hình, nguồn có {len(source)}")
@@ -57,8 +58,6 @@ def check_pack(source, pixels, rows, atlas):
         if not np.array_equal(pixels[y:y + h, x:x + w], sprite.pixels):
             raise ValueError(f"Frame {frame} part {part} không còn giống từng điểm ảnh")
         used[y:y + h, x:x + w] += 1
-    if atlas["align"] == "character" and len({((row[2] - row[6]) % block, (row[3] - row[7]) % block) for row in rows}) != 1:
-        raise ValueError("Các frame không rơi vào cùng chỗ trong block nén")
     if pixels[used == 0].any():
         raise ValueError("Có điểm ảnh thừa ngoài các hình")
     for _, _, x, y, w, h, _, _ in rows:
@@ -67,32 +66,66 @@ def check_pack(source, pixels, rows, atlas):
             raise ValueError(f"Hình ở {x},{y} thiếu viền trống {padding} điểm ảnh")
 
 
-def build(source, profiles, config, astcenc=None):
-    """Đóng gói danh sách Sprite. Trả {profile: (byte của ZIP, kết quả kiểm)}.
+def check_visible(source, shown, rows):
+    """Hình có nét mà nén xong trống trơn là gói hỏng."""
+    if len(source) != len(rows):
+        raise ValueError(f"Gói có {len(rows)} hình, nguồn có {len(source)}")
+    for sprite, (frame, part, x, y, w, h, _, _) in zip(source, rows):
+        if sprite.pixels[..., 3].max() > 127 and not shown[y:y + h, x:x + w, 3].any():
+            raise ValueError(f"Frame {frame} part {part} bị trống sau khi nén")
 
-    Hình ASTC lệch quá `limits` thì byte là None: gói đó chỉ dùng PNG.
+
+def reusable(data, profile, pixels, rows):
+    """Gói đang có đã đúng hình này và đúng version. Gói version mới hơn thì dừng, không ghi lùi."""
+    try:
+        old = bundle.read(data)
+    except bundle.NewerVersion:
+        raise
+    except ValueError:
+        return False  # gói hỏng thì dựng lại
+    if (old.texture, old.meta.get("profile"), old.meta.get("pixels"), old.rows) != (
+            PROFILES[profile], profile, bundle.identity(pixels), rows):
+        return False
+    return profile != "png" or np.array_equal(bundle.decode(old), pixels)
+
+
+def build(source, profiles, config, astcenc=None, have=None):
+    """Xếp chặt danh sách Sprite rồi đóng gói. Trả {profile: (byte của ZIP, kết quả kiểm)}.
+
+    have là {profile: byte của gói đang có}. Gói nào vẫn đúng hình thì được trả lại nguyên byte, không nén lại.
     """
     atlas = config["atlas"]
     pixels, rows = atlas_pack.pack(source, **atlas)
+    if atlas["align"] == "character" and len(
+            {((row[2] - row[6]) % atlas["block"], (row[3] - row[7]) % atlas["block"]) for row in rows}) != 1:
+        raise ValueError("Các frame không rơi vào cùng chỗ trong block nén")
+    return encode(source, pixels, rows, profiles, config, astcenc, have)
+
+
+def encode(source, pixels, rows, profiles, config, astcenc=None, have=None):
+    """Đóng gói một atlas đã xếp. Gói hỏng thì báo lỗi, còn độ lệch của ASTC chỉ ghi vào kết quả kiểm."""
     result = {}
+    check_pack(source, pixels, rows, config["atlas"])
     for profile in profiles:
-        settings, texture = config[profile], PROFILES[profile]
-        if profile == "png":
+        settings, texture, old = config[profile], PROFILES[profile], (have or {}).get(profile)
+        if old and reusable(old, profile, pixels, rows):
+            data = old
+        elif profile == "png":
             stream = io.BytesIO()
             Image.fromarray(pixels).save(stream, "PNG", compress_level=settings["compress_level"])
-            body = stream.getvalue()
+            data = bundle.write(texture, stream.getvalue(), pixels, rows, profile)
         else:
-            body = texture_compress.compress(pixels, astcenc, settings)
-        data = bundle.write(texture, body, pixels, rows, profile)
+            data = bundle.write(texture, texture_compress.compress(pixels, astcenc, settings), pixels, rows, profile)
         packed = bundle.read(data)
         if profile == "png":
-            shown, report = bundle.decode(packed), {"lossless": True}
+            check_pack(source, bundle.decode(packed), packed.rows, config["atlas"])
+            report = {"lossless": True}
+        elif data is old:
+            report = {"reused": True}
         else:
-            shown = pixels
-            report = texture_compress.difference(pixels, texture_compress.decompress(packed.data, astcenc))
-            if any(report[k] is not None and report[k] < v for k, v in settings["limits"].items()):
-                data = None
-        check_pack(source, shown, packed.rows, atlas)
+            shown = texture_compress.decompress(packed.data, astcenc)
+            check_visible(source, shown, packed.rows)
+            report = texture_compress.difference(pixels, shown)
         result[profile] = data, {"width": packed.size[0], "height": packed.size[1],
                                  "texture_bytes": packed.size[0] * packed.size[1] * (4 if profile == "png" else 1), **report}
     return result
@@ -110,8 +143,7 @@ def kept(out, profile, name, key):
     """Biên nhận còn khớp nguồn, cấu hình, công cụ và chính file đã ghi."""
     try:
         receipt = json.loads((out / "receipts" / profile / f"{name}.json").read_bytes())
-        same = receipt["key"] == key and (
-            receipt["output"] is None or receipt["output"]["sha256"] == digest((out / profile / name).read_bytes()))
+        same = receipt["key"] == key and receipt["output"]["sha256"] == digest((out / profile / name).read_bytes())
     except (OSError, ValueError, KeyError):
         return None
     return receipt if same else None
@@ -135,16 +167,17 @@ def convert(job):
         source = bundle.sprites(old)
         if dry:
             return name, "planned", todo
-        for profile, (packed, report) in build(source, todo, config, astcenc).items():
+        if old.meta:  # đã xếp chặt: xếp lại chỉ làm người chơi phải tải lại PNG
+            made = encode(source, bundle.decode(old), old.rows, todo, config, astcenc, {"png": data})
+        else:
+            made = build(source, todo, config, astcenc)
+        for profile, (packed, report) in made.items():
             receipts[profile] = {
                 "key": keys[profile], "tool": version, "settings": {"atlas": config["atlas"], profile: config[profile]},
                 "source": {"sha256": digest(data), "size": len(data), "width": old.size[0], "height": old.size[1],
                            "texture_bytes": old.size[0] * old.size[1] * 4},
-                "output": packed and {"sha256": digest(packed), "size": len(packed)}, "rows": len(old.rows), "check": report}
-            if packed:
-                save(out / profile / name, packed)
-            else:
-                (out / profile / name).unlink(missing_ok=True)  # bản của lượt trước không còn đúng nguồn
+                "output": {"sha256": digest(packed), "size": len(packed)}, "rows": len(old.rows), "check": report}
+            save(out / profile / name, packed)
             save(out / "receipts" / profile / f"{name}.json", json.dumps(receipts[profile], indent=1).encode())
         return name, "built", receipts
     except Exception as error:  # một gói hỏng không được làm dừng cả lô, lý do vào manifest và mã thoát là 1
@@ -214,21 +247,17 @@ def main():
     done = {**groups.get("built", {}), **groups.get("kept", {})}
     totals = {}
     for profile in args.profile:
-        rows = [detail[profile] for detail in done.values() if detail[profile]["output"]]
+        rows = [detail[profile] for detail in done.values()]
         totals[profile] = {"files": len(rows)} | {
             f"{side}_{key}": sum(pick(r) for r in rows) for side, key, pick in (
                 ("source", "zip_bytes", lambda r: r["source"]["size"]), ("output", "zip_bytes", lambda r: r["output"]["size"]),
                 ("source", "texture_bytes", lambda r: r["source"]["texture_bytes"]),
                 ("output", "texture_bytes", lambda r: r["check"]["texture_bytes"]))}
-    # Hình ASTC lệch quá mức: không xuất, danh mục chỉ có PNG cho gói này.
-    weak = {f"{p}/{n}": r["check"] for n, detail in done.items() for p, r in detail.items() if not r["output"]}
     print(" · ".join(f"{state} {len(rows)}" for state, rows in sorted(groups.items())))
     for profile, row in totals.items():
         if row["files"]:
             print(f"{profile}: {row['files']} gói, ZIP {row['source_zip_bytes']} -> {row['output_zip_bytes']} byte, "
                   f"texture {row['source_texture_bytes']} -> {row['output_texture_bytes']} byte")
-    if weak:
-        print(f"Chỉ dùng PNG vì ASTC dưới ngưỡng: {len(weak)} gói, xem below_limits trong manifest.json")
     for name, reason in groups.get("failed", {}).items():
         print(f"LỖI {name}: {reason}", file=sys.stderr)
     if not args.dry_run:
@@ -236,9 +265,8 @@ def main():
         save(out / "manifest.json", json.dumps({
             "version": bundle.VERSION, "complete": "failed" not in groups, "selection": args.only, "tool": version,
             "config": config, "totals": totals, "failed": groups.get("failed", {}), "skipped": groups.get("skipped", {}),
-            "below_limits": weak,
             "packs": {n: {p: {"sha256": r["output"]["sha256"], "size": r["output"]["size"], **r["check"]}
-                          for p, r in done[n].items() if r["output"]} | {"source": next(iter(done[n].values()))["source"]}
+                          for p, r in done[n].items()} | {"source": next(iter(done[n].values()))["source"]}
                       for n in sorted(done)}}, ensure_ascii=False, indent=1).encode())
     return 1 if "failed" in groups else 0
 

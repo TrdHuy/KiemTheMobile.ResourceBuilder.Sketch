@@ -3,7 +3,6 @@
   "png": {"compress_level": 9},
   "astc4x4": {
     "astcenc": ["-thorough", "-a", "1", "-cw", "1", "1", "1", "2"],
-    "bleed": 4,
-    "limits": {"psnr": 26, "alpha_iou": 0.97}
+    "bleed": 4
   }
 }

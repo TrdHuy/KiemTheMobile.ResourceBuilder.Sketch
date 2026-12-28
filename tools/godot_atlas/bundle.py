@@ -22,6 +22,10 @@ MAX_ROWS = 2048  # giới hạn của client
 ASTC_MAGIC = bytes.fromhex("13ABA15C")
 
 
+class NewerVersion(ValueError):
+    """Gói do công cụ mới hơn ghi, không được thay bằng định dạng cũ hơn."""
+
+
 class Bundle(NamedTuple):
     texture: str  # tên file hình trong ZIP
     data: bytes  # byte của file hình
@@ -79,6 +83,8 @@ def read(data):
     rows = json.loads(files["parts.json"])
     check_rows(rows, size)
     meta = json.loads(files["texture.json"]) if "texture.json" in files else {}
+    if isinstance(meta.get("version"), int) and meta["version"] > VERSION:
+        raise NewerVersion(f"Gói có version {meta['version']}, công cụ này chỉ biết tới {VERSION}. Cập nhật công cụ rồi chạy lại")
     if meta or texture == ASTC:
         expected = {"version": VERSION, "width": size[0], "height": size[1], "mipmaps": 1}
         wrong = {k: meta.get(k) for k, v in expected.items() if meta.get(k) != v}

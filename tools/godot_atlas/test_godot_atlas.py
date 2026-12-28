@@ -250,16 +250,52 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(len(manifest["packs"]), 2)
         self.assertFalse((self.out / "png/Male/Armor/Run_1.zip").exists())
 
-    def test_weak_astc_leaves_only_png(self):
+    def test_large_error_is_only_reported(self):
+        """Lệch nhiều vẫn đủ hai bản, độ lệch chỉ là số trong manifest."""
+        noise = np.random.default_rng(1).integers(0, 256, (40, 40, 4), np.uint8)
+        noise[..., 3] = 255
+        (self.source / "Male/Armor/Run_0.zip").write_bytes(old_pack([atlas_pack.Sprite(0, 5, noise, 0, 0)]))
         self.run_tool()
-        config = self.root / "config.json"
-        config.write_text(json.dumps({**CONFIG, "astc4x4": {**CONFIG["astc4x4"], "limits": {"psnr": 99}}}))
-        self.assertIn("Chỉ dùng PNG", self.run_tool("--config", config))
-        self.assertFalse(list((self.out / "astc4x4").rglob("*.zip")))
         manifest = json.loads((self.out / "manifest.json").read_bytes())
-        self.assertEqual(len(manifest["below_limits"]), 3)
-        self.assertEqual([set(p) for p in manifest["packs"].values()], [{"png", "source"}] * 3)
-        self.assertIn("kept 3", self.run_tool("--config", config))
+        self.assertLess(manifest["packs"]["Male/Armor/Run_0.zip"]["astc4x4"]["psnr"], 26)
+        self.assertEqual([t["files"] for t in manifest["totals"].values()], [3, 3])
+
+    def test_blank_or_wrong_texture_is_refused(self):
+        source = samples(8, 0)
+        real = texture_compress.compress
+        for name, fake in (("trống", lambda pixels, *a: real(np.zeros_like(pixels), *a)),
+                           ("sai kích thước", lambda pixels, *a: real(pixels[4:], *a)),
+                           ("cụt", lambda *a: real(*a)[:-16])):
+            with self.subTest(name), mock.patch.object(texture_compress, "compress", fake), self.assertRaises(ValueError):
+                convert_assets.build(source, ["astc4x4"], CONFIG, ASTCENC)
+
+    def test_packed_source_keeps_its_atlas(self):
+        """Gói đã xếp chặt đi qua lần nữa không đổi byte nào, kể cả khi cách căn khác lúc tạo."""
+        self.run_tool()
+        self.run_tool("--align", "source", source=self.out / "png", out=self.root / "again")
+        for profile in ("png", "astc4x4"):
+            self.assertEqual(self.content(self.out / profile), self.content(self.root / "again" / profile))
+
+    def test_existing_pack_is_reused_only_when_right(self):
+        source, other = samples(8, 0), samples(8, 1)
+        build = lambda s, have=None: {p: d for p, (d, _) in convert_assets.build(s, ["png", "astc4x4"], CONFIG, ASTCENC, have).items()}
+        have = build(source)
+        with mock.patch.object(texture_compress, "compress", side_effect=AssertionError("không được nén lại")):
+            self.assertEqual(build(source, have), have)
+        want = build(other)
+        self.assertEqual(build(other, have), want)
+        self.assertEqual(build(source, {"png": have["png"], "astc4x4": want["astc4x4"]}), have)  # ASTC của hình khác
+        self.assertEqual(build(source, {"png": old_pack(source), "astc4x4": b"hong"}), have)
+
+    def test_newer_pack_is_never_replaced(self):
+        source = samples(8, 0)
+        with mock.patch.object(bundle, "VERSION", 2):
+            newer = {p: d for p, (d, _) in convert_assets.build(source, ["png", "astc4x4"], CONFIG, ASTCENC).items()}
+        for profile, data in newer.items():
+            with self.subTest(profile), self.assertRaisesRegex(bundle.NewerVersion, "version 2"):
+                convert_assets.build(source, ["png", "astc4x4"], CONFIG, ASTCENC, {profile: data})
+        (self.source / "Male/Armor/Run_1.zip").write_bytes(newer["png"])
+        self.assertIn("version 2", self.run_tool(code=1))
 
     def test_dry_run_and_unsafe_folders(self):
         self.assertIn("planned 3", self.run_tool("--dry-run"))

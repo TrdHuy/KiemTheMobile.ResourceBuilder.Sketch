@@ -1,0 +1,52 @@
+# Xếp atlas và nén ASTC cho gói nhân vật Godot
+
+Bộ công cụ đổi hình nhân vật thành gói cho client Godot (`TrdHuy/ktmcli`). Mỗi gói có hai bản: PNG giống nguồn từng điểm
+ảnh, và ASTC 4x4 để GPU đọc thẳng. Asset mới và gói cũ dùng chung bộ này.
+
+## Chạy
+
+```sh
+pip install 'Pillow==12.2.0' 'numpy==2.4.6'
+export ASTCENC=$(python tools/godot_atlas/texture_compress.py install <thư mục>)
+python tools/godot_atlas/convert_assets.py <ZIP | thư mục | @danh-sách.txt> --out <thư mục>
+```
+
+| Tùy chọn | Dùng khi |
+|---|---|
+| `--dry-run` | Chỉ đọc và kiểm nguồn, không ghi gì |
+| `--only '*/armor00/DartThrow_*'` | Chọn một phần của thư mục nguồn |
+| `--profile png` | Chỉ tạo một bản |
+| `--align source` | Chuyển gói lấy từ bundle Unity. Hình được đặt lại đúng lưới ETC2 cũ nên mất ít hơn khi nén lần nữa |
+| `--jobs 4` | Số tiến trình |
+
+Kết quả nằm ở `<out>/png`, `<out>/astc4x4`, `<out>/receipts` và `<out>/manifest.json`. Có gói lỗi thì mã thoát là 1 và
+manifest ghi `complete: false`. Chạy lại thì chỉ dựng phần có nguồn, cấu hình hoặc công cụ đã đổi.
+
+Code khác gọi `convert_assets.build(danh sách Sprite, profile, cấu hình, astcenc)` để đi thẳng từ hình vừa render.
+
+## Định dạng, version 1
+
+| Bản | Đường dẫn trên nhánh `godot` | Trong ZIP | Chỉ mục |
+|---|---|---|---|
+| `png` | `character/<nhóm>/<action>_<hướng>.zip` | `clip.png`, `parts.json`, `texture.json` | `index/layers-<action>.json` |
+| `astc4x4` | `astc4x4/character/<nhóm>/<action>_<hướng>.zip` | `clip.astc`, `parts.json`, `texture.json` | `index/layers-<action>.astc4x4.json` |
+
+- `parts.json`: mỗi hàng là `[frame, part, x, y, rộng, cao, dx, dy]`, giống nhau ở hai bản.
+- `clip.astc`: file `.astc` chuẩn, header 16 byte, block 4x4, một mức mip, cạnh chia hết cho 4 và tối đa 2048.
+- `texture.json`: `version`, `profile`, `width`, `height`, `mipmaps`, `pixels`. `pixels` là mã băm của atlas trước khi nén,
+  hai bản của cùng một gói phải trùng nhau.
+- Gói không có `texture.json` là định dạng cũ, công cụ và client vẫn đọc.
+
+Công cụ dừng khi gói sai header, sai kích thước, thiếu hàng, hình bị trống sau khi nén, hoặc gói đích có version mới hơn.
+Độ lệch màu của ASTC (`psnr`, `alpha_iou`) chỉ là số báo cáo trong manifest.
+
+## Đổi cấu hình hoặc công cụ
+
+`profiles.json` giữ cách xếp và mức nén, `astcenc.json` ghim phiên bản astcenc kèm SHA-256. Hai file này áp dụng cho mọi
+lượt chạy. Đổi cấu trúc gói thì tăng `VERSION` trong `bundle.py`, sau khi client đã đọc được version mới.
+
+## Test
+
+```sh
+python -m unittest discover -s tools/godot_atlas
+```
