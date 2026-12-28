@@ -84,7 +84,7 @@ class MigrateTests(Resources):
             self.assertEqual((self.pulls, self.refs()), ([], ["migrate/atlas-1"]))
             self.valid()
 
-    def stop(self, at, group="*"):
+    def stop(self, at, group="*", *extra):
         """Lượt chạy chết khi bắt đầu đợt thứ at."""
         real = migrate.migrate
 
@@ -94,7 +94,7 @@ class MigrateTests(Resources):
             return real(target, args, paths, number, before)
 
         with mock.patch.object(migrate, "migrate", dying), self.assertRaises(KeyboardInterrupt):
-            self.migrate(group)
+            self.migrate(group, *extra)
 
     def built(self, group="*", *extra):
         """Số gói phải nén trong một lượt chạy."""
@@ -244,7 +244,12 @@ class MigrateTests(Resources):
         with mock.patch.object(migrate, "ATLAS", tool):
             self.migrate("Male/Helm")
             self.assertEqual(self.pulls, [])
-            self.migrate("Male/Helm", "--again")
+            with mock.patch.object(migrate, "BATCH", 8):
+                # Bị ngắt thì lượt sau không nén lại đợt đã đẩy.
+                self.stop(2, "Male/Helm", "--again")
+                done = len(self.changed("godot", migrate.WORK))
+                self.assertGreater(done, 0)
+                self.assertEqual(self.built("Male/Helm", "--again"), [8 - done, 8])
         changed = self.changed("godot", self.pulls[0]["head"]["ref"])
         self.assertTrue(changed)
         self.assertLessEqual(changed, {p for p in self.packs(HELM, "FreeRun", "FreeWalk") if p.startswith("astc4x4/")})
