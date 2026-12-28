@@ -5,35 +5,53 @@ bong bóng chat. Kiểu dáng là đề xuất, chưa được duyệt.
 
 ## Tệp
 
+Gói, nằm trong `ThuyMac/asset/nhan-ten/`, đưa lên server:
+
 | Tệp | Dùng để |
 |---|---|
-| `ThuyMac/asset/nhan-ten/nhan.png`, `nhan.json` | Atlas và thông số của khung, thanh, biểu tượng |
-| `ThuyMac/asset/nhan-ten/quan-ham.png`, `quan-ham.json`, `nhieu.png` | Chữ, vật trang trí, nét khí và nhiễu của quan hàm |
-| `nhan_khung.gdshader`, `nhan_chu.gdshader` | Hai shader dùng chung cho mọi khung và mọi chữ có hiệu ứng |
-| `quan_ham.gdshader`, `quan_ham.gd` | Shader và phần dựng lưới của quan hàm |
-| `nhan_lop.gd` | Lớp vẽ mẫu, chép vào client hoặc viết lại theo cùng cách |
-| `ThuyMac/cau-hinh/nhan-ten.json` | Vùng cắt, màu và hiệu ứng từng bậc, bậc nào dùng khung nào |
+| `nhan.png`, `nhan.json` | Atlas, thông số khung, thanh, biểu tượng, cỡ chữ, màu, bậc nào dùng khung nào |
+| `nhan-khung.gdshader`, `nhan-chu.gdshader` | Shader của khung và của chữ có hiệu ứng |
+| `hieu-ung.json` | Bảng kê gói hiệu ứng, hiện gồm 8 quan hàm |
+| `*.luoi`, `quan-ham.gdshader`, `quan-ham.png`, `nhieu.png` | Lưới, shader, chữ, vật trang trí và nhiễu mà bảng kê trỏ tới |
+
+Script chép vào client:
+
+| Tệp | Dùng để |
+|---|---|
+| `hieu_ung.gd` | Phát gói hiệu ứng. Không biết gì về từng hiệu ứng |
+| `nhan_lop.gd` | Xếp và vẽ cả cụm nhãn, gọi `hieu_ung.gd`. Chép vào client hoặc viết lại theo cùng cách |
+
+Chỉ dùng trên máy dựng:
+
+| Tệp | Dùng để |
+|---|---|
+| `ThuyMac/cau-hinh/nhan-ten.json` | Vùng cắt, chiều cao, màu và hiệu ứng từng bậc, bậc nào dùng khung nào |
 | `ThuyMac/cau-hinh/quan-ham.json` | Chữ, màu, nét khí và mức hiệu ứng của 8 quan hàm |
 | `ThuyMac/cau-hinh/hinh-ve.json` | Hình dáng 11 khung và ba vật trang trí quan hàm vẽ bằng lệnh |
+| `dong_goi.py` | Ghép atlas khung, chép hai shader: `python UI/cong-cu/nhan-ten/dong_goi.py UI/ThuyMac` |
+| `quan_ham.py`, `dung_hieu_ung.gd` | Dựng gói hiệu ứng: `python UI/cong-cu/nhan-ten/quan_ham.py UI/ThuyMac <đường dẫn Godot 4.7>` |
+| `nhan_khung.gdshader`, `nhan_chu.gdshader`, `quan_ham.gdshader` | Bản gốc của ba shader trong gói |
 | `hinh.py` | Bộ nét vẽ dùng chung: nét bút, mây cuộn, cánh, ngọc, vát cạnh, chất liệu |
-| `dong_goi.py` | Ghép atlas: `python UI/cong-cu/nhan-ten/dong_goi.py UI/ThuyMac` |
-| `quan_ham.py` | Dựng hình quan hàm: `python UI/cong-cu/nhan-ten/quan_ham.py UI/ThuyMac` |
-| `thu.gd` | Cảnh thử bằng Godot |
-| `ThuyMac/asset/font/ChiTangBong-NhanVat.ttf`, `ChiTangBong-BangHoi.ttf` | Font của nhãn, xem mục Font |
+| `thu.gd` | Cảnh thử bằng Godot, nạp từ gói như client |
 
-Sửa màu, quầng sáng hay kiểu danh hiệu thì sửa `cau-hinh/nhan-ten.json` rồi chạy lại `dong_goi.py`.
-Sửa hình dáng khung, vương miện, sen, trúc thì sửa `cau-hinh/hinh-ve.json` rồi chạy lại cả hai lệnh.
-Sửa quan hàm thì sửa `cau-hinh/quan-ham.json` rồi chạy lại `quan_ham.py`.
+Sửa ở `cau-hinh/` hoặc ở shader gốc rồi chạy lại lệnh dựng, không sửa tay trong `asset/`. Sửa `hinh-ve.json` thì chạy cả hai lệnh.
+Dựng lại từ cùng nguồn cho ra tệp giống hệt.
 
-## Gắn vào client
+## Ghép vào client
+
+**Vào app một lần:** `hieu_ung.gd`, `nhan_lop.gd` và phần tải gói. **Nằm trong gói, đổi không cần build app:** mọi tệp ở bảng thứ nhất.
 
 ```gdscript
-lop.nap(anh, thong_so, shader_khung, shader_chu, font_nhan_vat, font_bang_hoi, font_title)   # thiếu gì thì đưa null hoặc {}
-lop.nap_quan_ham(anh_quan_ham, nhieu, thong_so_quan_ham, shader_quan_ham)   # gọi sau nap
-lop.dat(nguoi, vat, khac)                                             # gọi mỗi khung hình
+# tep: tên tệp -> PackedByteArray, là mọi tệp của gói vừa giải nén
+var dich = func(ten): return Lop.HieuUng.dich(tep[ten].get_string_from_utf8())   # null nếu shader sai
+lop.nap(anh_nhan, thong_so, dich.call("nhan-khung.gdshader"), dich.call("nhan-chu.gdshader"), font_nhan_vat, font_bang_hoi, font_title)
+await lop.nap_hieu_ung(tep)      # gọi sau nap, lúc đang tải và lop đang hiện
+print(lop.hieu.loi)              # vì sao từng phần bị từ chối, rỗng là đủ
+lop.dat(nguoi, vat, khac)        # gọi mỗi khung hình
 ```
 
-`nhan.png` và `quan-ham.png` phải có mipmap, `nhieu.png` thì không cần. Nhập ảnh không nén, vì `quan-ham.png` chứa số liệu. Mỗi hàng cần `id` không đổi và `point` là điểm trên đầu, tính theo canvas của lớp.
+`thong_so` là `nhan.json` đã đọc, `anh_nhan` là `nhan.png` có mipmap. Thiếu gì thì đưa `null` hoặc `{}`. Ảnh của gói hiệu ứng do
+`hieu_ung.gd` tự đọc từ bytes, không nhập qua Godot. Mỗi hàng cần `id` không đổi và `point` là điểm trên đầu, tính theo canvas của lớp.
 
 | Hàng | Trường |
 |---|---|
@@ -45,6 +63,93 @@ lop.dat(nguoi, vat, khac)                                             # gọi m�
 - Biển bày bán chỉ được vẽ. Client bắt bấm bằng `vung("k" + id)`.
 - Bong bóng chat dùng `chat_mo` để mờ dần, client giữ đồng hồ như hiện nay.
 
+### Thêm hoặc sửa hiệu ứng
+
+1. **Đổi màu, chữ, nét khí, nhịp của quan hàm:** sửa `cau-hinh/quan-ham.json`. Đổi cách chuyển động thì sửa `quan_ham.gdshader`.
+2. **Hiệu ứng mới với shader khác hẳn:** thêm vào `dung_hieu_ung.gd` phần dựng lưới và mục tương ứng của `hieu-ung.json`, theo định dạng ở mục Gói hiệu ứng. Tệp này ghi lại cả bảng kê nên không thêm tay vào `asset/`.
+3. **Gắn vào quan hàm:** trong `bac.quan_ham` của `cau-hinh/nhan-ten.json`, trường `khi` là tên hiệu ứng. Khai cùng tên ở `muc` để chữ thay thế có màu.
+4. Chạy lệnh dựng, xem bằng `thu.gd`, đẩy gói lên server.
+
+Đã thử một hiệu ứng thứ chín có lưới và shader riêng: chạy được mà không sửa script. Hiệu ứng thử không nằm trong gói.
+
+### Ghép riêng quan hàm trước
+
+Client giữ nhãn hiện tại, chỉ thay ảnh quan hàm. Chỉ cần `hieu_ung.gd` và 13 tệp: `hieu-ung.json` cùng các tệp nó trỏ tới.
+
+```gdscript
+var hieu := preload("hieu_ung.gd").new()
+hieu.nap(tep)                    # lúc đang tải
+await hieu.lam_nong(self)
+# mỗi người một Node2D con của nhãn, đặt ở tâm chữ
+if hieu.co(ten, muc):            # muc: "nhe" hoặc "day_du"
+	var m := hieu.lay(ten, muc)
+	var ti: float = m.co * ti_man_hinh          # ti_man_hinh = cao canvas / 1080
+	nut.position = Vector2(0, mep_duoi - m.nang * ti)
+	nut.material = hieu.vat_lieu[m.vat_lieu].vl
+	RenderingServer.canvas_item_clear(nut.get_canvas_item())
+	hieu.ve(nut.get_canvas_item(), ten, muc, Transform2D(0, Vector2(ti, ti), 0, Vector2.ZERO), tien, pha)
+else:
+	pass                         # vẽ chữ như cũ
+```
+
+- `ten` là mã trong gói: `tri_su`, `tu_ma`, `thai_thu`, `thieu_khanh`, `thuong_khanh`, `quoc_cong`, `thua_tuong`, `hoang_de`. Bảng mã quan hàm sang tên nằm ở `bac.quan_ham` của `nhan.json`.
+- `tien` là số giây từ lúc hiện chia cho `m.hien`, chặn ở 1. Chỉ cần vẽ lại trong lúc `tien` còn dưới 1.
+- `pha` là số riêng của từng người trong 0..1, để cả đám đông không chạy cùng nhịp. Lúc bắt đầu xuất hiện lấy `hieu.pha_dau(ten, muc, gio, pha)`.
+- Gọi `hieu.dat_gio(gio)` mỗi khung hình, `gio` là đồng hồ giây của client.
+
+### Vẫn phải build lại app
+
+- Thứ tự và khoảng cách các dòng nhãn, vị trí tài phú, PK, đội; cách nhãn đè nhau và độ mờ từng tầng.
+- Thêm trường dữ liệu mới, dòng mới, kiểu chữ thứ tư, hoặc khung ghép theo cách khác (ngoài ba mảnh và chín mảnh).
+- Màu viền chữ thường, kích thước bong bóng chat và biển bày bán, và các bảng dự phòng khi thiếu gói.
+- Đổi định dạng gói, tức tăng `phien_ban`.
+
+Đổi được bằng gói: khung và màu của từng bậc tài phú, danh hiệu, khoảng mã danh hiệu, tên và mốc của bậc, chiều cao khung, bề rộng thanh, cỡ chữ,
+màu chữ mặc định. Khung cao hơn nhiều so với hiện nay thì vẫn phải sửa khoảng cách dòng trong app. Tối đa 31 mục `muc`.
+
+### Phần còn thiếu để đẩy gói
+
+`ui_godot_export.py` của CI hiện chỉ đóng `ui.json` và hình trong `mon/`, chưa đưa các tệp của gói này vào `ui/nhan-ten.zip`. Cần sửa thêm ở
+đó và phần tải ở client trước khi đẩy được lên server.
+
+## Gói hiệu ứng
+
+`hieu-ung.json`:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `phien_ban` | Phiên bản định dạng, hiện là 1. Số khác thì script từ chối cả gói |
+| `anh.<tên>` | `tep`, `byte`, `sha256`, `co` (rộng, cao), `mipmap`. PNG hoặc WebP không mất dữ liệu |
+| `vat_lieu.<tên>` | `shader` (tệp), `bien_the` (danh sách `#define` thêm vào sau dòng đầu), `hinh` (ảnh gắn vào `TEXTURE`), `dong_ho` (uniform nhận giờ và chu kỳ, bỏ trống nếu dùng `TIME`), `uniform` |
+| `vat_lieu.<tên>.uniform.<tên>` | `kieu` là `float`, `vec4`, `vec4[]` hoặc `anh`, và `gia_tri`. Phải khai đủ mọi uniform của shader |
+| `hieu_ung.<tên>.chu` | Chữ thay thế. `nhan_lop.gd` dùng chữ của hàng dữ liệu trước |
+| `hieu_ung.<tên>.muc.<mức>` | `luoi` (tệp), `vat_lieu`, `ma` (số 0..1 gửi cho shader), `co` (nhân ra px trên khung 2230x1080), `nang` (từ mép dưới tới gốc lưới), `vung` (các ô chiếm chỗ), `hien` (giây xuất hiện), `chu_ky` (giây một vòng, chỉ để ghi nhớ) |
+
+`co`, `nang`, `vung` của lưới tính theo đơn vị lưới. Mức `nhe` là bắt buộc, `day_du` là tùy chọn. Mỗi vật liệu là một mẻ vẽ riêng nên cố dùng chung, tối đa 16.
+
+Màu vẽ gửi cho shader: r là tiến độ xuất hiện, g là pha, b là `ma`, a là độ mờ.
+
+Tệp `.luoi`, little-endian, không có mã chạy được:
+
+| Phần | Kiểu |
+|---|---|
+| Dấu `HLU1`, số đỉnh n, số chỉ số k | 3 số nguyên 32 bit |
+| Hộp bao x, y, rộng, cao | 4 float 32 bit |
+| Đỉnh, UV, `CUSTOM0`, `CUSTOM1` | lần lượt 2n, 2n, 4n, 4n float 32 bit |
+| Chỉ số tam giác | k số nguyên 32 bit |
+
+**Khi dữ liệu hỏng.** Script kiểm cỡ tệp, mã băm, kiểu và số lượng uniform, định dạng lưới, chỉ số không vượt số đỉnh. Sai thì bỏ cả hiệu ứng đó, các
+hiệu ứng khác vẫn chạy; `co()` trả về false và nhãn dùng chữ. Mã băm chỉ phát hiện tệp hỏng, không chứng minh nguồn gốc: client phải tải gói
+qua kênh tin cậy.
+
+**Khi shader lỗi.** Godot không báo lỗi qua giá trị trả về, nên script làm hai bước:
+
+1. Sai cú pháp: `dich()` gài thêm một uniform rồi xem nó có trong danh sách uniform không. Không có thì shader bị từ chối.
+2. Đúng cú pháp nhưng máy không dịch được: `lam_nong()` vẽ thử từng hiệu ứng vào khung nhỏ và đọc lại. Không ra hình thì bỏ hiệu ứng.
+
+Client tự lo: gọi `lam_nong` lúc đang tải (`nap_hieu_ung` đã gọi sẵn), ghi `loi` vào nhật ký, giữ gói cũ để lùi về nếu gói mới có lỗi. Shader ra
+hình sai màu, hoặc làm máy quá chậm, thì script không phát hiện được. `nhan-khung` và `nhan-chu` chỉ có bước 1.
+
 ## Font
 
 | Font | Dùng cho | Cỡ |
@@ -54,7 +159,7 @@ lop.dat(nguoi, vat, khac)                                             # gọi m�
 | `ChiTangBong-Title` | Chữ quan hàm trong `quan-ham.png`, và chữ quan hàm khi thiếu hình (cỡ 34) | |
 
 Hai font đầu dựng theo bảng chữ CTB NhanVat và CTB BangHoi trong concept của #335, dùng chung bộ nét gốc `nguon/net-goc-nhan-ten/`.
-BangHoi được gọt nét mảnh hơn. Chữ số trong hai font này không cùng bề rộng, nên không dùng cho cột số. Sửa cỡ thì sửa `KIEU` trong `nhan_lop.gd`.
+BangHoi được gọt nét mảnh hơn. Chữ số trong hai font này không cùng bề rộng, nên không dùng cho cột số. Sửa cỡ thì sửa `kieu` trong `cau-hinh/nhan-ten.json`.
 
 ## Vị trí và cỡ
 
@@ -80,9 +185,9 @@ Tên biển bày bán dài hơn 300 px sẽ tràn khung, client cần cắt bớ
 
 **Co giãn.** Khung ngang gồm đầu, đoạn giữa và cuối. Hai đầu giữ nguyên tỉ lệ, đoạn giữa kéo theo chữ. Trong `nhan.json`,
 `o` là ô trong atlas, `trai`, `phai` là bề rộng hai đầu, `chu` là lề vùng chữ, `tam` là tâm chữ, `le` là phần quầng sáng
-thêm quanh hình, `lan` là lòng thanh. Bong bóng chat là khung chín mảnh, góc `chin`.
+thêm quanh hình, `lan` là lòng thanh. Bong bóng chat là khung chín mảnh, góc `chin`. `cao` là chiều cao lúc hiện, khai bằng `hien` trong cấu hình.
 
-**Màu.** Client đưa màu qua `color` và `hp_color`, lớp vẽ không tự đoán quan hệ. Màu trong ảnh thử: bản thân `fff1c9`,
+**Màu.** Client đưa màu qua `color` và `hp_color`, lớp vẽ không tự đoán quan hệ. Các màu còn lại ở `mau` trong `cau-hinh/nhan-ten.json`. Màu trong ảnh thử: bản thân `fff1c9`,
 người thường `f4f1e8`, thanh HP `3ddc62`. Đề xuất giữ màu client đang dùng cho đối địch `ff5200` và nguy hiểm `ff52df`;
 hai màu này chưa thử trên ảnh. MP là `3d9dff`, máu quái `f2402c`.
 
@@ -124,10 +229,10 @@ Nằm trên cùng, chỉ có chữ và hiệu ứng, không khung. Bậc cao th�
 | 2 | Tư Mã | mực trắng, ba nét khí | 0, 0 |
 | 1 | Trí Sự | mực xám, gạch chân | 0, 0 |
 
-- **Cách chạy:** mỗi bậc có một lưới dựng một lần lúc dùng đầu tiên. Shader lo toàn bộ chuyển động, lặp mỗi 6 giây; CPU không tính lại hình. Mỗi người có quan hàm tốn một lệnh vẽ.
+- **Cách chạy:** mỗi bậc có một lưới dựng sẵn trong gói. Shader lo toàn bộ chuyển động, lặp mỗi 6 giây; CPU không tính lại hình. Mỗi người có quan hàm tốn một lệnh vẽ.
 - **Chữ:** `quan_ham.py` dựng 8 tên thành ảnh khoảng cách, nên đổi tên hay font phải chạy lại. Trường `chu` trong hàng dữ liệu chỉ dùng khi thiếu hình.
 - **Màn xuất hiện:** dài 1,3 giây, chạy khi người chơi vừa hiện ra hoặc vừa đổi bậc. Đặt `lop.xuat_hien = false` để tắt. Client cần giữ `id` ổn định, nếu không màn này sẽ chạy lại.
-- **Tắt hiệu ứng hoặc thiếu hình:** gọi `nap_quan_ham(null, null, {}, null)`. Quan hàm còn chữ font Title cỡ 34 có viền sáng.
+- **Tắt hiệu ứng hoặc thiếu gói:** gọi `nap_hieu_ung({})`. Quan hàm còn chữ font Title cỡ 34 có viền sáng.
 - **Số lần lấy mẫu mỗi điểm ảnh:** ánh nền 1, mỗi nét khí 2, chữ 3, vật trang trí 1, hạt và sao 0. Chỗ nhiều nét khí chồng nhau thì cộng dồn.
 - **Vật trang trí:** vương miện, hoa sen, lá trúc vẽ bằng lệnh, khai ở `vat` trong `hinh-ve.json`.
 
@@ -137,7 +242,7 @@ Kiểu dáng là đề xuất, chưa được duyệt. Thêm `day_du = true` và
 khối `day_du` trong `quan-ham.json`. Đề xuất: bật cho nhân vật của mình và người đang chọn, người khác dùng mức nhẹ. Đổi
 mức lúc đang hiện không chạy lại màn xuất hiện.
 
-| `quan.bat_lop(i, bat)` | Lớp |
+| Lớp | Nội dung |
 |---|---|
 | 0 | Vàng nóng chảy trong chữ, mép dày |
 | 1 | Lửa bốc từ mép trên nét chữ |
@@ -146,9 +251,11 @@ mức lúc đang hiện không chạy lại màn xuất hiện.
 | 4 | Màn xuất hiện 2,4 giây: cột sáng, đóng từng chữ, sóng và mực văng, rồng lượn, vương miện hạ |
 | 5 | Cao trào ở giây 7,5 của mỗi vòng 12 giây |
 
+Tắt lớp nào thì ghi số của lớp đó vào `tat` trong `day_du`, ví dụ `"tat": [1]`, rồi dựng lại gói.
+
 - **Rồng:** đầu, chân, đuôi là hình vẽ bằng lệnh trong `hinh-ve.json`; thân, vây, râu do shader dựng dọc đường `duong` (x, y, độ sâu). Rồng được vẽ hai lượt, sau chữ và trước chữ, mỗi lượt chỉ tô phần có độ sâu tương ứng.
 - **Chỉnh nhanh trong `day_du`:** `dai`, `day`, `co_rong` là cỡ rồng; `nhip` là giây đóng từng chữ; `dinh` là giây cao trào; `mo_net` là độ mờ khí hai bên; `nang` là độ nâng cả cụm để rồng không đè nhãn dưới.
-- **Mã shader:** cùng tệp `quan_ham.gdshader`. `quan_ham.gd` chèn `#define DAY_DU` cho mức đầy đủ, mức nhẹ không biên dịch phần này.
+- **Mã shader:** cùng tệp `quan_ham.gdshader`. Bảng kê ghi biến thể `DAY_DU` cho mức đầy đủ, mức nhẹ không biên dịch phần này.
 - **Số lần lấy mẫu mỗi điểm ảnh:** chữ 5, lửa 12, thân rồng 0, đầu chân đuôi 1. Lửa tự tắt ở khe giữa các chữ và thấp đi khi chữ nhỏ.
 - **Đổi chữ của bậc:** chạy lại `quan_ham.py` để có đường cắt từng chữ, rồi sửa `nhip` cho đủ số chữ.
 
@@ -204,9 +311,22 @@ Mức đầy đủ của Hoàng Đế so với mức nhẹ, cùng điều kiện
 | Lệnh vẽ, 50 người trong đó 10 có quan hàm, 1 hoặc 2 người đổi mức | 39 | 39 |
 | CPU mỗi khung khi mọi nhãn di chuyển | 0,8 ms | 0,7 đến 0,9 ms |
 | Lưới | 1.810 đỉnh | 2.388 đỉnh |
-| Dựng lưới lần đầu | 3 đến 5 ms | 3 đến 5 ms |
+| Dựng lưới | sẵn trong gói | sẵn trong gói |
 | Tô một nhãn ở cỡ thật, llvmpipe | 2,8 ms | 3,6 ms |
 | Bộ nhớ hình | dùng chung | dùng chung, hình rồng thêm khoảng 0,4 MB cho cả hai mức |
+
+Nạp gói hiệu ứng, 13 tệp, đo lúc PC đang chạy nhiều việc khác và đã tắt bộ nhớ đệm shader của trình điều khiển:
+
+| | |
+|---|---|
+| Cỡ gói | 1,19 MB không nén, 0,68 MB khi nén zip |
+| Đọc và kiểm gói, dựng lưới, nạp ảnh | 38 đến 80 ms |
+| Vẽ thử và biên dịch shader (`lam_nong`) | 1,7 giây trên llvmpipe |
+| Khung hình đầu có quan hàm, không vẽ thử trước: mức nhẹ, mức đầy đủ | 316 đến 379 ms, 886 đến 908 ms |
+| Khung hình đầu có quan hàm, đã vẽ thử trước | 7 đến 26 ms |
+
+Bản nạp từ gói và bản dựng lưới trong app trước đó cho hình trùng từng điểm ảnh ở 47 ảnh: 8 quan hàm mức nhẹ, Hoàng Đế mức đầy đủ cả màn
+xuất hiện và cao trào, 50 người, cảnh game, lúc tắt shader và lúc thiếu gói.
 
 Vòng lặp 12 giây của mức đầy đủ: ba khung thử trùng hoàn toàn với khung sau 12 giây.
 

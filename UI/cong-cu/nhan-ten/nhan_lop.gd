@@ -3,7 +3,7 @@ extends Control
 # số mẻ vẽ không tăng theo số nhãn. Mỗi nhãn giữ sẵn lệnh vẽ của mình: di chuyển thì chỉ đổi vị trí, nội dung đổi
 # mới vẽ lại nhãn đó. Nhãn nào đè nhau thì được tách sang tầng trước, tầng sau. Hiệu ứng chạy trong shader theo TIME.
 # Cách dùng, dữ liệu từng hàng và số đo: README.md cùng thư mục.
-const QuanHam = preload("quan_ham.gd")
+const HieuUng = preload("hieu_ung.gd")
 const GOC := Vector2(2230,1080)
 const DAI := 420.0
 const MUC_CHUNG := {"sang":"#ffd257","quet":0.0,"giay":4,"tho":0.0,"tren":"#fff6cf","duoi":"#ffd257","vien":"#1a100a"}
@@ -12,36 +12,36 @@ const MUC_THIEU := {"boss":{"tren":"#ffe2c0","duoi":"#ff5a3c","vien":"#360404"},
 const NEN_PHANG := {"dh_ca_nhan":["5a1410","e0b04a"],"tp_vo_song":["3c0c10","e8b54a"],"tp_sieu_pham":["2b3034","a9b2b8"],
 	"dong_bang":["141c26",""],"nen_ten":["14141a",""],"npc_ten":["10301f",""],"npc_chuc":["1c1713","b8924c"],"o_cap":["11151a","b8924c"],
 	"thanh_hp":["0c0d10","e0b04a"],"thanh_mp":["0c0d10","e0b04a"],"thanh_boss":["0c0d10","e0b04a"],"bien_ban":["18222e","b8924c"],"bong_bong":["18222e","b8924c"]}
-# cao: chiều cao khung, dem: chữ cách mép vùng chữ. Tính trên khung hình 2230x1080.
-const CAO := {"dh_ca_nhan":70,"tp_sieu_pham":32,"tp_vo_song":36,"dong_bang":36,"nen_ten":34,"npc_ten":38,"npc_chuc":30,"o_cap":28,
-	"thanh_hp":20,"thanh_mp":16,"thanh_boss":44,"co_bang":42,"nv_nhan":52,"nv_tra":52,"tinh_anh":38,"boss":46,
-	"he_1":28,"he_2":28,"he_3":28,"he_4":28,"he_5":28,"doi_truong":26,"doi_vien":36,"pk":32,"bien_ban":42,"tiem":46}
+# Các bảng từ đây tới KIEU chỉ dùng khi thiếu nhan.json, có gói thì số trong gói thay thế. Tính trên khung hình 2230x1080.
+const CAO := {"dh_ca_nhan":36,"tp_sieu_pham":32,"tp_vo_song":36,"dong_bang":36,"npc_ten":38,"npc_chuc":30,"o_cap":28,"thanh_hp":20,"thanh_mp":16,
+	"thanh_boss":44,"bien_ban":42}
 const RONG_THANH := {"vai":170.0,"":140.0,"tinh_anh":180.0,"boss":220.0}
+const MAU := {"mp":"3d9dff","quai":"f2402c","bang":"cfe8f5","danh_hieu":"a9e6a0","npc":"d9f5d0","npc_chuc":"f2d48a","cap":"f3e6c4","ten_quai":"fff4e2",
+	"pk":"ff7a5a","bien":"ffe9a8","chat":"f4ecd8"}
 const RONG_CHAT := 350.0
-const MAU_MP := Color("3d9dff")
-const MAU_QUAI := Color("f2402c")
 const TANG := 4          # số tầng tách nhãn đè nhau; tầng cuối cùng nữa dành cho bong bóng chat
 const MO_TANG := [0.55,0.6,0.72,1.0,1.0]   # độ mờ từng tầng, từ sau ra trước. Đặt ở lớp: độ mờ khác nhau trong một lớp sẽ làm vỡ mẻ vẽ
 const CHE_AN := 3        # bị từng này nhãn đang hiện che lên thì ẩn hẳn
 const NHIP_TANG := 6     # mấy lần dat() thì xếp lại tầng một lần
 # Kiểu chữ: [font, cỡ]. Font ten là ChiTangBong-NhanVat, phu là ChiTangBong-BangHoi, quan là ChiTangBong-Title chỉ dùng cho
-# quan hàm khi thiếu hình. Mỗi kiểu là một trang chữ, càng ít trang thì càng ít mẻ vẽ.
+# chữ thay thế của hiệu ứng. Mỗi kiểu là một trang chữ, càng ít trang thì càng ít mẻ vẽ.
 const KIEU := {"lon":["ten",31],"nho":["phu",23],"qh":["quan",34]}
 # Chữ thay biểu tượng khi thiếu gói hình.
 const CHU_THIEU := {"he_1":["Kim","ffe08a"],"he_2":["Mộc","8fe07a"],"he_3":["Thủy","7ac4ff"],"he_4":["Hỏa","ff8a5a"],"he_5":["Thổ","d8b080"],
 	"doi_truong":["Đ","ffd85e"],"doi_vien":["đ","cfe8f5"],"pk":["PK","ff6a4a"]}
 const VIEN := Color("120e0c")
-const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","chu_qh","chu_lon","chu_nho","sang_qh","sang_lon","sang_nho","quan_ham","quan_ham_du"]
+const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","chu_qh","chu_lon","chu_nho","sang_qh","sang_lon","sang_nho"]
 
 var hinh:Texture2D
-var quan := QuanHam.new()
-var xuat_hien := true    # màn xuất hiện của quan hàm khi người chơi vừa hiện ra hoặc vừa lên bậc
+var hieu := HieuUng.new()
+var xuat_hien := true    # màn xuất hiện của hiệu ứng khi người chơi vừa hiện ra hoặc vừa đổi bậc
 var dang_hien := {}      # khóa nhãn đang chạy màn xuất hiện -> lúc bắt đầu
 var bang := {}
 var font_ten:Font = ThemeDB.fallback_font
 var font_phu:Font = ThemeDB.fallback_font
 var font_quan:Font = ThemeDB.fallback_font
-var hieu_ung := false
+var co_shader := false
+var kieu_chu := KIEU
 var so := {}            # tên bậc -> số thứ tự trong shader
 var lop := []           # tầng -> {tên lớp: Control}
 var vat_lieu := {}
@@ -58,17 +58,22 @@ func _init():
 	for i in TANG+1:
 		lop.append({})
 		for ten in LOP:
-			var tam := Control.new()
-			tam.mouse_filter = MOUSE_FILTER_IGNORE
-			tam.modulate.a = MO_TANG[i]
-			add_child(tam)
-			lop[i][ten] = tam
-			kho[ten] = []
+			them_lop(i,ten)
+
+func them_lop(tang:int,ten:String):
+	var tam := Control.new()
+	tam.mouse_filter = MOUSE_FILTER_IGNORE
+	tam.modulate.a = MO_TANG[tang]
+	add_child(tam)
+	# hiệu ứng nạp sau, nhưng mỗi tầng vẫn phải nằm trọn dưới tầng kế tiếp
+	if tang<TANG and lop.size()>tang+1:
+		move_child(tam,lop[tang+1][LOP[0]].get_index())
+	lop[tang][ten] = tam
+	kho[ten] = []
 
 func _process(delta:float):
 	gio += delta
-	if quan.vat_lieu_du:
-		quan.vat_lieu_du.set_shader_parameter("gio",fposmod(gio,12.0))
+	hieu.dat_gio(gio)
 
 func _notification(what:int):
 	if what==NOTIFICATION_PREDELETE:
@@ -90,13 +95,14 @@ func nap(anh:Texture2D,thong_so:Dictionary,khung:Shader,chu:Shader,ten:Font=null
 	font_ten = ten if ten else ThemeDB.fallback_font
 	font_phu = phu if phu else font_ten
 	font_quan = quan_ham_chu if quan_ham_chu else font_ten
-	hieu_ung = khung!=null and chu!=null and hinh!=null
+	co_shader = khung!=null and chu!=null and hinh!=null
+	kieu_chu = bang.get("kieu",KIEU)
 	so.clear()
-	for m in bang.get("muc",{}):
+	for m in bang.get("muc",{}).keys().slice(0,31):   # shader có 32 ô, ô 0 là đứng yên
 		so[m] = so.size()+1
 	for l in ["khung","sang_qh","sang_lon","sang_nho"]:
 		vat_lieu[l] = null
-		if hieu_ung:
+		if co_shader:
 			vat_lieu[l] = ShaderMaterial.new()
 			vat_lieu[l].shader = khung if l=="khung" else chu
 		for tang in lop:
@@ -105,20 +111,28 @@ func nap(anh:Texture2D,thong_so:Dictionary,khung:Shader,chu:Shader,ten:Font=null
 	xoa_het()
 	chinh_bac()
 
-# Quan hàm nạp riêng: quan-ham.png, nhieu.png, quan-ham.json, quan_ham.gdshader. Thiếu cái nào thì chỉ còn chữ có viền.
-func nap_quan_ham(anh:Texture2D,nhieu:Texture2D,thong_so:Dictionary,shader:Shader):
-	quan.nap(anh,nhieu,thong_so,shader)
-	for tang in lop:
-		tang.quan_ham.material = quan.vat_lieu
-		tang.quan_ham_du.material = quan.vat_lieu_du
+# Gói hiệu ứng, tep: tên tệp -> bytes, {} là tắt. Hiệu ứng nào hỏng thì còn chữ có viền, lý do nằm trong hieu.loi.
+# Shader được biên dịch và vẽ thử ngay, nên gọi lúc đang tải và đợi xong: await lop.nap_hieu_ung(tep).
+func nap_hieu_ung(tep:Dictionary):
+	xoa_het()
 	dang_hien.clear()
+	hieu.nap(tep)
+	for i in lop.size():
+		for ten in lop[i].keys():
+			if ten.begins_with("hu_"):
+				lop[i][ten].queue_free()
+				lop[i].erase(ten)
+		for ten in hieu.vat_lieu:
+			them_lop(i,"hu_"+ten)
+			lop[i]["hu_"+ten].material = hieu.vat_lieu[ten].vl
+	await hieu.lam_nong(self)
 	xoa_het()
 
 func muc(ten:String) -> Dictionary:
 	return bang.get("muc",{}).get(ten,MUC_THIEU.get(ten,MUC_CHUNG))
 
 func chinh_bac():
-	if not hieu_ung:
+	if not co_shader:
 		return
 	var gui := {"sang":[],"nhip":[],"tren":[],"duoi":[]}
 	for ds in gui.values():
@@ -140,10 +154,10 @@ func chinh_bac():
 			vat.set_shader_parameter("co_chu",float(co(l.get_slice("_",1))))
 
 func co(kieu:String) -> int:
-	return maxi(1,roundi(KIEU[kieu][1]*ty))
+	return maxi(1,roundi(kieu_chu[kieu][1]*ty))
 
 func font(kieu:String) -> Font:
-	return {"ten":font_ten,"phu":font_phu,"quan":font_quan}[KIEU[kieu][0]]
+	return {"ten":font_ten,"phu":font_phu,"quan":font_quan}[kieu_chu[kieu][0]]
 
 # Lấy canvas item của nhãn đang dựng trong một lớp.
 func o(ten:String) -> RID:
@@ -235,6 +249,7 @@ func cap_nhat(khoa:String,row:Dictionary,con:Dictionary):
 		nhan.hop = Rect2()
 		nhan.manh = []
 		nhan.goc = Vector2.INF
+		nhan.erase("hu")
 		bat = nhan
 		match khoa[0]:
 			"v": xep_vai(row)
@@ -332,7 +347,13 @@ func do_chu(kieu:String,noi_dung:String) -> float:
 func ma(ten:String,trai:float,day:=0.0) -> Color:
 	return Color(so.get(ten,0)/32.0,fposmod(-trai/(DAI*ty),1.0),(day+512)/1024.0,1)
 
-# Chiều cao thân hình trên khung 2230x1080. Khung vẽ bằng lệnh tự ghi chiều cao trong nhan.json.
+func mau(ten:String) -> Color:
+	return Color(bang.get("mau",MAU).get(ten,MAU[ten]))
+
+func rong_thanh(ten:String) -> float:
+	return bang.get("rong_thanh",RONG_THANH).get(ten,RONG_THANH.get(ten,140.0))*ty
+
+# Chiều cao thân hình trên khung 2230x1080.
 func cao_goc(ten:String) -> float:
 	return bang.get("khung",{}).get(ten,{}).get("cao",CAO.get(ten,34))
 
@@ -342,7 +363,7 @@ func khung(ten:String,tam:Vector2,rong:float,bac:="") -> Rect2:
 	var k:Dictionary = bang.get("khung",{}).get(ten,{})
 	if not hinh or not k:
 		var le := 12*ty
-		var h:float = {"dh_ca_nhan":36.0,"thanh_boss":20.0}.get(ten,cao_goc(ten))*ty
+		var h:float = (20.0 if ten=="thanh_boss" else cao_goc(ten))*ty
 		var than := Rect2(tam-Vector2(rong/2+le,h/2),Vector2(rong+le*2,h)).abs()
 		if ten.begins_with("thanh"):
 			than = Rect2(tam-Vector2(rong,h)/2,Vector2(rong,h))
@@ -357,7 +378,7 @@ func khung(ten:String,tam:Vector2,rong:float,bac:="") -> Rect2:
 		rect = rect.grow_individual(thieu/2,0,thieu/2,0)
 	var r := rect.grow(k.le*f)
 	noi(rect)
-	var m := ma(bac if bac else k.get("muc",""),r.position.x) if hieu_ung else Color.WHITE
+	var m := ma(bac if bac else k.get("muc",""),r.position.x) if co_shader else Color.WHITE
 	var t:float = k.trai+k.le
 	var p:float = k.phai+k.le
 	var giua:float = maxf(0,r.size.x-(t+p)*f)
@@ -392,7 +413,7 @@ func bieu_tuong(ten:String,tam:Vector2,cao_rieng:=0.0):
 	var f:float = cao/(k.o[3]-2*k.le)
 	noi(Rect2(tam-Vector2(k.o[2]-2*k.le,k.o[3]-2*k.le)*f/2,Vector2(k.o[2]-2*k.le,k.o[3]-2*k.le)*f))
 	var r := Rect2(tam-Vector2(k.o[2],k.o[3])*f/2,Vector2(k.o[2],k.o[3])*f)
-	hinh.draw_rect_region(o("khung"),r,Rect2(k.o[0],k.o[1],k.o[2],k.o[3]),ma(k.get("muc",""),r.position.x) if hieu_ung else Color.WHITE)
+	hinh.draw_rect_region(o("khung"),r,Rect2(k.o[0],k.o[1],k.o[2],k.o[3]),ma(k.get("muc",""),r.position.x) if co_shader else Color.WHITE)
 
 func phang(ten:String,r:Rect2):
 	var nen:Array = NEN_PHANG.get(ten,["14141a",""])
@@ -411,7 +432,7 @@ func chu(noi_dung:String,tam:Vector2,kieu:String,mau:Color,bac:=""):
 	var m := muc(bac)
 	noi(Rect2(at.x,at.y-cao*0.8,do_chu(kieu,noi_dung),cao))
 	f.draw_string_outline(o("vien_"+kieu),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao,maxi(3,roundi(cao*0.24)),Color(m.vien) if bac else VIEN)
-	if bac and hieu_ung:
+	if co_shader and so.has(bac):
 		f.draw_string(o("sang_"+kieu),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao,ma(bac,at.x,at.y))
 	else:
 		f.draw_string(o("chu_"+kieu),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao,Color(m.tren).lerp(Color(m.duoi),0.45) if bac else mau)
@@ -450,12 +471,13 @@ func xep_vai(row:Dictionary):
 	var trai := -80*ty
 	var phai := 80*ty
 	if row.hp>=0:
-		var cao:float = CAO.thanh_hp*ty
+		var cao:float = cao_goc("thanh_hp")*ty
 		if row.mp>=0:
-			y -= CAO.thanh_mp*ty
-			thanh("thanh_mp",Vector2(0,y+CAO.thanh_mp*ty/2),RONG_THANH.vai*ty,row.mp,MAU_MP)
+			var cao_mp := cao_goc("thanh_mp")*ty
+			y -= cao_mp
+			thanh("thanh_mp",Vector2(0,y+cao_mp/2),rong_thanh("vai"),row.mp,mau("mp"))
 		y -= cao
-		var than := thanh("thanh_hp",Vector2(0,y+cao/2),RONG_THANH.vai*ty,row.hp,row.hp_color)
+		var than := thanh("thanh_hp",Vector2(0,y+cao/2),rong_thanh("vai"),row.hp,row.hp_color)
 		bat.thanh.reverse()   # day là [hp, mp]
 		giua = (y-43*ty)/2
 		trai = than.position.x
@@ -472,7 +494,7 @@ func xep_vai(row:Dictionary):
 		phai += 42*ty
 	if row.get("pk"):
 		bieu_tuong("pk",Vector2(phai+20*ty,giua))
-		chu(str(row.pk),Vector2(phai+36*ty,giua+8*ty),"nho",Color("ff7a5a"))
+		chu(str(row.pk),Vector2(phai+36*ty,giua+8*ty),"nho",mau("pk"))
 	y -= 2*ty
 	if row.name:
 		var tam := Vector2(0,y-17*ty)
@@ -483,10 +505,10 @@ func xep_vai(row:Dictionary):
 		var tam := Vector2(12*ty,y-17*ty)
 		var than := khung("dong_bang",tam,do_chu("nho",row.guild))
 		bieu_tuong("co_bang",Vector2(than.position.x-4*ty,tam.y+2*ty))
-		chu(row.guild,tam,"nho",Color("cfe8f5"))
+		chu(row.guild,tam,"nho",mau("bang"))
 		y -= 34*ty
 	if row.get("title"):
-		chu(row.title,Vector2(0,y-18*ty),"lon",Color("a9e6a0"))
+		chu(row.title,Vector2(0,y-18*ty),"lon",mau("danh_hieu"))
 		y -= 36*ty
 	if row.personal:
 		var kieu:Dictionary = row.get("danh_hieu",{"khung":"dh_ca_nhan","muc":"danh_hieu"})
@@ -495,58 +517,61 @@ func xep_vai(row:Dictionary):
 		chu(row.personal,tam,"lon",Color.WHITE,kieu.muc)
 		y -= 50*ty
 	if row.get("quan_ham"):
-		quan_ham(row.quan_ham.chu,row.quan_ham.get("muc","hoang_de"),y,row.quan_ham.get("day_du",false))
+		dong_hieu_ung(row.quan_ham,y)
 
-# Quan hàm chỉ có chữ và hiệu ứng, không khung. Thiếu hình hoặc tắt shader thì còn chữ font có viền sáng.
-func quan_ham(noi_dung:String,bac:String,y:float,row_du:=false):
-	if quan.co(bac):
-		var f:float = quan.bang.bac[bac].co*ty
-		var du:bool = row_du and quan.bang.bac[bac].has("day_du")
-		var tam := Vector2(0,y-(128.0*f+8*ty)-(quan.bang.bac[bac].day_du.nang*f if du else 0.0))
-		var nua:float = quan.bang.chu[bac].rong/2.0*f
-		noi(Rect2(tam+Vector2(-nua,-115*f),Vector2(nua*2,235*f)))
-		if quan.bang.bac[bac].trang_tri:
-			noi(Rect2(tam+Vector2(-nua,-280*f),Vector2(nua*2,170*f)))
-		bat.quan = [bac,Transform2D(0,Vector2(f,f),0,tam),du]
-		if xuat_hien and bat.get("bac_cu","")!=bac:
+# Dòng vẽ bằng gói hiệu ứng: {"muc": tên hiệu ứng, "chu": chữ thay thế, "day_du": dùng mức đầy đủ nếu có}. y là mép dưới.
+# Gói không có hoặc không chạy được hiệu ứng này thì còn chữ có viền sáng.
+func dong_hieu_ung(d:Dictionary,y:float):
+	var ten:String = d.get("muc","danh_hieu")
+	var m := "day_du" if d.get("day_du",false) and hieu.co(ten,"day_du") else "nhe"
+	if hieu.co(ten,m):
+		var h:Dictionary = hieu.lay(ten,m)
+		var f:float = h.co*ty
+		var tam := Vector2(0,y-h.nang*f-8*ty)
+		for v in h.vung:
+			noi(Rect2(tam+v.position*f,v.size*f))
+		bat.hu = [ten,m,Transform2D(0,Vector2(f,f),0,tam)]
+		if xuat_hien and bat.get("hu_cu","")!=ten:
 			dang_hien[bat.khoa] = gio
-			if du:
-				bat.pha = fposmod(-gio/12.0,1.0)   # vòng lặp bắt đầu đúng lúc xuất hiện
-		bat.bac_cu = bac
-		ve_quan(bat,0.0 if dang_hien.has(bat.khoa) else 1.0)
+			bat.pha = hieu.pha_dau(ten,m,gio,bat.pha)
+		bat.hu_cu = ten
+		ve_hieu_ung(bat,0.0 if dang_hien.has(bat.khoa) else 1.0)
 		return
 	var tam := Vector2(0,y-24*ty)
 	var cao_chu := co("qh")
+	var noi_dung:String = d.get("chu","")
 	var at := Vector2(tam.x-do_chu("qh",noi_dung)/2,tam.y+cao_chu*0.34).round()
-	font_quan.draw_string_outline(o("hao_qh"),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao_chu,roundi(cao_chu*0.42),Color(Color(muc(bac).sang),0.4))
-	chu(noi_dung,tam,"qh",Color.WHITE,bac)
+	font_quan.draw_string_outline(o("hao_qh"),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao_chu,roundi(cao_chu*0.42),Color(Color(muc(ten).sang),0.4))
+	chu(noi_dung,tam,"qh",Color.WHITE,ten)
 
-func ve_quan(nhan:Dictionary,tien:float):
-	var r:RID = o("quan_ham_du" if nhan.quan[2] else "quan_ham")
+func ve_hieu_ung(nhan:Dictionary,tien:float):
+	var r:RID = o("hu_"+hieu.lay(nhan.hu[0],nhan.hu[1]).vat_lieu)
 	RenderingServer.canvas_item_clear(r)
-	RenderingServer.canvas_item_add_mesh(r,quan.lay(nhan.quan[0],nhan.quan[2]).get_rid(),nhan.quan[1],quan.ma(nhan.quan[0],tien,nhan.pha),quan.anh.get_rid())
+	hieu.ve(r,nhan.hu[0],nhan.hu[1],nhan.hu[2],tien,nhan.pha)
 
 func chay_man_hien():
 	for khoa in dang_hien.keys():
 		var nhan = song.get(khoa)
-		var tien:float = (gio-dang_hien[khoa])/(QuanHam.HIEN_DU if nhan and nhan.quan[2] else QuanHam.HIEN)
-		if tien>=1.0 or nhan==null:
+		if nhan==null or not nhan.get("hu"):
 			dang_hien.erase(khoa)
-		if nhan and nhan.get("quan"):
-			bat = nhan
-			ve_quan(nhan,tien)
+			continue
+		var tien:float = (gio-dang_hien[khoa])/maxf(hieu.lay(nhan.hu[0],nhan.hu[1]).hien,0.001)
+		if tien>=1.0:
+			dang_hien.erase(khoa)
+		bat = nhan
+		ve_hieu_ung(nhan,tien)
 
 func xep_quai(row:Dictionary):
 	var y := 0.0
 	if not row.bar:
 		var tam := Vector2(0,-19*ty)
 		khung("npc_ten",tam,do_chu("lon",row.name))
-		chu(row.name,tam,"lon",Color("d9f5d0"))
+		chu(row.name,tam,"lon",mau("npc"))
 		y = -37*ty
 		if row.title:
 			tam = Vector2(0,y-15*ty)
 			khung("npc_chuc",tam,do_chu("nho",row.title))
-			chu(row.title,tam,"nho",Color("f2d48a"))
+			chu(row.title,tam,"nho",mau("npc_chuc"))
 			y -= 32*ty
 		if row.get("nhiem_vu"):
 			bieu_tuong(row.nhiem_vu,Vector2(0,y-28*ty))
@@ -554,12 +579,12 @@ func xep_quai(row:Dictionary):
 	var bac:String = row.get("bac","")
 	var ten := "thanh_boss" if bac=="boss" else "thanh_hp"
 	var cao:float = cao_goc(ten)*ty
-	var than := thanh(ten,Vector2(0,-cao/2),RONG_THANH[bac]*ty,row.percent,MAU_QUAI)
+	var than := thanh(ten,Vector2(0,-cao/2),rong_thanh(bac),row.percent,mau("quai"))
 	if row.get("cap"):
 		var nhan := "Lv.%d"%row.cap
 		var tam := Vector2(than.position.x-do_chu("nho",nhan)/2-le_phai("o_cap")-ty,than.get_center().y)
 		khung("o_cap",tam,do_chu("nho",nhan))
-		chu(nhan,tam,"nho",Color("f3e6c4"))
+		chu(nhan,tam,"nho",mau("cap"))
 	if row.get("he"):
 		bieu_tuong("he_%d"%row.he,Vector2(than.end.x+17*ty,than.get_center().y))
 	y -= cao+(0 if bac=="boss" else 3)*ty
@@ -568,9 +593,9 @@ func xep_quai(row:Dictionary):
 	khung("nen_ten",tam,rong)
 	if bac:
 		bieu_tuong(bac,tam-Vector2(rong/2+32*ty,0))
-	chu(row.name,tam,"lon",Color("fff4e2"),bac)
+	chu(row.name,tam,"lon",mau("ten_quai"),bac)
 	if row.title:
-		chu(row.title,tam-Vector2(0,34*ty),"lon",Color("a9e6a0"))
+		chu(row.title,tam-Vector2(0,34*ty),"lon",mau("danh_hieu"))
 
 # Tên đồ rơi và biển bày bán.
 func xep_khac(row:Dictionary):
@@ -578,7 +603,7 @@ func xep_khac(row:Dictionary):
 		var tam := Vector2(16*ty,-22*ty)
 		var than := khung("bien_ban",tam,clampf(do_chu("nho",row.name),120*ty,300*ty))
 		bieu_tuong("tiem",Vector2(than.position.x-6*ty,tam.y-2*ty))
-		chu(row.name,tam,"nho",Color("ffe9a8"))
+		chu(row.name,tam,"nho",mau("bien"))
 		return
 	var tam := Vector2(0,-17*ty)
 	khung("npc_chuc" if row.get("quy") else "nen_ten",tam,do_chu("nho",row.name))
@@ -616,8 +641,8 @@ func xep_chat(row:Dictionary):
 		for i in 3:
 			for j in 3:
 				var dich := Rect2(r.position+Vector2([0,goc,r.size.x-goc][i],[0,goc,r.size.y-goc][j]),Vector2([goc,r.size.x-2*goc,goc][i],[goc,r.size.y-2*goc,goc][j]))
-				hinh.draw_rect_region(o("khung"),dich,Rect2(k.o[0]+[0,n,k.o[2]-n][i],k.o[1]+[0,n,k.o[3]-n][j],[n,k.o[2]-2*n,n][i],[n,k.o[3]-2*n,n][j]),Color(0,0,0.5,1) if hieu_ung else Color.WHITE)
+				hinh.draw_rect_region(o("khung"),dich,Rect2(k.o[0]+[0,n,k.o[2]-n][i],k.o[1]+[0,n,k.o[3]-n][j],[n,k.o[2]-2*n,n][i],[n,k.o[3]-2*n,n][j]),Color(0,0,0.5,1) if co_shader else Color.WHITE)
 	else:
 		phang("bong_bong",r)
 	for i in dong.size():
-		chu(dong[i],Vector2(0,r.position.y+(8+15+i*30)*ty),"nho",Color("f4ecd8"))
+		chu(dong[i],Vector2(0,r.position.y+(8+15+i*30)*ty),"nho",mau("chat"))
