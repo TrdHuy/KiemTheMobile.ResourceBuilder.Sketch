@@ -333,16 +333,17 @@ class Target:
         self.git("fetch", "-q", "--no-tags", "--filter=blob:none", "origin", "refs/heads/" + ref)
         self.parent = self.git("rev-parse", "FETCH_HEAD").decode().strip()
         self.parents, self.tree, self.carry, self.clash = [self.parent], self.listing(self.parent), {}, False
+        self.redo = set()
 
     def listing(self, commit):
         lines = self.git("ls-tree", "-r", "-z", commit).decode().split("\0")
         return {line.split("\t", 1)[1]: line.split()[2] for line in lines if line}
 
-    def catch_up(self):
+    def catch_up(self, newer_art=True):
         """Nhánh PR đang mở mà nhánh gốc đã đi tiếp: đứng trên nhánh gốc rồi chồng phần PR đã đổi lên.
 
         Hai PR cùng thêm mục vào một chỉ mục nên hay đụng nhau, vì vậy chỉ mục được gộp theo từng mục. Gói mà cả hai bên
-        cùng đổi thì theo PR, vì PR mang hình mới render.
+        cùng đổi thì theo PR khi PR mang hình mới (newer_art), ngược lại theo nhánh gốc và ghi vào redo để dựng lại.
         """
         tip, ours = self.parent, self.tree
         self.fetch(self.base)
@@ -357,8 +358,14 @@ class Target:
         self.clash = bool(both)
         tables = [p for p in both if p.startswith("index/") and self.carry[p]]
         for path in both:
-            if path not in tables and not path.endswith(".zip"):
-                del self.carry[path]  # README theo nhánh gốc, bước dựng tự thêm lại dòng của nó
+            if path in tables or path.endswith(".zip") and newer_art:
+                continue
+            # README và gói theo nhánh gốc: bước dựng tự thêm lại phần của nó.
+            pair = path.removeprefix("astc4x4/")
+            for name in (pair, "astc4x4/" + pair):
+                self.carry.pop(name, None)
+            if path.endswith(".zip"):
+                self.redo.add(pair)
         for tree in (before, ours, self.tree):
             self.load(tables, tree)
         for path in tables:
@@ -519,7 +526,7 @@ def body(places, names, warnings, origin, skipped):
     return "\n".join([*lines, "", "Sau khi merge, chạy `./qa sync` trên server QA để lấy asset mới."])
 
 
-def deliver(target, repo, prefix, run, build, message):
+def deliver(target, repo, prefix, run, build, message, newer_art=True):
     """Đẩy file của build(PR đang mở) lên nhánh PR đó hoặc nhánh mới. commit là None khi không có gì đổi."""
     for attempt in range(3):
         opened = [p for p in json.loads(gh(f"repos/{repo}/pulls?state=open&base={target.base}&per_page=100"))
@@ -527,7 +534,7 @@ def deliver(target, repo, prefix, run, build, message):
         branch = opened[0]["head"]["ref"] if opened else prefix + run
         target.fetch(branch if opened else target.base)
         if opened:
-            target.catch_up()
+            target.catch_up(newer_art)
         files, *extra = build(opened)
         commit = target.commit(files, message)
         if not commit or subprocess.run(["git", "--git-dir", target.folder, "push", "-q", "origin",
