@@ -7,6 +7,8 @@
 Chỉ đưa các layer thuộc thư mục chứa model.yml và các thư mục có asset.yml trỏ về nó.
 Các layer khác trong ZIP không được ghi sang.
 
+Khi PR đổi lớp của bộ áo mặc định thì base/actors.zip được ghép lại trong cùng commit, xem godot_outfit.py.
+
 Mỗi gói có hai bản do tools/godot_atlas tạo: PNG ở character/ và ASTC 4x4 ở astc4x4/character/, mỗi bản một chỉ mục
 theo action. Khóa "textures" trong index/layers.json quyết định client có dùng ASTC hay không. Script không đụng tới khóa đó.
 """
@@ -23,6 +25,7 @@ import re
 import sys
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
+import godot_outfit
 from legacy_profile import character
 from select_actions import select, pilot
 from variants import ADAPTER_REVISION, variant, adapter_files
@@ -205,7 +208,7 @@ def index_files(target, packs):
     """Chỉ mục PNG và ASTC cần ghi để trỏ tới các gói character/<nhóm>/<action>_<hướng>.zip."""
     tables = {}
     for path in packs:
-        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_([0-7])\.zip", path).groups()
+        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_(\d+)\.zip", path).groups()
         for folder, suffix in VARIANTS.values():
             tables.setdefault(f"index/layers-{action}{suffix}.json", {}).setdefault(group, {})[direction] = folder + path
     target.load(tables)
@@ -322,6 +325,7 @@ class Target:
             self.git("remote", "add", "origin", url)
             self.git("config", "remote.origin.promisor", "true")
             self.git("config", "remote.origin.partialclonefilter", "blob:none")
+            self.git("config", "gc.auto", "0")  # repo tạm, dọn giữa chừng chỉ tốn giờ và đĩa
         self.known = {}
 
     def git(self, *args, data=None, env=None):
@@ -333,7 +337,7 @@ class Target:
         self.git("fetch", "-q", "--no-tags", "--filter=blob:none", "origin", "refs/heads/" + ref)
         self.parent = self.git("rev-parse", "FETCH_HEAD").decode().strip()
         self.parents, self.tree, self.carry, self.clash = [self.parent], self.listing(self.parent), {}, False
-        self.redo = set()
+        self.redo, self.outfit = set(), False
 
     def listing(self, commit):
         lines = self.git("ls-tree", "-r", "-z", commit).decode().split("\0")
@@ -353,6 +357,9 @@ class Target:
             return
         before = self.listing(root)
         self.carry = {p: ours.get(p) for p in sorted(before.keys() | ours.keys()) if ours.get(p) != before.get(p)}
+        if godot_outfit.ACTORS in self.carry:  # deliver ghép lại từ nhánh gốc mới, không gộp hai bản
+            for path in godot_outfit.BUILT:
+                self.carry.pop(path, None)
         self.parents = [tip, self.parent]
         both = [p for p in self.carry if self.tree.get(p) not in (before.get(p), self.carry[p])]
         self.clash = bool(both)
@@ -388,8 +395,10 @@ class Target:
         if oids:
             self.git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
                      "--filter=blob:none", "--stdin", "origin", data="\n".join(oids).encode() + b"\n")
-        for oid in oids:
-            self.known[oid] = self.git("cat-file", "blob", oid)
+            stream = io.BytesIO(self.git("cat-file", "--batch", data="\n".join(oids).encode() + b"\n"))
+            for oid in oids:
+                self.known[oid] = stream.read(int(stream.readline().split()[2]))
+                stream.read(1)
 
     def read(self, path):
         return self.known[self.tree[path]] if path in self.tree else None
@@ -424,6 +433,10 @@ class Target:
         tree = self.git("write-tree", "--missing-ok", env=env).decode().strip()
         parents = [a for commit in self.parents for a in ("-p", commit)]
         return self.git("commit-tree", tree, *parents, data=message.encode(), env=env).decode().strip()
+
+    def advance(self, commit):
+        """Đứng trên commit vừa tạo để tạo tiếp commit sau."""
+        self.parent, self.parents, self.tree, self.carry, self.clash = commit, [commit], self.listing(commit), {}, False
 
 
 def merge(old, mine, theirs):
@@ -511,7 +524,11 @@ def blob_id(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def body(places, names, warnings, origin, skipped):
+OUTFIT = ("Bộ áo mặc định trong `base/actors.zip` dùng các gói vừa đổi nên đã được ghép lại trong PR này, "
+          f"bằng `content_tree.py outfit` của ktmcli `{godot_outfit.COMMIT[:12]}`.")
+
+
+def body(places, names, warnings, origin, skipped, outfit=False):
     lines = [f"Cập nhật {places} từ [Sketch]({origin['url']}), commit nguồn `{origin['sha'][:12]}`.", "",
              "PR này chỉ thay layer của các thư mục trên. Ảnh so sánh nằm ở comment bên dưới: hàng trên là bản đang "
              "dùng, hàng dưới là layer mới ghép với phần còn lại của nhân vật đang có trong game.", "",
@@ -523,6 +540,8 @@ def body(places, names, warnings, origin, skipped):
         lines.append(f"| `{name}` | " + (f"⚠️ {row[0]} chỗ trong {row[2]} khung hình, xa nhất {row[1]} px |" if row else "Không |"))
     if skipped:
         lines += ["", "Chưa đưa vào vì YAML trên `master` đã đổi sau khi render: " + ", ".join(f"`{n}`" for n in skipped)]
+    if outfit:
+        lines += ["", OUTFIT]
     return "\n".join([*lines, "", "Sau khi merge, chạy `./qa sync` trên server QA để lấy asset mới."])
 
 
@@ -536,6 +555,10 @@ def deliver(target, repo, prefix, run, build, message, newer_art=True):
         if opened:
             target.catch_up(newer_art)
         files, *extra = build(opened)
+        touched = {p for p, data in files.items() if data is not None and target.tree.get(p) != blob_id(data)} | target.carry.keys()
+        base = godot_outfit.rebuild(target, touched, files)
+        target.outfit = bool(base)
+        files.update(base)
         commit = target.commit(files, message)
         if not commit or subprocess.run(["git", "--git-dir", target.folder, "push", "-q", "origin",
                                          f"{commit}:refs/heads/{branch}"]).returncode == 0:
@@ -564,7 +587,7 @@ def export(args):
         return
     names = sorted(images)
     places = ", ".join(f"`{path.replace('CharacterActionSet', 'character', 1)}`" for path in args.folders)
-    text = body(places, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped)
+    text = body(places, names, warnings, {"url": args.origin, "sha": args.sha}, args.skipped, target.outfit)
     kinds = {}
     for archive in archives:
         with ZipFile(archive) as z:
