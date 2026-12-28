@@ -38,3 +38,7 @@ PASS 20 native WebP, cả hai chỉ mục khớp SHA-256 và map 5 giữ nguyên
 ```
 
 Gói ảnh thử có 20 tile WebP 2048² do script sinh. Chỉ mục fixture dùng chung grid map 5 để kiểm đọc đường dẫn và SHA. Phạm vi thử là publish một cây gói có cả ảnh native và legacy. Việc sửa bước tra Unity bundle, kiểm toàn catalog, kiểm phép chiếu va chạm và tải gói trên client thuộc các mốc tích hợp.
+
+## Bản upscale
+
+Xem [master 10240 × 8192 và ảnh so sánh Lanczos với FSRCNN](UPSCALE.md).
