@@ -1,16 +1,15 @@
-extends RefCounted
-# Dựng lưới tĩnh và material cho quan hàm từ quan-ham.json. Mỗi bậc một lưới dùng chung, mỗi người một lệnh vẽ.
-const DAY := 3.4
-const HIEN := 1.3          # giây, khớp hằng số trong shader
-const HIEN_DU := 2.4       # như trên, cho mức đầy đủ
+extends SceneTree
+# Dựng gói hiệu ứng quan hàm: lưới, bảng kê, shader. Chạy trên máy dựng, không đưa vào client. quan_ham.py gọi tệp này.
+#   godot --headless --path <project trống> --script dung_hieu_ung.gd -- --cau-hinh=<quan-ham.json> --o-anh=<json> --shader=<gdshader> --ra=<thư mục>
+const DAY := 3.4           # khớp hằng số trong shader
 const SAU := 260.0         # độ sâu của đường rồng, đơn vị quan hàm
 const LOAI_HAT := {"tan":0.0,"la":1.0,"canh":2.0}
-var anh:Texture2D
-var vat_lieu:ShaderMaterial
-var vat_lieu_du:ShaderMaterial   # mức đầy đủ: cùng tệp shader, bật thêm phần DAY_DU
+const SHADER := "quan-ham.gdshader"
+# Hai mức. hien: màn xuất hiện dài mấy giây, phải bằng hằng HIEN trong shader.
+const MUC := {"nhe":{"hien":1.3,"chu_ky":6.0},"day_du":{"hien":2.4,"chu_ky":12.0}}
 var bang := {}
 var thu_tu := []
-var luoi := {}
+var ra := ""
 var P:PackedVector2Array
 var U:PackedVector2Array
 var A:PackedFloat32Array
@@ -18,40 +17,72 @@ var B:PackedFloat32Array
 var I:PackedInt32Array
 var rng := RandomNumberGenerator.new()
 
-func nap(anh_chu:Texture2D,nhieu:Texture2D,thong_so:Dictionary,shader:Shader):
-	luoi.clear()
-	vat_lieu = null
-	vat_lieu_du = null
-	anh = anh_chu
-	bang = thong_so
-	thu_tu = bang.get("bac",{}).keys()
-	if not anh or not nhieu or not shader or not bang:
-		return
-	vat_lieu = ShaderMaterial.new()
-	vat_lieu.shader = shader
-	vat_lieu.set_shader_parameter("nhieu",nhieu)
+func chon(khoa:String) -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--"+khoa+"="):
+			return a.trim_prefix("--"+khoa+"=")
+	return ""
+
+func _init():
+	bang = JSON.parse_string(FileAccess.get_file_as_string(chon("cau-hinh")))
+	bang.merge(JSON.parse_string(FileAccess.get_file_as_string(chon("o-anh"))))
+	thu_tu = bang.bac.keys()
+	ra = chon("ra")
+	var ma := FileAccess.get_file_as_string(chon("shader"))
+	for m in MUC.values():
+		assert(ma.contains("HIEN = %.1f;"%m.hien) and ma.contains("DAY = %.1f;"%DAY))
+	ghi(SHADER,ma.to_utf8_buffer())
+	var ke := {"phien_ban":1,"anh":{},"vat_lieu":{},"hieu_ung":{}}
+	for a in [["chu","quan-ham.png",true],["nhieu","nhieu.png",false]]:
+		var anh := Image.load_from_file(ra.path_join(a[1]))
+		ke.anh[a[0]] = tep(a[1]).merged({"co":[anh.get_width(),anh.get_height()],"mipmap":a[2]})
+	var gui := mau()
+	ke.vat_lieu.nhe = {"shader":tep(SHADER),"bien_the":[],"hinh":"chu","uniform":gui}
+	for ten in thu_tu:
+		var b:Dictionary = bang.bac[ten]
+		var muc := {}
+		for m in ["nhe","day_du"] if b.has("day_du") else ["nhe"]:
+			var du:bool = m=="day_du"
+			var vl := "nhe"
+			if du:             # số đo của rồng là uniform, nên mỗi bậc có mức này là một vật liệu
+				vl = ten+"-day-du"
+				ke.vat_lieu[vl] = {"shader":tep(SHADER),"bien_the":["DAY_DU"],"hinh":"chu","dong_ho":{"uniform":"gio","chu_ky":MUC[m].chu_ky},"uniform":gui.merged(rong_bay(b.day_du))}
+			var nua:float = bang.chu[ten].rong/2.0
+			var vung := [[-nua,-115,nua*2,235]]
+			if b.trang_tri: vung.append([-nua,-280,nua*2,170])
+			var luoi := "%s-%s.luoi"%[ten.replace("_","-"),m.replace("_","-")]
+			dung(ten,du)
+			ghi(luoi,dong_luoi(nua))
+			muc[m] = {"luoi":tep(luoi),"vat_lieu":vl,"ma":thu_tu.find(ten)/16.0,"co":b.co,"nang":128.0+(b.day_du.nang if du else 0.0),"vung":vung,"hien":MUC[m].hien,"chu_ky":MUC[m].chu_ky}
+			print("%s %d đỉnh, %d tam giác"%[luoi,P.size(),I.size()/3])
+		ke.hieu_ung[ten] = {"chu":b.chu,"muc":muc}
+	ghi("hieu-ung.json",(JSON.stringify(ke,"",false,true)+"\n").to_utf8_buffer())
+	print("XONG")
+	quit()
+
+func ghi(ten:String,b:PackedByteArray):
+	var f := FileAccess.open(ra.path_join(ten),FileAccess.WRITE)
+	f.store_buffer(b)
+
+func tep(ten:String) -> Dictionary:
+	var d := ra.path_join(ten)
+	return {"tep":ten,"byte":FileAccess.get_file_as_bytes(d).size(),"sha256":FileAccess.get_sha256(d)}
+
+# Bảng màu và mức hiệu ứng, mỗi bậc một phần tử.
+func mau() -> Dictionary:
 	var gui := {"loi":[],"than":[],"mep":[],"hao":[],"chu_tren":[],"chu_giua":[],"chu_duoi":[],"vien":[],"toi":[]}
 	for ten in thu_tu:
 		var b:Dictionary = bang.bac[ten]
 		var them := {"loi":b.nham,"than":b.rach,"mep":float(b.troi),"hao":b.nen,"chu_tren":LOAI_HAT[b.loai_hat],"chu_giua":bang.chu[ten].rong/2.0}
 		for m in gui:
 			var c := Color(b.mau[m])
-			gui[m].append(Vector4(c.r,c.g,c.b,them.get(m,1.0)))
+			gui[m].append([c.r,c.g,c.b,them.get(m,1.0)])
+	var ra_ := {"nhieu":{"kieu":"anh","gia_tri":"nhieu"}}
 	for m in gui:
-		vat_lieu.set_shader_parameter(m,gui[m])
-	for ten in thu_tu:
-		if bang.bac[ten].has("day_du"):   # hiện chỉ một bậc có mức này nên số đo của rồng là uniform chung
-			nap_day_du(ten,gui,nhieu,shader)
+		ra_[m] = {"kieu":"vec4[]","gia_tri":gui[m]}
+	return ra_
 
-func nap_day_du(ten:String,gui:Dictionary,nhieu:Texture2D,shader:Shader):
-	var d:Dictionary = bang.bac[ten].day_du
-	var sh := Shader.new()
-	sh.code = shader.code.replace("shader_type canvas_item;","shader_type canvas_item;\n#define DAY_DU")
-	vat_lieu_du = ShaderMaterial.new()
-	vat_lieu_du.shader = sh
-	vat_lieu_du.set_shader_parameter("nhieu",nhieu)
-	for m in gui:
-		vat_lieu_du.set_shader_parameter(m,gui[m])
+func rong_bay(d:Dictionary) -> Dictionary:
 	# chia lại đường bay thành 64 điểm cách đều để rồng không lúc nhanh lúc chậm theo điểm khai
 	var c := Curve3D.new()
 	var n:int = d.duong.size()
@@ -62,29 +93,25 @@ func nap_day_du(ten:String,gui:Dictionary,nhieu:Texture2D,shader:Shader):
 	var dai := c.get_baked_length()
 	for i in 64:
 		var v := c.sample_baked(dai*i/64.0,true)
-		diem.append(Vector4(v.x,v.y,v.z,0))
-	vat_lieu_du.set_shader_parameter("duong",diem)
-	vat_lieu_du.set_shader_parameter("bay",Vector4(c.get_closest_offset(c.get_point_position(int(d.giua)))/dai-d.vong*d.dinh/12.0,d.vong,d.don,d.dinh))
-	vat_lieu_du.set_shader_parameter("than_rong",Vector4(d.dai,d.day,dai,d.mo_net))
+		diem.append([v.x,v.y,v.z,0.0])
+	var bay := [c.get_closest_offset(c.get_point_position(int(d.giua)))/dai-d.vong*d.dinh/12.0,d.vong,d.don,d.dinh]
+	var u := {"duong":{"kieu":"vec4[]","gia_tri":diem},"bay":{"kieu":"vec4","gia_tri":bay},"than_rong":{"kieu":"vec4","gia_tri":[d.dai,d.day,dai,d.mo_net]}}
+	# bật tắt từng lớp: 0 vàng chảy, 1 lửa, 2 rồng, 3 hào quang, 4 màn xuất hiện, 5 cao trào
 	for i in 6:
-		bat_lop(i,true)
+		u["lop_%d"%i] = {"kieu":"float","gia_tri":0.0 if float(i) in d.get("tat",[]) else 1.0}
+	return u
 
-# Bật tắt từng lớp của mức đầy đủ: 0 vàng chảy, 1 lửa, 2 rồng, 3 hào quang, 4 màn xuất hiện, 5 cao trào.
-func bat_lop(i:int,on:bool):
-	vat_lieu_du.set_shader_parameter("lop_%d"%i,1.0 if on else 0.0)
-
-func co(ten:String) -> bool:
-	return vat_lieu!=null and bang.bac.has(ten)
-
-# Màu vẽ gửi cho shader. tien: 0..1 của màn xuất hiện, 1 là đã xong.
-func ma(ten:String,tien:float,pha:float) -> Color:
-	return Color(minf(tien,1.0),pha,thu_tu.find(ten)/16.0,1)
-
-func lay(ten:String,du:=false) -> ArrayMesh:
-	var khoa := ten+("+" if du else "")
-	if not luoi.has(khoa):
-		luoi[khoa] = dung(ten,du)
-	return luoi[khoa]
+# Định dạng lưới: xem README.md, mục Gói hiệu ứng.
+func dong_luoi(nua:float) -> PackedByteArray:
+	var b := PackedByteArray()
+	b.resize(12)
+	b.encode_u32(0,0x31554c48)
+	b.encode_u32(4,P.size())
+	b.encode_u32(8,I.size())
+	b.append_array(PackedFloat32Array([-nua-620,-900,nua*2+1240,1300]).to_byte_array())
+	for m in [P,U,A,B,I]:
+		b.append_array(m.to_byte_array())
+	return b
 
 func them(p:Vector2,uv:Vector2,a:Array,b:Array):
 	P.append(p); U.append(uv)
@@ -129,7 +156,7 @@ func net(p:PackedVector2Array,k:Dictionary,day:float):
 		if i<n-1:
 			I.append_array([goc+i*2,goc+i*2+1,goc+i*2+2,goc+i*2+1,goc+i*2+3,goc+i*2+2])
 
-func dung(ten:String,du:bool) -> ArrayMesh:
+func dung(ten:String,du:bool):
 	var b:Dictionary = bang.bac[ten]
 	var d_du:Dictionary = b.day_du if du else {}
 	var nua:float = bang.chu[ten].rong/2.0
@@ -206,18 +233,6 @@ func dung(ten:String,du:bool) -> ArrayMesh:
 		o_vuong(tam,uv,n2,0,4,[0.62 if ben==0 else 0.5,tam.x,n2.x*2,tam.y])
 	for x in b.sao:
 		o_vuong(Vector2(x[1]*nua+x[2],x[3]+(-158.0 if x[0]=="mien" else 0.0)),Rect2(0,0,1,1),Vector2.ONE,0,5,[x[5],x[4]+1.2,0,0])
-	var m := []
-	m.resize(Mesh.ARRAY_MAX)
-	m[Mesh.ARRAY_VERTEX] = P
-	m[Mesh.ARRAY_TEX_UV] = U
-	m[Mesh.ARRAY_CUSTOM0] = A
-	m[Mesh.ARRAY_CUSTOM1] = B
-	m[Mesh.ARRAY_INDEX] = I
-	var ra := ArrayMesh.new()
-	var dang := (Mesh.ARRAY_CUSTOM_RGBA_FLOAT<<Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)|(Mesh.ARRAY_CUSTOM_RGBA_FLOAT<<Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
-	ra.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,m,[],{},dang|Mesh.ARRAY_FLAG_USE_2D_VERTICES)
-	ra.custom_aabb = AABB(Vector3(-nua-620,-900,0),Vector3(nua*2+1240,1300,1))
-	return ra
 
 # Từng chữ một mảnh để đóng xuống riêng, sau lưng có lửa, sóng xung kích và mực văng.
 func chu_day_du(d:Dictionary,c:Dictionary,h:Rect2):
@@ -277,5 +292,4 @@ func rau(d:Dictionary,luot:float,ben:float,dai:float):
 			I.append_array([goc+i*2,goc+i*2+1,goc+i*2+2,goc+i*2+1,goc+i*2+3,goc+i*2+2])
 
 func o_anh(o:Array) -> Rect2:
-	var c := anh.get_size()
-	return Rect2(o[0]/c.x,o[1]/c.y,o[2]/c.x,o[3]/c.y)
+	return Rect2(o[0]/bang.atlas[0],o[1]/bang.atlas[1],o[2]/bang.atlas[0],o[3]/bang.atlas[1])
