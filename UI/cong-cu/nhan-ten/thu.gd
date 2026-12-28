@@ -26,24 +26,32 @@ func font(duong:String) -> FontFile:
 	f.load_dynamic_font(duong)
 	return f
 
-func shader(ten:String) -> Shader:
-	var s := Shader.new()
-	s.code = FileAccess.get_file_as_string((get_script() as Script).resource_path.get_base_dir().path_join(ten))
-	return s
+# Mọi tệp của gói, đọc thành bytes như client nhận từ server.
+func goi_tep(thu_muc:String) -> Dictionary:
+	var ra_ := {}
+	for ten in DirAccess.get_files_at(thu_muc):
+		ra_[ten] = FileAccess.get_file_as_bytes(thu_muc.path_join(ten))
+	return ra_
 
-func dung():
+func dung():   # gọi kèm await
 	var style := chon("style")
 	lop = Lop.new()
 	root.add_child(lop)
 	lop.size = root.get_visible_rect().size
-	var goi := style+"/asset/nhan-ten/"
+	var tep := goi_tep(style+"/asset/nhan-ten")
 	var chu := style+"/asset/font/ChiTangBong-"
 	if co("khong-goi"):
 		lop.nap(null,{},null,null)
 	else:
 		var tat := co("khong-shader")
-		lop.nap(anh(goi+"nhan.png"),JSON.parse_string(FileAccess.get_file_as_string(goi+"nhan.json")),null if tat else shader("nhan_khung.gdshader"),null if tat else shader("nhan_chu.gdshader"),font(chu+"NhanVat.ttf"),font(chu+"BangHoi.ttf"),font(chu+"Title.ttf"))
-		lop.nap_quan_ham(anh(goi+"quan-ham.png"),anh(goi+"nhieu.png"),JSON.parse_string(FileAccess.get_file_as_string(goi+"quan-ham.json")),null if tat else shader("quan_ham.gdshader"))
+		var hinh := Image.new()
+		hinh.load_png_from_buffer(tep["nhan.png"])
+		hinh.generate_mipmaps()
+		var dich := func(ten): return null if tat else Lop.HieuUng.dich(tep[ten].get_string_from_utf8())
+		lop.nap(ImageTexture.create_from_image(hinh),JSON.parse_string(tep["nhan.json"].get_string_from_utf8()),dich.call("nhan-khung.gdshader"),dich.call("nhan-chu.gdshader"),font(chu+"NhanVat.ttf"),font(chu+"BangHoi.ttf"),font(chu+"Title.ttf"))
+		await lop.nap_hieu_ung({} if tat else tep)
+		for l in lop.hieu.loi:
+			printerr("GOI ",l)
 		lop.xuat_hien = co("hien")
 
 # Hàng do client thật ghi ra (canvas 1487x720) đổi sang khung hình 2230x1080.
@@ -97,7 +105,7 @@ func ghep():
 		nen(chon("nen"))
 	else:
 		RenderingServer.set_default_clear_color(Color(chon("mau","#888888")))
-	dung()
+	await dung()
 	doc_hang(root.get_visible_rect().size.y/720.0)
 	lop.dat(hang.vai,hang.quai,hang.khac)
 	await cho(5)
@@ -107,7 +115,7 @@ func ghep():
 # Chạy kèm --write-movie để quay hiệu ứng ở tốc độ khung cố định.
 func phim():
 	nen(chon("nen"))
-	dung()
+	await dung()
 	doc_hang(root.get_visible_rect().size.y/720.0)
 	lop.dat(hang.vai,hang.quai,hang.khac)
 	await cho(int(chon("khung","120")))
@@ -116,7 +124,7 @@ func phim():
 # Mọi bậc tài phú, quan hàm và bốn kiểu danh hiệu cạnh nhau, đúng cỡ khi chơi. --phong=2 để soi, cửa sổ phải rộng 2230 x phong.
 func bac():
 	RenderingServer.set_default_clear_color(Color(chon("mau","#5a6152")))
-	dung()
+	await dung()
 	var phong := float(chon("phong","1"))
 	lop.size = GOC*phong
 	var vai := []
@@ -137,7 +145,7 @@ func quan_ham():
 	RenderingServer.set_default_clear_color(Color(chon("mau","#33362f")))
 	if chon("nen"):
 		nen(chon("nen"))
-	dung()
+	await dung()
 	lop.size = root.get_visible_rect().size*phong
 	var vai := []
 	for i in 8:

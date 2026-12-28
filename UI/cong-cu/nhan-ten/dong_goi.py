@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ghép hình nhãn tên thành một atlas: dong_goi.py UI/<Style>. Đọc cau-hinh/nhan-ten.json, hinh-ve.json và asset/, ghi asset/nhan-ten/nhan.png và nhan.json. Cần pillow numpy scipy."""
+"""Ghép hình nhãn tên thành một atlas: dong_goi.py UI/<Style>. Đọc cau-hinh/nhan-ten.json, hinh-ve.json và asset/, ghi asset/nhan-ten/nhan.png, nhan.json và chép hai shader. Cần pillow numpy scipy."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -90,6 +90,8 @@ def main(style):
             d.update(trai=t, phai=p, chu=[round(k['chu'][0] * W), round(k['chu'][1] * W)], tam=round(k['tam'] * H, 1))
             if 'lan' in k:
                 d['lan'] = [round(v * (W if i % 2 == 0 else H), 1) for i, v in enumerate(k['lan'])]
+        if 'hien' in k:
+            d['cao'] = k['hien']
         if 'muc' in k:
             d['muc'] = k['muc']
         bang[ten] = d
@@ -101,7 +103,7 @@ def main(style):
         bang[ten] = {'le': m['hao'][0], **d, 'cao': im.height / ch['ti_le'], 'muc': k['muc_bac']}
     for ten, cao in (('thanh_hp', 40), ('thanh_mp', 32)):
         hinh[ten], n, lan = ve_thanh(cao)
-        bang[ten] = {'le': 0, 'trai': n, 'phai': n, 'chu': [0, 0], 'tam': cao / 2, 'lan': lan}
+        bang[ten] = {'le': 0, 'trai': n, 'phai': n, 'chu': [0, 0], 'tam': cao / 2, 'cao': cao / ch['ti_le'], 'lan': lan}
     # ruột thanh: dải trắng có bóng để nhuộm màu theo quan hệ; bong: vệt sáng trắng phủ lên trên
     y = np.linspace(0, 1, 16)
     hinh['ruot'] = dai(1 - .38 * np.clip(y - .45, 0, 1) / .55, np.ones(16))
@@ -139,8 +141,10 @@ def main(style):
         x['muc'] = x.pop('khi') if 'khi' in x else bang[x['khung']]['muc']
     ra = style / 'asset/nhan-ten'
     Image.fromarray(a).save(ra / 'nhan.png', optimize=True)
-    json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
+    json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'kieu': ch['kieu'], 'rong_thanh': ch['rong_thanh'], 'mau': ch['mau'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
               open(ra / 'nhan.json', 'w'), ensure_ascii=False, indent=1)
+    for t in ('khung', 'chu'):
+        (ra / f'nhan-{t}.gdshader').write_bytes((Path(__file__).parent / f'nhan_{t}.gdshader').read_bytes())
     dung = sum(h.width * h.height for h in hinh.values()) / (W * H)
     print(f'atlas {W}x{H}, dùng {dung:.0%}, {(ra / "nhan.png").stat().st_size // 1024} KB')
 

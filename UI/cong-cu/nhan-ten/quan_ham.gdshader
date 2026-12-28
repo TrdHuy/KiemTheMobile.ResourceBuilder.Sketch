@@ -1,11 +1,11 @@
 shader_type canvas_item;
 render_mode blend_premul_alpha;
 // Quan hàm: ánh nền, khí, chữ, vật trang trí và hạt nằm chung một lưới tĩnh, mỗi người một lệnh vẽ.
-// Lưới do quan_ham.gd dựng một lần cho mỗi bậc; mọi chuyển động tính ở đây theo TIME, lặp đúng 6 giây.
+// Lưới do dung_hieu_ung.gd dựng sẵn cho mỗi bậc; mọi chuyển động tính ở đây theo TIME, lặp đúng 6 giây.
 // Màu vẽ (modulate): r tiến độ màn xuất hiện 0..1, g pha riêng của người, b số bậc / 16, a độ mờ.
 // CUSTOM0.w là loại mảnh: 0 nền, 1 nét khí, 2 lưỡi khí nhỏ, 3 chữ, 4 vật trang trí, 5 sao, 6 hạt, 7 hạt bắn ra lúc xuất hiện.
 // DAY_DU bật mức đầy đủ của Hoàng Đế: vòng lặp 12 giây, thêm 8 thân rồng, 9 hình rồng, 10 râu, 11 lửa chữ, 12 hào quang,
-// 13 cột sáng, 14 sóng xung kích, 15 mực văng. quan_ham.gd tự chèn #define, mức nhẹ không biên dịch phần này.
+// 13 cột sáng, 14 sóng xung kích, 15 mực văng. Bảng kê gói ghi biến thể này cho mức đầy đủ, mức nhẹ không biên dịch phần này.
 uniform sampler2D nhieu : repeat_enable, filter_linear;
 uniform vec4 loi[8];         // màu lõi khí; a độ gợn mép
 uniform vec4 than[8];        // màu thân khí; a độ xé
@@ -21,7 +21,7 @@ const float DAY = 3.4;       // dải rộng gấp mấy lần nửa bề dày n
 const float HIEN = 2.4;
 const float NEN_TRE = 0.75;  // ánh nền đợi chữ đóng gần xong
 const float MIEN = 1.62;     // giây vương miện bắt đầu rơi
-uniform float gio;           // đồng hồ của lớp vẽ, 0..12
+uniform float gio;           // đồng hồ do script phát đặt, 0..12
 uniform vec4 duong[64];      // đường rồng bay, cách đều; z là độ sâu, dương là trước chữ
 uniform vec4 bay;            // vị trí đầu, số vòng, độ dồn nhịp, giây cao trào
 uniform vec4 than_rong;      // bề dài, nửa bề dày, chu vi đường bay, độ mờ khí

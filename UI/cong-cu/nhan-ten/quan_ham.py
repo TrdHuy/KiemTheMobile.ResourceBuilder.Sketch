@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Dựng hình cho quan hàm từ cấu hình: quan_ham.py UI/<Style>. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title, ghi asset/nhan-ten/quan-ham.png (chữ dạng khoảng cách và vật trang trí), quan-ham.json, nhieu.png. Đổi tên bậc hay font thì chạy lại. Cần pillow numpy scipy."""
-import heapq, json, sys
+"""Dựng gói hiệu ứng quan hàm: quan_ham.py UI/<Style> [godot]. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title, ghi vào asset/nhan-ten/
+hieu-ung.json, các tệp .luoi, quan-ham.gdshader, quan-ham.png (chữ dạng khoảng cách và vật trang trí), nhieu.png. Cần pillow numpy scipy và Godot 4.7."""
+import heapq, json, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -79,8 +80,8 @@ def nhieu(n=256):
     return Image.fromarray(np.uint8(np.dstack(ra) * 255))
 
 
-def main(style):
-    style = Path(style)
+def main(style, godot='godot'):
+    style = Path(style).resolve()
     ch, ra = json.loads((style / 'cau-hinh/quan-ham.json').read_bytes()), style / 'asset/nhan-ten'
     hinh, bang = {}, {'chu': {}, 'hinh': {}}
     for ten, b in ch['bac'].items():
@@ -104,9 +105,20 @@ def main(style):
         (bang['chu'] if ten in bang['chu'] else bang['hinh'])[ten]['o'] = [x, y, w, h]
     Image.fromarray(np.uint8(A * 255 + .5)).save(ra / 'quan-ham.png', optimize=True)
     nhieu().save(ra / 'nhieu.png', optimize=True)
-    json.dump({'schema': 'kiemthe.ui.quan-ham.v1', 'atlas': [W, H], **bang, 'net': ch['net'], 'bac': ch['bac']}, open(ra / 'quan-ham.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    day = Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory() as tam:
+        (Path(tam) / 'project.godot').write_text('config_version=5\n')
+        (Path(tam) / 'o-anh.json').write_text(json.dumps({'atlas': [W, H], **bang}))
+        log = subprocess.run([godot, '--headless', '--path', tam, '--script', day / 'dung_hieu_ung.gd', '--', f'--cau-hinh={style}/cau-hinh/quan-ham.json',
+                              f'--o-anh={tam}/o-anh.json', f'--shader={day}/quan_ham.gdshader', f'--ra={ra}'], capture_output=True, text=True, timeout=120)
+    print(log.stdout)
+    if 'XONG' not in log.stdout or 'ERROR' in log.stderr:
+        raise SystemExit(log.stderr)
+    dung = {f'{t.replace("_", "-")}-{m}.luoi' for t, b in ch['bac'].items() for m in ('nhe', 'day-du')[:1 + ('day_du' in b)]}
+    if thua := {p.name for p in ra.glob('*.luoi')} - dung:
+        raise SystemExit(f'lưới thừa, xóa tay: {sorted(thua)}')
     print(f'quan-ham.png {W}x{H}', {t: v['rong'] for t, v in bang['chu'].items()})
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:])
