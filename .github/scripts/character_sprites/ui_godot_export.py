@@ -1,6 +1,7 @@
 """Đưa UI Thủy Mặc (UI/ThuyMac) vào nhánh godot của Client.Resources_001 qua một PR.
 
-Mỗi nhóm có mon/ và ui.json, trừ icon ứng dụng, thành ui/<nhóm>.zip, hai font thành ui/font.zip, index/ui.json trỏ tới các gói.
+Mỗi nhóm có mon/ và ui.json, trừ icon ứng dụng, thành ui/<nhóm>.zip, các font thành ui/font.zip, index/ui.json trỏ tới các gói.
+Tệp khác nằm cạnh ui.json (atlas, lưới, shader, bảng thông số) vào gói nguyên từng byte.
 Mọi phép kiểm chạy trên hình giải nén từ chính gói vừa tạo. Sai thì dừng trước khi ghi repo đích.
 """
 import argparse
@@ -39,6 +40,14 @@ def encode(path):
     return stream.getvalue()
 
 
+def extras(folder):
+    """Tệp đi kèm của nhóm. Hình .webp phải nằm trong mon/ để không lẫn với món."""
+    files = sorted(p for p in folder.iterdir() if p.is_file() and p.name != "ui.json")
+    if bad := [p.name for p in files if p.suffix == ".webp"]:
+        raise SystemExit(f"{folder.name}: tệp đi kèm không được là .webp: {', '.join(bad)}")
+    return files
+
+
 def build(style):
     packs, source = {}, style / "asset"
     for folder in sorted(p.parent for p in source.glob("*/mon") if (p.parent / "ui.json").is_file()):
@@ -49,7 +58,8 @@ def build(style):
                  if name not in SKIP}
         table = json.dumps({"schema": info["schema"], "mon": items}, ensure_ascii=False, separators=(",", ":"))
         packs[folder.name] = stored([("ui.json", table.encode()),
-                                     *((f"{name}.webp", encode(folder / "mon" / f"{name}.png")) for name in items)])
+                                     *((f"{name}.webp", encode(folder / "mon" / f"{name}.png")) for name in items),
+                                     *((p.name, p.read_bytes()) for p in extras(folder))])
     packs["font"] = stored((p.name, p.read_bytes()) for p in sorted((source / "font").glob("*.ttf")))
     return packs
 
@@ -76,6 +86,11 @@ def check(style, packs, copy):
             package.extract("ui.json", work / group)
             errors[group] = {}
             for name in package.namelist()[1:]:
+                if not name.endswith(".webp"):
+                    if package.read(name) != (source / group / name).read_bytes():
+                        raise SystemExit(f"{group}/{name}: tệp đi kèm bị đổi khi đóng gói")
+                    package.extract(name, work / group)
+                    continue
                 before = Image.open(source / group / "mon" / name.replace(".webp", ".png"))
                 after = Image.open(io.BytesIO(package.read(name))).convert(before.mode)
                 after.save(work / group / "mon" / name.replace(".webp", ".png"), compress_level=1)
@@ -97,11 +112,12 @@ def check(style, packs, copy):
 
 
 def contents(data):
-    """{tên món: (byte hình, thông số)} của một gói."""
+    """{tên món hoặc tên tệp đi kèm: (byte, thông số)} của một gói."""
     with ZipFile(io.BytesIO(data)) as package:
         names = set(package.namelist())
         table = json.loads(package.read("ui.json"))["mon"] if "ui.json" in names else {}
-        return {Path(n).stem: (package.read(n), table.get(Path(n).stem)) for n in names - {"ui.json"}}
+        keys = {n: Path(n).stem if n.endswith((".webp", ".ttf")) else n for n in names - {"ui.json"}}
+        return {key: (package.read(n), table.get(key)) for n, key in keys.items()}
 
 
 def changes(old, new):
@@ -157,7 +173,7 @@ def body(target, packs, errors, args, copy, image):
         lossy = [errors.get(group, {}).get(n, (0, 0)) for n in names]
         high, mean = (max(column) for column in zip((0, 0), *lossy))
         lines.append(f"| `{group}` | {text} | {len(contents(data))} | {len(data) / 1e6:.2f} MB | {f'{high} / {mean:.2f}' if high else 'Không'} |")
-        if group in errors and names:
+        if names := names & errors.get(group, {}).keys():
             pictures += ["", f"**{group}**", "", f"![{group}]({image(group, sheet(copy, group, names))})"]
     lines += [f"| `{Path(p).stem}` | Bỏ cả gói | 0 | 0 | |" for p in sorted(paths) if Path(p).stem not in packs]
     if same:
