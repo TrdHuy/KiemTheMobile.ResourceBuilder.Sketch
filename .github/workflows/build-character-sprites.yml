@@ -39,8 +39,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SKETCH_TOOLS_SHA: 94e340640966b9f9c850f4cdd59b31550b3aa1c2
-  ADAPTER_TOOLS_SHA: 4039e1a50799a9b9d1c86fbc990777f9a043bd96
+  SKETCH_TOOLS_SHA: e0023bdf5ff9114cdf961ee40d6e5b8389cb3e5f
+  ADAPTER_TOOLS_SHA: 09aa3d54a69b8c1352667494016ae4ba048c5efb
   REF_TOOLS_SHA: 986fd0b9dcb8c2effe78070bb0dace647e3f38c5
   REF_SMOKE: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[sprite-ci]') && contains(github.event.pull_request.title, '[refs]') }}
   DESIGNER_TOOLS_SHA: 1be58ed600ed515a6dc68c06a2903e9793890cbb
