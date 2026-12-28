@@ -45,6 +45,13 @@ Công cụ dừng khi gói sai header, sai kích thước, thiếu hàng, hình 
 `export-godot.yml` gọi thẳng `build()` với hình vừa render, ghi cả hai bản và hai chỉ mục rồi mở PR vào nhánh `godot` của
 `Client.Resources_001`. Gói không đổi hình thì giữ nguyên byte. Script dừng nếu gói đích có version mới hơn.
 
+## Bộ áo mặc định
+
+`base/actors.zip` là tấm ghép sẵn từ `armor00`, `helm00`, `kongshou` và `danshoujian01` của 8 action. PR nào đổi các gói đó thì
+script ghép lại file này trong cùng commit, cho cả hai workflow. Cách ghép là lệnh `content_tree.py outfit` của ktmcli, ghim
+theo `COMMIT` trong `.github/scripts/character_sprites/godot_outfit.py`. ktmcli đổi cách ghép hoặc đổi danh sách action thì
+đổi commit ghim.
+
 ## Chuyển gói đang có
 
 Chạy tay `migrate-godot.yml`. Nguồn là chính gói trên nhánh `godot`, không cần Blender. Mỗi nhóm một PR.

@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-from godot_export import ATLAS, VARIANTS, Target, deliver, gh, index_files, readme
+from godot_export import ATLAS, OUTFIT, VARIANTS, Target, deliver, gh, index_files, readme
 
 PACK = re.compile(r"character/(Rider|[^/]+/[^/]+)/([^/]+)/([^/]+)_[0-7]\.zip")
 ASTC = VARIANTS["astc4x4"][0]
@@ -87,7 +87,7 @@ def migrate(target, args):
     return {**files, **readme(target)}, manifest, len(paths) - len(todo), todo
 
 
-def summary(args, manifest, kept, todo):
+def summary(args, manifest, kept, todo, outfit=False):
     lines = [f"Chuyển `character/{args.group}` sang atlas xếp chặt và ASTC 4x4. Nguồn là gói đang có trên nhánh `{args.base}`, "
              f"do [CI của Sketch]({args.origin}) chạy.", "",
              f"- Phạm vi: bộ `{args.sets}`, action `{args.actions}`",
@@ -104,6 +104,8 @@ def summary(args, manifest, kept, todo):
                   f"| Texture sau khi nạp | {size(png['source_texture_bytes'])} | {size(png['output_texture_bytes'])} | "
                   f"{size(astc['output_texture_bytes'])} |", "",
                   f"PNG giống gói cũ từng điểm ảnh. ASTC lệch nhiều nhất ở `{worst[1]}`, PSNR {decibel} dB."]
+    if outfit:
+        lines += ["", OUTFIT]
     return "\n".join([*lines, "", "PNG giữ đường dẫn cũ nên client nào cũng đọc được. ASTC chỉ được dùng khi `index/layers.json` có "
                       "khóa `textures`, PR này không đổi khóa đó. Biên nhận từng gói nằm trong artifact của lượt CI.", "",
                       "Refs TrdHuy/KiemTheMobile#361"])
@@ -127,7 +129,7 @@ def run(args):
     if not commit:
         print("Không có gì mới so với", branch if opened else args.base)
         return
-    text = summary(args, manifest, kept, todo)
+    text = summary(args, manifest, kept, todo, target.outfit)
     if opened:
         pull = opened[0]
         gh(f"repos/{args.repo}/issues/{pull['number']}/comments", "-X", "POST", body={"body": text})
