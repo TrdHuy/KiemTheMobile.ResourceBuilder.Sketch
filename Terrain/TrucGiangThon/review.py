@@ -73,6 +73,7 @@ def main():
     parser.add_argument("images", type=Path)
     parser.add_argument("actors", type=Path)
     parser.add_argument("--legacy-center", nargs=2, type=int, default=(4530, 5150))
+    parser.add_argument("--upscaled", type=Path, help="Ghép trên master đã upscale, giữ ảnh concept")
     args = parser.parse_args()
     output = ROOT / "evidence"
     output.mkdir(exist_ok=True)
@@ -81,6 +82,13 @@ def main():
     legacy = legacy_canvas(args.images)
     frame, offset = actor_frame(args.actors)
     font = ImageFont.truetype("DejaVuSans.ttf", 19)
+
+    if args.upscaled:
+        upscaled = Image.open(args.upscaled).convert("RGB")
+        if upscaled.size != CANVAS:
+            parser.error(f"Ảnh upscale cần đúng {CANVAS[0]} × {CANVAS[1]}")
+        save_scale_sheets(master, legacy, frame, offset, args.legacy_center, output, upscaled)
+        return
 
     thumb = legacy.resize((1250, 1000), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(thumb)
@@ -105,23 +113,38 @@ def main():
         draw.text((x + 12, y - 23), name, font=font, fill="white", stroke_width=2, stroke_fill="#182729")
     overlay.save(output / "layout.jpg", quality=91)
 
+    save_scale_sheets(master, legacy, frame, offset, args.legacy_center, output)
+
+    for path in (master_path, args.images, args.actors):
+        print(f"{digest(path)}  {path.name}")
+    print(f"Master {master.size}, map 5 {legacy.size}, sprite {frame.size}, offset {offset}")
+
+
+def save_scale_sheets(master, legacy, frame, offset, legacy_center, output, upscaled=None):
+    font = ImageFont.truetype("DejaVuSans.ttf", 19)
     for zoom in (1, 2):
-        crops = [("Giang Tân Thôn", crop_scene(legacy, args.legacy_center, frame, offset, zoom))]
+        crops = [("Giang Tân Thôn", crop_scene(legacy, legacy_center, frame, offset, zoom))]
         for name in ("NPC sân làng", "Cầu đá", "Rừng trúc"):
             x, y = PLACES[name]
             center = (x * CANVAS[0] / master.width, y * CANVAS[1] / master.height)
-            crops.append((name, crop_scene(master, center, frame, offset, zoom, native=True)))
+            if upscaled is None:
+                panel = crop_scene(master, center, frame, offset, zoom, native=True)
+            else:
+                # upscale.py fit theo chiều cao rồi lặp hai cột biên mỗi bên.
+                width = round(master.width * CANVAS[1] / master.height)
+                center = ((CANVAS[0] - width) // 2 + x * width / master.width, center[1])
+                panel = crop_scene(upscaled, center, frame, offset, zoom)
+            crops.append((name, panel))
         sheet = Image.new("RGB", (1120, 750), "#172326")
         draw = ImageDraw.Draw(sheet)
         for i, (label, panel) in enumerate(crops):
             x, y = (i % 2) * 560 + 5, (i // 2) * 375
             draw.text((x, y + 4), f"{label} · zoom {zoom}×", fill="white", font=font)
             sheet.paste(panel, (x, y + 29))
-        sheet.save(output / f"scale-{zoom}x.jpg", quality=94, subsampling=0)
-
-    for path in (master_path, args.images, args.actors):
-        print(f"{digest(path)}  {path.name}")
-    print(f"Master {master.size}, map 5 {legacy.size}, sprite {frame.size}, offset {offset}")
+        if upscaled is None:
+            sheet.save(output / f"scale-{zoom}x.jpg", quality=94, subsampling=0)
+        else:
+            sheet.save(output / f"upscaled-sprite-{zoom}x.png")
 
 
 if __name__ == "__main__":

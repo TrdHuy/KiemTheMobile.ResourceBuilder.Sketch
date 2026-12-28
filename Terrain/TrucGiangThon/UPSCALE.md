@@ -24,3 +24,14 @@ sha256sum -c SHA256SUMS
 ```
 
 SHA-256 bản FSRCNN để đối chiếu là `c9cdb39e61cf501a0a2f5696e4ec14ccb4248bae708f131daa91c72ccbf767e5`.
+
+## Ghép sprite trên master upscale
+
+Cùng sprite A3, offset và khung 550 × 340 với ảnh đối chiếu map 5. Ảnh pilot lấy trực tiếp từ PNG 10240 × 8192 ở sân làng, cầu đá và rừng trúc. Các tấm này là ảnh tĩnh.
+
+- [Ghép ở zoom 1×](evidence/upscaled-sprite-1x.png)
+- [Ghép ở zoom 2×](evidence/upscaled-sprite-2x.png)
+
+```sh
+python3 review.py <map5-images.zip> <actors.zip> --upscaled master-upscaled.png
+```
