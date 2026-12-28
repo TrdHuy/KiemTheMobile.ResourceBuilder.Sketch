@@ -39,7 +39,8 @@ func dung():   # gọi kèm await
 	root.add_child(lop)
 	lop.size = root.get_visible_rect().size
 	var tep := goi_tep(style+"/asset/nhan-ten")
-	var chu := style+"/asset/font/ChiTangBong-"
+	var ten_font:Dictionary = JSON.parse_string(FileAccess.get_file_as_string(style+"/cau-hinh/bo.json")).font
+	var chu := func(kieu): return font(style+"/asset/font/%s.ttf"%ten_font.get(kieu,ten_font.Title))
 	if co("khong-goi"):
 		lop.nap(null,{},null,null)
 	else:
@@ -48,7 +49,7 @@ func dung():   # gọi kèm await
 		hinh.load_png_from_buffer(tep["nhan.png"])
 		hinh.generate_mipmaps()
 		var dich := func(ten): return null if tat else Lop.HieuUng.dich(tep[ten].get_string_from_utf8())
-		lop.nap(ImageTexture.create_from_image(hinh),JSON.parse_string(tep["nhan.json"].get_string_from_utf8()),dich.call("nhan-khung.gdshader"),dich.call("nhan-chu.gdshader"),font(chu+"NhanVat.ttf"),font(chu+"BangHoi.ttf"),font(chu+"Title.ttf"))
+		lop.nap(ImageTexture.create_from_image(hinh),JSON.parse_string(tep["nhan.json"].get_string_from_utf8()),dich.call("nhan-khung.gdshader"),dich.call("nhan-chu.gdshader"),chu.call("NhanVat"),chu.call("BangHoi"),chu.call("Title"))
 		await lop.nap_hieu_ung({} if tat else tep)
 		for l in lop.hieu.loi:
 			printerr("GOI ",l)
@@ -180,8 +181,10 @@ class BangChu extends Control:
 func bang_chu():
 	nen(chon("nen"))
 	var b := BangChu.new()
-	var s := chon("style")+"/asset/font/ChiTangBong-"
-	b.fonts = [["NhanVat",font(s+"NhanVat.ttf")],["BangHoi",font(s+"BangHoi.ttf")],["Title",font(s+"Title.ttf")],["Đang dùng",ThemeDB.fallback_font]]
+	var ten_font:Dictionary = JSON.parse_string(FileAccess.get_file_as_string(chon("style")+"/cau-hinh/bo.json")).font
+	for kieu in ["NhanVat","BangHoi","Title"]:
+		b.fonts.append([kieu,font(chon("style")+"/asset/font/%s.ttf"%ten_font.get(kieu,ten_font.Title))])
+	b.fonts.append(["Đang dùng",ThemeDB.fallback_font])
 	root.add_child(b)
 	await cho(4)
 	await chup("font")

@@ -1,4 +1,4 @@
-"""Bộ nét vẽ chung cho khung nhãn tên và vật trang trí quan hàm: nét bút, đường xoắn, cánh, ngọc, vát cạnh, vân kim loại, quầng sáng. Hình dáng khai trong cau-hinh/hinh-ve.json."""
+"""Bộ nét vẽ dùng chung cho mọi style: nét bút, đường xoắn, cánh, ngọc, vát cạnh, vân kim loại. Hình dáng và chất liệu lấy từ cấu hình của style."""
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
@@ -182,73 +182,3 @@ class BoNet:
         A = np.array([[c * lat, -s, dx], [s * lat, c, dy]])
         N = np.column_stack([M[:, :2] @ A[:, :2], M[:, :2] @ A[:, 2] + M[:, 2]])
         self.ve(T, self.hinh[ten], (x[5] if len(x) > 5 and x[5] else chat), N, co * k)
-
-
-def dau_khung(dang, h):
-    """Nửa trên của đầu trái thân khung, từ mũi (0, 0) tới mép trên. h là nửa chiều cao."""
-    if dang == 'nhon':
-        return [(0, 0), (h * .95, -h)]
-    if dang == 'tron':
-        a = np.linspace(np.pi, np.pi * 1.5, 16)
-        return [(h * .8 + h * .8 * np.cos(t), h * np.sin(t)) for t in a]
-    if dang == 'khuyet':                          # góc lõm
-        a = np.linspace(np.pi * .5, 0, 9)
-        return [(0, 0), (0, -h * .5), *[(h * .5 * np.cos(t), -h + h * .5 * np.sin(t)) for t in a]]
-    if dang == 'may':                             # đầu mây ba múi
-        a, b = np.linspace(np.pi, np.pi * 1.45, 8), np.linspace(np.pi * .95, np.pi * 1.5, 10)
-        return [*[(h * .42 + h * .42 * np.cos(t), h * .46 * np.sin(t)) for t in a], *[(h * .95 + h * .55 * np.cos(t), -h * .42 + h * .58 * np.sin(t)) for t in b]]
-    if dang == 'vat':
-        return [(0, 0), (h * .12, -h * .5), (h * .62, -h)]
-    raise SystemExit(f'không có dáng khung {dang}')
-
-
-def khung(bo, k, S=3, giua=24, le=(110, 64)):
-    """Một khung ngang: thân sơn mài viền kim loại, hoạ tiết hai đầu. Trả về ảnh RGBA và số đo để kéo ngang."""
-    dau, h, (x0, y0) = k['dau'], k['than'] / 2, (le[0], le[1] + k['than'] // 2)
-    W, H = 2 * (dau + x0) + giua, 2 * y0
-    T = Tranh(W, H, S, .35, 5, 2.2, 5, .19, giua)
-    nua = np.array(dau_khung(k['dang'], h), float)
-    vong = [nua * [a, b] + [x0 if a > 0 else W - x0, y0] for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
-    m = T.mat([np.concatenate([vong[0], vong[1][::-1], vong[2], vong[3][::-1]])])
-    d, vach = nd.distance_transform_edt(m) / S, k['vach']
-    if k.get('muc'):                              # dải mực rách phía sau, như khung đầu rồng
-        y, x = np.mgrid[:H * S, :W * S] / S
-        xa = np.maximum(np.abs(y - y0) - h, 0) + np.maximum(np.abs(x - W / 2) - W / 2 + x0 + 2, 0) * .5
-        T.phu(np.clip((5 + T.on(.8 * S, 7 * S) * 4 - xa) * 1.2, 0, 1) * .92, rgb(k['muc']))
-    T.vien(m, rgb('#0d0a09'), 2.6)
-    T.khoi(m & (d < vach), *bo.chat[k['chat']], day=0, vat=vach * .9)
-    long = m & (d >= vach)
-    q = np.clip((np.arange(H * S) / S - y0) / h * .5 + .5, 0, 1)[:, None, None]
-    c = (rgb(k['son'][0]) * (1 - q) + rgb(k['son'][1]) * q) * (1 + .13 * T.van[..., None]) * (1 - .6 * np.exp(-(d - vach) / 2.6))[..., None]
-    T.phu(long, np.clip(c, 0, 1))
-    if k.get('chi'):                              # chỉ kim loại mảnh chạy trong lòng
-        tren, _, _, sang, _ = bo.chat[k.get('chat_chi', k['chat'])]
-        T.phu(np.clip(1.1 - np.abs(d - vach - k['chi']) * 1.5, 0, 1) * long * .9, tren * .75 + sang * .25)
-    for ben, ds in ((1, k['trai']), (-1, k.get('phai', k['trai']))):
-        for v in ds:
-            bo.dat(T, v, np.array([[ben, 0, x0 if ben > 0 else W - x0], [0, 1, y0]], float), 1., k['chat'])
-    o, t = T.anh(), dau + x0
-    o[:, t:t + giua] = o[:, t + giua // 2:t + giua // 2 + 1]
-    ys, xs = (np.flatnonzero((o[..., 3] > .02).any(i)) for i in (1, 0))
-    o, a, b = o[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], xs[0], W - 1 - xs[-1]
-    chu = k['chu'] if isinstance(k['chu'], list) else [k['chu']] * 2
-    return Image.fromarray(np.uint8(o * 255 + .5)), dict(trai=int(t - a), phai=int(t - b), chu=[int(chu[0] + x0 - a), int(chu[1] + x0 - b)], tam=int(y0 - ys[0]))
-
-
-def vat(bo, v):
-    """Vật trang trí quan hàm, có quầng sáng, màu nhân sẵn alpha."""
-    T = Tranh(*v['co'], 2, 0, 5, v['net_vien'], v['vat'], .095)
-    bo.ve(T, v['net'], v['chat'], np.array([[1, 0, v['goc'][0]], [0, 1, v['goc'][1]]], float), 1.)
-    return quang_nhan(T.anh(), rgb(v['hao']), v['cao'])
-
-
-def quang_nhan(o, hao, cao):
-    """Thêm quầng sáng quanh vật trang trí, thu về chiều cao `cao`; màu nhân sẵn alpha."""
-    o = np.pad(np.dstack([o[..., :3] * o[..., 3:], o[..., 3]]), ((60, 60), (60, 60), (0, 0)))
-    m = (o[..., 3] > .5).astype(float)
-    q = np.clip(nd.gaussian_filter(m, 7) + .9 * nd.gaussian_filter(m, 18), 0, 1) * .75
-    y, x = np.mgrid[:o.shape[0], :o.shape[1]]
-    q *= np.clip(np.minimum.reduce([x, y, o.shape[1] - 1 - x, o.shape[0] - 1 - y]) / 40, 0, 1)
-    o = np.dstack([o[..., :3] + hao * (q * (1 - o[..., 3]))[..., None], o[..., 3] + q * (1 - o[..., 3]) * .45])
-    w = round(o.shape[1] * cao / o.shape[0])
-    return np.dstack([np.asarray(Image.fromarray(np.float32(o[..., i])).resize((w, cao), Image.LANCZOS)) for i in range(4)]).clip(0, 1)

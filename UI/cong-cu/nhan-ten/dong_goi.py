@@ -1,13 +1,25 @@
 #!/usr/bin/env python3
-"""Ghép hình nhãn tên thành một atlas: dong_goi.py UI/<Style>. Đọc cau-hinh/nhan-ten.json, hinh-ve.json và asset/, ghi asset/nhan-ten/nhan.png, nhan.json và chép hai shader. Cần pillow numpy scipy."""
-import json, sys
+"""Ghép hình nhãn tên thành một atlas: dong_goi.py UI/<Style>. Đọc cau-hinh/nhan-ten.json và hình trong asset/, thêm khung vẽ bằng lệnh nếu style có
+nguon/nhan-ten/dung_khung.py, ghi asset/nhan-ten/nhan.png và nhan.json. Cần pillow numpy scipy."""
+import importlib.util, json, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from scipy import ndimage as nd
-from hinh import BoNet, khung, rgb
+from hinh import rgb
 
 LE = 4  # khoảng trống giữa các hình, tránh lem màu khi thu nhỏ
+
+
+def phan_rieng(style, ten):
+    """Nạp nguon/nhan-ten/<ten>.py của style, None nếu style không có."""
+    tep = style / f'nguon/nhan-ten/{ten}.py'
+    if not tep.exists():
+        return None
+    spec = importlib.util.spec_from_file_location(ten, tep)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def gon(im, k):
@@ -42,34 +54,6 @@ def quang(im, hao, sang):
     return Image.fromarray(np.uint8(np.round(np.clip(np.dstack([c, al]), 0, 1) * 255)))
 
 
-def ve_thanh(cao, giua=24):
-    """Khung thanh mảnh hai đầu nhọn, lòng rộng. Vẽ bằng lệnh để nét ở cỡ nhỏ. Trả về hình, bề dài đầu nhọn, lòng thanh."""
-    S, n = 6, round(cao * .5)
-    W, H = (2 * n + giua) * S, cao * S
-
-    def da_giac(d):
-        d *= S
-        x = n * S
-        return [(d * 1.5, H / 2), (x + d * .4, d), (W - x - d * .4, d), (W - d * 1.5, H / 2), (W - x - d * .4, H - d), (x + d * .4, H - d)]
-    im = Image.new('RGBA', (W, H))
-    ve = ImageDraw.Draw(im)
-    ve.polygon(da_giac(0), fill=(20, 12, 8, 235))
-    m = Image.new('L', (W, H))
-    ImageDraw.Draw(m).polygon(da_giac(2.5), fill=255)
-    y = np.linspace(0, 1, H)[:, None]
-    vang = np.where(y < .5, 1, 0)[..., None] * (np.array([255, 238, 176]) * (1 - 2 * y[..., None]) + np.array([222, 168, 84]) * 2 * y[..., None])
-    vang = vang + np.where(y < .5, 0, 1)[..., None] * (np.array([222, 168, 84]) * (2 - 2 * y[..., None]) + np.array([132, 84, 34]) * (2 * y[..., None] - 1))
-    im.paste(Image.fromarray(np.uint8(np.broadcast_to(np.clip(vang, 0, 255), (H, W, 3)))), (0, 0), m)
-    ve.polygon(da_giac(5), fill=(24, 14, 10, 255))
-    ve.polygon(da_giac(6), fill=(16, 17, 22, 255))
-    return im.resize((W // S, H // S), Image.LANCZOS), n, [n * .72, 6, n * .72, cao - 6]
-
-
-def dai(gia_tri, alpha):
-    v = np.uint8(np.clip(np.dstack([np.repeat(gia_tri[:, None], 16, 1)] * 3 + [np.repeat(alpha[:, None], 16, 1)]), 0, 1) * 255)
-    return Image.fromarray(v)
-
-
 def main(style):
     style = Path(style)
     ch = json.loads((style / 'cau-hinh/nhan-ten.json').read_bytes())
@@ -95,20 +79,11 @@ def main(style):
         if 'muc' in k:
             d['muc'] = k['muc']
         bang[ten] = d
-    ve = json.loads((style / 'cau-hinh/hinh-ve.json').read_bytes())
-    for ten, k in ve['khung'].items():
-        im, d = khung(BoNet(ve), k)
-        m = ch['muc'][k['muc_bac']]
-        hinh[ten] = quang(im, m['hao'], m['sang'])
-        bang[ten] = {'le': m['hao'][0], **d, 'cao': im.height / ch['ti_le'], 'muc': k['muc_bac']}
-    for ten, cao in (('thanh_hp', 40), ('thanh_mp', 32)):
-        hinh[ten], n, lan = ve_thanh(cao)
-        bang[ten] = {'le': 0, 'trai': n, 'phai': n, 'chu': [0, 0], 'tam': cao / 2, 'cao': cao / ch['ti_le'], 'lan': lan}
-    # ruột thanh: dải trắng có bóng để nhuộm màu theo quan hệ; bong: vệt sáng trắng phủ lên trên
-    y = np.linspace(0, 1, 16)
-    hinh['ruot'] = dai(1 - .38 * np.clip(y - .45, 0, 1) / .55, np.ones(16))
-    hinh['bong'] = dai(np.ones(16), .62 * np.exp(-((y - .22) / .14) ** 2))
-    bang['ruot'], bang['bong'] = {'le': 0}, {'le': 0}
+    if rieng := phan_rieng(style, 'dung_khung'):
+        for ten, im, so_do in rieng.khung_ve(style, ch):
+            m = ch['muc'][so_do['muc']] if 'muc' in so_do else {'hao': [0, 0], 'sang': '#ffffff'}
+            hinh[ten] = quang(im, m['hao'], m['sang'])
+            bang[ten] = {'le': m['hao'][0], **so_do}
     # xếp theo hàng, hình cao trước
     tot = None
     for W in (512, 1024, 2048):
@@ -143,8 +118,6 @@ def main(style):
     Image.fromarray(a).save(ra / 'nhan.png', optimize=True)
     json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'kieu': ch['kieu'], 'rong_thanh': ch['rong_thanh'], 'mau': ch['mau'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
               open(ra / 'nhan.json', 'w'), ensure_ascii=False, indent=1)
-    for t in ('khung', 'chu'):
-        (ra / f'nhan-{t}.gdshader').write_bytes((Path(__file__).parent / f'nhan_{t}.gdshader').read_bytes())
     dung = sum(h.width * h.height for h in hinh.values()) / (W * H)
     print(f'atlas {W}x{H}, dùng {dung:.0%}, {(ra / "nhan.png").stat().st_size // 1024} KB')
 

@@ -9,7 +9,7 @@ Nam và nữ cho màn chọn và tạo nhân vật, thay hoạt ảnh nhiều kh
 
 | File | Nội dung |
 |---|---|
-| `nhan_vat_dong.gdshader` | Uốn tranh, mực loang, bóng dưới chân |
+| `asset/nhan-vat-dong/nhan_vat_dong.gdshader` | Uốn tranh, mực loang, bóng dưới chân |
 | `nhan_vat_dong.gd` | `Node2D` nạp dữ liệu, giữ đồng hồ, vẽ cánh hoa |
 | `asset/nhan-vat-dong/<tên>/than.png`, `ngoc.png` | Tranh đã tách ngọc bội và vá áo phía sau |
 | `asset/nhan-vat-dong/<tên>/truong.bin` | Bản đồ chuyển động, bốn lưới RGBA nửa chính xác (`FORMAT_RGBAH`) |
@@ -22,12 +22,12 @@ Mỗi nhân vật khoảng 2,6 MB trên đĩa và 5 MB bộ nhớ hình.
 ```gdscript
 var m = preload("nhan_vat_dong.gd").new()
 add_child(m)
-m.nap(thu_muc, preload("nhan_vat_dong.gdshader"))   # thư mục nam hoặc nu
+m.nap(thu_muc, shader)                              # thư mục nam hoặc nu
 m.position = Vector2(rong / 2, cao * 0.783)         # gốc của node là gót chân
 m.scale = Vector2.ONE * cao * 0.657 / m.cfg.cao
 ```
 
-- **Vào bản cài client:** `nhan_vat_dong.gd` và `nhan_vat_dong.gdshader`. Hai file này là code nên không tải từ CDN; thêm lần đầu phải ra bản client mới.
+- **Vào bản cài client:** `nhan_vat_dong.gd` và bản chép của `nhan_vat_dong.gdshader`. Thêm lần đầu phải ra bản client mới. Shader sửa ở folder style, xem [Đặt file ở đâu](../../README.md#đặt-file-ở-đâu).
 - **Vào gói nội dung trên CDN:** thư mục `UI/<Style>/asset/nhan-vat-dong/`. Sau này đổi tranh hoặc độ bay chỉ cần đăng gói mới, miễn định dạng dữ liệu không đổi.
 - Client cũ chưa có code này, nên giữ hoạt ảnh cũ trong gói cho tới khi hết hỗ trợ các bản đó.
 - Node tự phát từ đầu khi hiện ra và dừng khi bị ẩn. Gọi `phat()` để phát lại.
