@@ -40,16 +40,20 @@ def scripts():
 def python(folder, *args):
     done = subprocess.run([sys.executable, *args], cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if done.returncode:
-        raise SystemExit(f"ktmcli {COMMIT[:12]} không ghép được {ACTORS}: {done.stderr.strip()[-600:]}")
+        raise SystemExit(f"ktmcli {COMMIT[:12]}, {' '.join(map(str, args[:2]))}: {done.stderr.strip()[-600:]}")
     return done.stdout
+
+
+def used():
+    """Các gói lớp nhân vật mà bộ áo ghép sẵn dùng."""
+    return json.loads(python(scripts(), "-c", "import json, bundled_outfit; print(json.dumps(bundled_outfit.used()))"))
 
 
 def rebuild(target, touched, files):
     """Các file base/ cần ghi thêm. touched là những đường dẫn PR đổi, files là nội dung mới của lượt này."""
     if ACTORS not in target.tree or not any(path.startswith("character/") for path in touched):
         return {}
-    tool = scripts()
-    layers = json.loads(python(tool, "-c", "import json, bundled_outfit; print(json.dumps(bundled_outfit.used()))"))
+    tool, layers = scripts(), used()
     if not touched & set(layers):
         return {}
     lost = [path for path in layers if path not in target.tree and path not in files]
@@ -65,3 +69,22 @@ def rebuild(target, touched, files):
             place.write_bytes(files[path] if path in files else target.read(path))
         python(tool, "content_tree.py", "outfit", folder)
         return {path: Path(folder, path).read_bytes() for path in BUILT}
+
+
+def check(target):
+    """Chạy content_tree.py publish của ktmcli trên cả cây của target, trả dòng kết quả.
+
+    publish chỉ đọc nội dung của index/, base/ và gói bộ áo. Các gói khác nó chỉ băm, nên ở đây là file rỗng cùng tên,
+    khỏi tải vài GB bản đồ, quái và âm thanh mà PR không đụng tới.
+    """
+    if ACTORS not in target.tree:
+        return None
+    real = {path for path in target.tree if path.startswith(("index/", "base/"))} | {*used()} & target.tree.keys()
+    target.load(real)
+    with tempfile.TemporaryDirectory() as folder:
+        tree = Path(folder, "tree")
+        for path in target.tree:
+            place = tree / path
+            place.parent.mkdir(parents=True, exist_ok=True)
+            place.write_bytes(target.read(path) if path in real else b"")
+        return python(scripts(), "content_tree.py", "publish", tree, Path(folder, "cdn")).strip()

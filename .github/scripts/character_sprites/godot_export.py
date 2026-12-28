@@ -325,6 +325,7 @@ class Target:
             self.git("remote", "add", "origin", url)
             self.git("config", "remote.origin.promisor", "true")
             self.git("config", "remote.origin.partialclonefilter", "blob:none")
+            self.git("config", "gc.auto", "0")  # repo tạm, dọn giữa chừng chỉ tốn giờ và đĩa
         self.known = {}
 
     def git(self, *args, data=None, env=None):
@@ -394,8 +395,10 @@ class Target:
         if oids:
             self.git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
                      "--filter=blob:none", "--stdin", "origin", data="\n".join(oids).encode() + b"\n")
-        for oid in oids:
-            self.known[oid] = self.git("cat-file", "blob", oid)
+            stream = io.BytesIO(self.git("cat-file", "--batch", data="\n".join(oids).encode() + b"\n"))
+            for oid in oids:
+                self.known[oid] = stream.read(int(stream.readline().split()[2]))
+                stream.read(1)
 
     def read(self, path):
         return self.known[self.tree[path]] if path in self.tree else None
@@ -430,6 +433,10 @@ class Target:
         tree = self.git("write-tree", "--missing-ok", env=env).decode().strip()
         parents = [a for commit in self.parents for a in ("-p", commit)]
         return self.git("commit-tree", tree, *parents, data=message.encode(), env=env).decode().strip()
+
+    def advance(self, commit):
+        """Đứng trên commit vừa tạo để tạo tiếp commit sau."""
+        self.parent, self.parents, self.tree, self.carry, self.clash = commit, [commit], self.listing(commit), {}, False
 
 
 def merge(old, mine, theirs):

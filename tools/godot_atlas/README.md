@@ -48,30 +48,42 @@ Công cụ dừng khi gói sai header, sai kích thước, thiếu hàng, hình 
 ## Bộ áo mặc định
 
 `base/actors.zip` là tấm ghép sẵn từ `armor00`, `helm00`, `kongshou` và `danshoujian01` của 8 action. PR nào đổi các gói đó thì
-script ghép lại file này trong cùng commit, cho cả hai workflow. Cách ghép là lệnh `content_tree.py outfit` của ktmcli, ghim
+script ghép lại file này trong cùng PR, cho cả hai workflow. Cách ghép là lệnh `content_tree.py outfit` của ktmcli, ghim
 theo `COMMIT` trong `.github/scripts/character_sprites/godot_outfit.py`. ktmcli đổi cách ghép hoặc đổi danh sách action thì
 đổi commit ghim.
 
 ## Chuyển gói đang có
 
-Chạy tay `migrate-godot.yml`. Nguồn là chính gói trên nhánh `godot`, không cần Blender. Mỗi nhóm một PR.
+Chạy tay `migrate-godot.yml`. Nguồn là chính gói trên nhánh `godot`, không cần Blender. Mọi phạm vi, kể cả `*`, đi vào **một PR**.
 
 | Ô nhập | Ví dụ |
 |---|---|
 | `group` | `Male/Armor`, `Rider`, `Male/* Female/*`, `*` |
-| `sets` | `armor00 armor1*` |
+| `sets` | `armor00 armor1*`, `*` |
 | `actions` | `Ride* DartThrow` |
 | `dry_run` | Mặc định bật: chỉ đọc, kiểm nguồn và đếm gói |
 
-- Một gói lỗi là cả nhóm dừng, không có PR. Lý do nằm trong `manifest.json` của artifact.
-- Chạy lại thì bỏ qua gói đã xong. PR của nhóm còn mở thì được cập nhật, không mở PR mới.
-- Các nhóm dùng chung file chỉ mục, nên merge PR của một nhóm xong thì PR nhóm khác có thể báo đụng độ. Chạy lại workflow cho
-  nhóm đó, script tự gộp.
+Muốn chuyển hết thì điền `*` vào cả ba ô.
+
+1. Gói được chia đợt 4.000. Mỗi đợt là một commit đẩy lên nhánh tạm `migrate-dang-chay/atlas`, vì GitHub từ chối lần đẩy
+   trên 2 GB.
+2. Đủ các đợt thì `base/actors.zip` được ghép lại một lần từ kết quả cuối.
+3. Script kiểm cả nhánh tạm: đủ PNG và ASTC, chỉ mục trỏ đúng, `content_tree.py publish` của ktmcli đạt.
+4. Đạt thì nhánh PR mới nhận kết quả và PR mới được mở. Nhánh tạm bị xóa.
+
+- **Bị ngắt** (hết giờ, lỗi mạng, bấm hủy): chạy lại với đúng ô nhập cũ. Lượt sau đi tiếp từ đợt đã đẩy, PR đang mở không bị
+  đụng tới. Điền phạm vi khác thì script dừng và in phạm vi đang dở. Muốn bỏ phần dở thì xóa nhánh `migrate-dang-chay/atlas`.
+- **Một gói lỗi** là cả lượt dừng, không có PR. Lý do nằm trong `manifest-*.json` của artifact.
+- **PR còn mở** thì lượt sau thêm vào chính PR đó. Gói đã xong được bỏ qua, không có gì mới thì không tạo commit.
+- **PR báo đụng độ** vì nhánh gốc đã đi tiếp: chạy lại workflow, script tự gộp chỉ mục và dựng lại gói có hình mới.
+
+`publish` chỉ đọc nội dung của `index/`, `base/` và gói bộ áo mặc định. Vì vậy CI không tải bản đồ, quái, âm thanh mà thay bằng
+file rỗng cùng tên khi kiểm.
 
 Xem trước trên máy, không ghi gì:
 
 ```sh
-python .github/scripts/character_sprites/godot_migrate.py run Male/Armor --sets armor00 --dry-run --work <repo tạm> --out <thư mục>
+python .github/scripts/character_sprites/godot_migrate.py Male/Armor --sets armor00 --dry-run --work <repo tạm> --out <thư mục>
 ```
 
 ## Bật, tắt và lùi bản

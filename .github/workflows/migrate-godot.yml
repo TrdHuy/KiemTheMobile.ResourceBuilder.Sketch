@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: "Nhóm: Male/Armor, Female/Weapon, Rider... Nhiều nhóm cách nhau bằng khoảng trắng, * là tất cả"
+        description: "Nhóm: Male/Armor, Female/Weapon, Rider... Nhiều nhóm cách nhau bằng khoảng trắng, * là tất cả, vẫn chỉ một PR"
         required: true
         type: string
         default: Male/Armor
@@ -33,45 +33,13 @@ concurrency:
   group: migrate-godot
   cancel-in-progress: false
 
-env:
-  TOOL: .github/scripts/character_sprites/godot_migrate.py
-
 jobs:
-  plan:
-    name: Chọn nhóm
+  # Một job cho mọi nhóm: các đợt ghi lần lượt vào cùng một nhánh. Bị ngắt thì chạy lại, script đi tiếp từ đợt đã đẩy.
+  migrate:
+    name: Chuyển gói
     if: github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    outputs:
-      groups: ${{ steps.groups.outputs.groups }}
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          sparse-checkout: |
-            tools/godot_atlas
-            .github/scripts/character_sprites
-          persist-credentials: false
-      - id: groups
-        env:
-          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          GROUP: ${{ inputs.group }}
-        run: |
-          set -euo pipefail
-          : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
-          gh auth setup-git
-          groups=$(python3 "$TOOL" groups "$GROUP" --work "$RUNNER_TEMP/target.git")
-          echo "groups=$groups" | tee -a "$GITHUB_OUTPUT"
-
-  migrate:
-    name: ${{ matrix.group }}
-    needs: plan
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        group: ${{ fromJSON(needs.plan.outputs.groups) }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -88,10 +56,11 @@ jobs:
           python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6'
           ASTCENC=$(python tools/godot_atlas/texture_compress.py install "$RUNNER_TEMP/astcenc")
           echo "ASTCENC=$ASTCENC" >> "$GITHUB_ENV"
-      - name: Chuyển gói, tạo hoặc cập nhật PR
+          df -h "$RUNNER_TEMP"
+      - name: Chuyển từng đợt, kiểm cả nhánh rồi tạo hoặc cập nhật PR
         env:
           GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
-          GROUP: ${{ matrix.group }}
+          GROUP: ${{ inputs.group }}
           SETS: ${{ inputs.sets }}
           ACTIONS: ${{ inputs.actions }}
           AGAIN: ${{ inputs.again && '--again' || '' }}
@@ -101,15 +70,13 @@ jobs:
           set -euo pipefail
           : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
           gh auth setup-git
-          echo "ARTIFACT=bien-nhan-${GROUP//\//-}" >> "$GITHUB_ENV"
-          python "$TOOL" run "$GROUP" --sets "$SETS" --actions "$ACTIONS" $DRY_RUN $AGAIN --work "$RUNNER_TEMP/target.git" \
-            --out "$RUNNER_TEMP/migrate" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Lưu manifest và biên nhận
+          python .github/scripts/character_sprites/godot_migrate.py "$GROUP" --sets "$SETS" --actions "$ACTIONS" $DRY_RUN $AGAIN \
+            --work "$RUNNER_TEMP/target.git" --out "$RUNNER_TEMP/migrate" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Lưu manifest
         if: always() && !inputs.dry_run
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: ${{ env.ARTIFACT }}
-          path: |
-            ${{ runner.temp }}/migrate/result/manifest.json
-            ${{ runner.temp }}/migrate/result/receipts
+          name: manifest
+          path: ${{ runner.temp }}/migrate/manifest-*.json
           if-no-files-found: ignore

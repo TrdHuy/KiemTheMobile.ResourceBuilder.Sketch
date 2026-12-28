@@ -5,9 +5,11 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from unittest import mock
 import unittest
 from zipfile import ZipFile
 
+import godot_migrate as migrate
 import godot_outfit as outfit
 from test_godot_delivery import picture
 from test_godot_export import old_pack
@@ -72,7 +74,7 @@ class OutfitTests(Migrate):
 
     def test_outfit_travels_with_its_packs(self):
         self.migrate("Male/Armor", "--sets", "armor00")
-        branch = "migrate/male-armor-1"
+        branch = "migrate/atlas-1"
         self.assertLessEqual(BASE, self.changed("godot", branch))
         self.assertIn("base/actors.zip", self.texts[0])
         self.valid(branch)
@@ -93,7 +95,7 @@ class OutfitTests(Migrate):
 
     def test_other_clothes_leave_the_outfit_alone(self):
         self.migrate("Male/Armor", "--sets", "armor09")
-        self.assertFalse(BASE & self.changed("godot", "migrate/male-armor-1"))
+        self.assertFalse(BASE & self.changed("godot", "migrate/atlas-1"))
         self.assertNotIn("base/actors.zip", self.texts[0])
 
     def test_open_pull_rebuilds_on_the_new_base(self):
@@ -114,6 +116,28 @@ class OutfitTests(Migrate):
         self.commit({})
         with self.assertRaisesRegex(SystemExit, "thiếu 1 gói để ghép"):
             self.migrate("Male/Armor", "--sets", "armor00")
+        self.assertEqual(self.pulls, [])
+
+    def test_outfit_is_built_once_from_the_final_tree(self):
+        """Bộ áo dùng gói của nhiều đợt: chỉ commit cuối ghép lại, kể cả khi bị ngắt ngay trước đó."""
+        with mock.patch.object(migrate, "BATCH", 100):
+            with mock.patch.object(outfit, "rebuild", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+                self.migrate("*")
+            self.assertEqual(self.pulls, [])
+            self.assertFalse(BASE & self.changed("godot", migrate.WORK))
+            self.migrate("*")
+        branch = "migrate/atlas-2"
+        self.assertGreater(len(self.git("rev-list", f"godot..{branch}").split()), 4)
+        self.assertEqual(len(self.git("rev-list", f"godot..{branch}", "--", "base/actors.zip").split()), 1)
+        self.assertIn("publish` của ktmcli: `PASS", self.texts[0])
+        self.valid(branch)
+
+    def test_branch_that_cannot_be_published_never_becomes_a_pull(self):
+        """Nhánh có actors.zip cũ hơn gói nguồn: lệnh publish thật từ chối, không có PR."""
+        self.migrate("Male/Armor", "--sets", "armor00")
+        self.merge()
+        with mock.patch.object(outfit, "rebuild", return_value={}), self.assertRaisesRegex(SystemExit, "publish: base/actors.zip cũ hơn"):
+            self.migrate("Male/Helm")
         self.assertEqual(self.pulls, [])
 
 
