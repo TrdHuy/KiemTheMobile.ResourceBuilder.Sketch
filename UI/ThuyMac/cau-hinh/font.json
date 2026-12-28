@@ -1,0 +1,82 @@
+{
+ "Title": {},
+ "Text": {
+  "muot": 9,
+  "nguong": 116,
+  "bo_hat": 700,
+  "lap_lo": 500,
+  "gop_diem": 2,
+  "khe": 74,
+  "cach": 250
+ },
+ "NhanVat": {
+  "net_goc": "net-goc-nhan-ten",
+  "nghieng": 0.24,
+  "goc": 13.5,
+  "so": [
+   "0123456789",
+   ".,:;!?()/%",
+   "&@#*'\"[]+=",
+   "{}$<>^_-"
+  ],
+  "dau": [
+   ["sac", "huyen", "hoi", "nga"],
+   ["nang", "trang", "mu", "gach"],
+   "ơưđƠƯĐ"
+  ],
+  "cao_thuong": 0.675,
+  "cao_so": 1.01,
+  "muot": 5,
+  "khe_rieng": {
+   "0123456789": 2.5,
+   "[]": 2.9
+  },
+  "keo_so": 0,
+  "phong_dau": 0.7,
+  "khe": 64,
+  "cach": 238,
+  "khe_dau": [25, 35],
+  "chinh": {
+   "[]": [1.12, -48, 8]
+  },
+  "co_dau": {
+   "sac": 0.375,
+   "huyen": 0.375,
+   "hoi": 0.375,
+   "nga": 0.375,
+   "trang": 0.4,
+   "mu": 0.405,
+   "nang": 0.95
+  },
+  "cho_dau": {
+   "thuong": 34,
+   "hoa": 30,
+   "nang": [-35, -165],
+   "moc": [-40, 38],
+   "chong": {
+    "sac": 146,
+    "huyen": 112,
+    "hoi": 132,
+    "nga": 22
+   }
+  },
+  "net": {
+   "hoa": 114,
+   "thuong": 107,
+   "so": 110,
+   "dau": 0
+  }
+ },
+ "BangHoi": {
+  "theo": "NhanVat",
+  "cao_thuong": 0.685,
+  "khe": 60,
+  "cach": 232,
+  "net": {
+   "hoa": 104,
+   "thuong": 100,
+   "so": 100,
+   "dau": 0
+  }
+ }
+}

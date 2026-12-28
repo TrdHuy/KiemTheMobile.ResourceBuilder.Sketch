@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""dung_font.py UI/<Style> [Title] [Text]: dựng hai font vào asset/font từ bốn tấm nét gốc trong nguon/net-goc. Tên font và độ nghiêng lấy từ mục font của bo.json. Cần: pillow numpy scipy fonttools, lệnh potrace.
-Mỗi chữ được đặt lên khung 1 px = 1 đơn vị font (1000/em), rồi potrace chuyển thành đường nét."""
+"""dung_font.py UI/<Style> [<kiểu font> ...]: dựng font vào asset/font từ bốn tấm nét gốc hoa, thuong, so, dau. Tên font ở mục font của bo.json, tham số từng font ở cau-hinh/font.json. Cần: pillow numpy scipy fonttools, lệnh potrace.
+Mỗi chữ được đặt lên khung 1 px = 1 đơn vị font (1000/em), rồi potrace chuyển thành đường nét. Một lần chạy dựng một font, nhiều font thì mỗi font một tiến trình."""
 import subprocess,sys,tempfile,unicodedata as U
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -13,9 +13,30 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.svgLib.path import SVGPath
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 sys.path.insert(0,str(Path(__file__).resolve().parents[1])); from bo import Bo
-BO=Bo(sys.argv[1]); CAP=680; TREN,DUOI=1150,-350; H=TREN-DUOI; LE=300; NGH=BO.font['nghieng']  # NGH = tan(góc nghiêng)
+BO=Bo(sys.argv[1]); CAP=680; TREN,DUOI=1150,-350; H=TREN-DUOI; LE=300
+KIEU=sys.argv[2:] or list(BO.doc('font.json'))
+if __name__=='__main__' and len(KIEU)>1:
+    with ThreadPoolExecutor(2) as e: sys.exit(max(e.map(lambda b:subprocess.run([sys.executable,__file__,sys.argv[1],b]).returncode,KIEU)))
+# Tham số mặc định, cau-hinh/font.json ghi đè từng khóa. Đơn vị font trừ khi ghi khác.
+C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
+   'nghieng':.32,'goc':17,       # tan(góc nghiêng) lúc xếp chữ, góc ghi trong font
+   'so':['0123456789','.,:;!?()/%','&@#*\'"[]+='],'dau':[['sac','huyen','hoi','nga'],['nang','trang','mu','gach'],'ơưƠƯ'],   # chữ ở từng hàng của tấm so và dau
+   'cao_thuong':None,'cao_so':.97,   # cao chữ thường, chữ số so với chữ hoa; None là lấy theo tấm
+   'phong_dau':1,                # cỡ các ký hiệu dựng từ tấm dau: ~ ` | ‹ › « » 《 》
+   'chinh':{},                   # {các chữ: [tỉ lệ phóng thêm, dịch dọc, gọt nét mỗi bên]}
+   'net':None,                   # độ đậm nét cần đạt {hoa, thuong, so, dau}; dau là phần gọt mỗi bên. None là giữ nét của tấm
+   'muot':2.6,'nguong':127,'bo_hat':150,'lap_lo':120,'gop_diem':1.2,   # làm mượt, ngưỡng, bỏ hạt nhỏ, lấp lỗ nhỏ, sai số đường nét của potrace
+   'khe_rieng':{},               # {các chữ: khe hai bên so với khe chung}
+   'keo_so':15,                 # font có chữ số không đều thì cặp có chữ số chỉ kéo gần nhiều nhất từng này
+   'khe':62,'cach':235,'khe_dau':[45,85],   # khe giữa hai chữ, dấu cách, khe tối thiểu giữa dấu và chữ thường, chữ hoa đứng trước
+   'co_dau':{'sac':.42,'huyen':.42,'hoi':.40,'nga':.46,'trang':.50,'mu':.47,'nang':.95},   # cỡ dấu so với tấm dau, riêng nang so với dấu chấm
+   'cho_dau':{'thuong':58,'hoa':45,'theo_nghieng':.75,'co_hoa':.94,'mu_lui':-12,'nang':[-55,-190],'don':{'sac':18,'huyen':-12,'hoi':8,'nga':0},'chong':{'sac':118,'huyen':92,'hoi':112,'nga':22},'chong_cao':{'mu':.72,'trang':.92},'moc':[0,0]},   # chỗ đặt dấu: khe trên chữ, độ lệch ngang; moc là phần dời thêm trên ơ ư
+   }
+TS=BO.doc('font.json'); RIENG=TS[KIEU[0]]; RIENG={**TS.get(RIENG.get('theo'),{}),**RIENG}   # theo: chép tham số của font khác rồi mới ghi đè
+C.update({k:{**C[k],**v} if isinstance(v,dict) and C[k] else v for k,v in RIENG.items() if k!='theo'}); NGH=C['nghieng']
+SO_DEU=KIEU[0] not in BO.font.get('so_khong_deu',[])   # mọi chữ số cùng bề rộng, để cột số thẳng hàng
 def tach(ten,hang):
-    a=255-np.array(Image.open(BO.nguon/'net-goc'/f'{ten}.png').convert('L')).astype(float); m=a>128
+    a=255-np.array(Image.open(BO.nguon/C['net_goc']/f'{ten}.png').convert('L')).astype(float); m=a>128
     ys=np.flatnonzero(m.any(1)); c=np.flatnonzero(np.diff(ys)>1); g=sorted(c,key=lambda i:ys[i+1]-ys[i])[-(len(hang)-1):]
     cat=[0]+sorted((ys[i]+ys[i+1])//2 for i in g)+[a.shape[0]]; out={}
     for r,ch in enumerate(hang):
@@ -40,19 +61,31 @@ def dat(anh,k,day=0,x=LE,xoay=0,rong=None):
 def khit(c): m=c>128; ys=np.flatnonzero(m.any(1)); xs=np.flatnonzero(m.any(0)); return xs[0],xs[-1]+1,TREN-ys[-1]-1,TREN-ys[0]
 def cat_o(c): x0,x1,y0,y1=khit(c); return c[TREN-y1:TREN-y0,x0:x1]
 hoa=tach('hoa',['ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ']); thuong=tach('thuong',['abcdefg','hijklmn','opqrstu','vwxyz'])
-so=tach('so',['0123456789','.,:;!?()/%','&@#*\'"[]+=']); dau=tach('dau',[['sac','huyen','hoi','nga'],['nang','trang','mu','gach'],'ơưƠƯ'])
+so=tach('so',C['so']); dau=tach('dau',C['dau'])
 cao=lambda d,ks:float(np.median([d[k][0].shape[0]-8 for k in ks]))
-kH=CAP/cao(hoa,'BDEHIKLMNRXZ'); kT=kH; kS=CAP*.97/cao(so,'0123456789'); g={}
-def nap(d,hang,k,chan):
-    for h in hang:
-        day=float(np.median([d[c][2] for c in h if c in chan]))
-        for c in h: g[c]=dat(d[c][0],k,(day-d[c][2]-4)*k)
-nap(hoa,['ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ'],kH,'BCDEHIKLMNORSUWXZ'); nap(thuong,['abcdefg','hijklmn','opqrstu','vwxyz'],kT,'abcdehiklmnorsuvwxz')
-nap(so,['0123456789','.,:;!?()/%','&@#*\'"[]+='],kS,'0123456789.:!?%&@#')
+g={}; NET=C['net'] or {}; do_net=lambda d,ks:float(np.median([net(d[k][0]>128) for k in ks]))
+def ti_le(d,ks,can,mau,nhom):
+    """Tỉ lệ phóng và phần gọt mỗi bên, để chữ cao đúng `can` và nét đậm đúng cấu hình."""
+    if not NET: return can/cao(d,ks),0.
+    n=do_net(d,mau); k=(can-NET[nhom])/(cao(d,ks)-n); return k,(n*k-NET[nhom])/2
+def got(c,t): return c if not t else np.float32(255*np.clip(nd.distance_transform_edt(c>128)-nd.distance_transform_edt(c<=128)-t+.5,0,1))
+kH,tH=ti_le(hoa,'BDEHIKLMNRXZ',CAP,'HNOE','hoa'); kT,tT=(kH,tH) if not C['cao_thuong'] else ti_le(thuong,'acemnorsuvwxz',CAP*C['cao_thuong'],'nohe','thuong'); kS,tS=ti_le(so,'0123456789',CAP*C['cao_so'],'0358','so')
+def nap(d,hang,k,chan,t=0.):
+    for i,h in enumerate(hang):
+        q=[d[c][2] for c in h if c in chan]; day=float(np.median(q)) if q else (i+.68)*1024/len(hang)   # hàng không có chữ đứng trên chân thì lấy theo ô
+        for c in h: g[c]=got(dat(d[c][0],k,(day-d[c][2]-4)*k-t),t)
+nap(hoa,['ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ'],kH,'BCDEHIKLMNORSUWXZ',tH); nap(thuong,['abcdefg','hijklmn','opqrstu','vwxyz'],kT,'abcdehiklmnorsuvwxz',tT)
+nap(so,C['so'],kS,'0123456789.:!?%&@#',tS); CO_SAN=set(g)
 for c in '.:!?': g[c]=np.roll(g[c],khit(g[c])[2],0)   # chân dấu câu nằm đúng đường chân chữ
 for c in ',;': g[c]=np.roll(g[c],khit(g[c])[2]+95,0)
 XH=khit(g['x'])[3]; D=lambda t:dau[t][0]; DR=0.62*kT
+PHAN={'ơ':('o',.78,9,.84),'ư':('u',.7,9,.80),'Ơ':('O',.78,9,.88),'Ư':('U',.75,9,.86),'đ':('d',0,9,.70),'Đ':('D',-9,.60,.30,.68)}   # chữ gốc; phần lấy từ tấm dau: từ x, tới x, từ y, tới y theo khổ chữ gốc
+for c in C['dau'][2] if C['cao_thuong'] else '':   # tấm dau vẽ sẵn cả chữ, cùng cỡ với hai tấm chữ: thân giữ chữ gốc, chỉ lấy móc hoặc gạch
+    goc,x0,x1,y0,y1=(*PHAN[c],9)[:5]; n='hoa' if c.isupper() else 'thuong'; k=kH if c.isupper() else kT; t=(do_net(dau,c)*k-NET[n])/2 if NET else 0
+    m=got(dat(D(c),k,-4*k-t),t); u,b=khit(g[goc]),khit(m); m=np.roll(m,u[1]-b[1] if c=='Đ' else u[0]-b[0],1); m=np.roll(m,b[2]-u[2],0); w,h=u[1]-u[0],u[3]-u[2]
+    vung=np.zeros_like(m); vung[max(0,TREN-round(u[2]+y1*h)):TREN-round(u[2]+y0*h),max(0,round(u[0]+x0*w)):round(u[0]+x1*w)]=1; g[c]=got(got(np.maximum(g[goc],m*vung),-14),14)   # khép khe nhỏ ở chỗ nối
 for c,goc in zip('ơưƠƯ','ouOU'):   # móc lấy từ tấm dấu, thân dùng đúng chữ gốc
+    if c in g: continue
     b=dat(D(c),(khit(g[goc])[3]-khit(g[goc])[2])/ (0.80*(D(c).shape[0]-8)),0); x0,x1,y0,y1=khit(b); u=khit(g[goc]); ch=u[3]-u[2]
     f=D(c); hh,ww=f.shape; mm=f[:int(hh*.40),int(ww*.60):].copy(); L,n=nd.label(mm>128); mm[L!=1+int(np.argmax(nd.sum(mm>128,L,range(1,n+1))))]=0
     mk=cat_o(dat(mm,(0.42 if c in 'ơư' else 0.36)*ch/mm.shape[0])); t=g[goc].copy(); y=TREN-round(u[3]+ch*.17); x=u[1]-round(mk.shape[1]*(.42 if c in 'ơƠ' else .62 if c=='ư' else .45))
@@ -60,35 +93,36 @@ for c,goc in zip('ơưƠƯ','ouOU'):   # móc lấy từ tấm dấu, thân dùn
 def gop(*l): r=l[0].copy(); [np.maximum(r,q,out=r) for q in l[1:]]; return r
 def dich(c,dx,dy=0): return np.roll(np.roll(c,round(dx),1),-round(dy),0)
 gach=lambda w,y,h=1.: dat(D('gach'),0.40*kT*h,y,rong=w/(D('gach').shape[1]-8))
-b=gach(300,490,.8); x=khit(g['d']); g['đ']=gop(g['d'],dich(b,x[1]-LE-262)); x=khit(g['D']); g['Đ']=gop(g['D'],dich(gach(330,300),x[0]-LE-55))
+if 'đ' not in g: g['đ']=gop(g['d'],dich(gach(300,490,.8),khit(g['d'])[1]-LE-262))
+if 'Đ' not in g: x=khit(g['D']); g['Đ']=gop(g['D'],dich(gach(330,300),x[0]-LE-55))
 g['-']=gach(230,230); g['−']=gach(360,280); g['–']=gach(420,230); g['—']=gach(720,230); g['_']=gach(480,-110)
-cham=cat_o(g['.']); ck=khit(g['.']); g['·']=dich(g['.'],0,250); g['…']=gop(*[dich(g['.'],i*165) for i in range(3)]); g['•']=dat(cham,1.75,190)
-nhon=lambda k,y,q,r=None: dat(np.pad(D('mu'),6),k,y,xoay=q,rong=r)
+cham=cat_o(g['.']); MAU_TAM={c:g[c] for c in CO_SAN}; ck=khit(g['.']); g['·']=dich(g['.'],0,250); g['…']=gop(*[dich(g['.'],i*165) for i in range(3)]); g['•']=dat(cham,1.75,190)
+PD=C['phong_dau']; nhon=lambda k,y,q,r=None: dat(np.pad(D('mu'),6),k*PD,y+(1-PD)*150,xoay=q,rong=r and r*PD)
 g['‹']=nhon(.5*kT,90,90); g['›']=nhon(.5*kT,90,-90); g['<']=nhon(.62*kT,60,90); g['>']=nhon(.62*kT,60,-90)
 g['《']=gop(nhon(.72*kT,0,90,.5*kT),dich(nhon(.72*kT,0,90,.5*kT),150)); g['》']=gop(nhon(.72*kT,0,-90,.5*kT),dich(nhon(.72*kT,0,-90,.5*kT),150))
 g['«']=gop(g['‹'],dich(g['‹'],150)); g['»']=gop(g['›'],dich(g['›'],150)); g['×']=dat(cat_o(dat(np.pad(cat_o(g['+']),20),1,0,xoay=45)),.95,60)
-g['²']=dat(cat_o(g['2']),.55,CAP*.48); g['~']=dat(D('nga'),.62*kT,240); g['^']=dat(D('mu'),.7*kT,420); g['`']=dat(D('huyen'),.6*kT,460)
+g['²']=dat(cat_o(g['2']),.55,CAP*.48); g['~']=dat(D('nga'),.62*kT*PD,240); g['^']=dat(D('mu'),.7*kT,420); g['`']=dat(D('huyen'),.6*kT*PD,460)
 ph=cat_o(g[',']); g['’']=dat(ph,1.05,450); g['‘']=dat(ph[::-1,::-1],1.05,450); g['”']=gop(g['’'],dich(g['’'],165)); g['“']=gop(g['‘'],dich(g['‘'],165))
-g['\\']=dat(cat_o(g['/'])[:,::-1],1,khit(g['/'])[2]); doc=dat(np.pad(D('gach'),4),1.25*kT,-90,xoay=90-17,rong=.8*kT); g['|']=doc
+g['\\']=dat(cat_o(g['/'])[:,::-1],1,khit(g['/'])[2]); doc=dat(np.pad(D('gach'),4),1.25*kT,-90,xoay=90-C['goc'],rong=.8*kT*PD); g['|']=doc
 s=khit(g['S']); v=dat(cat_o(doc),1); w=khit(v); v=dat(cat_o(doc),(CAP+150)/(w[3]-w[2]),-75,rong=.62); w=khit(v); g['$']=gop(g['S'],dich(v,(s[0]+s[1]-w[0]-w[1])/2))
 def ngoac(l):
     im=Image.new('L',(1700,H),0); d=ImageDraw.Draw(im); P=[(250,760),(150,730),(140,560),(120,380),(30,320),(120,260),(100,80),(90,-60),(180,-100)]; q=[]
     for (a,b),(c,e) in zip(P,P[1:]): q+=[(a+(c-a)*t/12,b+(e-b)*t/12) for t in range(12)]
     for x,y in q: x=x if l else 280-x; x+=LE+(y-320)*NGH*.35; d.ellipse((x-36,TREN-y-36,x+36,TREN-y+36),fill=255)
     return np.array(im,np.float32)
-g['{'],g['}']=ngoac(1),ngoac(0)
+g['{'],g['}']=ngoac(1),ngoac(0); g.update(MAU_TAM)   # chữ nào tấm đã vẽ thì dùng đúng chữ đó
+for ks_,(k,y,t) in C['chinh'].items():
+    for c in ks_: b=khit(g[c]); g[c]=got(dat(np.pad(cat_o(g[c]),4),k,b[2]+y-4*k),t)
 # i không chấm để đặt dấu
 i=g['i']; L,n=nd.label(i>128); z=[TREN-c[0] for c in nd.center_of_mass(i>128,L,range(1,n+1))]; k=1+int(np.argmax(nd.sum(i>128,L,range(1,n+1)))); g['ı']=np.where(nd.binary_dilation(L==k,iterations=6),i,0)
-MARK={'sac':.42,'huyen':.42,'hoi':.40,'nga':.46,'trang':.50,'mu':.47}
-for t,k in MARK.items(): g['_'+t]=dat(D(t),k*kT*1.12,0)
-g['_nang']=dat(cham,.95,0)
-def ve(c,ban):
-    s=2.6 if ban=='Title' else 9.; m=nd.gaussian_filter(np.pad(c,60),s)[60:-60,60:-60]>(127 if ban=='Title' else 116)
-    L,n=nd.label(m); z=nd.sum(m,L,range(1,n+1)); m=np.isin(L,1+np.flatnonzero(z>(150 if ban=='Title' else 700)))
-    L,n=nd.label(~m); z=nd.sum(~m,L,range(1,n+1)); return m|np.isin(L,1+np.flatnonzero(z<(120 if ban=='Title' else 500)))
-def vector(m,ban):
+for t,k in C['co_dau'].items(): g['_'+t]=dat(cham,k,0) if t=='nang' else got(dat(D(t),k*kT*1.12,0),NET.get('dau',0))
+def ve(c):
+    m=nd.gaussian_filter(np.pad(c,60),C['muot'])[60:-60,60:-60]>C['nguong']
+    L,n=nd.label(m); z=nd.sum(m,L,range(1,n+1)); m=np.isin(L,1+np.flatnonzero(z>C['bo_hat']))
+    L,n=nd.label(~m); z=nd.sum(~m,L,range(1,n+1)); return m|np.isin(L,1+np.flatnonzero(z<C['lap_lo']))
+def vector(m):
     with tempfile.TemporaryDirectory() as t:
-        Image.fromarray(np.uint8(~m)*255).convert('1').save(t+'/a.pbm'); subprocess.run(['potrace','-s','-r','72','-t','20','-a','1.1','-O',{'Title':'1.2','Text':'2'}[ban],t+'/a.pbm','-o',t+'/a.svg'],check=True)
+        Image.fromarray(np.uint8(~m)*255).convert('1').save(t+'/a.pbm'); subprocess.run(['potrace','-s','-r','72','-t','20','-a','1.1','-O',str(C['gop_diem']),t+'/a.pbm','-o',t+'/a.svg'],check=True)
         pen=TTGlyphPen(None); SVGPath(t+'/a.svg',transform=(.1,0,0,.1,0,DUOI)).draw(Cu2QuPen(pen,1.0,reverse_direction=False)); return pen.glyph()
 TOM={'\u0301':'sac','\u0300':'huyen','\u0309':'hoi','\u0303':'nga','\u0323':'nang','\u0306':'trang','\u0302':'mu'}
 VN=[a for b in 'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY' for a in [b]+[U.normalize('NFC',b+t) for t in '\u0301\u0300\u0309\u0303\u0323']]
@@ -103,7 +137,7 @@ def le_quang(b,vung):  # khoảng trống quang học trung bình mỗi bên
     ys=[y for y in range(*vung,20)]; x0=min(b[y][0] for y in b if vung[0]<=y<vung[1]) if any(vung[0]<=y<vung[1] for y in b) else min(v[0] for v in b.values())
     x1=max([b[y][1] for y in b if vung[0]<=y<vung[1]] or [v[1] for v in b.values()]); S=70
     return x0+np.mean([min(S,b[y][0]-x0) if y in b else S for y in ys])*.75, x1-np.mean([min(S,x1-b[y][1]) if y in b else S for y in ys])*.75
-HO=(45,85)   # khe tối thiểu giữa dấu và chữ bên cạnh khi chữ trước là chữ thường, chữ hoa, đơn vị font
+HO=C['khe_dau']   # khe tối thiểu giữa dấu và chữ bên cạnh khi chữ trước là chữ thường, chữ hoa, đơn vị font
 TREN_X=36   # chỉ xét vùng dấu: các hàng nằm trên thân chữ thường
 def G0(c): d=U.normalize('NFD',c); return U.normalize('NFC',d[0]+('\u031b' if '\u031b' in d else ''))
 def ke_dau(tep,nhom,adv,KE):
@@ -127,46 +161,47 @@ def ke_dau(tep,nhom,adv,KE):
     return ra
 BI_DANH={'Ð':'Đ','：':':','（':'(','）':')'}   # dữ liệu game có vài chữ gõ bằng mã khác
 def dung(ban):
-    ks=list(g); M=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:ve(g[k],ban),ks))); GL=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:vector(M[k],ban),ks)))
-    B={k:bien(M[k]) for k in ks if not (k[0]=='_' and len(k)>1)}; E=62 if ban=='Title' else 74; adv={}; dx={}
+    ks=list(g); M=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:ve(g[k]),ks))); GL=dict(zip(ks,ThreadPoolExecutor(8).map(lambda k:vector(M[k]),ks)))
+    B={k:bien(M[k]) for k in ks if not (k[0]=='_' and len(k)>1)}; E=C['khe']; KR={c:v for cs,v in C['khe_rieng'].items() for c in cs}; adv={}; dx={}
     for k,b in B.items():
-        vung=(0,CAP) if k.isupper() or k in '0123456789&@#%/()[]{}$!?|\\' else (0,int(XH)) if k.isalpha() else (min(b),max(b)+20); l,r=le_quang(b,vung); e=E*(1.15 if k in '.,:;\'’‘"”“' else 1.4 if k.isupper() else 1.3 if not k.isalnum() else 1.08)
+        vung=(0,CAP) if k.isupper() or k in '0123456789&@#%/()[]{}$!?|\\' else (0,int(XH)) if k.isalpha() else (min(b),max(b)+20); l,r=le_quang(b,vung); e=E*KR.get(k,1.15 if k in '.,:;\'’‘"”“' else 1.4 if k.isupper() else 1.3 if not k.isalnum() else 1.08)
         dx[k]=e/2-l; adv[k]=round(r-l+e)
     W=max(adv[k] for k in '0123456789')
-    for k in '0123456789+−=': dx[k]+=(max(W,adv[k])-adv[k])/2; adv[k]=max(W,adv[k])
+    for k in '0123456789+−=' if SO_DEU else '': dx[k]+=(max(W,adv[k])-adv[k])/2; adv[k]=max(W,adv[k])
     glyf={}; hm={}; cm={}; order=['.notdef','space']; p=TTGlyphPen(None); [p.moveTo((60,0)),p.lineTo((60,680)),p.lineTo((420,680)),p.lineTo((420,0)),p.closePath()]
-    glyf['.notdef']=p.glyph(); hm['.notdef']=(480,60); glyf['space']=TTGlyphPen(None).glyph(); hm['space']=(235 if ban=='Title' else 250,0); cm[32]=cm[160]='space'; box={}
+    glyf['.notdef']=p.glyph(); hm['.notdef']=(480,60); glyf['space']=TTGlyphPen(None).glyph(); hm['space']=(C['cach'],0); cm[32]=cm[160]='space'; box={}
     for k in ks:
         n=ten(k); G_=GL[k]; mk=k[0]=='_' and len(k)>1; o=round(-khit(np.float32(M[k])*255)[0] if mk else dx[k]); G_.coordinates.translate((o,0)); G_.recalcBounds(None)
         glyf[n]=G_; hm[n]=(0 if mk else adv[k],G_.xMin); order.append(n); box[k]=(G_.xMin,G_.yMin,G_.xMax,G_.yMax)
         if not mk: cm[ord(k)]=n
     for c,k in BI_DANH.items(): cm[ord(c)]=ten(k)
-    nhom={k:[k] for k in B}
+    nhom={k:[k] for k in B}; Q=C['cho_dau']
     for c in VN:
         d=U.normalize('NFD',c); goc=d[0]; ds=[TOM[t] for t in d[1:] if t in TOM]
         if '\u031b' in d: goc=U.normalize('NFC',goc+'\u031b')
         if not ds: continue
         nen='ı' if goc=='i' else goc; hoa_=goc.isupper(); body={'ơ':'o','ư':'u','Ơ':'O','Ư':'U'}.get(goc,goc); body='ı' if body=='i' else body; bx=box[body]; dl=dx[nen]-dx[body]
-        day=(CAP+45 if hoa_ else XH+58); giua=(bx[0]+bx[2])/2+dl+(day+60-(bx[1]+bx[3])/2)*NGH*.75-(10 if goc!='y' else 0)
+        day=(CAP+Q['hoa'] if hoa_ else XH+Q['thuong']); giua=(bx[0]+bx[2])/2+dl+(day+60-(bx[1]+bx[3])/2)*NGH*Q['theo_nghieng']-(10 if goc!='y' else 0)
+        if '\u031b' in d: giua+=Q['moc'][0]; day+=Q['moc'][1]
         if goc=='y': giua=box['u'][0]*.5+box['u'][2]*.5+dl+45+ (day-XH/2)*NGH*.4
-        p=TTGlyphPen(glyf); p.addComponent(ten(nen),(1,0,0,1,0,0)); mu=next((t for t in ds if t in('mu','trang')),None); thanh=next((t for t in ds if t not in('mu','trang')),None); k2=.94 if hoa_ else 1.
+        p=TTGlyphPen(glyf); p.addComponent(ten(nen),(1,0,0,1,0,0)); mu=next((t for t in ds if t in('mu','trang')),None); thanh=next((t for t in ds if t not in('mu','trang')),None); k2=Q['co_hoa'] if hoa_ else 1.
         def them(t,x,y): z=box['_'+t]; p.addComponent(ten('_'+t),(k2,0,0,k2,round(x-k2*(z[0]+z[2])/2),round(y-k2*z[1])))
-        if mu: them(mu,giua-(12 if thanh and thanh!='nang' else 0),day)
-        if thanh=='nang': them('nang',(bx[0]+bx[2])/2+dl-55 if goc!='y' else box['y'][2]-45,-190 if goc!='y' else -190)
+        if mu: them(mu,giua+(Q['mu_lui'] if thanh and thanh!='nang' else 0),day)
+        if thanh=='nang': them('nang',(bx[0]+bx[2])/2+dl+Q['nang'][0] if goc!='y' else box['y'][2]-45,Q['nang'][1])
         elif thanh and mu:
             z=box['_'+mu]; hm_=(z[3]-z[1])*k2
-            if thanh=='nga': them('nga',giua+22,day+hm_+22)
-            else: them(thanh,giua+{'sac':118,'huyen':92,'hoi':112}[thanh],day+hm_*(.72 if mu=='mu' else .92)+(0 if thanh!='hoi' else 4))
-        elif thanh: them(thanh,giua+{'sac':18,'huyen':-12,'hoi':8,'nga':0}[thanh],day)
+            if thanh=='nga': them('nga',giua+Q['chong']['nga'],day+hm_+22)
+            else: them(thanh,giua+Q['chong'][thanh],day+hm_*Q['chong_cao'][mu]+(0 if thanh!='hoi' else 4))
+        elif thanh: them(thanh,giua+Q['don'][thanh],day)
         n=ten(c); glyf[n]=p.glyph(); hm[n]=(adv[nen],0); order.append(n); cm[ord(c)]=n; nhom.setdefault(goc,[goc]).append(c)
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(order); fb.setupCharacterMap(cm); fb.setupGlyf(glyf); gt=fb.font['glyf']
     for n in order: gt[n].recalcBounds(gt)
     fb.setupHorizontalMetrics({n:(hm[n][0],getattr(gt[n],'xMin',0) or 0) for n in order}); mx=max(getattr(gt[n],'yMax',0) or 0 for n in order); mn=min(getattr(gt[n],'yMin',0) or 0 for n in order)
     asc,des=max(1000,mx+10),min(-290,mn-5); fb.setupHorizontalHeader(ascent=asc,descent=des)
     fb.setupNameTable({'familyName':BO.font['ho']+' '+ban,'styleName':'Regular','uniqueFontIdentifier':BO.font[ban]+'-1.0','fullName':BO.font['ho']+' '+ban,'psName':BO.font[ban],'version':'Version 1.000'})
-    fb.setupOS2(sTypoAscender=asc,sTypoDescender=des,sTypoLineGap=0,usWinAscent=asc,usWinDescent=-des,sxHeight=int(XH),sCapHeight=CAP,fsType=0,fsSelection=0x40,usWeightClass=600); fb.setupPost(italicAngle=-17)
+    fb.setupOS2(sTypoAscender=asc,sTypoDescender=des,sTypoLineGap=0,usWinAscent=asc,usWinDescent=-des,sxHeight=int(XH),sCapHeight=CAP,fsType=0,fsSelection=0x40,usWeightClass=600); fb.setupPost(italicAngle=-C['goc'])
     # cặp chữ: so khe hở nhỏ nhất với khe chuẩn, theo nhóm chữ gốc
-    chu=[k for k in B if k.isalpha() and k!='ı']+list('.,-'); fea=['languagesystem DFLT dflt;','languagesystem latn dflt;','feature kern {']; nk=0
+    chu=[k for k in B if k.isalpha() and k!='ı']+list('.,-'+('' if SO_DEU else '0123456789')); fea=['languagesystem DFLT dflt;','languagesystem latn dflt;','feature kern {']; nk=0
     P={k:{y:(v[0]+dx[k],v[1]+dx[k]) for y,v in B[k].items()} for k in chu}
     def khe(a,b):
         v=[];
@@ -180,6 +215,7 @@ def dung(ban):
         for b in chu:
             if b.isupper() and a.islower(): continue
             d=khe(a,b)-chuan; v=-min(130 if a.isupper() else 60,(d-22)*.8) if d>22 else (min(60,-d-12) if d<-12 else 0)
+            if a.isdigit() or b.isdigit(): v=max(v,-C['keo_so'])
             KE[a,b]=round(v) if abs(v)>=8 else 0
             if abs(v)>=8: q=lambda c:'['+' '.join(ten(t) for t in nhom.get(c,[c]))+']'; fea.append(f' enum pos {q(a)} {q(b)} {round(v)};' if 0 else f' pos {q(a)} {q(b)} {round(v)};'); nk+=1
     fea.append('} kern;'); o=BO.tep_font(ban); o.parent.mkdir(parents=True,exist_ok=True); fb.save(o)
@@ -187,6 +223,4 @@ def dung(ban):
     addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea)); fb.save(o); print(ban,len(rieng),'cặp giãn vì dấu, nhiều nhất',max((v-KE.get((G0(a),G0(b)),0) for (a,b),v in rieng.items()),default=0))
     print(ban,'ky tu',len(cm),'asc',asc,'des',des,'cap kern',nk,'net hoa/thuong/so %.0f %.0f %.0f'%tuple(np.median([net(M[c]) for c in s]) for s in ('HNOE','nohe','0358')),'KB',o.stat().st_size//1024,flush=True)
 if __name__=='__main__':
-    print('xheight',XH,'k',round(kH,2),round(kS,2)); 
-    from multiprocessing import get_context
-    with get_context('fork').Pool(2) as p: p.map(dung,sys.argv[2:] or ['Title','Text'])
+    print(KIEU[0],'xheight',XH,'k',round(kH,2),round(kT,2),round(kS,2)); dung(KIEU[0])

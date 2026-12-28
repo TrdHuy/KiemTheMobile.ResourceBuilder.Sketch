@@ -24,13 +24,14 @@ const TANG := 4          # số tầng tách nhãn đè nhau; tầng cuối cùn
 const MO_TANG := [0.55,0.6,0.72,1.0,1.0]   # độ mờ từng tầng, từ sau ra trước. Đặt ở lớp: độ mờ khác nhau trong một lớp sẽ làm vỡ mẻ vẽ
 const CHE_AN := 3        # bị từng này nhãn đang hiện che lên thì ẩn hẳn
 const NHIP_TANG := 6     # mấy lần dat() thì xếp lại tầng một lần
-# Kiểu chữ: [font, cỡ]. Chỉ dùng ba trang chữ để gom được mẻ vẽ.
-const KIEU := {"lon":["ten",27],"nho":["ten",22],"qh":["ten",34],"phu":["phu",24]}
+# Kiểu chữ: [font, cỡ]. Font ten là ChiTangBong-NhanVat, phu là ChiTangBong-BangHoi, quan là ChiTangBong-Title chỉ dùng cho
+# quan hàm khi thiếu hình. Mỗi kiểu là một trang chữ, càng ít trang thì càng ít mẻ vẽ.
+const KIEU := {"lon":["ten",31],"nho":["phu",23],"qh":["quan",34]}
 # Chữ thay biểu tượng khi thiếu gói hình.
 const CHU_THIEU := {"he_1":["Kim","ffe08a"],"he_2":["Mộc","8fe07a"],"he_3":["Thủy","7ac4ff"],"he_4":["Hỏa","ff8a5a"],"he_5":["Thổ","d8b080"],
 	"doi_truong":["Đ","ffd85e"],"doi_vien":["đ","cfe8f5"],"pk":["PK","ff6a4a"]}
 const VIEN := Color("120e0c")
-const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","vien_phu","chu_qh","chu_lon","chu_nho","chu_phu","sang_qh","sang_lon","sang_nho","quan_ham","quan_ham_du"]
+const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","chu_qh","chu_lon","chu_nho","sang_qh","sang_lon","sang_nho","quan_ham","quan_ham_du"]
 
 var hinh:Texture2D
 var quan := QuanHam.new()
@@ -39,6 +40,7 @@ var dang_hien := {}      # khóa nhãn đang chạy màn xuất hiện -> lúc b
 var bang := {}
 var font_ten:Font = ThemeDB.fallback_font
 var font_phu:Font = ThemeDB.fallback_font
+var font_quan:Font = ThemeDB.fallback_font
 var hieu_ung := false
 var so := {}            # tên bậc -> số thứ tự trong shader
 var lop := []           # tầng -> {tên lớp: Control}
@@ -82,11 +84,12 @@ func xoa_het():
 		ds.clear()
 	song.clear()
 
-func nap(anh:Texture2D,thong_so:Dictionary,khung:Shader,chu:Shader,ten:Font=null,phu:Font=null):
+func nap(anh:Texture2D,thong_so:Dictionary,khung:Shader,chu:Shader,ten:Font=null,phu:Font=null,quan_ham_chu:Font=null):
 	hinh = anh
 	bang = thong_so
 	font_ten = ten if ten else ThemeDB.fallback_font
 	font_phu = phu if phu else font_ten
+	font_quan = quan_ham_chu if quan_ham_chu else font_ten
 	hieu_ung = khung!=null and chu!=null and hinh!=null
 	so.clear()
 	for m in bang.get("muc",{}):
@@ -140,7 +143,7 @@ func co(kieu:String) -> int:
 	return maxi(1,roundi(KIEU[kieu][1]*ty))
 
 func font(kieu:String) -> Font:
-	return font_ten if KIEU[kieu][0]=="ten" else font_phu
+	return {"ten":font_ten,"phu":font_phu,"quan":font_quan}[KIEU[kieu][0]]
 
 # Lấy canvas item của nhãn đang dựng trong một lớp.
 func o(ten:String) -> RID:
@@ -478,13 +481,13 @@ func xep_vai(row:Dictionary):
 		y -= 34*ty
 	if row.guild:
 		var tam := Vector2(12*ty,y-17*ty)
-		var than := khung("dong_bang",tam,do_chu("phu",row.guild))
+		var than := khung("dong_bang",tam,do_chu("nho",row.guild))
 		bieu_tuong("co_bang",Vector2(than.position.x-4*ty,tam.y+2*ty))
-		chu(row.guild,tam,"phu",Color("cfe8f5"))
+		chu(row.guild,tam,"nho",Color("cfe8f5"))
 		y -= 34*ty
 	if row.get("title"):
-		chu(row.title,Vector2(0,y-16*ty),"phu",Color("a9e6a0"))
-		y -= 32*ty
+		chu(row.title,Vector2(0,y-18*ty),"lon",Color("a9e6a0"))
+		y -= 36*ty
 	if row.personal:
 		var kieu:Dictionary = row.get("danh_hieu",{"khung":"dh_ca_nhan","muc":"danh_hieu"})
 		var tam := Vector2(14*ty,y-22*ty)
@@ -515,7 +518,7 @@ func quan_ham(noi_dung:String,bac:String,y:float,row_du:=false):
 	var tam := Vector2(0,y-24*ty)
 	var cao_chu := co("qh")
 	var at := Vector2(tam.x-do_chu("qh",noi_dung)/2,tam.y+cao_chu*0.34).round()
-	font_ten.draw_string_outline(o("hao_qh"),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao_chu,roundi(cao_chu*0.42),Color(Color(muc(bac).sang),0.4))
+	font_quan.draw_string_outline(o("hao_qh"),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao_chu,roundi(cao_chu*0.42),Color(Color(muc(bac).sang),0.4))
 	chu(noi_dung,tam,"qh",Color.WHITE,bac)
 
 func ve_quan(nhan:Dictionary,tien:float):
@@ -567,15 +570,15 @@ func xep_quai(row:Dictionary):
 		bieu_tuong(bac,tam-Vector2(rong/2+32*ty,0))
 	chu(row.name,tam,"lon",Color("fff4e2"),bac)
 	if row.title:
-		chu(row.title,tam-Vector2(0,32*ty),"phu",Color("a9e6a0"))
+		chu(row.title,tam-Vector2(0,34*ty),"lon",Color("a9e6a0"))
 
 # Tên đồ rơi và biển bày bán.
 func xep_khac(row:Dictionary):
 	if row.kieu=="bien":
 		var tam := Vector2(16*ty,-22*ty)
-		var than := khung("bien_ban",tam,clampf(do_chu("phu",row.name),120*ty,300*ty))
+		var than := khung("bien_ban",tam,clampf(do_chu("nho",row.name),120*ty,300*ty))
 		bieu_tuong("tiem",Vector2(than.position.x-6*ty,tam.y-2*ty))
-		chu(row.name,tam,"phu",Color("ffe9a8"))
+		chu(row.name,tam,"nho",Color("ffe9a8"))
 		return
 	var tam := Vector2(0,-17*ty)
 	khung("npc_chuc" if row.get("quy") else "nen_ten",tam,do_chu("nho",row.name))
@@ -586,15 +589,15 @@ func xep_chat(row:Dictionary):
 	var dang := ""
 	for tu in row.chu.split(" ",false):
 		var thu:String = tu if dang=="" else dang+" "+tu
-		if dang and do_chu("phu",thu)>RONG_CHAT*ty:
+		if dang and do_chu("nho",thu)>RONG_CHAT*ty:
 			dong.append(dang)
 			dang = tu
 		else:
 			dang = thu
 		# một từ dài quá khổ thì cắt giữa từ
-		while do_chu("phu",dang)>RONG_CHAT*ty and dang.length()>1:
+		while do_chu("nho",dang)>RONG_CHAT*ty and dang.length()>1:
 			var n := dang.length()-1
-			while n>1 and do_chu("phu",dang.left(n))>RONG_CHAT*ty:
+			while n>1 and do_chu("nho",dang.left(n))>RONG_CHAT*ty:
 				n -= 1
 			dong.append(dang.left(n))
 			dang = dang.substr(n)
@@ -602,7 +605,7 @@ func xep_chat(row:Dictionary):
 		dong.append(dang)
 	var rong := 0.0
 	for d in dong:
-		rong = maxf(rong,do_chu("phu",d))
+		rong = maxf(rong,do_chu("nho",d))
 	var cao := dong.size()*30*ty
 	var r := Rect2(-rong/2-16*ty,-cao-24*ty,rong+32*ty,cao+16*ty)
 	noi(r)
@@ -617,4 +620,4 @@ func xep_chat(row:Dictionary):
 	else:
 		phang("bong_bong",r)
 	for i in dong.size():
-		chu(dong[i],Vector2(0,r.position.y+(8+15+i*30)*ty),"phu",Color("f4ecd8"))
+		chu(dong[i],Vector2(0,r.position.y+(8+15+i*30)*ty),"nho",Color("f4ecd8"))

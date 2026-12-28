@@ -13,7 +13,7 @@ Trong mỗi style:
 | Thư mục | Nội dung | Client dùng |
 |---|---|---|
 | `asset/<nhóm>/` | `mon/` là hình, `ui.json` là thông số | Có |
-| `asset/font/` | Font `Title` và `Text` | Có |
+| `asset/font/` | Font khai trong `bo.json`: `Title`, `Text`, và hai font nhãn tên `NhanVat`, `BangHoi` nếu có | Có |
 | `asset/nhan-vat-dong/` | Dữ liệu nhân vật chuyển động, xem [README](cong-cu/nhan-vat-dong/README.md) | Có |
 | `asset/icon/` | Icon ứng dụng, `xuat/` là file đủ cỡ cho Android | Trong bản cài |
 | `cau-hinh/` | Cấu hình JSON của style | Không |
@@ -25,7 +25,7 @@ Trong mỗi style:
 Ví dụ `UI/NewStyle`. Không phải viết hay sửa code, CI tự kiểm mọi thư mục có `cau-hinh/bo.json`.
 
 1. Đặt hình vào `asset/<nhóm>/mon/<tên>.png`, tên lấy từ `quy-uoc/mon.json`. Nhóm nào đã khai trong `bo.json` thì phải đủ món.
-2. Đặt hai font vào `asset/font/`.
+2. Đặt font `Title` và `Text` vào `asset/font/`.
 3. Viết `cau-hinh/bo.json` và `cau-hinh/lap.json`, có thể chép từ `ThuyMac` rồi sửa.
 4. Chạy `cat.py` để ghi `ui.json`, `xem.py` để vẽ bảng xem, `kiem.py` để kiểm.
 
@@ -33,7 +33,8 @@ Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `ca
 
 | File | Khóa |
 |---|---|
-| `bo.json` | `ten`, `schema`, `nhom` (các nhóm style có), `font` (tên file, họ font, độ nghiêng), `mau_chu`; `ve` (ảnh mẫu và câu tả phong cách) chỉ cần khi dùng `gen.py`; `icon` chỉ cần khi có nhóm `icon` |
+| `bo.json` | `ten`, `schema`, `nhom` (các nhóm style có), `font` (kiểu font và tên file, `ho` là họ font, `so_khong_deu` là các font có chữ số không cùng bề rộng), `mau_chu`; `ve` (ảnh mẫu và câu tả phong cách) chỉ cần khi dùng `gen.py`; `icon` chỉ cần khi có nhóm `icon` |
+| `font.json` | Chỉ cần khi dựng font bằng `dung_font.py`: tham số của từng font, khóa và giá trị mặc định ghi ở đầu script. `theo`: lấy tham số của font khác rồi ghi đè |
 | `lap.json` | `co`: cạnh dài nhất khi xuất, dòng sau đè dòng trước. `lat`: lề 9-slice theo tỉ lệ cạnh trái, trên, phải, dưới. `quang`: món có quầng sáng ngoài thân |
 | `tam/<nhóm>.json` | Từng tấm: `kho` khổ ảnh, `luoi` cột và hàng, `ghi` câu thêm cho cả tấm (`@tên` lấy từ `ghi_chung`), `mon` tên và mô tả món theo thứ tự đọc. Tấm sau đè hình cùng tên của tấm trước |
 | `chu.json` | Chỉ cần khi có món mang chữ. `kieu`: màu chữ, màu viền, độ dày viền. `tam`: mỗi dòng gồm chữ, tâm x, tâm y, cao, rộng tối đa (tỉ lệ theo khung bao của món) và kiểu. Nền trống ở `nguon/tam-trong/` |
@@ -49,6 +50,7 @@ python cong-cu/cat.py ThuyMac nhan-vat                  # cắt tấm thành mó
 python cong-cu/xem.py ThuyMac nhan-vat                  # vẽ bảng xem
 python cong-cu/icon.py ThuyMac                          # ghép icon ứng dụng đủ cỡ
 python cong-cu/kiem.py ThuyMac                          # kiểm món như CI
+python cong-cu/font/dung_font.py ThuyMac NhanVat        # dựng một font từ nét gốc, bỏ tên thì dựng tất cả
 python cong-cu/font/kiem_font.py ThuyMac                # kiểm font như CI
 python cong-cu/bang_man.py                              # ghi lại BANG-MAN.md sau khi sửa quy-uoc/
 ```
