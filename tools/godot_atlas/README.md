@@ -45,6 +45,28 @@ Công cụ dừng khi gói sai header, sai kích thước, thiếu hàng, hình 
 `export-godot.yml` gọi thẳng `build()` với hình vừa render, ghi cả hai bản và hai chỉ mục rồi mở PR vào nhánh `godot` của
 `Client.Resources_001`. Gói không đổi hình thì giữ nguyên byte. Script dừng nếu gói đích có version mới hơn.
 
+## Chuyển gói đang có
+
+Chạy tay `migrate-godot.yml`. Nguồn là chính gói trên nhánh `godot`, không cần Blender. Mỗi nhóm một PR.
+
+| Ô nhập | Ví dụ |
+|---|---|
+| `group` | `Male/Armor`, `Rider`, `Male/* Female/*`, `*` |
+| `sets` | `armor00 armor1*` |
+| `actions` | `Ride* DartThrow` |
+| `dry_run` | Mặc định bật: chỉ đọc, kiểm nguồn và đếm gói |
+
+- Một gói lỗi là cả nhóm dừng, không có PR. Lý do nằm trong `manifest.json` của artifact.
+- Chạy lại thì bỏ qua gói đã xong. PR của nhóm còn mở thì được cập nhật, không mở PR mới.
+- Các nhóm dùng chung file chỉ mục, nên merge PR của một nhóm xong thì PR nhóm khác có thể báo đụng độ. Chạy lại workflow cho
+  nhóm đó, script tự gộp.
+
+Xem trước trên máy, không ghi gì:
+
+```sh
+python .github/scripts/character_sprites/godot_migrate.py run Male/Armor --sets armor00 --dry-run --work <repo tạm> --out <thư mục>
+```
+
 ## Bật, tắt và lùi bản
 
 Client chỉ dùng ASTC khi `index/layers.json` trên nhánh `godot` có khóa dưới đây. Không script nào tự thêm khóa này, chủ dự án
@@ -61,8 +83,8 @@ duyệt rồi mới thêm bằng một PR riêng.
 ## Đổi cấu hình hoặc công cụ
 
 `profiles.json` giữ cách xếp và mức nén, `astcenc.json` ghim phiên bản astcenc kèm SHA-256. Hai file này áp dụng cho mọi
-lượt chạy. Gói đã có trên nhánh `godot` vẫn được giữ nếu hình không đổi. Muốn nén lại các gói đó thì xóa bản ASTC của chúng
-trên nhánh PR rồi chạy lại. Đổi cấu trúc gói thì tăng `VERSION` trong `bundle.py`, sau khi client đã đọc được version mới.
+lượt chạy. Gói đã có trên nhánh `godot` vẫn được giữ nếu hình không đổi. Muốn nén lại thì chạy `migrate-godot.yml`
+với ô `again`. Đổi cấu trúc gói thì tăng `VERSION` trong `bundle.py`, sau khi client đã đọc được version mới.
 
 ## Test
 
