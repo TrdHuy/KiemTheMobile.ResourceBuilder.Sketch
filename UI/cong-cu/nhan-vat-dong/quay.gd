@@ -3,7 +3,7 @@ extends "../smoke.gd"
 # godot --path client --write-movie ra/a.png --fixed-fps 60 --script .../quay.gd -- --bo=<UI/Style> --nv=nam|nu|doi
 func may(ten:String, lech:float):
 	var g:String = get_script().resource_path.get_base_dir()+"/"
-	var m = load(g+"nhan_vat_dong.gd").new(); goc.add_child(m); m.nap(bo+"/asset/nhan-vat-dong/"+ten,load(g+"nhan_vat_dong.gdshader"))
+	var m = load(g+"nhan_vat_dong.gd").new(); goc.add_child(m); m.nap(bo+"/asset/nhan-vat-dong/"+ten,load(bo+"/asset/nhan-vat-dong/nhan_vat_dong.gdshader"))
 	m.position = Vector2(KHUNG.x/2+lech,846); m.scale = Vector2.ONE*710/float(m.cfg.cao)
 func chay():
 	var nv := "nam"

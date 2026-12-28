@@ -23,7 +23,7 @@ const TANG := 4          # số tầng tách nhãn đè nhau; tầng cuối cùn
 const MO_TANG := [0.55,0.6,0.72,1.0,1.0]   # độ mờ từng tầng, từ sau ra trước. Đặt ở lớp: độ mờ khác nhau trong một lớp sẽ làm vỡ mẻ vẽ
 const CHE_AN := 3        # bị từng này nhãn đang hiện che lên thì ẩn hẳn
 const NHIP_TANG := 6     # mấy lần dat() thì xếp lại tầng một lần
-# Kiểu chữ: [font, cỡ]. Font ten là ChiTangBong-NhanVat, phu là ChiTangBong-BangHoi, quan là ChiTangBong-Title chỉ dùng cho
+# Kiểu chữ: [font, cỡ]. ten, phu, quan là ba font client đưa vào khi gọi nap(); quan chỉ dùng cho
 # chữ thay thế của hiệu ứng. Mỗi kiểu là một trang chữ, càng ít trang thì càng ít mẻ vẽ.
 const KIEU := {"lon":["ten",31],"nho":["phu",23],"qh":["quan",34]}
 # Chữ thay biểu tượng khi thiếu gói hình.
