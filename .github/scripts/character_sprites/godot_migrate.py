@@ -20,7 +20,8 @@ import tempfile
 import godot_outfit
 from godot_export import ATLAS, OUTFIT, VARIANTS, Target, gh, index_files, readme
 
-PACK = re.compile(r"character/(Rider|[^/]+/[^/]+)/([^/]+)/([^/]+)_[0-7]\.zip")
+# Vài vũ khí của Unity có gói hướng 8 tới 15.
+PACK = re.compile(r"character/(Rider|[^/]+/[^/]+)/([^/]+)/([^/]+)_\d+\.zip")
 ASTC = VARIANTS["astc4x4"][0]
 PREFIX = "migrate/atlas-"
 WORK = "migrate-dang-chay/atlas"
@@ -134,7 +135,7 @@ def verify(target, paths):
     tables = {}
     target.load([name for name in target.tree if name.startswith("index/layers-")])
     for path in paths:
-        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_([0-7])\.zip", path).groups()
+        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_(\d+)\.zip", path).groups()
         for folder, suffix in VARIANTS.values():
             name = f"index/layers-{action}{suffix}.json"
             if name not in tables:
@@ -185,6 +186,9 @@ def run(args):
         if opened or resumed:
             target.catch_up(newer_art=False)
     base, before = target.listing("FETCH_HEAD"), target.listing(since)
+    strange = [path for path in target.tree if path.startswith("character/") and path.endswith(".zip") and not PACK.fullmatch(path)]
+    if strange:
+        raise SystemExit(f"{len(strange)} gói nhân vật có tên không nhận ra nên sẽ bị bỏ sót, ví dụ {strange[0]}")
     paths = chosen(target.tree, args.group, args.sets, args.actions)
     if not paths:
         raise SystemExit(f"Không có gói nào khớp nhóm '{args.group}', bộ '{args.sets}', action '{args.actions}'")

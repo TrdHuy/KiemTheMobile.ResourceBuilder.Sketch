@@ -184,6 +184,20 @@ class MigrateTests(Resources):
         self.migrate("Male/Helm")  # sửa xong thì chạy lại là đủ
         self.valid("migrate/atlas-2")
 
+    def test_every_pack_is_converted_or_the_run_stops(self):
+        """Unity có vài vũ khí với gói hướng 8 tới 15. Tên lạ hơn nữa thì dừng, không bỏ sót trong im lặng."""
+        extra, name = f"character/{SWORD}/FreeRun_10.zip", "index/layers-FreeRun.json"
+        table = json.loads(self.read(name))
+        table[SWORD]["10"] = extra
+        self.commit({extra: old_pack([[0, 8, picture("lime"), -6, -60]]), name: json.dumps(table, indent=1)})
+        self.migrate("*")
+        branch = "migrate/atlas-1"
+        self.assertEqual(self.changed("godot", branch), self.everything() | {extra, "astc4x4/" + extra})
+        self.assertEqual(json.loads(self.read("index/layers-FreeRun.astc4x4.json", branch))[SWORD]["10"], "astc4x4/" + extra)
+        self.commit({f"character/{SWORD}/FreeRun.zip": b"la"})
+        with self.assertRaisesRegex(SystemExit, "1 gói nhân vật có tên không nhận ra"):
+            self.migrate("Male/Helm")
+
     def test_one_pull_grows_with_each_group(self):
         self.migrate("Male/Armor")
         self.migrate("Male/Helm")

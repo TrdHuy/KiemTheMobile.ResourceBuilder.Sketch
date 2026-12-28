@@ -208,7 +208,7 @@ def index_files(target, packs):
     """Chỉ mục PNG và ASTC cần ghi để trỏ tới các gói character/<nhóm>/<action>_<hướng>.zip."""
     tables = {}
     for path in packs:
-        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_([0-7])\.zip", path).groups()
+        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_(\d+)\.zip", path).groups()
         for folder, suffix in VARIANTS.values():
             tables.setdefault(f"index/layers-{action}{suffix}.json", {}).setdefault(group, {})[direction] = folder + path
     target.load(tables)
