@@ -1,0 +1,8 @@
+{
+  "atlas": {"padding": 1, "block": 4, "max_size": 2048, "align": "character"},
+  "png": {"compress_level": 9},
+  "astc4x4": {
+    "astcenc": ["-thorough", "-a", "1", "-cw", "1", "1", "1", "2"],
+    "bleed": 4
+  }
+}
