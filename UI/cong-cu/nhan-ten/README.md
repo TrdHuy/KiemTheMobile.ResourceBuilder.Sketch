@@ -138,8 +138,8 @@ Tệp `.luoi`, little-endian, không có mã chạy được:
 | Đỉnh, UV, `CUSTOM0`, `CUSTOM1` | lần lượt 2n, 2n, 4n, 4n float 32 bit |
 | Chỉ số tam giác | k số nguyên 32 bit |
 
-**Khi dữ liệu hỏng.** Script kiểm cỡ tệp, mã băm, kiểu và số lượng uniform, định dạng lưới, chỉ số không vượt số đỉnh. Sai thì bỏ cả hiệu ứng đó, các
-hiệu ứng khác vẫn chạy; `co()` trả về false và nhãn dùng chữ. Mã băm chỉ phát hiện tệp hỏng, không chứng minh nguồn gốc: client phải tải gói
+**Khi dữ liệu hỏng.** Script kiểm cỡ tệp, mã băm, kiểu và số lượng uniform, định dạng lưới, chỉ số không vượt số đỉnh. Sai thì bỏ mọi hiệu ứng
+dùng tệp đó, phần còn lại vẫn chạy; `co()` trả về false và nhãn dùng chữ. Tám quan hàm chung ảnh và shader, nên hỏng ảnh hay shader là cả tám về chữ. Mã băm chỉ phát hiện tệp hỏng, không chứng minh nguồn gốc: client phải tải gói
 qua kênh tin cậy.
 
 **Khi shader lỗi.** Godot không báo lỗi qua giá trị trả về, nên script làm hai bước:
