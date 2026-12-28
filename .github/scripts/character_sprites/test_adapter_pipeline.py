@@ -13,6 +13,7 @@ from PIL import Image
 from godot_export import collect, matches
 from matrix_plan import check_artifacts, matrix_plan, with_models, PINS
 from select_actions import pilot, select
+from recipe_build import pack_sheets
 from variants import ADAPTER_REVISION, adapter_files, config_key, variant
 from compare_preview import save_comparison
 
@@ -174,3 +175,23 @@ class AdapterTests(unittest.TestCase):
             pixels = {rgb for _, rgb in im.convert("RGB").getcolors()}
             for color in ("red", "green", "yellow", "blue"):
                 self.assertIn(tile(color).getpixel((0, 0))[:3], pixels)
+
+    def test_adapter_sheet_shows_whole_render_after_neck_rebuild(self):
+        dirs = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+        rows = [dict(direction=d, pose=0, frame_id=i, blender_frame=1, order=["BODY"]) for i, d in enumerate(dirs)]
+        manifest = dict(duration_ms=[100], frames=rows, part_faces={"BODY": 1}, canvas=[8, 8], pivot=[4, 4],
+                        client_action="FreeRun", loop=True, style={})
+        for provenance, color in (({}, "red"), ({"qa_scope": "before_neck"}, "green")):
+            render = self.folder / color
+            for row in rows:
+                part, whole = render / f"parts/{row['direction']}/000/BODY.png", render / f"full/{row['direction']}/000.png"
+                for path, fill in ((part, "red"), (whole, "green")):
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    Image.new("RGBA", (8, 8), fill).save(path)
+            (render / "review").mkdir()
+            (render / "review/qa.json").write_text(json.dumps([dict(direction=d, pose=0) for d in dirs]))
+            with self.subTest(color=color), patch("recipe_build.write_package"):
+                pack_sheets(render, "armor01", 0, manifest, [{"layers": ["BODY"]}], provenance, self.folder)
+                for name, want in (("combined", color), ("BODY", "red")):
+                    with Image.open(render / f"sheets/{name}.png") as sheet:
+                        self.assertEqual(sheet.getpixel((0, 0)), Image.new("RGBA", (1, 1), want).getpixel((0, 0)))

@@ -259,6 +259,11 @@ def pack_sheets(render, asset, sex, manifest, groups, provenance, out):
             with Image.open(render / "parts" / direction / f"{pose:03}" / (role + ".png")) as part:
                 images[role].paste(part, xy)
                 tile.alpha_composite(part)
+        if provenance.get("qa_scope") == "before_neck":
+            # BODY đã dựng lại cổ cho đầu Legacy, xếp lên tóc A3 sẽ đè cổ áo lên mặt.
+            # Ảnh tổng của adapter lấy từ lượt render nguyên khối, đã qua QA với các lớp gốc.
+            with Image.open(render / "full" / direction / f"{pose:03}.png") as whole:
+                tile = whole.convert("RGBA")
         images["combined"].paste(tile, xy)
         cells.append(
             {
