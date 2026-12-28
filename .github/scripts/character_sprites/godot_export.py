@@ -6,8 +6,12 @@
 
 Chỉ đưa các layer thuộc thư mục chứa model.yml và các thư mục có asset.yml trỏ về nó.
 Các layer khác trong ZIP không được ghi sang.
+
+Mỗi gói có hai bản do tools/godot_atlas tạo: PNG ở character/ và ASTC 4x4 ở astc4x4/character/, mỗi bản một chỉ mục
+theo action. Khóa "textures" trong index/layers.json quyết định client có dùng ASTC hay không. Script không đụng tới khóa đó.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import fnmatch
 import hashlib
 import io
@@ -26,8 +30,14 @@ from variants import ADAPTER_REVISION, variant, adapter_files
 # Mã layer của client, trùng PART trong scripts/layer_packs.py của ktmcli.
 PART = {"HEAD": 0, "HAIR": 1, "BODY": 5, "LEFTHAND": 6, "RIGHTHAND": 7, "WEPLEFT": 8, "WEPRIGHT": 9,
         "HORSEFONT": 12, "HORSEMID": 13, "HORSEBACK": 14, "MANTLE": 16}
+# Không import ở đầu file: lệnh names và collect chạy bằng Python không có Pillow và numpy.
+ATLAS = Path(__file__).resolve().parents[3] / "tools/godot_atlas"
+sys.path.insert(0, str(ATLAS))
+VARIANTS = {"png": ("", ""), "astc4x4": ("astc4x4/", ".astc4x4")}  # tiền tố của gói, hậu tố của chỉ mục
 JOINTS = ((6, 8), (7, 9))  # cẳng tay và bàn tay cùng bên
 GAP = 3
+PUSH_LIMIT = 1_800_000_000
+README_ROW = "| `astc4x4/character/` | Bản ASTC 4x4 của các gói trong `character/`, CI của repo Sketch tạo | |\n"
 
 
 def actions(model):
@@ -179,22 +189,48 @@ def stored(files):
     return block.getvalue()
 
 
-def encode(rows):
-    """Cùng định dạng clip.png và parts.json với layer_packs.py của ktmcli."""
-    from PIL import Image
+def encode(job):
+    """(các hàng của một hướng, {bản: gói đang có}, astcenc) -> {bản: gói mới}. Gói còn đúng hình thì giữ nguyên byte."""
+    import numpy
+    from atlas_pack import Sprite
+    from convert_assets import build
 
-    width = max(r[2].width for r in rows) + 2
-    height = max(r[2].height for r in rows) + 2
-    columns = min(len(rows), max(1, 2048 // width))
-    atlas = Image.new("RGBA", (columns * width, (len(rows) + columns - 1) // columns * height))
-    poses = []
-    for i, (frame, part, image, dx, dy) in enumerate(rows):
-        x, y = i % columns * width + 1, i // columns * height + 1
-        atlas.paste(image, (x, y))
-        poses.append([frame, part, x, y, *image.size, dx, dy])
-    png = io.BytesIO()
-    atlas.save(png, "PNG", compress_level=2)
-    return stored((("clip.png", png.getvalue()), ("parts.json", json.dumps(poses).encode())))
+    rows, have, astcenc = job
+    config = json.loads((ATLAS / "profiles.json").read_bytes())
+    source = [Sprite(frame, part, numpy.asarray(image), dx, dy) for frame, part, image, dx, dy in rows]
+    return {profile: data for profile, (data, _) in build(source, list(VARIANTS), config, astcenc, have).items()}
+
+
+def index_files(target, packs):
+    """Chỉ mục PNG và ASTC cần ghi để trỏ tới các gói character/<nhóm>/<action>_<hướng>.zip."""
+    tables = {}
+    for path in packs:
+        group, action, direction = re.fullmatch(r"character/(.+)/([^/]+)_([0-7])\.zip", path).groups()
+        for folder, suffix in VARIANTS.values():
+            tables.setdefault(f"index/layers-{action}{suffix}.json", {}).setdefault(group, {})[direction] = folder + path
+    target.load(tables)
+    files = {}
+    for name, groups in tables.items():
+        old = json.loads(target.read(name) or b"{}")
+        new = {**old, **{group: {**old.get(group, {}), **row} for group, row in groups.items()}}
+        if new != old:
+            files[name] = table_bytes(name, new)
+    return files
+
+
+def readme(target):
+    """Thêm dòng astc4x4/ vào bảng cấu trúc của nhánh đích nếu chưa có."""
+    target.load(["README.md"])
+    text = (target.read("README.md") or b"").decode()
+    if "\n| `base/` |" not in text or "| `astc4x4/" in text:
+        return {}
+    return {"README.md": text.replace("\n| `base/` |", "\n" + README_ROW + "| `base/` |", 1).encode()}
+
+
+def table_bytes(name, table):
+    if name.endswith(VARIANTS["astc4x4"][1] + ".json"):
+        table = dict(sorted(table.items()))  # để thứ tự chạy các bộ không làm đổi file
+    return (json.dumps(table, ensure_ascii=False, indent=1) + "\n").encode()
 
 
 def decode(data):
@@ -293,13 +329,55 @@ class Target:
                               stdout=subprocess.PIPE, env={**os.environ, **(env or {})}).stdout
 
     def fetch(self, ref):
-        self.git("fetch", "-q", "--no-tags", "--depth=1", "--filter=blob:none", "origin", "refs/heads/" + ref)
+        # Lấy cả lịch sử (không kèm nội dung file) để catch_up tìm được commit gốc chung.
+        self.git("fetch", "-q", "--no-tags", "--filter=blob:none", "origin", "refs/heads/" + ref)
         self.parent = self.git("rev-parse", "FETCH_HEAD").decode().strip()
-        listing = self.git("ls-tree", "-r", "-z", self.parent).decode().split("\0")
-        self.tree = {line.split("\t", 1)[1]: line.split()[2] for line in listing if line}
+        self.parents, self.tree, self.carry, self.clash = [self.parent], self.listing(self.parent), {}, False
 
-    def load(self, paths):
-        oids = sorted({self.tree[p] for p in paths if p in self.tree} - self.known.keys())
+    def listing(self, commit):
+        lines = self.git("ls-tree", "-r", "-z", commit).decode().split("\0")
+        return {line.split("\t", 1)[1]: line.split()[2] for line in lines if line}
+
+    def catch_up(self):
+        """Nhánh PR đang mở mà nhánh gốc đã đi tiếp: đứng trên nhánh gốc rồi chồng phần PR đã đổi lên.
+
+        Hai PR cùng thêm mục vào một chỉ mục nên hay đụng nhau, vì vậy chỉ mục được gộp theo từng mục. Gói mà cả hai bên
+        cùng đổi thì theo PR, vì PR mang hình mới render.
+        """
+        tip, ours = self.parent, self.tree
+        self.fetch(self.base)
+        root = self.git("merge-base", tip, self.parent).decode().strip()
+        if root == self.parent:
+            self.parent, self.parents, self.tree = tip, [tip], ours
+            return
+        before = self.listing(root)
+        self.carry = {p: ours.get(p) for p in sorted(before.keys() | ours.keys()) if ours.get(p) != before.get(p)}
+        self.parents = [tip, self.parent]
+        both = [p for p in self.carry if self.tree.get(p) not in (before.get(p), self.carry[p])]
+        self.clash = bool(both)
+        tables = [p for p in both if p.startswith("index/") and self.carry[p]]
+        for path in both:
+            if path not in tables and not path.endswith(".zip"):
+                del self.carry[path]  # README theo nhánh gốc, bước dựng tự thêm lại dòng của nó
+        for tree in (before, ours, self.tree):
+            self.load(tables, tree)
+        for path in tables:
+            old, mine, theirs = (json.loads(self.known[tree[path]]) if path in tree else {} for tree in (before, ours, self.tree))
+            data = table_bytes(path, merge(old, mine, theirs))
+            self.carry[path] = self.store(data)
+            self.known[self.carry[path]] = data  # chỉ có ở máy này, load không hỏi server được
+        for path, oid in self.carry.items():
+            if oid:
+                self.tree[path] = oid
+            else:
+                self.tree.pop(path, None)
+
+    def store(self, data):
+        return self.git("hash-object", "-w", "--stdin", data=data).decode().strip()
+
+    def load(self, paths, tree=None):
+        tree = self.tree if tree is None else tree
+        oids = sorted({tree[p] for p in paths if p in tree} - self.known.keys())
         if oids:
             self.git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
                      "--filter=blob:none", "--stdin", "origin", data="\n".join(oids).encode() + b"\n")
@@ -315,22 +393,48 @@ class Target:
                "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
                "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
                "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
-        changed = {}
+        changed, size = {}, 0
         for path, data in files.items():
-            oid = None if data is None else self.git("hash-object", "-w", "--stdin", data=data).decode().strip()
+            oid = None if data is None else self.store(data)
             if self.tree.get(path) != oid:
                 changed[path] = oid
-        if not changed:
+                size += len(data or b"")
+        if size > PUSH_LIMIT:
+            raise SystemExit(f"Phần thay đổi nặng {size / 1e9:.1f} GB, GitHub từ chối lần đẩy trên 2 GB. Hãy chia nhỏ phạm vi.")
+        if not changed and not self.clash:
             return None
+        changed = {**self.carry, **changed}
+        # PR mở từ trước khi có ASTC: PNG của nó mới hơn bản ASTC trên nhánh gốc, merge vào là hai bản khác hình.
+        alone = [p for p in self.carry if p.startswith("character/") and changed[p]
+                 and "astc4x4/" + p in self.tree and "astc4x4/" + p not in changed]
+        if alone:
+            raise SystemExit(f"PR đang mở còn {len(alone)} gói PNG chưa có bản ASTC đi kèm, ví dụ {alone[0]}. "
+                             "Chạy lại cho đủ các action của PR đó, hoặc đóng PR rồi chạy lại.")
         self.git("read-tree", self.parent, env=env)
         self.git("update-index", "-z", "--add", "--index-info", env=env,
                  data=b"".join((f"100644 {oid}" if oid else "0 " + "0" * 40).encode() + f"\t{path}\0".encode()
                                for path, oid in sorted(changed.items())))
         tree = self.git("write-tree", "--missing-ok", env=env).decode().strip()
-        return self.git("commit-tree", tree, "-p", self.parent, data=message.encode(), env=env).decode().strip()
+        parents = [a for commit in self.parents for a in ("-p", commit)]
+        return self.git("commit-tree", tree, *parents, data=message.encode(), env=env).decode().strip()
 
 
-def convert(target, model, sources, archives):
+def merge(old, mine, theirs):
+    """Gộp hai bản JSON cùng sửa từ old. Khóa mà mine đã đổi thì theo mine, còn lại theo theirs."""
+    result = dict(theirs)
+    for key in dict.fromkeys([*mine, *old]):
+        if mine.get(key) == old.get(key):
+            continue
+        if key not in mine:
+            result.pop(key, None)
+        elif isinstance(mine[key], dict) and isinstance(theirs.get(key), dict):
+            result[key] = merge(old.get(key) or {}, mine[key], theirs[key])
+        else:
+            result[key] = mine[key]
+    return result
+
+
+def convert(target, model, sources, archives, astcenc, jobs=4):
     """Trả file cần ghi, cảnh báo rời tay và GIF so sánh của từng action."""
     groups = {g["path"]: g["layers"] for g in json.loads((model.parent / "bundle-groups.json").read_bytes())}
     place = lambda path: "character/" + path.removeprefix("CharacterActionSet/")
@@ -367,22 +471,23 @@ def convert(target, model, sources, archives):
         kit = [g["path"] for g in character(action, model.parts[-4])["groups"]
                if g["path"].split("/")[-2] in {"Armor", "Helm", "Weapon"} - kinds]
         paths = {path: [f"{place(path)}/{action}_{i}.zip" for i in range(8)] for path in [*sources, *kit]}
-        index = f"index/layers-{action}.json"
-        target.load([*(p for row in paths.values() for p in row), index])
+        own = [p for source in sources for p in paths[source]]
+        target.load([*(p for row in paths.values() for p in row), *(VARIANTS["astc4x4"][0] + p for p in own)])
         lost = [p for path in kit for p in paths[path] if target.read(p) is None]
         if lost:
             raise SystemExit(f"Nhánh đích thiếu trang bị mẫu để kiểm {action}: {lost[0]}")
         game = {path: [decode(target.read(p)) if target.read(p) else [] for p in row] for path, row in paths.items()}
-        table = json.loads(target.read(index) or b"{}")
-        stale = False
-        for source in sources:
-            row = table.setdefault(source.removeprefix("CharacterActionSet/"), {})
-            wanted = {str(i): path for i, path in enumerate(paths[source])}
-            stale |= any(row.get(i) != path for i, path in wanted.items())
-            row.update(wanted)
-            files.update((path, encode(rows)) for path, rows in zip(paths[source], new[source]))
-        if stale:
-            files[index] = (json.dumps(table, ensure_ascii=False, indent=1) + "\n").encode()
+        work = [(rows, {name: target.read(folder + path) for name, (folder, _) in VARIANTS.items()}, astcenc)
+                for path, rows in zip(own, (rows for source in sources for rows in new[source]))]
+        with ProcessPoolExecutor(jobs) as pool:
+            results = pool.map(encode, work)
+            for path in own:
+                try:
+                    packs = next(results)
+                except ValueError as error:
+                    raise SystemExit(f"{path}: {error}") from None
+                files.update((VARIANTS[name][0] + path, data) for name, data in packs.items())
+        files.update(index_files(target, own))
         # Các thư mục cùng loại là lựa chọn thay nhau, hình ghép chỉ mặc một món mỗi loại.
         worn = {path.split("/")[2]: path for path in reversed([*sources, *kit])}.values()
         before = [[r for path in worn for r in game[path][i]] for i in range(8)]
@@ -390,9 +495,9 @@ def convert(target, model, sources, archives):
         gaps = [detached(*rows) for rows in zip(before, after)]
         if sum(g[0] for g in gaps):
             warnings[action] = sum(g[0] for g in gaps), max(g[1] for g in gaps), count * 8
-        if any(target.tree.get(p) != blob_id(files[p]) for source in sources for p in paths[source]):
+        if any(target.tree.get(p) != blob_id(files[p]) for p in own):
             images[action] = preview(meta, before, after)
-    return files, warnings, images
+    return {**files, **readme(target)}, warnings, images
 
 
 def blob_id(data):
@@ -403,6 +508,8 @@ def body(places, names, warnings, origin, skipped):
     lines = [f"Cập nhật {places} từ [Sketch]({origin['url']}), commit nguồn `{origin['sha'][:12]}`.", "",
              "PR này chỉ thay layer của các thư mục trên. Ảnh so sánh nằm ở comment bên dưới: hàng trên là bản đang "
              "dùng, hàng dưới là layer mới ghép với phần còn lại của nhân vật đang có trong game.", "",
+             "Mỗi gói có bản PNG ở `character/` và bản ASTC 4x4 ở `astc4x4/character/`. Client chỉ dùng ASTC khi "
+             "`index/layers.json` có khóa `textures`, PR này không đổi khóa đó.", "",
              "| Action | Bàn tay hoặc vũ khí rời cẳng tay |", "|---|---|"]
     for name in names:
         row = warnings.get(name)
@@ -419,6 +526,8 @@ def deliver(target, repo, prefix, run, build, message):
                   if p["head"]["ref"].startswith(prefix) and p["head"]["repo"]["full_name"] == repo]
         branch = opened[0]["head"]["ref"] if opened else prefix + run
         target.fetch(branch if opened else target.base)
+        if opened:
+            target.catch_up()
         files, *extra = build(opened)
         commit = target.commit(files, message)
         if not commit or subprocess.run(["git", "--git-dir", target.folder, "push", "-q", "origin",
@@ -429,7 +538,9 @@ def deliver(target, repo, prefix, run, build, message):
 
 def export(args):
     from publish import attachment
+    from texture_compress import verify
 
+    astcenc = verify(args.astcenc)
     archives = sorted(args.sprites.glob("*-8dir.zip"))
     if not archives:
         raise SystemExit("Không có ZIP nào để chuyển.")
@@ -439,7 +550,7 @@ def export(args):
     short = ", ".join(path.removeprefix("CharacterActionSet/") for path in args.folders)
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
     opened, branch, commit, (warnings, images) = deliver(
-        target, repo, prefix, args.run, lambda _: convert(target, args.model, args.folders, archives),
+        target, repo, prefix, args.run, lambda _: convert(target, args.model, args.folders, archives, astcenc),
         f"Cập nhật {short} từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
     if not commit:
         print("Không có gì mới so với", branch if opened else args.base)
@@ -502,6 +613,7 @@ def main():
     command.add_argument("--run", required=True)
     command.add_argument("--skipped", nargs="*", default=[])
     command.add_argument("--no-preview", action="store_true")
+    command.add_argument("--astcenc", default=os.environ.get("ASTCENC"))
     args = parser.parse_args()
     if args.command == "names":
         if args.request is not None:
