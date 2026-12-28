@@ -19,6 +19,7 @@ bong bóng chat. Kiểu dáng là đề xuất, chưa được duyệt.
 | `dong_goi.py` | Ghép atlas: `python UI/cong-cu/nhan-ten/dong_goi.py UI/ThuyMac` |
 | `quan_ham.py` | Dựng hình quan hàm: `python UI/cong-cu/nhan-ten/quan_ham.py UI/ThuyMac` |
 | `thu.gd` | Cảnh thử bằng Godot |
+| `ThuyMac/asset/font/ChiTangBong-NhanVat.ttf`, `ChiTangBong-BangHoi.ttf` | Font của nhãn, xem mục Font |
 
 Sửa màu, quầng sáng hay kiểu danh hiệu thì sửa `cau-hinh/nhan-ten.json` rồi chạy lại `dong_goi.py`.
 Sửa hình dáng khung, vương miện, sen, trúc thì sửa `cau-hinh/hinh-ve.json` rồi chạy lại cả hai lệnh.
@@ -27,7 +28,7 @@ Sửa quan hàm thì sửa `cau-hinh/quan-ham.json` rồi chạy lại `quan_ham
 ## Gắn vào client
 
 ```gdscript
-lop.nap(anh, thong_so, shader_khung, shader_chu, font_ten, font_phu)   # thiếu gì thì đưa null hoặc {}
+lop.nap(anh, thong_so, shader_khung, shader_chu, font_nhan_vat, font_bang_hoi, font_title)   # thiếu gì thì đưa null hoặc {}
 lop.nap_quan_ham(anh_quan_ham, nhieu, thong_so_quan_ham, shader_quan_ham)   # gọi sau nap
 lop.dat(nguoi, vat, khac)                                             # gọi mỗi khung hình
 ```
@@ -44,6 +45,17 @@ lop.dat(nguoi, vat, khac)                                             # gọi m�
 - Biển bày bán chỉ được vẽ. Client bắt bấm bằng `vung("k" + id)`.
 - Bong bóng chat dùng `chat_mo` để mờ dần, client giữ đồng hồ như hiện nay.
 
+## Font
+
+| Font | Dùng cho | Cỡ |
+|---|---|---|
+| `ChiTangBong-NhanVat` | Tên người chơi, NPC, quái; danh hiệu | 31 |
+| `ChiTangBong-BangHoi` | Bang hội, chức vụ, chức năng NPC, tài phú, cấp quái, số PK, đồ rơi, biển bày bán, bong bóng chat | 23 |
+| `ChiTangBong-Title` | Chữ quan hàm trong `quan-ham.png`, và chữ quan hàm khi thiếu hình (cỡ 34) | |
+
+Hai font đầu dựng theo bảng chữ CTB NhanVat và CTB BangHoi trong concept của #335, dùng chung bộ nét gốc `nguon/net-goc-nhan-ten/`.
+BangHoi được gọt nét mảnh hơn. Chữ số trong hai font này không cùng bề rộng, nên không dùng cho cột số. Sửa cỡ thì sửa `KIEU` trong `nhan_lop.gd`.
+
 ## Vị trí và cỡ
 
 Tính trên khung hình 2230x1080, lớp vẽ tự co theo cỡ màn hình. Người chơi xếp từ dưới lên, bắt đầu cách `point` 43 px:
@@ -51,18 +63,18 @@ Tính trên khung hình 2230x1080, lớp vẽ tự co theo cỡ màn hình. Ngư
 | Phần | Cao | Rộng | Chữ |
 |---|---|---|---|
 | Thanh MP, thanh HP | 16, 20 | 170 | |
-| Tài phú (bên trái thanh) | 32 đến 54 cả hoạ tiết | theo chữ | Title 22 |
-| Đội, PK (bên phải thanh) | 26 đến 36, 32 | theo hình | số PK Title 22 |
-| Tên | 34 | theo chữ | Title 27 |
-| Bang | 36, cờ 42 | theo chữ | Text 24 |
-| Danh hiệu thường | 32 | theo chữ | Text 24, `a9e6a0` |
-| Danh hiệu cá nhân | 48 đến 70 cả hoạ tiết | theo chữ | Title 27 |
+| Tài phú (bên trái thanh) | 32 đến 54 cả hoạ tiết | theo chữ | BangHoi 23 |
+| Đội, PK (bên phải thanh) | 26 đến 36, 32 | theo hình | số PK BangHoi 23 |
+| Tên | 34 | theo chữ | NhanVat 31 |
+| Bang | 36, cờ 42 | theo chữ | BangHoi 23 |
+| Danh hiệu thường | 36 | theo chữ | NhanVat 31, `a9e6a0` |
+| Danh hiệu cá nhân | 48 đến 70 cả hoạ tiết | theo chữ | NhanVat 31 |
 | Quan hàm | 38 (Trí Sự) đến 110 (Hoàng Đế, gồm vương miện) | theo chữ, thêm khí hai bên | hình dựng từ font Title |
-| Quái: thanh thường, tinh anh, boss | 20, 20, 44 | 140, 180, 220 | cấp Title 22, tên Title 27 |
-| NPC: tên, chức | 38, 30 | theo chữ | Title 27, Title 22 |
-| Đồ rơi | 30 đến 34 | theo chữ | Title 22 |
-| Biển bày bán | 42 | chữ 120 đến 300 | Text 24 |
-| Bong bóng chat | theo số dòng | chữ tối đa 350 | Text 24 |
+| Quái: thanh thường, tinh anh, boss | 20, 20, 44 | 140, 180, 220 | cấp BangHoi 23, tên NhanVat 31 |
+| NPC: tên, chức | 38, 30 | theo chữ | NhanVat 31, BangHoi 23 |
+| Đồ rơi | 30 đến 34 | theo chữ | BangHoi 23 |
+| Biển bày bán | 42 | chữ 120 đến 300 | BangHoi 23 |
+| Bong bóng chat | theo số dòng | chữ tối đa 350 | BangHoi 23 |
 
 Tên biển bày bán dài hơn 300 px sẽ tràn khung, client cần cắt bớt trước khi đưa vào.
 
@@ -169,27 +181,28 @@ Quầng sáng nằm sẵn trong atlas, cỡ và độ đậm ở `muc.hao`. Shad
 ## Số đo
 
 Đo bằng Godot 4.7.2, `gl_compatibility`, llvmpipe trên PC, 50 người chơi đủ nhãn. **Android chưa đo**, kể cả tốc độ tô điểm ảnh của quan hàm.
+Các dòng CPU khi di chuyển, khi thanh máu đổi, khi quan hàm xuất hiện của nhãn mới đo lúc PC đang chạy nhiều việc khác; cột client hiện tại đo lúc máy rảnh hơn.
 
 | | Nhãn mới | Client hiện tại |
 |---|---|---|
-| Lệnh vẽ, 16 người không đè nhau, không quan hàm | 9 | |
-| Lệnh vẽ, 50 người đè nhau, không quan hàm | 36 | |
-| Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 43 | |
-| Cả 50 người có quan hàm (32 người hiện) | 68 | 450 |
-| CPU mỗi khung khi mọi nhãn di chuyển | 0,5 đến 0,8 ms | 1,5 đến 1,7 ms |
-| CPU mỗi khung khi mọi thanh máu đổi | 0,8 đến 1,1 ms | |
-| CPU mỗi khung khi 10 quan hàm đang xuất hiện | 0,4 đến 0,6 ms | |
+| Lệnh vẽ, 16 người không đè nhau, không quan hàm | 8 | |
+| Lệnh vẽ, 50 người đè nhau, không quan hàm | 32 | |
+| Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 39 | |
+| Cả 50 người có quan hàm (32 người hiện) | 64 | 450 |
+| CPU mỗi khung khi mọi nhãn di chuyển | 0,5 đến 1,1 ms | 1,5 đến 1,7 ms |
+| CPU mỗi khung khi mọi thanh máu đổi | 0,9 đến 1,7 ms | |
+| CPU mỗi khung khi 10 quan hàm đang xuất hiện | 0,6 đến 1,1 ms | |
 | CPU một lần xếp tầng, dồn cục | khoảng 0,45 ms | |
 | Dựng 50 nhãn lần đầu | 20 đến 29 ms | |
-| Bộ nhớ hình, gồm font | 11,2 MB, trong đó quan hàm khoảng 3,8 MB | 4,9 MB |
+| Bộ nhớ hình, gồm font | 10,9 MB, trong đó quan hàm khoảng 3,8 MB | 4,9 MB |
 
 Mức đầy đủ của Hoàng Đế so với mức nhẹ, cùng điều kiện trên:
 
 | | Mức nhẹ | Mức đầy đủ |
 |---|---|---|
 | Lệnh vẽ mỗi người | 1 | 1 |
-| Lệnh vẽ, 50 người trong đó 10 có quan hàm, 1 hoặc 2 người đổi mức | 43 | 43 |
-| CPU mỗi khung khi mọi nhãn di chuyển | 0,6 ms | 0,6 ms |
+| Lệnh vẽ, 50 người trong đó 10 có quan hàm, 1 hoặc 2 người đổi mức | 39 | 39 |
+| CPU mỗi khung khi mọi nhãn di chuyển | 0,8 ms | 0,7 đến 0,9 ms |
 | Lưới | 1.810 đỉnh | 2.388 đỉnh |
 | Dựng lưới lần đầu | 3 đến 5 ms | 3 đến 5 ms |
 | Tô một nhãn ở cỡ thật, llvmpipe | 2,8 ms | 3,6 ms |

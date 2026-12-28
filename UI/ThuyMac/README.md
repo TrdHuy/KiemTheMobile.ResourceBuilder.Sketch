@@ -35,9 +35,10 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Tiêu đề, nút, tab, nhãn chức năng | `ChiTangBong-Title` | từ 28 |
 | Nội dung, số liệu | `ChiTangBong-Text` | từ 22 |
 | Chat | Font client đang dùng | giữ nguyên |
-| Nhãn trên đầu nhân vật (đề xuất, chưa duyệt) | Title cho tên, Text cho chữ phụ | xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
+| Tên nhân vật, NPC, quái, danh hiệu trên đầu (chưa duyệt) | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
+| Bang hội, chức vụ, nhãn phụ trên đầu (chưa duyệt) | `ChiTangBong-BangHoi` | 23 |
 
-Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng là 1,46 lần cỡ chữ.
+Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
 
 ## Icon ứng dụng
 

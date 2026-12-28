@@ -23,8 +23,10 @@
  "font": {
   "Title": "ChiTangBong-Title",
   "Text": "ChiTangBong-Text",
+  "NhanVat": "ChiTangBong-NhanVat",
+  "BangHoi": "ChiTangBong-BangHoi",
   "ho": "Chi Tang Bong",
-  "nghieng": 0.32
+  "so_khong_deu": ["NhanVat", "BangHoi"]
  },
  "mau_chu": {
   "tren_giay": "#23282d",

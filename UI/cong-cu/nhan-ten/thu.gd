@@ -37,13 +37,12 @@ func dung():
 	root.add_child(lop)
 	lop.size = root.get_visible_rect().size
 	var goi := style+"/asset/nhan-ten/"
-	var ten := font(style+"/asset/font/ChiTangBong-Title.ttf")
-	var phu := font(style+"/asset/font/ChiTangBong-Text.ttf")
+	var chu := style+"/asset/font/ChiTangBong-"
 	if co("khong-goi"):
 		lop.nap(null,{},null,null)
 	else:
 		var tat := co("khong-shader")
-		lop.nap(anh(goi+"nhan.png"),JSON.parse_string(FileAccess.get_file_as_string(goi+"nhan.json")),null if tat else shader("nhan_khung.gdshader"),null if tat else shader("nhan_chu.gdshader"),ten,phu)
+		lop.nap(anh(goi+"nhan.png"),JSON.parse_string(FileAccess.get_file_as_string(goi+"nhan.json")),null if tat else shader("nhan_khung.gdshader"),null if tat else shader("nhan_chu.gdshader"),font(chu+"NhanVat.ttf"),font(chu+"BangHoi.ttf"),font(chu+"Title.ttf"))
 		lop.nap_quan_ham(anh(goi+"quan-ham.png"),anh(goi+"nhieu.png"),JSON.parse_string(FileAccess.get_file_as_string(goi+"quan-ham.json")),null if tat else shader("quan_ham.gdshader"))
 		lop.xuat_hien = co("hien")
 
@@ -151,7 +150,7 @@ func quan_ham():
 		await chup(chon("ten","quan-ham"))
 	quit()
 
-# So hai font của bộ với font client đang dùng, đúng cỡ khi chơi, trên cảnh game.
+# So các font của bộ với font client đang dùng, đúng cỡ khi chơi, trên cảnh game.
 class BangChu extends Control:
 	var fonts := []
 	func _draw():
@@ -174,7 +173,7 @@ func bang_chu():
 	nen(chon("nen"))
 	var b := BangChu.new()
 	var s := chon("style")+"/asset/font/ChiTangBong-"
-	b.fonts = [["Title",font(s+"Title.ttf")],["Text",font(s+"Text.ttf")],["Đang dùng",ThemeDB.fallback_font]]
+	b.fonts = [["NhanVat",font(s+"NhanVat.ttf")],["BangHoi",font(s+"BangHoi.ttf")],["Title",font(s+"Title.ttf")],["Đang dùng",ThemeDB.fallback_font]]
 	root.add_child(b)
 	await cho(4)
 	await chup("font")
