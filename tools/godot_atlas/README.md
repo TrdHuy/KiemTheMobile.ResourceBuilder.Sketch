@@ -40,10 +40,29 @@ Code khác gọi `convert_assets.build(danh sách Sprite, profile, cấu hình, 
 Công cụ dừng khi gói sai header, sai kích thước, thiếu hàng, hình bị trống sau khi nén, hoặc gói đích có version mới hơn.
 Độ lệch màu của ASTC (`psnr`, `alpha_iou`) chỉ là số báo cáo trong manifest.
 
+## Asset mới từ Sketch
+
+`export-godot.yml` gọi thẳng `build()` với hình vừa render, ghi cả hai bản và hai chỉ mục rồi mở PR vào nhánh `godot` của
+`Client.Resources_001`. Gói không đổi hình thì giữ nguyên byte. Script dừng nếu gói đích có version mới hơn.
+
+## Bật, tắt và lùi bản
+
+Client chỉ dùng ASTC khi `index/layers.json` trên nhánh `godot` có khóa dưới đây. Không script nào tự thêm khóa này, chủ dự án
+duyệt rồi mới thêm bằng một PR riêng.
+
+```json
+"textures": {"astc4x4": 1}
+```
+
+- Tắt ASTC: xóa khóa `textures` rồi phát hành lại. Client quay về PNG.
+- Lùi một PR: revert PR đó trên nhánh `godot` rồi phát hành lại. Tên gói trên CDN là mã băm nên cache không lẫn bản.
+- Tạo lại từ nguồn: chạy tay `export-godot.yml` với đường dẫn bộ hoặc action.
+
 ## Đổi cấu hình hoặc công cụ
 
 `profiles.json` giữ cách xếp và mức nén, `astcenc.json` ghim phiên bản astcenc kèm SHA-256. Hai file này áp dụng cho mọi
-lượt chạy. Đổi cấu trúc gói thì tăng `VERSION` trong `bundle.py`, sau khi client đã đọc được version mới.
+lượt chạy. Gói đã có trên nhánh `godot` vẫn được giữ nếu hình không đổi. Muốn nén lại các gói đó thì xóa bản ASTC của chúng
+trên nhánh PR rồi chạy lại. Đổi cấu trúc gói thì tăng `VERSION` trong `bundle.py`, sau khi client đã đọc được version mới.
 
 ## Test
 

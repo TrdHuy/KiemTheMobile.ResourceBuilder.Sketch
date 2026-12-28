@@ -152,7 +152,9 @@ jobs:
           : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
           gh auth setup-git
           python3 -m venv "$RUNNER_TEMP/export-python"
-          "$RUNNER_TEMP/export-python/bin/pip" install -q 'Pillow==12.2.0'
+          "$RUNNER_TEMP/export-python/bin/pip" install -q 'Pillow==12.2.0' 'numpy==2.4.6'
+          ASTCENC=$("$RUNNER_TEMP/export-python/bin/python" tools/godot_atlas/texture_compress.py install "$RUNNER_TEMP/astcenc")
+          export ASTCENC
           "$RUNNER_TEMP/export-python/bin/python" "$TOOL" export "$MODEL" --folders $FOLDERS \
             --sprites "$RUNNER_TEMP/sprites" --work "$RUNNER_TEMP/target.git" \
             --sha "$(git rev-parse HEAD)" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" --skipped $SKIPPED

@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -10,6 +11,9 @@ from zipfile import ZipFile
 from PIL import Image
 
 import godot_export as export
+import texture_compress
+
+ASTCENC = os.environ.get("ASTCENC") or texture_compress.install(Path(tempfile.gettempdir()) / f"astcenc-{texture_compress.PIN['version']}")
 
 GROUPS = [{"path": "CharacterActionSet/Male/Armor/armor00", "layers": ["BODY", "LEFTHAND"]},
           {"path": "CharacterActionSet/Male/Weapon/kongshou", "layers": ["WEPLEFT"]}]
@@ -19,6 +23,18 @@ INPUTS = ("model.yml", "rig.yml", "parts.json", "bundle-groups.json", "actions/F
 
 def block(width, height, x, y, frame, part):
     return [frame, part, Image.new("RGBA", (width, height), "red"), x, y]
+
+
+def old_pack(rows):
+    """Gói định dạng cũ: các ô đều nhau, chưa có texture.json."""
+    width, height = (max(r[2].size[i] for r in rows) + 2 for i in (0, 1))
+    atlas, table = Image.new("RGBA", (width * len(rows), height)), []
+    for i, (frame, part, image, dx, dy) in enumerate(rows):
+        atlas.paste(image, (i * width + 1, 1))
+        table.append([frame, part, i * width + 1, 1, *image.size, dx, dy])
+    stream = io.BytesIO()
+    atlas.save(stream, "PNG")
+    return export.stored((("clip.png", stream.getvalue()), ("parts.json", json.dumps(table).encode())))
 
 
 class ExportTests(unittest.TestCase):
@@ -120,9 +136,9 @@ class ExportTests(unittest.TestCase):
         (repo / hands).mkdir(parents=True)
         (repo / helm).mkdir(parents=True)
         for i in range(8):
-            (repo / hands / f"FreeRun_{i}.zip").write_bytes(export.encode(
+            (repo / hands / f"FreeRun_{i}.zip").write_bytes(old_pack(
                 [block(4, 4, -10, -10, i * 2 + f, 8) for f in range(2)]))
-            (repo / helm / f"FreeRun_{i}.zip").write_bytes(export.encode(
+            (repo / helm / f"FreeRun_{i}.zip").write_bytes(old_pack(
                 [block(4, 4, -2, -40, i * 2 + f, 0) for f in range(2)]))
         (repo / "index").mkdir()
         (repo / "index/layers-FreeRun.json").write_text(json.dumps({"Male/Weapon/kongshou": {"0": hands + "/FreeRun_0.zip"}}))
@@ -131,9 +147,12 @@ class ExportTests(unittest.TestCase):
         target = export.Target(self.root / "work.git", repo.as_uri(), "godot")
         target.fetch("godot")
         own, folder = ["CharacterActionSet/Male/Armor/armor00"], "character/Male/Armor/armor00"
-        files, warnings, images = export.convert(target, self.model, own, [self.archive()[0]])
+        files, warnings, images = export.convert(target, self.model, own, [self.archive()[0]], ASTCENC)
         packs = {f"{folder}/FreeRun_{i}.zip" for i in range(8)}
-        self.assertEqual(set(files), packs | {"index/layers-FreeRun.json"})
+        self.assertEqual(set(files), packs | {"astc4x4/" + p for p in packs} |
+                         {"index/layers-FreeRun.json", "index/layers-FreeRun.astc4x4.json"})
+        self.assertEqual(json.loads(files["index/layers-FreeRun.astc4x4.json"]),
+                         {"Male/Armor/armor00": {str(i): f"astc4x4/{folder}/FreeRun_{i}.zip" for i in range(8)}})
         index = json.loads(files["index/layers-FreeRun.json"])
         self.assertEqual(index["Male/Armor/armor00"]["7"], f"{folder}/FreeRun_7.zip")
         self.assertIn("Male/Weapon/kongshou", index)
@@ -142,21 +161,22 @@ class ExportTests(unittest.TestCase):
         self.assertEqual((warnings, list(images)), ({}, ["FreeRun"]))
         commit = target.commit(files, "mới")
         target.git("push", "-q", "origin", commit + ":refs/heads/sketch/thu")
-        self.assertEqual(len(git("diff", "--name-only", "godot", "sketch/thu").split()), 9)
+        self.assertEqual(len(git("diff", "--name-only", "godot", "sketch/thu").split()), 18)
         target.fetch("sketch/thu")
-        again = export.convert(target, self.model, own, [self.root / "armor00-FreeRun-8dir.zip"])
+        again = export.convert(target, self.model, own, [self.root / "armor00-FreeRun-8dir.zip"], ASTCENC)
         self.assertIsNone(target.commit(again[0], "không đổi"))
         self.assertEqual(again[2], {})
         both = export.convert(target, self.model, [*own, "CharacterActionSet/Male/Weapon/kongshou"],
-                              [self.root / "armor00-FreeRun-8dir.zip"])
-        self.assertEqual({path.rsplit("/", 1)[0] for path in both[0]}, {folder, hands, "index"})
+                              [self.root / "armor00-FreeRun-8dir.zip"], ASTCENC)
+        self.assertEqual({path.rsplit("/", 1)[0] for path in both[0]},
+                         {folder, hands, "astc4x4/" + folder, "astc4x4/" + hands, "index"})
         # Vũ khí có ở nhánh đích mà thiếu action này thì action đó không thuộc về nó.
         sword = "CharacterActionSet/Male/Weapon/anqi"
         (self.root / sword).mkdir(parents=True)
         (self.root / sword / "asset.yml").write_text(f"source: {own[0]}\nlayers: WEPLEFT\n")
-        for pack, exported in (("SitDown", set()), ("FreeRun", {"character/Male/Weapon/anqi"})):
+        for pack, exported in (("SitDown", set()), ("FreeRun", {"character/Male/Weapon/anqi", "astc4x4/character/Male/Weapon/anqi"})):
             target.tree[f"character/Male/Weapon/anqi/{pack}_0.zip"] = target.tree[hands + "/FreeRun_0.zip"]
-            result = export.convert(target, self.model, [sword], [self.root / "armor00-FreeRun-8dir.zip"])[0]
+            result = export.convert(target, self.model, [sword], [self.root / "armor00-FreeRun-8dir.zip"], ASTCENC)[0]
             self.assertEqual({path.rsplit("/", 1)[0] for path in result} - {"index"}, exported)
 
 

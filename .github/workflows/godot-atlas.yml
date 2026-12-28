@@ -1,7 +1,10 @@
 name: Godot atlas
 on:
   pull_request:
-    paths: ['tools/godot_atlas/**', '.github/workflows/godot-atlas.yml']
+    paths:
+      - 'tools/godot_atlas/**'
+      - '.github/scripts/character_sprites/*godot*.py'
+      - '.github/workflows/*godot*.yml'
 
 permissions:
   contents: read
@@ -19,7 +22,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          sparse-checkout: tools
+          sparse-checkout: |
+            tools/godot_atlas
+            .github/scripts/character_sprites
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -30,3 +35,5 @@ jobs:
           ASTCENC=$(python tools/godot_atlas/texture_compress.py install "$RUNNER_TEMP/astcenc")
           export ASTCENC
           python -m unittest discover -s tools/godot_atlas -v
+          # Đi hết đường tới nhánh PR trên một repo Resources giả, không ghi gì lên GitHub.
+          python -m unittest discover -s .github/scripts/character_sprites -p 'test_godot_*.py' -v
