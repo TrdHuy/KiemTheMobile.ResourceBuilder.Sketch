@@ -1,5 +1,5 @@
 {
- "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. khung: khung sét quanh nhãn vẽ bằng nét cong như bút lông, lòng rỗng; dang là hai_net (hai nét ôm hai bên) hoặc enso (một vòng gần kín), nua là nửa bề ngang và nửa bề cao, phong là số mũ của đường cong (2 là elip, càng lớn càng vuông). noi: nới ô vẽ lên trên cho lửa cao. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ mép trên của nét, tránh dấu, bay thì chỉ bay lên ở hai bên nhãn, sao lóe ở góc nét, tung bắn ra ở nhịp bùng.",
+ "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. khung: khung sét quanh nhãn vẽ bằng nét cong như bút lông, lòng rỗng; dang là hai_net (hai nét ôm hai bên) hoặc enso (một vòng gần kín), nua là nửa bề ngang và nửa bề cao, phong là số mũ của đường cong (2 là elip, càng lớn càng vuông). noi: nới ô vẽ lên trên cho lửa cao. dien: số khe điện, mỗi khe tóe từng cú ngẫu nhiên từ viền chữ. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ mép trên của nét, tránh dấu, bay thì chỉ bay lên ở hai bên nhãn, sao lóe ở góc nét.",
  "font": "NhanVat",
  "co": 0.3,
  "day_vien": 7,
@@ -13,6 +13,6 @@
   "so_phuong": {"chu": "Sồ Phượng", "mau": {"tren": "#ffb45a", "giua": "#f2551c", "duoi": "#c41c12", "vien": "#360604", "sang": "#ffb050"}, "hat": [["bui", 12, 11, 34]]},
   "tiem_long": {"chu": "Tiềm Long", "mau": {"tren": "#fffcd6", "giua": "#ffe25e", "duoi": "#f2ab2a", "vien": "#04352c", "sang": "#d8fff0"}, "noi": 14, "hat": [["bui", 13, 12, 40]]},
   "chi_ton": {"chu": "Chí Tôn", "mau": {"tren": "#fffdf0", "giua": "#ffd75e", "duoi": "#e39a1c", "vien": "#6a0408", "sang": "#fffbe8"}, "hat": [["sao", 5, 40, 2], ["bui", 9, 9, 36]]},
-  "vo_song": {"chu": "Vô Song", "mau": {"tren": "#fffbdc", "giua": "#ffd23c", "duoi": "#ff8c12", "vien": "#3d0c02", "sang": "#ffe070"}, "hat": [["bui", 7, 11, 24]], "khung": {"dang": "hai_net", "nua": [152, 61], "phong": 2.9}}
+  "vo_song": {"chu": "Vô Song", "mau": {"tren": "#ffe88a", "giua": "#ffc62e", "duoi": "#ff8c12", "vien": "#3d0c02", "sang": "#ffe070"}, "dien": 8, "hat": [["bui", 4, 10, 22]]}
  }
 }

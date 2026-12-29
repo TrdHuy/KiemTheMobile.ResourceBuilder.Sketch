@@ -1,7 +1,7 @@
 extends RefCounted
 # Lưới của 10 bậc tài phú: một ô chữ và vài chục hạt nhỏ. dung_luoi.gd gọi. Số loại mảnh khớp với asset/nhan-ten/tai-phu.gdshader.
 const SHADER := "tai-phu.gdshader"
-const LOAI := {"bui":1,"bay":1,"sao":2,"tung":3}
+const LOAI := {"bui":1,"bay":1,"sao":2}
 var P:PackedVector2Array
 var U:PackedVector2Array
 var A:PackedFloat32Array
@@ -18,6 +18,9 @@ func dung(goi,d:Dictionary):
 			var c := Color(d.bac[ten].mau[m])
 			var k:Dictionary = d.do[ten]
 			gui[m].gia_tri.append([c.r,c.g,c.b,{"tren":k.rong/2,"giua":k.chan,"vien":d.day_vien}.get(m,1.0)])
+	gui.goc_dien = {"kieu":"vec4[]","gia_tri":[]}
+	for ten in d.bac:
+		if d.do[ten].has("dien"): gui.goc_dien.gia_tri = d.do[ten].dien
 	goi.vat_lieu("tai_phu",SHADER,"tai_phu",gui)
 	var i := 0
 	for ten in d.bac:
@@ -34,6 +37,8 @@ func dung(goi,d:Dictionary):
 		var noi:float = b.get("noi",0.0)        # nới ô chữ lên trên cho lửa cao; CUSTOM1.z là mép trên thật của chữ trong ảnh
 		hop = hop.merge(Rect2(k.hop[0],k.hop[1]-noi,k.hop[2],k.hop[3]))
 		o_vuong(Rect2(k.hop[0],k.hop[1]-noi,k.hop[2],k.hop[3]+noi),Rect2(k.uv[0],k.uv[1]-noi*dv,k.uv[2],k.uv[3]+noi*dv),[k.uv[2]/k.hop[2],dv,k.uv[1],0])
+		if b.has("dien"):
+			for j in int(b.dien): khe_dien(j)
 		for h in b.hat:
 			for j in int(h[1]):
 				hat(h,j,k)
@@ -49,6 +54,21 @@ func o_vuong(r:Rect2,uv:Rect2,b:Array):
 	var d := P.size()
 	for g in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,1)]:
 		them(r.position+r.size*g,uv.position+uv.size*g,[0,0,0,0],b)
+	I.append_array([d,d+1,d+2,d,d+2,d+3])
+
+# Một khe điện: thân 6 đốt, hai nhánh 3 đốt và một ô lóe ở gốc. Hình tia và lúc hiện do shader tính, lúc tắt thì không tô điểm nào.
+# CUSTOM0: số nút dọc tia, bên, phần (0 thân, 1 và 2 nhánh, 3 lóe). CUSTOM1.x: số khe.
+func khe_dien(khe:int):
+	for phan in 3:
+		var n := 6 if phan==0 else 3
+		var dau := P.size()
+		for i in n+1:
+			for ben in [-1,1]: them(Vector2.ZERO,Vector2.ZERO,[i,ben,phan,7],[khe,n,0,0])
+		for i in n:
+			var j := dau+i*2
+			I.append_array([j,j+1,j+3,j,j+3,j+2])
+	var d := P.size()
+	for g in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]: them(Vector2.ZERO,Vector2.ZERO,[g.x,g.y,3,7],[khe,1,0,0])
 	I.append_array([d,d+1,d+2,d,d+2,d+3])
 
 # Nét khung sét: một dải mảnh men theo đường cong, lòng khung không có mặt nào. Trả vùng phủ của đường cong.
@@ -118,7 +138,6 @@ func hat(h:Array,j:int,k:Dictionary):
 		"bui": so = [fmod(j*0.618,1.0),h[2]*rng.randf_range(0.8,1.1),h[3]*rng.randf_range(0.75,1.0),rng.randf_range(-3,6)]
 		"bay": so = [fmod(j*0.618,1.0),h[2]*rng.randf_range(0.8,1.1),h[3]*rng.randf_range(0.8,1.0),rng.randf_range(3,9)]
 		"sao": so = [fmod(j*0.382,1.0),h[2]*rng.randf_range(0.8,1.1),h[3],rng.randf_range(-0.2,0.2)]
-		"tung": so = [rng.randf_range(-PI*0.95,-PI*0.05),h[2]*rng.randf_range(0.7,1.2),h[3]*rng.randf_range(0.7,1.0),rng.randf()*0.12]
 	var dau := P.size()
 	for g in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
 		them(Vector2(x[0],x[1]),Vector2.ZERO,[g.x,g.y,0,loai],so)

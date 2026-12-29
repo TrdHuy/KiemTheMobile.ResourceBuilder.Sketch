@@ -124,6 +124,37 @@ def hai_ben(m, chan, hop):
     return x, (y - hop[1]) / hop[3] * h
 
 
+def goc_dien(r, hop, n=64):
+    """n điểm rải đều trên mép ngoài của viền chữ: x, y, góc hướng ra ngoài, số của điểm bắc cầu sang (-1 là không có)."""
+    f = nd.binary_fill_holes(r > .5 - 5.5 / 64)
+    h, w = f.shape
+    gy, gx = np.gradient(nd.gaussian_filter(f.astype(float), 4))
+    q = np.argwhere(f & ~nd.binary_erosion(f))
+    huong = -np.array([gx[q[:, 0], q[:, 1]], gy[q[:, 0], q[:, 1]]]).T
+    huong /= np.hypot(*huong.T)[:, None] + 1e-9
+    thoang = np.ones(len(q), bool)          # bỏ chỗ lõm trong chữ: phía trước phải trống ít nhất 26 đơn vị
+    for xa in (9, 14, 20, 26):
+        y, x = (q + huong[:, ::-1] * xa * w / hop[2]).round().astype(int).T
+        thoang &= ~f[y.clip(0, h - 1), x.clip(0, w - 1)]
+    q, huong = q[thoang], huong[thoang]
+    p = np.array([hop[0] + (q[:, 1] + .5) / w * hop[2], hop[1] + (q[:, 0] + .5) / h * hop[3]]).T
+    chon = [0]
+    xa = np.full(len(p), np.inf)
+    for _ in range(n - 1):
+        xa = np.minimum(xa, np.hypot(*(p - p[chon[-1]]).T))
+        chon.append(int(xa.argmax()))
+    rng = np.random.default_rng(5)
+    rng.shuffle(chon)
+    p, huong = p[chon], huong[chon]
+    ra = []
+    for i in range(n):
+        v = p - p[i]
+        d = np.hypot(*v.T)
+        ung = np.flatnonzero((d > 26) & (d < 62) & (v @ huong[i] > -.2 * d) & (-(v * huong).sum(1) > -.2 * d))
+        ra.append([round(float(p[i, 0]), 1), round(float(p[i, 1]), 1), round(float(np.arctan2(huong[i, 1], huong[i, 0])), 3), int(rng.choice(ung)) if len(ung) else -1])
+    return ra
+
+
 def goc_net(m, n):
     """n đầu nét nhọn hoặc góc ngoài, cách xa nhau."""
     phu = nd.gaussian_filter(m.astype(float), 5)
@@ -153,7 +184,7 @@ def tai_phu(style):
         lay = lambda q: [[round(float(hop[0] + (a + .5) / w * hop[2]), 1), round(float(hop[1] + (b + .5) / h * hop[3]), 1)] for a, b in zip(*q)]
         ys, xs = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0))
         a, b0, c, d = (*lay(([xs[0]], [ys[0]]))[0], *lay(([xs[-1]], [ys[-1]]))[0])
-        do[ten] = {'rong': k['rong'] * doi, 'chan': round(chan, 1), 'hop': hop, 'muc': [a, b0, c - a, d - b0], 'dinh': lay(mep_tren(m, chan, hop, h)), 'ben': lay(hai_ben(m, chan, hop)), 'net': lay(diem_net(m, 40, np.random.default_rng(i))), 'goc': lay(goc_net(m, 6))}
+        do[ten] = {'rong': k['rong'] * doi, 'chan': round(chan, 1), 'hop': hop, 'muc': [a, b0, c - a, d - b0], 'dinh': lay(mep_tren(m, chan, hop, h)), 'ben': lay(hai_ben(m, chan, hop)), **({'dien': goc_dien(hinh[ten][..., 0], hop)} if 'dien' in b else {}), 'net': lay(diem_net(m, 40, np.random.default_rng(i))), 'goc': lay(goc_net(m, 6))}
     for ten in sorted(hinh, key=lambda t: (-hinh[t].shape[0], -hinh[t].shape[1])):
         h, w = hinh[ten].shape[:2]
         if x + w + 4 > W:
