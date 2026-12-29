@@ -170,6 +170,16 @@ class MapExportTests(Fixture):
             self.assertEqual(json.loads(package.read("points.json")), {
                 "npc": [[7, "Xa Phu", 210, 430]], "monster": [], "gather": [], "portal": [[2, "Thành", 1000, 600, 27, 3, 1, 2, 100]]})
 
+    def test_scale_cuts_right_and_bottom(self):
+        """2100 thu một nửa còn 1050: cắt 10 px bên phải, không ép hẹp chiều ngang."""
+        small = terrain.painting(self.map, (1040, 1040), 0.5)
+        self.assertEqual(small.size, (1040, 1040))
+        edges = [small.getpixel(p) for p in ((500, 17), (500, 22), (17, 1025), (22, 1025))]
+        self.assertEqual([max(range(3), key=p.__getitem__) for p in edges], [0, 1, 2, 1])
+        for size, scale in (((1020, 1040), 0.5), ((1060, 1040), 0.5), ((1040, 1040), None)):
+            with self.assertRaisesRegex(SystemExit, "cỡ xuất"):
+                terrain.painting(self.map, size, scale)
+
     def test_bad_input_stops(self):
         def refuse(text):
             with self.assertRaisesRegex(SystemExit, text):

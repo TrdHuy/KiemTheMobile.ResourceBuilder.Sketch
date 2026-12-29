@@ -50,8 +50,11 @@ def pack(files):
     return stream.getvalue()
 
 
-def painting(folder, size):
-    """Ghép tranh gốc từ các ô <cột>-<hàng>.webp rồi thu về cỡ trong game."""
+def painting(folder, size, scale=None):
+    """Ghép tranh gốc từ các ô <cột>-<hàng>.webp rồi thu một lần về cỡ trong game.
+
+    Có `ty_le` thì thu đúng tỉ lệ đó, phần lẻ dưới một ô va chạm ở mép phải và mép dưới bị cắt.
+    """
     tiles = {tuple(map(int, p.stem.split("-"))): Image.open(io.BytesIO(p.read_bytes())) for p in (folder / "nguon/tranh").glob("*.webp")}
     right, bottom = max(tiles, default=(0, 0)), max((y for _, y in tiles), default=0)
     if set(tiles) != {(x, y) for x in range(right[0] + 1) for y in range(bottom + 1)}:
@@ -59,9 +62,13 @@ def painting(folder, size):
     whole = Image.new("RGB", (right[0] * PART + tiles[right[0], 0].width, bottom * PART + tiles[0, bottom].height))
     for (x, y), tile in tiles.items():
         whole.paste(tile, (x * PART, y * PART))
-    if abs(whole.width / whole.height - size[0] / size[1]) > 0.001:
-        fail(folder.name, f"tranh gốc {whole.size} khác tỉ lệ với cỡ xuất {size}")
-    return whole.resize(size, Image.LANCZOS)
+    if not scale:
+        if abs(whole.width / whole.height - size[0] / size[1]) > 0.001:
+            fail(folder.name, f"tranh gốc {whole.size} khác tỉ lệ với cỡ xuất {size}")
+        return whole.resize(size, Image.LANCZOS)
+    if not all(0 <= full * scale - n < CELL for full, n in zip(whole.size, size)):
+        fail(folder.name, f"tranh gốc {whole.size} thu {scale} lần không ra cỡ xuất {size}")
+    return whole.resize(size, Image.LANCZOS, box=(0, 0, size[0] / scale, size[1] / scale))
 
 
 def sheets(image):
@@ -155,7 +162,7 @@ def build(root):
         key, name, size = str(info["map_id"]), info["goi"], tuple(info["xuat"])
         if key in index or any(row["images"] == f"map/{name}/images.zip" for row in index.values()):
             fail(folder.name, "trùng map_id hoặc tên gói với map khác")
-        image = painting(folder, size)
+        image = painting(folder, size, info.get("ty_le"))
         whole, columns, rows = sheets(image)
         view = ImageOps.contain(image, (1800, 1800), Image.LANCZOS)
         png = io.BytesIO()
