@@ -9,6 +9,7 @@ from hinh import BoNet, Tranh, rgb
 CO = 300           # cỡ chữ lúc dựng; mọi khoảng cách tính theo cỡ này
 THU = .26          # thu lại khi cất vào atlas
 LAN = 96           # khoảng cách tối đa ghi trong ảnh
+LE_GON = 24        # ánh sáng quanh chữ của mức gon rộng bao nhiêu, khớp chu-gon.gdshader
 DV = 800 / 1141    # đổi px lúc dựng sang đơn vị của quan-ham.json
 
 
@@ -240,6 +241,9 @@ def anh(style):
         h, w = hinh[ten].shape[:2]
         A[y:y + h, x:x + w] = hinh[ten]
         (bang['chu'] if ten in bang['chu'] else bang['hinh'])[ten]['o'] = [x, y, w, h]
+        if ten in bang['chu']:     # ô ôm sát chữ và ánh sáng mỏng của mức gon, tính trong ô o
+            ys, xs = np.nonzero((hinh[ten][..., 0] - .5) * 2 * LAN > -LE_GON)
+            bang['chu'][ten]['sat'] = [int(v) for v in (xs.min(), ys.min(), xs.max() + 1 - xs.min(), ys.max() + 1 - ys.min())]
     print(f'quan-ham.png {W}x{H}', {t: v['rong'] for t, v in bang['chu'].items()})
     tp, so_tp = tai_phu(style)
     return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False), ('tai_phu', 'tai-phu.png', tp, True)],

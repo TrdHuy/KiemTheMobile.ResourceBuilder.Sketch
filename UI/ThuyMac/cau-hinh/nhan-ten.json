@@ -1,6 +1,7 @@
 {
  "ghi": "Tỉ lệ theo cạnh của hình. cat: phần đầu, cuối giữ nguyên. giua: đoạn trơn kéo dài. chu: lề vùng chữ. tam: tâm chữ theo chiều cao. lan: lòng thanh [trái, trên, phải, dưới]. tu, cao: mượn hình nhóm khác, thu về chiều cao này. chin: lề 9 mảnh, px. hien: chiều cao lúc hiện, px trên khung 2230x1080. kieu: font và cỡ của ba kiểu chữ. rong_thanh: bề rộng thanh máu. mau: màu chữ và thanh không do client đưa. muc.hao: quầng sáng [bán kính px, độ đậm]; quet: vệt sáng; giay: chu kỳ; tho: viền thở. bac: bậc nào dùng khung nào. Khung vẽ bằng lệnh và vật trang trí: xem hinh-ve.json. Bậc khai khi thì vẽ bằng hiệu ứng cùng tên trong gói, muc cùng tên là màu chữ thay thế. Quan hàm: xem quan-ham.json, tài phú: xem tai-phu.json.",
  "ti_le": 2,
+ "dong_nguoi": {"so": 8, "gan_hon": 0.15, "cho": 1.0, "mo": 0.25},
  "kieu": {"lon": ["ten", 31], "nho": ["phu", 23], "qh": ["quan", 34]},
  "rong_thanh": {"vai": 170, "": 140, "tinh_anh": 180, "boss": 220},
  "mau": {"mp": "#3d9dff", "quai": "#f2402c", "bang": "#cfe8f5", "danh_hieu": "#a9e6a0", "npc": "#d9f5d0", "npc_chuc": "#f2d48a", "cap": "#f3e6c4",

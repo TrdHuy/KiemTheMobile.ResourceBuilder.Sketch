@@ -9,6 +9,7 @@ from scipy import ndimage as nd
 from hinh import rgb
 
 LE = 4   # khoảng trống giữa các hình, tránh lem màu khi thu nhỏ
+LE_CAT = 4   # cắt chỗ trong suốt thì chừa lại mấy px cho phép lọc ảnh
 PHA = 4  # nhãn thu nhỏ tối đa khoảng 4 lần, tức hai mức ảnh thu nhỏ
 
 
@@ -53,6 +54,17 @@ def quang(im, hao, sang):
     al = a[..., 3] + h * (1 - a[..., 3])
     c = (a[..., :3] * a[..., 3:] + rgb(sang) * (h * (1 - a[..., 3]))[..., None]) / np.maximum(al, 1e-4)[..., None]
     return Image.fromarray(np.uint8(np.round(np.clip(np.dstack([c, al]), 0, 1) * 255)))
+
+
+def manh(im, doan):
+    """Ô [x, y, rộng, cao] ôm sát hình trong từng đoạn [đầu, cuối], để máy không phải tô phần trong suốt."""
+    co = np.asarray(im)[..., 3] > 2
+    ra = []
+    for x0, x1 in doan:
+        ys, xs = np.nonzero(co[:, x0:x1])
+        x, y = max(x0 + int(xs.min()) - LE_CAT, x0), max(int(ys.min()) - LE_CAT, 0)
+        ra.append([x, y, min(x0 + int(xs.max()) + 1 + LE_CAT, x1) - x, min(int(ys.max()) + 1 + LE_CAT, im.height) - y])
+    return ra
 
 
 def main(style):
@@ -112,7 +124,11 @@ def main(style):
     A = Image.new('RGBA', (W, H))
     for ten, (x, y) in cho.items():
         A.paste(hinh[ten], (x + LE // 2, y + LE // 2))
-        bang[ten]['o'] = [x + LE // 2, y + LE // 2, *hinh[ten].size]
+        d, w = bang[ten], hinh[ten].width
+        d['o'] = [x + LE // 2, y + LE // 2, *hinh[ten].size]
+        if 'chin' not in d:
+            t, p = (d.get(k, 0) + d['le'] for k in ('trai', 'phai'))
+            d['manh'] = manh(hinh[ten], [[0, t], [t, w - p], [w - p, w]] if 'trai' in d else [[0, w]])
     # màu ở chỗ trong suốt lấy theo điểm gần nhất, tránh viền đen khi lọc
     a = np.array(A)
     i = nd.distance_transform_edt(a[..., 3] < 8, return_distances=False, return_indices=True)
@@ -122,7 +138,7 @@ def main(style):
     for x in (x for ds in bac.values() for x in ds):
         x['muc'] = x.pop('khi') if 'khi' in x else bang[x['khung']]['muc']
     Image.fromarray(a).save(ra / 'nhan.png', optimize=True)
-    json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'kieu': ch['kieu'], 'rong_thanh': ch['rong_thanh'], 'mau': ch['mau'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
+    json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'kieu': ch['kieu'], **({'dong_nguoi': ch['dong_nguoi']} if 'dong_nguoi' in ch else {}), 'rong_thanh': ch['rong_thanh'], 'mau': ch['mau'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
               open(ra / 'nhan.json', 'w'), ensure_ascii=False, indent=1)
     dung = sum(h.width * h.height for h in hinh.values()) / (W * H)
     print(f'atlas {W}x{H}, dùng {dung:.0%}, {(ra / "nhan.png").stat().st_size // 1024} KB')

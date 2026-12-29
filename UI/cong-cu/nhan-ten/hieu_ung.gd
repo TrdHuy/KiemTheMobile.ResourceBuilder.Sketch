@@ -58,10 +58,16 @@ func pha_dau(ten:String,muc:String,gio:float,rieng:float) -> float:
 	var g:Array = vat_lieu[lay(ten,muc).vat_lieu].gio
 	return fposmod(-gio/g[1],1.0) if g else rieng
 
-# Vẽ vào một canvas item đã gắn vật liệu của mức này. tien: 0..1 của màn xuất hiện, 1 là đã xong.
-func ve(r:RID,ten:String,muc:String,cho:Transform2D,tien:float,pha:float):
+# Vẽ vào một canvas item đã gắn vật liệu của mức này. tien: 0..1 của màn xuất hiện, 1 là đã xong. mo: độ mờ.
+# Mức có `gom` được vẽ bằng ô chữ nhật, Godot tự gom các ô cùng vật liệu vào một lệnh; cho chỉ được dời và co giãn.
+func ve(r:RID,ten:String,muc:String,cho:Transform2D,tien:float,pha:float,mo:=1.0):
 	var m := lay(ten,muc)
-	RenderingServer.canvas_item_add_mesh(r,m.luoi.get_rid(),cho,Color(clampf(tien,0,1),pha,m.ma,1),vat_lieu[m.vat_lieu].hinh.get_rid())
+	var mau := Color(clampf(tien,0,1),pha,m.ma,mo)
+	var hinh:Texture2D = vat_lieu[m.vat_lieu].hinh
+	if m.gom:
+		hinh.draw_rect_region(r,cho*m.gom[0],m.gom[1],mau,false,false)
+	else:
+		RenderingServer.canvas_item_add_mesh(r,m.luoi.get_rid(),cho,mau,hinh.get_rid())
 
 # Vẽ thử mọi hiệu ứng vào khung nhỏ ngoài màn hình. Gọi lúc đang tải: shader được biên dịch trước, và hiệu ứng không ra hình
 # trên máy này thì bị bỏ để dùng chữ thay thế. nut phải đang hiện trong cây: mỗi vật liệu còn được vẽ một chấm nhỏ ở góc nut,
@@ -190,9 +196,18 @@ func nap_muc(ten:String,d:Dictionary,tep:Dictionary) -> Dictionary:
 	if not vung or not vat_lieu.has(d.get("vat_lieu")) or not so(d.get("ma"),0,1) or not so(d.get("co"),0.001,100) or not so(d.get("nang"),-1e4,1e4) or not so(d.get("hien"),0,60):
 		tu_choi(ten,"thiếu vật liệu hoặc sai số liệu")
 		return {}
-	var luoi := nap_luoi(ten,lay_tep(td(d.get("luoi")),tep))
+	var b := lay_tep(td(d.get("luoi")),tep)
+	var luoi := nap_luoi(ten,b)
 	if not luoi: return {}
-	return {"luoi":luoi,"vat_lieu":d.vat_lieu,"ma":float(d.ma),"co":float(d.co),"nang":float(d.nang),"hien":float(d.hien),"vung":vung}
+	return {"gom":o_gom(b,vat_lieu[d.vat_lieu].hinh.get_size()) if d.get("gom")==true else [],"luoi":luoi,"vat_lieu":d.vat_lieu,"ma":float(d.ma),"co":float(d.co),"nang":float(d.nang),"hien":float(d.hien),"vung":vung}
+
+# Lưới một ô: [ô vẽ, ô trong ảnh tính theo px]. Khác bốn đỉnh theo thứ tự trên trái, trên phải, dưới phải, dưới trái thì trả rỗng, vẽ bằng lưới.
+func o_gom(b:PackedByteArray,co_anh:Vector2) -> Array:
+	if b.decode_u32(4)!=4: return []
+	var v := b.slice(28,92).to_vector2_array()
+	for i in [0,4]:
+		if v[i].x!=v[i+3].x or v[i].y!=v[i+1].y or v[i+2]!=Vector2(v[i+1].x,v[i+3].y): return []
+	return [Rect2(v[0],v[2]-v[0]),Rect2(v[4]*co_anh,(v[6]-v[4])*co_anh)]
 
 # Tệp lưới, little-endian: dấu, số đỉnh, số chỉ số, hộp bao (x, y, rộng, cao); rồi lần lượt cả mảng đỉnh vec2, UV vec2, CUSTOM0 vec4,
 # CUSTOM1 vec4 (float 32 bit), chỉ số (int 32 bit).

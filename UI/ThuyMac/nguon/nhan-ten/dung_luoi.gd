@@ -6,6 +6,7 @@ const DAY := 3.4           # khớp hằng số trong shader
 const SAU := 260.0         # độ sâu của đường rồng, đơn vị quan hàm
 const LOAI_HAT := {"tan":0.0,"la":1.0,"canh":2.0}
 const SHADER := "quan-ham.gdshader"
+const SHADER_GON := "chu-gon.gdshader"
 # Hai mức. hien: màn xuất hiện dài mấy giây, phải bằng hằng HIEN trong shader.
 const MUC := {"nhe":{"hien":1.3,"chu_ky":6.0},"day_du":{"hien":2.4,"chu_ky":12.0}}
 var bang := {}
@@ -25,6 +26,7 @@ func dung(goi,so_lieu:Dictionary):
 	for m in MUC.values():
 		assert(ma.contains("HIEN = %.1f;"%m.hien) and ma.contains("DAY = %.1f;"%DAY))
 	var gui := mau()
+	goi.vat_lieu("gon",SHADER_GON,"chu",mau_gon(gui))     # khai trước để nằm dưới khi hai mức mờ chéo qua nhau
 	goi.vat_lieu("nhe",SHADER,"chu",gui)
 	for ten in thu_tu:
 		var b:Dictionary = bang.bac[ten]
@@ -40,6 +42,10 @@ func dung(goi,so_lieu:Dictionary):
 			if b.trang_tri: vung.append([-nua,-280,nua*2,170])
 			dung_bac(ten,du)
 			goi.muc(ten,m,[P,U,A,B,I],Rect2(-nua-620,-900,nua*2+1240,1300),{"vat_lieu":vl,"ma":thu_tu.find(ten)/16.0,"co":b.co,"nang":128.0+(b.day_du.nang if du else 0.0),"vung":vung,"hien":MUC[m].hien,"chu_ky":MUC[m].chu_ky})
+		o_gon(ten)
+		var s:Rect2 = hop_gon(ten)[0]
+		var n2:float = bang.chu[ten].rong/2.0
+		goi.muc(ten,"gon",[P,U,A,B,I],s,{"gom":true,"vat_lieu":"gon","ma":thu_tu.find(ten)/16.0,"co":b.co,"nang":128.0,"vung":[[-n2,-115,n2*2,235]],"hien":0.25,"chu_ky":0.0})
 
 	load((get_script() as Script).resource_path.get_base_dir().path_join("luoi_tai_phu.gd")).new().dung(goi,so_lieu.tai_phu)
 
@@ -56,6 +62,30 @@ func mau() -> Dictionary:
 	for m in gui:
 		ra_[m] = {"kieu":"vec4[]","gia_tri":gui[m]}
 	return ra_
+
+# Mức gọn chỉ cần màu chữ. Độ cao trong chữ tính từ UV, vì khi gom thì không có CUSTOM và gốc toạ độ của từng người.
+func mau_gon(gui:Dictionary) -> Dictionary:
+	var ra_ := {}
+	for m in ["chu_tren","chu_giua","chu_duoi","vien","toi","hao"]:
+		ra_[m] = gui[m].duplicate(true)
+	for i in thu_tu.size():
+		var g := hop_gon(thu_tu[i])
+		var ti:float = g[0].size.y/g[1].size.y/237.0
+		ra_.chu_tren.gia_tri[i][3] = ti
+		ra_.chu_giua.gia_tri[i][3] = (g[0].position.y+122.0)/237.0-g[1].position.y*ti
+	return ra_
+
+# Ô chữ ôm sát: [ô theo đơn vị lưới, ô UV]. Cùng toạ độ với chữ của mức nhẹ nên đổi mức không nhảy chữ.
+func hop_gon(ten:String) -> Array:
+	var c:Dictionary = bang.chu[ten]
+	var ti := Vector2(c.hop[2]/c.o[2],c.hop[3]/c.o[3])
+	var s := Rect2(c.sat[0],c.sat[1],c.sat[2],c.sat[3])
+	return [Rect2(Vector2(c.hop[0],c.hop[1])+s.position*ti,s.size*ti),o_anh([c.o[0]+s.position.x,c.o[1]+s.position.y,s.size.x,s.size.y])]
+
+func o_gon(ten:String):
+	P = PackedVector2Array(); U = PackedVector2Array(); A = PackedFloat32Array(); B = PackedFloat32Array(); I = PackedInt32Array()
+	var g := hop_gon(ten)
+	o_vuong(g[0].get_center(),g[1],g[0].size/2,0,3,[0,0,0,0],false)
 
 func rong_bay(d:Dictionary) -> Dictionary:
 	# chia lại đường bay thành 64 điểm cách đều để rồng không lúc nhanh lúc chậm theo điểm khai
