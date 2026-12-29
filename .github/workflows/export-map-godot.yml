@@ -8,6 +8,7 @@ on:
       - 'Terrain/**'
       - '.github/workflows/export-map-godot.yml'
       - '.github/scripts/character_sprites/map_godot_export.py'
+      - '.github/scripts/character_sprites/map_swap.py'
       - '.github/scripts/character_sprites/test_map_godot_export.py'
 
 permissions:

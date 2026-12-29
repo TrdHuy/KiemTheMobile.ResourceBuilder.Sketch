@@ -88,14 +88,14 @@ python .github/scripts/character_sprites/godot_migrate.py Male/Armor --sets armo
 
 ## Bật, tắt và lùi bản
 
-Client chỉ dùng ASTC khi `index/layers.json` trên nhánh `godot` có khóa dưới đây. Không script nào tự thêm khóa này, chủ dự án
-duyệt rồi mới thêm bằng một PR riêng.
+Client chỉ dùng ASTC khi `index/layers.json` trên nhánh `godot` có khóa dưới đây. Lượt xuất gói không đụng tới khóa này. Muốn đổi thì
+chạy tay `switch-godot-astc.yml` với `on` hoặc `off`: workflow kiểm đủ gói rồi tạo một PR chỉ đổi khóa, chủ dự án duyệt PR đó.
 
 ```json
 "textures": {"astc4x4": 1}
 ```
 
-- Tắt ASTC: xóa khóa `textures` rồi phát hành lại. Client quay về PNG.
+- Tắt ASTC: chạy workflow trên với `off`, merge PR rồi phát hành lại. Client quay về PNG.
 - Lùi một PR: revert PR đó trên nhánh `godot` rồi phát hành lại. Tên gói trên CDN là mã băm nên cache không lẫn bản.
 - Tạo lại từ nguồn: chạy tay `export-godot.yml` với đường dẫn bộ hoặc action.
 
