@@ -1,6 +1,6 @@
-# Giang Tân Thôn (map 5) phong cách A3
+# Làng Bến Trúc (map 5) phong cách A3
 
-Map vẽ mới hoàn toàn, thay cho Giang Tân Thôn cũ. Cỡ trong game 7080×4920 px, nhân vật A3 cao 99 px, ô va chạm 20 px.
+Map vẽ mới hoàn toàn, thay cho Giang Tân Thôn. Mã map 5 và `jiangjincun` trên server giữ nguyên. Cỡ trong game 7080×4920 px, nhân vật A3 cao 99 px, ô va chạm 20 px.
 Ticket: [#362](https://github.com/TrdHuy/KiemTheMobile/issues/362). Quy trình dựng: skill `kiemthe-map-2d` ở repo tổng.
 
 | Đường dẫn | Nội dung |

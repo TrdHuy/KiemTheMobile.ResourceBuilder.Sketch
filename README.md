@@ -124,7 +124,7 @@ Workflow **Đưa map sang Godot** (`export-map-godot.yml`) tạo một PR vào n
 - Mỗi map ra `map/<goi>/images.zip`, `layers.zip`, `grid-<id>.zip`, `preview.zip` và một mục trong `index/terrain.json`.
 - Workflow không đổi `index/map/<id>.json`, nên map trong game chỉ đổi khi client và server cùng chuyển.
 - NPC hoặc cổng đứng ở ô không đi được, lưới sai cỡ, thiếu hình cây thì dừng, không tạo PR.
-- Cách bày file trong một map: [Terrain/GiangTanThon/README.md](Terrain/GiangTanThon/README.md).
+- Cách bày file trong một map: [Terrain/LangBenTruc/README.md](Terrain/LangBenTruc/README.md).
 
 ### Dùng lại model cho bộ khác
 
