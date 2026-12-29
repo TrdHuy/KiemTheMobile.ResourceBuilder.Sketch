@@ -1,0 +1,18 @@
+{
+ "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ nét, sao lóe ở góc nét, tung bắn ra ở nhịp bùng.",
+ "font": "NhanVat",
+ "co": 0.3,
+ "day_vien": 7,
+ "bac": {
+  "sieu_pham": {"chu": "Siêu Phàm", "mau": {"tren": "#e3e9ee", "giua": "#a9b5bf", "duoi": "#7f8d99", "vien": "#12171c", "sang": "#ffffff"}, "hat": []},
+  "xuat_tran": {"chu": "Xuất Trần", "mau": {"tren": "#f4fff0", "giua": "#cdebc4", "duoi": "#94c79a", "vien": "#0f2418", "sang": "#eaffd8"}, "hat": [["bui", 20, 9, 34]]},
+  "lang_tuyet": {"chu": "Lăng Tuyệt", "mau": {"tren": "#d9f6ff", "giua": "#7fd0fa", "duoi": "#3a92dc", "vien": "#06213f", "sang": "#f4fdff"}, "hat": [["sao", 6, 24, 3]]},
+  "kinh_the": {"chu": "Kinh Thế", "mau": {"tren": "#f0d9ff", "giua": "#b875ff", "duoi": "#7a35e6", "vien": "#1c063d", "sang": "#f3e4ff"}, "hat": []},
+  "ngu_khong": {"chu": "Ngự Không", "mau": {"tren": "#d8fff0", "giua": "#4fe3b4", "duoi": "#13a08a", "vien": "#032a27", "sang": "#eafff8"}, "hat": []},
+  "hon_thien": {"chu": "Hỗn Thiên", "mau": {"tren": "#7a72ff", "giua": "#4a35d8", "duoi": "#2f1c9c", "vien": "#0b0530", "sang": "#ffd9ff"}, "hat": []},
+  "so_phuong": {"chu": "Sồ Phượng", "mau": {"tren": "#ffd27a", "giua": "#ff7a2c", "duoi": "#e0301a", "vien": "#3c0704", "sang": "#ffb050"}, "hat": [["bui", 12, 10, 34]]},
+  "tiem_long": {"chu": "Tiềm Long", "mau": {"tren": "#fff3a6", "giua": "#ecc94a", "duoi": "#c98a1e", "vien": "#04352c", "sang": "#d8fff0"}, "hat": []},
+  "chi_ton": {"chu": "Chí Tôn", "mau": {"tren": "#ffffff", "giua": "#ffeebc", "duoi": "#e2b765", "vien": "#8c0f10", "sang": "#fffbe8"}, "hat": [["sao", 5, 30, 2]]},
+  "vo_song": {"chu": "Vô Song", "mau": {"tren": "#fff6b0", "giua": "#ffb81f", "duoi": "#ee6a08", "vien": "#3d0c02", "sang": "#ffd45a"}, "hat": [["bui", 12, 8, 25], ["tung", 18, 11, 25]]}
+ }
+}

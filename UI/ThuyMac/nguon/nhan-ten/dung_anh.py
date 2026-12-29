@@ -1,4 +1,4 @@
-"""Ảnh của 8 quan hàm Thủy Mặc: chữ dạng khoảng cách, vật trang trí, nhiễu. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title.
+"""Ảnh của 8 quan hàm và 10 bậc tài phú Thủy Mặc: chữ dạng khoảng cách, vật trang trí, nhiễu. Đọc cau-hinh/quan-ham.json, tai-phu.json, hinh-ve.json và font.
 Các kênh màu theo đúng cách quan-ham.gdshader đọc. cong-cu/nhan-ten/dung_hieu_ung.py gọi anh()."""
 import heapq, json
 import numpy as np
@@ -97,6 +97,60 @@ def quang_nhan(o, hao, cao):
     return np.dstack([np.asarray(Image.fromarray(np.float32(o[..., i])).resize((w, cao), Image.LANCZOS)) for i in range(4)]).clip(0, 1)
 
 
+def diem_net(m, n, rng):
+    """n điểm rải trên nét, xếp từ trái sang phải."""
+    y, x = np.nonzero(m)
+    i = np.sort(rng.choice(len(x), n, replace=False))
+    i = i[np.argsort(x[i])]
+    return x[i], y[i]
+
+
+def goc_net(m, n):
+    """n đầu nét nhọn hoặc góc ngoài, cách xa nhau."""
+    phu = nd.gaussian_filter(m.astype(float), 5)
+    phu[~(m & ~nd.binary_erosion(m))] = 9
+    ra = []
+    for i in np.argsort(phu, None)[:4000]:
+        y, x = divmod(int(i), m.shape[1])
+        if all(np.hypot(x - a, (y - b)) > m.shape[1] / (n + 3) for a, b in ra):
+            ra.append((x, y))
+        if len(ra) == n:
+            break
+    return np.array(ra).T
+
+
+def tai_phu(style):
+    """Chữ của 10 bậc tài phú và số đo từng chữ, đơn vị: cỡ chữ là 100."""
+    ch = json.loads((style / 'cau-hinh/tai-phu.json').read_bytes())
+    tep = style / 'asset/font' / (json.loads((style / 'cau-hinh/bo.json').read_bytes())['font'][ch['font']] + '.ttf')
+    chan = ((512 - 520 + ImageFont.truetype(str(tep), CO * 2).getmetrics()[0]) / 2 - 256) * 100 / CO
+    hinh, do, W, x, y, hang, cho = {}, {}, 512, 0, 0, 0, {}
+    for i, (ten, b) in enumerate(ch['bac'].items()):
+        hinh[ten], k = chu(b['chu'], tep)
+        h, w = hinh[ten].shape[:2]
+        doi = 100 / CO / DV                     # đơn vị quan hàm sang đơn vị tài phú
+        hop = [v * doi for v in k['hop']]
+        m = hinh[ten][..., 0] > .5
+        lay = lambda q: [[round(float(hop[0] + (a + .5) / w * hop[2]), 1), round(float(hop[1] + (b + .5) / h * hop[3]), 1)] for a, b in zip(*q)]
+        ys, xs = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0))
+        a, b0, c, d = (*lay(([xs[0]], [ys[0]]))[0], *lay(([xs[-1]], [ys[-1]]))[0])
+        do[ten] = {'rong': k['rong'] * doi, 'chan': round(chan, 1), 'hop': hop, 'muc': [a, b0, c - a, d - b0], 'net': lay(diem_net(m, 40, np.random.default_rng(i))), 'goc': lay(goc_net(m, 6))}
+    for ten in sorted(hinh, key=lambda t: (-hinh[t].shape[0], -hinh[t].shape[1])):
+        h, w = hinh[ten].shape[:2]
+        if x + w + 4 > W:
+            x, y, hang = 0, y + hang, 0
+        cho[ten] = (x + 2, y + 2)
+        x, hang = x + w + 4, max(hang, h + 4)
+    H = 4 * -(-(y + hang) // 4)
+    A = np.zeros((H, W, 3))
+    for ten, (x, y) in cho.items():
+        h, w = hinh[ten].shape[:2]
+        A[y:y + h, x:x + w] = hinh[ten][..., :3]
+        do[ten]['uv'] = [x / W, y / H, w / W, h / H]
+    print(f'tai-phu.png {W}x{H}')
+    return Image.fromarray(np.uint8(A * 255 + .5)), {**ch, 'do': do}
+
+
 def anh(style):
     """Trả (các ảnh, số liệu cho dung_luoi.gd). Mỗi ảnh là (tên trong bảng kê, tên tệp, ảnh, có mipmap không)."""
     ch = json.loads((style / 'cau-hinh/quan-ham.json').read_bytes())
@@ -122,5 +176,6 @@ def anh(style):
         A[y:y + h, x:x + w] = hinh[ten]
         (bang['chu'] if ten in bang['chu'] else bang['hinh'])[ten]['o'] = [x, y, w, h]
     print(f'quan-ham.png {W}x{H}', {t: v['rong'] for t, v in bang['chu'].items()})
-    return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False)],
-            {**ch, 'atlas': [W, H], **bang})
+    tp, so_tp = tai_phu(style)
+    return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False), ('tai_phu', 'tai-phu.png', tp, True)],
+            {**ch, 'atlas': [W, H], **bang, 'tai_phu': so_tp})
