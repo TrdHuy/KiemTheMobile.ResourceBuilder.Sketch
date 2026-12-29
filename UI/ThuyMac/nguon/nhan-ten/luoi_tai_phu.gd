@@ -30,9 +30,6 @@ func dung(goi,d:Dictionary):
 		P = []; U = []; A = []; B = []; I = []
 		var vung := Rect2(k.muc[0],k.muc[1],k.muc[2],k.muc[3])
 		var hop := Rect2(k.hop[0],k.hop[1],k.hop[2],k.hop[3])
-		if b.has("khung"):     # vẽ trước chữ nên nét khung luôn nằm sau chữ
-			vung = vung.merge(khung(b.khung,vung.get_center()))
-			hop = hop.merge(vung)
 		var dv:float = k.uv[3]/k.hop[3]
 		var noi:float = b.get("noi",0.0)        # nới ô chữ lên trên cho lửa cao; CUSTOM1.z là mép trên thật của chữ trong ảnh
 		hop = hop.merge(Rect2(k.hop[0],k.hop[1]-noi,k.hop[2],k.hop[3]))
@@ -70,63 +67,6 @@ func khe_dien(khe:int):
 	var d := P.size()
 	for g in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]: them(Vector2.ZERO,Vector2.ZERO,[g.x,g.y,3,7],[khe,1,0,0])
 	I.append_array([d,d+1,d+2,d,d+2,d+3])
-
-# Nét khung sét: một dải mảnh men theo đường cong, lòng khung không có mặt nào. Trả vùng phủ của đường cong.
-# CUSTOM1: vị trí dọc cả khung 0..1, khoảng cách ra ngoài, tổng chiều dài, độ đậm của nét ở đó (đầu nét thon về 0).
-func khung(d:Dictionary,tam:Vector2) -> Rect2:
-	var net := []
-	if d.dang=="enso": net = [cung(d,tam,-3.55,2.38,0.0,0.0)]
-	else: net = [cung(d,tam,-2.08,0.42,1.0,1.0),cung(d,tam,1.10,3.55,1.0,1.0)]
-	var tong := 0.0
-	for q in net:
-		for i in q.size()-1: tong += q[i].distance_to(q[i+1])
-	var r := Rect2(tam,Vector2.ZERO)
-	var di := 0.0
-	for q in net:
-		var dau := P.size()
-		var n:int = q.size()
-		for i in n:
-			var h:Vector2 = (q[mini(i+1,n-1)]-q[maxi(i-1,0)]).normalized()
-			var s := i/(n-1.0)
-			var dam:float
-			if d.dang=="enso": dam = smoothstep(0.0,0.05,s)*(1.0-0.75*smoothstep(0.15,1.0,s))*(1.0-smoothstep(0.93,1.0,s))   # ấn bút đậm rồi khô dần
-			else: dam = pow(sin(PI*pow(s,0.8)),0.7)*(0.85+0.15*sin(s*17.0))
-			for xa in [-8.0,11.0]:
-				var x:float = xa*(0.45+0.55*dam)
-				them(q[i]+Vector2(h.y,-h.x)*x,Vector2.ZERO,[0,0,0,6],[di/tong,x,tong,dam])
-			r = r.expand(q[i])
-			if i<n-1: di += q[i].distance_to(q[i+1])
-		for i in n-1:
-			var j := dau+i*2
-			I.append_array([j,j+1,j+3,j,j+3,j+2])
-	return r
-
-# Một cung của đường cong phồng (superelip), góc tăng theo chiều kim đồng hồ trên màn hình. m0, m1: hai đầu cuộn ra ngoài nhiều hay ít.
-func cung(d:Dictionary,tam:Vector2,g0:float,g1:float,m0:float,m1:float) -> Array:
-	var q := []
-	for i in 57:
-		var g := lerpf(g0,g1,i/56.0)
-		var c := cos(g)
-		var s := sin(g)
-		var k := pow(pow(absf(c),d.phong)+pow(absf(s),d.phong),-1.0/d.phong)
-		if d.dang=="enso": k *= lerpf(1.05,0.95,i/56.0)      # hai đầu lệch nhau như vòng bút chưa khép
-		q.append(tam+Vector2(c*d.nua[0],s*d.nua[1])*k)
-	if m1>0: q = cuon(q)
-	if m0>0:
-		q.reverse(); q = cuon(q); q.reverse()
-	return q
-
-# Kéo dài đầu nét rồi cuộn dần ra phía ngoài.
-func cuon(q:Array) -> Array:
-	var h:Vector2 = (q[-1]-q[-2]).normalized()
-	var p:Vector2 = q[-1]
-	var ben := signf(h.cross(q[-2]-q[-6]))*-1.0
-	if ben==0.0: ben = 1.0
-	for i in 12:
-		h = h.rotated(-ben*0.032*i)
-		p += h*3.2
-		q.append(p)
-	return q
 
 func hat(h:Array,j:int,k:Dictionary):
 	var n:int = h[1]

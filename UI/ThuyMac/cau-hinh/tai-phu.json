@@ -1,18 +1,18 @@
 {
- "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. khung: khung sét quanh nhãn vẽ bằng nét cong như bút lông, lòng rỗng; dang là hai_net (hai nét ôm hai bên) hoặc enso (một vòng gần kín), nua là nửa bề ngang và nửa bề cao, phong là số mũ của đường cong (2 là elip, càng lớn càng vuông). noi: nới ô vẽ lên trên cho lửa cao. dien: số khe điện, mỗi khe tóe từng cú ngẫu nhiên từ viền chữ. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ mép trên của nét, tránh dấu, bay thì chỉ bay lên ở hai bên nhãn, sao lóe ở góc nét.",
+ "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. noi: nới ô vẽ lên trên cho lửa cao. dien: số khe điện, mỗi khe tóe từng cú ngẫu nhiên từ viền chữ. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ mép trên của nét, tránh dấu, bay thì chỉ bay lên ở hai bên nhãn, sao lóe ở góc nét.",
  "font": "NhanVat",
  "co": 0.3,
  "day_vien": 7,
  "bac": {
-  "sieu_pham": {"chu": "Siêu Phàm", "mau": {"tren": "#ffffff", "giua": "#dde6ee", "duoi": "#a4b3c1", "vien": "#0d1318", "sang": "#ffffff"}, "hat": []},
-  "xuat_tran": {"chu": "Xuất Trần", "mau": {"tren": "#f4fff0", "giua": "#cdebc4", "duoi": "#94c79a", "vien": "#0f2418", "sang": "#f0ffd8"}, "hat": [["bay", 7, 11, 46]]},
-  "lang_tuyet": {"chu": "Lăng Tuyệt", "mau": {"tren": "#d9f6ff", "giua": "#7fd0fa", "duoi": "#3a92dc", "vien": "#06213f", "sang": "#f4fdff"}, "hat": [["sao", 6, 24, 3]]},
-  "kinh_the": {"chu": "Kinh Thế", "mau": {"tren": "#f0d9ff", "giua": "#b875ff", "duoi": "#7a35e6", "vien": "#1c063d", "sang": "#f3e4ff"}, "hat": []},
-  "ngu_khong": {"chu": "Ngự Không", "mau": {"tren": "#d8fff0", "giua": "#4fe3b4", "duoi": "#13a08a", "vien": "#032a27", "sang": "#eafff8"}, "hat": []},
-  "hon_thien": {"chu": "Hỗn Thiên", "mau": {"tren": "#7fa4ff", "giua": "#3158ee", "duoi": "#1c2fb0", "vien": "#030929", "sang": "#eef6ff"}, "hat": [["sao", 4, 28, 2]]},
-  "so_phuong": {"chu": "Sồ Phượng", "mau": {"tren": "#ffb45a", "giua": "#f2551c", "duoi": "#c41c12", "vien": "#360604", "sang": "#ffb050"}, "hat": [["bui", 12, 11, 34]]},
-  "tiem_long": {"chu": "Tiềm Long", "mau": {"tren": "#fffcd6", "giua": "#ffe25e", "duoi": "#f2ab2a", "vien": "#04352c", "sang": "#d8fff0"}, "noi": 14, "hat": [["bui", 13, 12, 40]]},
-  "chi_ton": {"chu": "Chí Tôn", "mau": {"tren": "#fffdf0", "giua": "#ffd75e", "duoi": "#e39a1c", "vien": "#6a0408", "sang": "#fffbe8"}, "hat": [["sao", 5, 40, 2], ["bui", 9, 9, 36]]},
-  "vo_song": {"chu": "Vô Song", "mau": {"tren": "#ffe88a", "giua": "#ffc62e", "duoi": "#ff8c12", "vien": "#3d0c02", "sang": "#ffe070"}, "dien": 8, "hat": [["bui", 4, 10, 22]]}
+  "sieu_pham": {"chu": "Siêu Phàm", "mau": {"tren": "#ffffff", "giua": "#d6d9dd", "duoi": "#91969d", "vien": "#101215", "sang": "#ffffff"}, "hat": []},
+  "xuat_tran": {"chu": "Xuất Trần", "mau": {"tren": "#e9ffc6", "giua": "#8dee52", "duoi": "#3dbc2c", "vien": "#0a2a08", "sang": "#d8ffa0"}, "hat": [["bay", 7, 11, 46]]},
+  "lang_tuyet": {"chu": "Lăng Tuyệt", "mau": {"tren": "#9ff5c8", "giua": "#22cf82", "duoi": "#0a8c56", "vien": "#02241a", "sang": "#dcfff0"}, "hat": [["sao", 6, 24, 3]]},
+  "kinh_the": {"chu": "Kinh Thế", "mau": {"tren": "#dcf9ff", "giua": "#52d2ff", "duoi": "#1a98e8", "vien": "#05233f", "sang": "#e4fbff"}, "hat": []},
+  "ngu_khong": {"chu": "Ngự Không", "mau": {"tren": "#a6ccff", "giua": "#3a80ff", "duoi": "#1c50f2", "vien": "#040f38", "sang": "#cfe2ff"}, "hat": []},
+  "hon_thien": {"chu": "Hỗn Thiên", "mau": {"tren": "#b3a4ff", "giua": "#6c4cf0", "duoi": "#3e22b8", "vien": "#0d0530", "sang": "#ece6ff"}, "hat": [["sao", 4, 28, 2]]},
+  "so_phuong": {"chu": "Sồ Phượng", "mau": {"tren": "#ffb4ff", "giua": "#da3ef5", "duoi": "#8e16cc", "vien": "#2c0440", "sang": "#ffa0ee"}, "hat": [["bui", 12, 11, 34]]},
+  "tiem_long": {"chu": "Tiềm Long", "mau": {"tren": "#ffd070", "giua": "#ff7a1e", "duoi": "#dc380c", "vien": "#400a02", "sang": "#ffd070"}, "noi": 14, "hat": [["bui", 13, 12, 40]]},
+  "chi_ton": {"chu": "Chí Tôn", "mau": {"tren": "#ff5048", "giua": "#ee1426", "duoi": "#b80a1c", "vien": "#2c0206", "sang": "#ffe9a8"}, "noi": 14, "hat": [["sao", 4, 40, 2], ["bui", 10, 12, 40]]},
+  "vo_song": {"chu": "Vô Song", "mau": {"tren": "#fffbb4", "giua": "#ffe428", "duoi": "#ffc400", "vien": "#452800", "sang": "#fff07a"}, "dien": 8, "hat": [["bui", 5, 11, 24]]}
  }
 }

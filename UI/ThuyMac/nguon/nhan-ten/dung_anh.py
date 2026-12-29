@@ -124,35 +124,50 @@ def hai_ben(m, chan, hop):
     return x, (y - hop[1]) / hop[3] * h
 
 
-def goc_dien(r, hop, n=64):
-    """n điểm rải đều trên mép ngoài của viền chữ: x, y, góc hướng ra ngoài, số của điểm bắc cầu sang (-1 là không có)."""
+def goc_dien(r, hop, ngoai=44, cau=20):
+    """Điểm trên mép ngoài của viền chữ: x, y, góc hướng ra ngoài, số của điểm bắc cầu sang.
+    `ngoai` điểm đầu có khoảng trống phía trước để phóng ra ngoài (số cuối là -1), `cau` điểm sau bắc cầu sang nét gần đó."""
     f = nd.binary_fill_holes(r > .5 - 5.5 / 64)
     h, w = f.shape
+    dv = w / hop[2]
     gy, gx = np.gradient(nd.gaussian_filter(f.astype(float), 4))
     q = np.argwhere(f & ~nd.binary_erosion(f))
     huong = -np.array([gx[q[:, 0], q[:, 1]], gy[q[:, 0], q[:, 1]]]).T
     huong /= np.hypot(*huong.T)[:, None] + 1e-9
-    thoang = np.ones(len(q), bool)          # bỏ chỗ lõm trong chữ: phía trước phải trống ít nhất 26 đơn vị
-    for xa in (9, 14, 20, 26):
-        y, x = (q + huong[:, ::-1] * xa * w / hop[2]).round().astype(int).T
-        thoang &= ~f[y.clip(0, h - 1), x.clip(0, w - 1)]
-    q, huong = q[thoang], huong[thoang]
     p = np.array([hop[0] + (q[:, 1] + .5) / w * hop[2], hop[1] + (q[:, 0] + .5) / h * hop[3]]).T
-    chon = [0]
-    xa = np.full(len(p), np.inf)
-    for _ in range(n - 1):
-        xa = np.minimum(xa, np.hypot(*(p - p[chon[-1]]).T))
-        chon.append(int(xa.argmax()))
-    rng = np.random.default_rng(5)
-    rng.shuffle(chon)
-    p, huong = p[chon], huong[chon]
-    ra = []
-    for i in range(n):
-        v = p - p[i]
-        d = np.hypot(*v.T)
-        ung = np.flatnonzero((d > 26) & (d < 62) & (v @ huong[i] > -.2 * d) & (-(v * huong).sum(1) > -.2 * d))
-        ra.append([round(float(p[i, 0]), 1), round(float(p[i, 1]), 1), round(float(np.arctan2(huong[i, 1], huong[i, 0])), 3), int(rng.choice(ung)) if len(ung) else -1])
-    return ra
+    g = np.arctan2(huong[:, 1], huong[:, 0])
+
+    def trong(lech, tam):
+        ra = np.ones(len(q), bool)
+        for a in lech:
+            for xa in range(9, tam, 5):
+                y, x = (q[:, 0] + np.sin(g + a) * xa * dv).round().astype(int), (q[:, 1] + np.cos(g + a) * xa * dv).round().astype(int)
+                ra &= ~f[y.clip(0, h - 1), x.clip(0, w - 1)] | (y < 0) | (y >= h) | (x < 0) | (x >= w)
+        return ra
+
+    def rai(ung, n):
+        chon, xa = [ung[0]], np.full(len(ung), np.inf)
+        for _ in range(n - 1):
+            xa = np.minimum(xa, np.hypot(*(p[ung] - p[chon[-1]]).T))
+            chon.append(ung[int(xa.argmax())])
+        return chon
+
+    ra = [[*p[i], g[i], -1] for i in rai(np.flatnonzero(trong((-.7, -.35, 0, .35, .7), 60)), ngoai)]
+    dau = rai(np.flatnonzero(trong((0,), 28)), cau * 3)
+    con, cap = list(dau), []
+    while con and len(cap) < cau:           # ghép từng đôi điểm nhìn về phía nhau, mỗi điểm dùng một lần
+        i = con.pop(0)
+        for k in con:
+            v = p[k] - p[i]
+            d = np.hypot(*v)
+            if 26 < d < 62 and v @ huong[i] > -.1 * d and -v @ huong[k] > -.1 * d:
+                con.remove(k)
+                cap += [i, k]
+                break
+    print(f'điện: {ngoai} điểm phóng ra ngoài, {len(cap) // 2} đôi bắc cầu')
+    cap = (cap * cau)[:cau]
+    ra += [[*p[i], g[i], ngoai + (n ^ 1)] for n, i in enumerate(cap)]
+    return [[round(float(a), 1), round(float(b), 1), round(float(c), 3), int(e)] for a, b, c, e in ra]
 
 
 def goc_net(m, n):
