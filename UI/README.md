@@ -74,8 +74,8 @@ Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `ca
 |---|---|
 | `bo.json` | `ten`, `schema`, `nhom` (các nhóm style có), `font` (kiểu font và tên file, `ho` là họ font, `so_khong_deu` là các font có chữ số không cùng bề rộng), `mau_chu`; `ve` (ảnh mẫu và câu tả phong cách) chỉ cần khi dùng `gen.py`; `icon` chỉ cần khi có nhóm `icon` |
 | `font.json` | Chỉ cần khi dựng font bằng `dung_font.py`: tham số của từng font, khóa và giá trị mặc định ghi ở đầu script. `theo`: lấy tham số của font khác rồi ghi đè |
-| `lap.json` | `co`: cạnh dài nhất khi xuất, dòng sau đè dòng trước. `lat`: lề 9-slice theo tỉ lệ cạnh trái, trên, phải, dưới. `quang`: món có quầng sáng ngoài thân |
-| `tam/<nhóm>.json` | Từng tấm: `kho` khổ ảnh, `luoi` cột và hàng, `ghi` câu thêm cho cả tấm (`@tên` lấy từ `ghi_chung`), `mon` tên và mô tả món theo thứ tự đọc. Tấm sau đè hình cùng tên của tấm trước |
+| `lap.json` | `co`: cạnh dài nhất khi xuất, dòng sau đè dòng trước. `lat`: lề 9-slice theo tỉ lệ cạnh trái, trên, phải, dưới. `quang`: món có quầng sáng ngoài thân. `nhan`: nhóm hình nhãn dán, gồm độ dày viền theo tỉ lệ cạnh và màu viền; `cat.py` đặt hình vào khung vuông rồi thêm viền |
+| `tam/<nhóm>.json` | Từng tấm: `kho` khổ ảnh, `luoi` cột và hàng, `ghi` câu thêm cho cả tấm (`@tên` lấy từ `ghi_chung`), `mon` tên và mô tả món theo thứ tự đọc. Tấm sau đè hình cùng tên của tấm trước. Khóa `ve` ở đầu file thay `ve` của `bo.json` cho riêng nhóm |
 | `chu.json` | Chỉ cần khi có món mang chữ. `kieu`: màu chữ, màu viền, độ dày viền. `tam`: mỗi dòng gồm chữ, tâm x, tâm y, cao, rộng tối đa (tỉ lệ theo khung bao của món) và kiểu. Nền trống ở `nguon/tam-trong/` |
 
 ## Lệnh

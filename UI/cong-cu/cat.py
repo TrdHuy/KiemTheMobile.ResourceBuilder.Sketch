@@ -33,6 +33,10 @@ def tron(i,cao):
     r=nd.distance_transform_edt(np.pad(nd.binary_fill_holes(m),1))[round(cy)+1,round(cx)+1]-2
     A=np.array(i.convert('RGB').crop((round(cx-r),round(cy-r),round(cx+r),round(cy+r))).resize((cao,cao),Image.LANCZOS)); y,x=np.mgrid[:cao,:cao]+.5
     return Image.fromarray(np.dstack([A,np.uint8(np.clip(cao/2-.5-np.hypot(x-cao/2,y-cao/2)+.5,0,1)*255)]),'RGBA')
+def nhan(i,day,mau):
+    """Nhãn dán: đặt món giữa khung vuông, thêm viền ngoài dày `day` lần cạnh để nổi trên cả nền tối lẫn sáng."""
+    A=np.array(i); A[A[...,3]<24]=0; i=Image.fromarray(A); i=i.crop(i.getbbox()); s=round(max(i.size)*1.08); v=Image.new('RGBA',(s,s)); v.paste(i,((s-i.width)//2,(s-i.height)//2)); xa=nd.distance_transform_edt(np.asarray(v)[...,3]<128)
+    n=Image.new('RGBA',(s,s),mau); n.putalpha(Image.fromarray(np.uint8(np.clip(s*day-xa+.5,0,1)*255))); n.alpha_composite(v); return n
 def nhom(b,ten):
     kho={}; O=b.asset/ten/'mon'; O.mkdir(parents=True,exist_ok=True); CO,LAT=b.co,b.lat; tam={k:t for k,t in b.tam.items() if k.split('/')[0]==ten}
     if tam: [p.unlink() for p in O.glob('*.png')]
@@ -50,6 +54,7 @@ def nhom(b,ten):
             for n,ids in zip(ds_ten,ds):
                 q=np.isin(lab,[i+1 for i in ids]); B=A.copy(); B[~q]=0; ys,xs=np.flatnonzero(q.any(1)),np.flatnonzero(q.any(0)); ra.append((n,Image.fromarray(B[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1])))
         if t and ten in b.quy_uoc.dia_tron: ra=[(n,tron(i,CO[n])) for n,i in ra]
+        if t and ten in b.nhan: ra=[(n,nhan(i,*b.nhan[ten])) for n,i in ra]
         for n,i in ra:
             cao=CO.get(n)   # thu về cỡ dùng (gấp đôi cỡ hiện trên khung 2230x1080 để nét trên máy màn hình lớn)
             if t and cao and max(i.size)>cao: s=cao/max(i.size); i=i.resize((max(1,round(i.width*s)),max(1,round(i.height*s))),Image.LANCZOS)

@@ -75,6 +75,7 @@
    "vao-game/the_nv*"
   ],
   "12": [
+   "bieu-cam/*",
    "chan-dung/*",
    "chung/dau_check",
    "chung/nut_cong",

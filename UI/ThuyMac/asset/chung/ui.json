@@ -736,6 +736,7 @@
    "vao-game/nen_ban_do"
   ],
   "12": [
+   "bieu-cam/*",
    "chan-dung/*",
    "chung/dau_check",
    "chung/nut_cong",
@@ -1458,6 +1459,7 @@
    "vat-pham/*"
   ],
   "54": [
+   "bieu-cam/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/day_treo",
@@ -1478,6 +1480,7 @@
    "xa-hoi/micro"
   ],
   "55": [
+   "bieu-cam/*",
    "chung/bien_tieu_de",
    "chung/cuon_*",
    "chung/day_treo",

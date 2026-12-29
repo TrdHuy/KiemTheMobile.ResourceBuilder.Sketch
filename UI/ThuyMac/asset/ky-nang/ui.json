@@ -1752,6 +1752,7 @@
  },
  "man": {
   "12": [
+   "bieu-cam/*",
    "chan-dung/*",
    "chung/dau_check",
    "chung/nut_cong",

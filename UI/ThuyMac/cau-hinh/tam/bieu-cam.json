@@ -1,0 +1,296 @@
+{
+ "ve": {
+  "anh_mau": "nguon/bieu-cam/mau.png",
+  "phong_cach": "The attached image is OUR OWN approved wuxia chat emoji set: the large portrait on the left is the hero, the small ones show him in use. Style: simple bold emoji, very few strokes, flat colour areas with at most one soft shadow tone, thick dark brown-black ink outline of the same weight as in the attached image, bright clean colours, exaggerated facial features readable at 24 px."
+ },
+ "ghi_chung": {
+  "chung": "Every hero emoji is the SAME person as in the attached portrait: identical head shape and size, round topknot tied with a red cord, dark hair cap with the same side tufts, crimson headband, light peach skin, small round ears; only expression, hands and props change. The brows follow the emotion: soft, thin and sloping for gentle, sad, shy or tired faces, slanted only for fierce ones. Head only, no neck, no body; hands end in a closed rounded outline. Objects and hands without the hero contain no face. All 18 emojis have the same visual size, about 180 px, with wide clear margins. No white border, no shadow, no glow.",
+  "chung_2": "Every hero emoji is the SAME person as in the attached portrait: identical head shape and size, round topknot tied with a red cord, dark hair cap with the same side tufts, crimson headband, light peach skin, small round ears; only expression, hands and props change. The brows follow the emotion: soft, thin and sloping for gentle, sad, shy or tired faces, slanted only for fierce ones. Head only, no neck, no body unless the item asks for shoulders; hands end in a closed rounded outline. Objects and hands without the hero contain no face. All emojis have the same visual size, about 230 px, with wide clear margins. No white border, no shadow, no glow."
+ },
+ "tam": [
+  {
+   "ten": "dau",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    4
+   ],
+   "ghi": "",
+   "mon": {
+    "bc_2": "the hero laughing out loud: eyes as two upward arcs, huge open smiling mouth with upper teeth and red tongue",
+    "bc_15": "the hero dizzy: big black spiral eyes, wavy mouth, one small star circling above",
+    "bc_18": "the hero asleep: eyes as two downward arcs, a big blue snot bubble from the nose, two very bold sky-blue letters Z at the upper right",
+    "bc_29": "the hero awkward and speechless: eyes as flat short lines, small crooked mouth, one huge blue sweat drop on the temple",
+    "bc_31": "the hero astonished, scouting the distance: one hand shading the brow like a visor, very wide round eyes, small round open mouth",
+    "bc_34": "a single red peony flower with one green leaf on a short stem",
+    "bc_36": "a brown wine gourd with a red cord tipping golden wine into a small white bowl",
+    "bc_38": "a round pink pig head with big snout and floppy ears, happy closed eyes",
+    "bc_39": "a single broad curved sabre, steel blade pointing up right, red cloth tied on the hilt",
+    "bc_46": "the hero dozing off with chin propped on one fist, eyelids half closed, drool drop at the mouth, one very bold sky-blue letter Z",
+    "bc_57": "the hero in side view banging his forehead against a small complete grey brick wall piece on the right (closed outline on all four sides), eye squeezed shut, one yellow impact star",
+    "bc_64": "a round white rabbit head with two long upright ears, red eyes and pink cheeks",
+    "bc_79": "the hero acting cool: a wide indigo-blue cloth blindfold covering both eyes with a short knot at the side, INSTEAD of the headband, big confident one-sided smirk showing teeth",
+    "bc_81": "a whole pineapple standing upright, yellow with green crown",
+    "bc_83": "a white bone skull with big black eye sockets and a red headband, menacing",
+    "bc_87": "one triangular red watermelon slice with green rind and three black seeds",
+    "bc_91": "a yellow crescent moon resting on one small pale blue swirl cloud",
+    "bc_96": "a dark blue-grey swirl cloud with one big yellow lightning bolt",
+    "bc_99": "a fist with the thumb straight up, dark blue sleeve cuff with a red band",
+    "bc_114": "the hero terrified: enormous round white eyes with tiny pupils, pale blue upper face, huge tall open screaming mouth, both hands on the cheeks",
+    "bc_51": "same as bc_49",
+    "bc_52": "same as bc_50"
+   }
+  },
+  {
+   "ten": "vui",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_0": "the hero smiling softly, eyes as upward arcs, small closed smile, soft round brows",
+    "bc_1": "the hero grinning, eyes as upward arcs, wide row of upper teeth, mouth not open, small yellow twinkle at one tooth",
+    "bc_16": "the hero delighted, chin lifted, eyes as arcs, both hands on the cheeks with elbows out, three short yellow joy lines above the head",
+    "bc_21": "the hero proud, one eye winking, toothy grin, a fist thumping below the chin with a yellow impact burst",
+    "bc_22": "the hero mischievous huge zigzag-free grin: a giant block of clenched white teeth filling the lower half of the face, eyes squeezed into tiny arcs",
+    "bc_23": "the hero giggling behind one hand that covers the mouth, eyes as arcs, two small curved shake lines on both sides of the head",
+    "bc_28": "the hero stifling laughter: BOTH hands pressed over the mouth, cheeks puffed and pink, eyes squeezed as arcs, tears of laughter",
+    "bc_74": "the hero showing a dazzling crescent-moon grin, eyes open, one big white four-point sparkle on the teeth",
+    "bc_104": "the hero sly, head tilted, one eye half closed, lopsided toothy smirk, one hand stroking the chin",
+    "bc_105": "the hero winking one eye with a small yellow star beside it, closed smile",
+    "bc_106": "the hero goofy, dot eyes, open smile with exactly two big buck teeth",
+    "bc_13": "the hero forced awkward smile: tiny dot eyes, stiff rectangular mouth full of teeth, worried brows",
+    "bc_110": "the hero teasing: one finger pulling down the lower eyelid, long red tongue stuck out",
+    "bc_45": "the hero cheeky, one eye winking, tongue sticking out to one side, soft brows",
+    "bc_143": "the hero masked teaser: a dark violet cloth scarf pulled down under the chin, tongue out, narrow playful eyes",
+    "bc_130": "the hero cold grin: the upper half of the face in dark violet shadow with two white glowing slit eyes, thin white crescent smile",
+    "bc_19": "the hero scheming: narrow slanted eyes looking sideways, thin sly smile, two hands rubbing together under the chin",
+    "bc_136": "the hero arrogant: chin raised high, eyes closed, a puff of white air from the nose, mouth pouting smugly"
+   }
+  },
+  {
+   "ten": "tinh",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_11": "the hero lovestruck: both eyes are red hearts, tongue hanging out in an open smile",
+    "bc_12": "the hero madly in love: two huge red hearts bursting forward out of the eyes on springy lines, jaw wide open",
+    "bc_35": "the hero smitten: small pink heart floating beside the cheek, dreamy big sparkling eyes, pink cheeks, closed gentle smile, soft brows",
+    "bc_75": "the hero blowing a kiss: eyes closed, puckered lips, one red heart flying out to the side",
+    "bc_76": "the hero deeply embarrassed: entire face flushed red, eyes looking down, small wavy mouth, two puffs of steam above the head",
+    "bc_8": "the hero shy: eyes looking away and down, big pink cheeks, two index fingertips touching under the chin, soft raised brows",
+    "bc_107": "the hero begging: enormous round glossy puppy eyes, tiny trembling mouth, two hands clasped under the chin, soft worried brows",
+    "bc_108": "the hero charming: long eyelashes, pink cheeks, an open white paper folding fan covering the mouth",
+    "bc_127": "the hero blissful: both palms holding the cheeks, eyes as arcs, two pink peach blossoms beside the head",
+    "bc_129": "the hero romantic: holding a red rose by the stem between the teeth, one eye winking, one raised brow",
+    "bc_145": "the hero full of admiration: eyes are big yellow stars, mouth wide open in wonder",
+    "bc_5": "the hero weeping quietly: open glossy eyes, one blue teardrop under each eye, small sad mouth, soft sloping brows",
+    "bc_6": "the hero bawling: eyes squeezed shut, giant wide open crying mouth, two arcs of tears spraying out to both sides",
+    "bc_26": "the hero two thick straight blue streams of tears running from flat closed eyes down to the chin, small open mouth",
+    "bc_30": "the hero moved to tears: big shimmering wet eyes, trembling smile, hand on the chin, soft brows",
+    "bc_67": "the hero hurt feelings: head bowed, eyes closed, lower lip pushed out, one single small tear, soft sloping brows",
+    "bc_126": "the hero crying and rubbing one eye with a fist, lower lip trembling, tears dripping",
+    "bc_139": "the hero submerged up to the nose in a round blue pool of his own tears, only the upper half of the head above the water, sobbing eyes"
+   }
+  },
+  {
+   "ten": "gian",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_4": "the hero sad: soft sloping brows, dot eyes, downturned mouth",
+    "bc_50": "the hero gloomy: dull half-closed eyes, flat downturned mouth, a small grey rain cloud above the head",
+    "bc_49": "the hero queasy: face pale green, eyes squeezed like > <, cheeks puffed, one hand over the mouth",
+    "bc_70": "the hero disappointed: eyes closed, long sigh as a white puff of air from the mouth, soft sloping brows",
+    "bc_140": "the hero ashamed and defeated: face buried down on two folded arms so only hair, bun and headband show, dark vertical gloom lines above",
+    "bc_122": "the hero collapsed face down on the ground seen from above-side, bun drooping, a dark blue gloomy swirl over the head",
+    "bc_9": "the hero angry: bright red face, slanted brows, clenched jagged teeth",
+    "bc_10": "the hero exploding with rage: dark red face, giant roaring mouth with fangs, white steam jets shooting from both ears",
+    "bc_68": "the hero annoyed: frowning brows, narrowed eyes, tight grimace on one side, red vein mark on the temple",
+    "bc_71": "the hero vicious: glowing red slanted eyes, two fangs over the lower lip, purple aura flames around the head",
+    "bc_116": "the hero scolding: red cheeks, shouting mouth breathing a small orange flame, one hand pointing a finger forward",
+    "bc_128": "the hero calling out loudly: both hands cupped around the wide open mouth, three yellow sound lines",
+    "bc_27": "the hero silent: two plain horizontal lines for eyes and NO mouth at all, relaxed brows",
+    "bc_43": "the hero indifferent: eyes glancing to one side, short straight mouth, one brow raised",
+    "bc_66": "the hero contemptuous: heavy half-lidded eyes looking down, one corner of the mouth pulled down, head tilted back",
+    "bc_137": "the hero irritated: eyes squinting to thin slits, one twitching brow, wide straight mouth, small zigzag line at the temple",
+    "bc_119": "the hero glaring back over the shoulder: head turned three-quarter away, sideways eyes, pouting lips",
+    "bc_3": "the hero mildly surprised: round open eyes, raised soft brows, small letter-o shaped mouth"
+   }
+  },
+  {
+   "ten": "so",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_14": "the hero breaking into a cold sweat: upper half of the face dark blue with vertical lines, crooked grimace, several sweat drops",
+    "bc_20": "the hero bewildered: one big eye and one tiny eye, small open mouth, a green leaf landed on top of the head",
+    "bc_24": "the hero panicking: eyes pointing in two different directions, zigzag mouth, two hands grabbing the hair",
+    "bc_33": "the hero nervous: eyes glancing sideways, biting fingernails with both hands at the mouth, worried soft brows",
+    "bc_58": "the hero confused: a black tangled scribble above the head, uneven round eyes, squiggly mouth",
+    "bc_69": "the hero in an awkward spot: scratching the back of the head with one hand, slanted mouth, one brow up, one closed eye",
+    "bc_40": "the hero seeing stars: eyes are concentric rings, three small yellow stars orbiting on a ring around the head",
+    "bc_65": "the hero knocked out: X shaped eyes, tongue hanging out, a small white ghost wisp floating up from the mouth",
+    "bc_80": "the hero slapped: a big red handprint on one swollen cheek, teary resentful eyes",
+    "bc_133": "the hero in pain: eyes squeezed like > <, a big pink bump with a white crossed bandage on the head",
+    "bc_109": "the hero freezing: pale blue face, chattering square teeth, frost icicles on the headband, one white snowflake",
+    "bc_115": "the hero petrified: whole head turned to cracked grey stone, blank white eyes, dropped jaw",
+    "bc_125": "the hero struck by lightning: hair and bun standing on end, blank white eyes, two yellow lightning bolts at the sides",
+    "bc_121": "the hero face covered in black soot after an explosion, frizzy hair, only two white blinking eyes and white teeth visible, small grey smoke puff",
+    "bc_131": "the hero hypnotised: violet spiral eyes, a yellow paper strip talisman with a simple red squiggle stuck on the forehead, slack mouth",
+    "bc_132": "the hero hiding the face behind one open hand, one eye peeking between the fingers, blushing cheeks",
+    "bc_32": "the hero refusing to listen: both hands pressed over the ears, eyes tightly shut, mouth tight",
+    "bc_60": "the hero yawning: enormous yawning mouth half covered by a hand, eyes closed, one tear at the corner of the eye"
+   }
+  },
+  {
+   "ten": "tro",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_7": "the hero suspicious: one brow raised high, narrowed eyes, thumb and finger holding the chin, crooked closed mouth",
+    "bc_17": "the hero craving: sparkling eyes, mouth open in a smile with a long drip of drool",
+    "bc_25": "the hero bored: eyelids half closed, cheek squashed flat, a small grey sigh puff",
+    "bc_47": "the hero poisoned and vomiting: green face, sick eyes, a green stream pouring from the mouth, two purple bubbles",
+    "bc_48": "the hero vomiting: blank white round eyes, a pale rainbow stream of three pastel colours pouring from the wide open mouth",
+    "bc_54": "the hero drunk: red nose and cheeks, dazed spiral-ish half eyes, silly smile, an upside-down white wine bowl worn on top of the head",
+    "bc_72": "the hero mouth stitched shut with big black cross stitches, wide worried eyes",
+    "bc_73": "the hero whistling: puckered lips to one side, eyes looking up innocently, two curved air lines",
+    "bc_77": "the hero greedy to eat: a pair of wooden chopsticks in one fist, a steaming white rice bowl in front, tongue licking the lips",
+    "bc_78": "the hero meditating: serene closed eyes, calm straight mouth, a ring of brown prayer beads around the chin, small lotus below",
+    "bc_111": "the hero exhausted: big dark bags under drooping eyes, hair messy, mouth slack",
+    "bc_112": "the hero relieved: wiping the forehead with a white cloth in one hand, eyes closed, mouth blowing a small breath",
+    "bc_113": "the hero rolling the eyes: big white eyes with pupils at the very top, slanted unimpressed mouth",
+    "bc_117": "the hero snoring: lying sideways on a blue pillow, mouth open, two sky-blue letters Z",
+    "bc_118": "the hero spitting out tea: cheeks puffed, wide shocked eyes, a spray of brown tea drops, a small tea cup in one hand",
+    "bc_120": "the hero woozy and dreamy: one eye a small swirl and one half closed, wobbly smile, two small pastel butterflies around",
+    "bc_134": "the hero peeking: only the upper half of the face with wide round eyes above the top edge of a brown wooden plank, fingers gripping the edge",
+    "bc_135": "the hero frozen speechless: tiny pinpoint eyes, tiny line mouth, face pale, a grey wind swirl with a dry orange leaf blowing past"
+   }
+  },
+  {
+   "ten": "vo",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_123": "the hero cool and confident: a wide conical straw hat pulled low hiding one eye, sharp gaze, slight smirk",
+    "bc_124": "the hero charging: shouting mouth, one fist raising a short steel sword above the head",
+    "bc_138": "the hero puzzled: head tilted, finger on the cheek, one big teal question mark above the head",
+    "bc_141": "the hero hushing: index finger held upright in front of the closed lips, eyes looking at the viewer",
+    "bc_142": "the hero respectful martial salute: a fist pressed into an open palm in front of the chin, eyes gently closed, small smile, soft brows",
+    "bc_144": "the hero on guard: two clenched fists wrapped in white bandages raised in front of the chin, sharp eyes",
+    "bc_146": "the hero celebrating: both fists raised high above the head, cheering open mouth, eyes as arcs, a few confetti bits",
+    "bc_147": "the hero punching: one huge foreshortened fist flying toward the viewer covering the lower half of the face, orange speed lines",
+    "bc_92": "a grinning orange wooden pig mask with slanted sly eyes, red cheeks and a cord on each side",
+    "bc_41": "two hands with dark blue red-banded cuffs clapping, three yellow lines above",
+    "bc_42": "a big wooden mallet swinging down with a yellow impact star",
+    "bc_44": "a single plain glossy-free crimson heart",
+    "bc_37": "pink closed lips pursed for a kiss with a small pink heart beside",
+    "bc_53": "a firm handshake, one sleeve dark blue, the other sleeve crimson",
+    "bc_55": "a white messenger pigeon in flight carrying a small rolled letter with a red ribbon",
+    "bc_56": "bright red glossy parted lips showing a little white teeth",
+    "bc_59": "a yellow-green pear with one leaf",
+    "bc_61": "a single white auspicious swirl cloud with pale blue shading"
+   }
+  },
+  {
+   "ten": "do",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_62": "an open hand waving hello, dark blue cuff with red band, two curved motion lines at each side",
+    "bc_63": "a pink heart pierced diagonally by a wooden arrow with white fletching",
+    "bc_82": "a white steamed bun with twisted pleats on top and two wisps of steam",
+    "bc_84": "a green apple with one bite taken out and a leaf",
+    "bc_85": "a yellow-orange smiling sun with short triangular rays",
+    "bc_86": "a hand making a victory sign with two fingers up, dark blue cuff with red band",
+    "bc_88": "a bunch of three yellow bananas",
+    "bc_89": "a pile of three grey rocks",
+    "bc_90": "two red cherries on joined green stems with a leaf",
+    "bc_93": "a light grey swirl cloud with five blue raindrops below",
+    "bc_94": "one big bold brush-painted teal question mark",
+    "bc_95": "a yellow sun half hidden behind a pale blue swirl cloud",
+    "bc_97": "one big bold brush-painted crimson exclamation mark",
+    "bc_98": "a clenched fist seen straight from the front, wrapped in white bandages",
+    "bc_100": "a shiny red heart with a white highlight and two curved beating lines on each side",
+    "bc_101": "a round dark red wine jar sealed with a cream cloth and rope, plain with no label",
+    "bc_102": "a closed fist with only the little finger pointing down, dark blue cuff with red band",
+    "bc_103": "a short brown branch with one five-petal pink peach blossom and one bud"
+   }
+  },
+  {
+   "ten": "sua",
+   "kho": "1536x1024",
+   "luoi": [
+    6,
+    3
+   ],
+   "ghi": "@chung",
+   "mon": {
+    "bc_102": "a hand with the back facing us, dark blue cuff with red band at the bottom, thumb and three fingers curled into a fist, ONLY the LITTLE finger (the outermost, smallest one, at the far right edge of the hand) standing straight up; the index, middle and ring fingers are clearly folded",
+    "bc_110": "the hero teasing: both eyes open and playful, one hand beside the face with a fingertip pulling the lower eyelid slightly down showing a thin pink rim, the pulled eye still a normal round eye, long red tongue stuck out",
+    "bc_136": "the hero arrogant: eyes closed with long smug lashes-free arcs, big smug one-sided smile, one thumb pointing at himself below the chin, a small golden crown-shaped sparkle beside the head",
+    "bc_122": "the hero collapsed: head lying flat on its side on the ground, cheek squashed, blank white eyes, mouth open, a small dark blue swirl above, face clearly visible",
+    "bc_123": "the hero cool wanderer: a wide yellow conical straw hat replaces the topknot (no bun visible), hat brim shading the upper face, one sharp eye visible under the brim, a green grass stalk in the smirking mouth",
+    "bc_135": "the hero frozen speechless: pale bluish face, tiny pinpoint eyes, tiny straight mouth, one orange dry leaf and two short plain dark wind lines beside the head",
+    "bc_58": "the hero confused: uneven round eyes, squiggly mouth, a thick black spiral scribble floating clearly above and beside the bun, not overlapping the hair",
+    "bc_73": "the hero whistling: puckered round lips, one eyebrow raised, eyes closed happily, two bold teal curved air swooshes with dark outline coming from the lips to the right",
+    "bc_142": "the hero martial salute: directly in front of the chin the right fist pressed against the flat upright left palm (fist and palm clearly distinct), dark blue sleeves with red bands, eyes gently closed, small smile, soft brows",
+    "bc_25": "the hero bored to death: soft sloping brows, half closed eyes looking down, cheek squashed and lying on a flat forearm, mouth a small flat line",
+    "bc_94": "one big bold teal question mark with thick dark ink outline and one light highlight",
+    "bc_97": "one big bold crimson exclamation mark with thick dark ink outline and one light highlight",
+    "bc_40": "the hero seeing stars: both pupils crossed inward toward the nose, tongue slightly out, dizzy grin, three big yellow stars floating in an arc above the head, no ring",
+    "bc_144": "the hero on guard: fierce slanted brows, clenched mouth, two big bare fists with red wrist wraps raised side by side in front of the chin, knuckles toward the viewer",
+    "bc_108": "the hero charming and coy: soft thin curved brows, long eyelashes, eyes glancing sideways, pink cheeks, an open pink paper folding fan with dark outline covering the mouth",
+    "bc_139": "the hero up to the nose in a round pool of his own tears: pool with thick dark outline all around, sobbing eyes, two ripples",
+    "bc_78": "the hero meditating: serene closed eyes, calm small smile, both palms pressed together in front of the chin, one plain golden halo ring behind the head with dark outline",
+    "bc_137": "the hero irritated: one eye twitching half closed, the other a slit, brows lowered unevenly, mouth a wavy grimace, one hand scratching the cheek, three short dark irritation lines above the head"
+   }
+  },
+  {
+   "ten": "sua_2",
+   "kho": "1536x1024",
+   "luoi": [
+    4,
+    3
+   ],
+   "ghi": "@chung_2",
+   "mon": {
+    "bc_128": "the hero yelling in fury: slanted brows knitted together, wide glaring eyes with small pupils, NO blush, skin normal, huge square distorted open mouth showing upper and lower teeth, both hands cupped at the sides of the mouth, three jagged orange-red shout lines on one side",
+    "bc_123": "the hero as a cold cool wanderer: wide yellow conical straw hat pulled down so low that its brim COMPLETELY covers both eyes and the topknot, only nose-less lower face visible: one-sided smirk and a green grass stalk in the mouth, two short side hair locks",
+    "bc_142": "the hero martial salute seen from the front: an upright fist in the centre under the chin, wrapped from the right side by an open palm whose four straight fingers lie across the knuckles, sleeves indigo with red cuffs forming a V shape from both bottom corners, eyes closed, calm small smile",
+    "bc_21": "the hero proud, WITH shoulders and upper chest in an indigo wuxia robe with red collar: winking, toothy grin, one fist placed on the chest, small yellow impact star where it touches",
+    "bc_76": "the hero deeply embarrassed: whole face flushed red, two puffs of steam above the head, very big round glossy sparkling eyes looking down, soft sloping brows, tiny closed mouth",
+    "bc_138": "the hero puzzled: head tilted, one brow raised very high, the other brow flat and horizontal, NOT angry, both round eyes looking up toward one big teal question mark above the head, small o mouth, finger on the cheek",
+    "bc_25": "the hero bored: head tilted, one cheek squashed resting on a fist with three or four finger folds clearly visible, indigo sleeve with a red cuff band next to the hand going straight down to the lower corner, soft sloping brows, half-closed eyes, small flat mouth",
+    "bc_67": "the hero with hurt feelings: head bowed, eyes closed, soft sloping brows, small simple downturned mouth drawn as ONE single short line well inside the chin, no lip, no tongue, one single blue teardrop"
+   }
+  }
+ ]
+}

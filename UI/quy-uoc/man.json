@@ -217,6 +217,7 @@
   ["138", ["@hop_thoai", "hoat-dong/mat_ket_noi"]],
   ["141", ["@hop_thoai", "hoat-dong/ve_thanh", "hoat-dong/hoi_sinh", "hoat-dong/thuoc_hoi_sinh", "hoat-dong/trong_thuong"]],
   ["9 12 13 21 24-32 56-59 62-74 77-89 95 96", ["chan-dung/*"]],
-  ["12 17 39 40 42 43 127-130", ["ky-nang/*"]]
+  ["12 17 39 40 42 43 127-130", ["ky-nang/*"]],
+  ["12 18 54 55", ["bieu-cam/*"]]
  ]
 }

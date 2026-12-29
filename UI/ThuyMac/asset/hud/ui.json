@@ -461,6 +461,7 @@
    "vao-game/nen_ban_do"
   ],
   "12": [
+   "bieu-cam/*",
    "chan-dung/*",
    "chung/dau_check",
    "chung/nut_cong",
@@ -545,6 +546,7 @@
    "ky-nang/*"
   ],
   "18": [
+   "bieu-cam/*",
    "hud/bang_muc_chat",
    "hud/nut_auto",
    "hud/nut_chat",
