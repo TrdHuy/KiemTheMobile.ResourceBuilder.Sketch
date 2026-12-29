@@ -18,7 +18,13 @@
   [320, ["chan-dung/nam", "chan-dung/nu"]],
   [200, ["ky-nang/*"]],
   [160, ["vat-pham/*"]],
-  [160, ["trang-bi/*"]]
+  [160, ["trang-bi/*"]],
+  [560, ["dh_ca_nhan"]],
+  [440, ["dong_bang", "nen_ten", "npc_ten"]],
+  [370, ["npc_chuc"]],
+  [112, ["nv_nhan", "nv_tra", "co_bang", "tinh_anh", "boss"]],
+  [170, ["o_cap"]],
+  [300, ["thanh_doi", "thanh_don", "thanh_boss"]]
  ],
  "lat": {
   "the_nv": [0.24, 0.5, 0.06, 0.5],

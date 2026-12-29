@@ -1,0 +1,38 @@
+{
+ "ghi_chung": {
+  "khung": "These are horizontal name plates seen above characters in a game world, shown very small (about 40 px high), so use bold simple shapes, strong silhouette and high contrast. All decoration sits only in the left quarter and right quarter of each plate; the middle half is a plain, even, horizontally uniform dark band with straight parallel top and bottom edges, so it can be stretched. No glow or light haze around the plates: crisp edges. Every plate completely blank, no writing.",
+  "nho": "Shown very small in game (about 30 px), so bold simple shapes, thick dark ink outline, strong silhouette, high contrast. No glow, no light haze, crisp edges."
+ },
+ "tam": [
+  {
+   "ten": "khung",
+   "kho": "1536x1024",
+   "luoi": [2, 4],
+   "ghi": "@khung",
+   "mon": {
+    "dh_ca_nhan": "a personal title banner: a golden Chinese dragon head with short whiskers and mane at the left end facing left, joined to a long deep crimson lacquer brush-stroke band with a thin gold line along top and bottom edges, right end finishing in a short golden flame-like brush tail",
+    "dong_bang": "a long dark indigo-black ink brush stroke band, dry-brush frayed ends left and right, no metal trim at all",
+    "nen_ten": "a long soft black ink brush stroke band, slightly thicker than a line, gently frayed ends, no metal trim, no border",
+    "npc_ten": "a long deep forest-green ink brush stroke band with frayed dry-brush ends, no metal trim, no border",
+    "npc_chuc": "a slim elongated plaque of dark bronze-black lacquer with one thin aged-gold border and small notched ends, for a merchant or official"
+   }
+  },
+  {
+   "ten": "nho",
+   "kho": "1536x1024",
+   "luoi": [3, 3],
+   "ghi": "@nho",
+   "mon": {
+    "co_bang": "a small upright crimson clan pennant hanging from a short horizontal gold rod, swallow-tail bottom, thin gold edge, completely blank cloth",
+    "nv_nhan": "a golden diamond-shaped badge with dark lacquer centre holding one bold bright gold exclamation mark",
+    "nv_tra": "a golden diamond-shaped badge with dark lacquer centre holding one bold bright gold question mark",
+    "tinh_anh": "two crossed broad swords in glowing crimson and silver steel, bold",
+    "boss": "a fierce crimson demon skull with two short horns, bold",
+    "o_cap": "a small elongated hexagonal plaque, black lacquer, thin gold border, completely blank centre",
+    "thanh_doi": "a very thin long horizontal double health bar frame, about 9 times wider than tall: dark lacquer trough split by one thin horizontal line into a thick upper lane and a thin lower lane, thin gold border, small pointed gold tips at both ends, both lanes empty and black",
+    "thanh_don": "a very thin long horizontal single health bar frame, about 12 times wider than tall: one empty black trough, thin aged-gold border, small pointed gold tips at both ends",
+    "thanh_boss": "a long horizontal boss health bar frame, about 8 times wider than tall: one empty black trough, thick gold border, a small crimson-and-gold horned ornament at both ends"
+   }
+  }
+ ]
+}

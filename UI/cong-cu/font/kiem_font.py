@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kiem_font.py UI/<Style>: kiểm hai font đủ ký tự, đường nét, chiều cao dòng, số cùng bề rộng, chữ có dấu không trùng hình."""
+"""kiem_font.py UI/<Style>: kiểm mọi font khai trong bo.json: đủ ký tự, đường nét, chiều cao dòng, số cùng bề rộng (trừ font khai ở so_khong_deu), chữ có dấu không trùng hình."""
 import sys,unicodedata as U
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -20,7 +20,7 @@ def doc_ke(f):
         return 0
     return ke
 CAN=set(VN)|{chr(c) for c in range(32,127)}|set('Ð：（）')|set('…•·×−²‹›«»《》“”‘’–—'); hong=0
-for b in ('Title','Text'):
+for b in [k for k,v in BO.font.items() if k!='ho' and isinstance(v,str)]:
     p=BO.tep_font(b); f=TTFont(p); cm=f.getBestCmap(); gl=f['glyf']; hh=f['hhea']; loi=[]
     loi+=[f'thieu {c}' for c in sorted(CAN) if ord(c) not in cm]
     for c in CAN-{' '}:
@@ -28,7 +28,7 @@ for b in ('Title','Text'):
         if g.numberOfContours==0: loi.append(f'rong {c}')
         if g.yMax>hh.ascent or g.yMin<hh.descent: loi.append(f'tran dong {c}')
         if not g.isComposite() and len(g.coordinates)>900: loi.append(f'nhieu diem {c} {len(g.coordinates)}')
-    if len({f['hmtx'][cm[ord(c)]][0] for c in '0123456789'})!=1: loi.append('so khong deu')
+    if b not in BO.font.get('so_khong_deu',[]) and len({f['hmtx'][cm[ord(c)]][0] for c in '0123456789'})!=1: loi.append('so khong deu')
     F=ImageFont.truetype(str(p),64); h={}
     for c in VN:
         im=Image.new('L',(140,140)); ImageDraw.Draw(im).text((40,20),c,font=F,fill=255); h.setdefault(im.tobytes(),[]).append(c)

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Kiểm một bộ UI: kiem.py UI/<Style> [--nhom chung,hud]. Đủ món theo quy ước, nền trong suốt, lề hợp lệ, bảng màn trỏ đúng món. CI chạy cho mọi style."""
-import argparse, json, sys
+"""Kiểm một bộ UI: kiem.py UI/<Style> [--nhom chung,hud]. Đủ món theo quy ước, nền trong suốt, lề hợp lệ, bảng màn trỏ đúng món. CI chạy cho mọi style.
+Kiểm luôn cong-cu/ không chứa phần của style, theo mục "Đặt file ở đâu" trong UI/README.md."""
+import argparse, json, re, sys
 from fnmatch import fnmatch
+from pathlib import Path
 import numpy as np
 from PIL import Image
 from bo import Bo
@@ -66,8 +68,28 @@ def kiem_nhan_vat_dong(d, loi):
         loi.append(f'{d.name}/nhieu: phải là RGB')
 
 
+CHO_DUNG = {**dict.fromkeys(('.gdshader', '.luoi'), 'asset/<nhóm>/'), **dict.fromkeys(('.ttf', '.otf', '.woff', '.woff2'), 'asset/font/'),
+            **dict.fromkeys(('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'), 'asset/<nhóm>/ hoặc nguon/')}
+CHU = re.compile(r'''"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|#.*''')
+
+
+def kiem_cho_dat(ui, loi):
+    """cong-cu/ dùng chung cho mọi style nên không chứa shader, lưới, ảnh, font và không ghi cứng tên style trong code."""
+    ten = {t for p in ui.glob('*/cau-hinh/bo.json') for t in (p.parents[1].name, json.loads(p.read_bytes())['ten'])}
+    for p in sorted((ui / 'cong-cu').rglob('*')):
+        cho = p.relative_to(ui.parent)
+        if p.suffix.lower() in CHO_DUNG:
+            loi.append(f'{cho}: sai chỗ, chuyển tới UI/<Style>/{CHO_DUNG[p.suffix.lower()]}')
+        elif p.suffix in ('.py', '.gd', '.sh'):
+            # bỏ chú thích và chuỗi ba nháy, giữ số dòng
+            code = CHU.sub(lambda m: m[1] or '\n' * m[0].count('\n'), p.read_text())
+            for i, dong in enumerate(code.split('\n'), 1):
+                loi += [f'{cho}:{i}: ghi cứng tên style "{t}", nhận style qua đối số hoặc chuyển phần này tới UI/<Style>/nguon/' for t in sorted(ten) if t in dong]
+
+
 def kiem(b, chon=None):
     loi, tat, nang = [], set(), 0
+    kiem_cho_dat(Path(__file__).resolve().parents[1], loi)
     if la := set(b.nhom) - set(b.quy_uoc.nhom) - {'icon'}:
         loi.append(f'nhóm không có trong quy ước: {sorted(la)}')
     nhom = [g for g in b.nhom if g not in la and (not chon or g in chon)]
