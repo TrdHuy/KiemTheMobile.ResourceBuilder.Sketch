@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "objects": {
+    "model": {
+      "default": "BODY",
+      "geometry_sha256": "4d825933390ef3e75afc2ae69f0923a5d44147f1b350789e44d9c1a6b1649a1d",
+      "bone_groups": {
+        "HEAD": [
+          "Head"
+        ],
+        "LEFTHAND": [
+          "UpperArm.L",
+          "LowerArm.L"
+        ],
+        "WEPLEFT": [
+          "Palm.L",
+          "Index1.L",
+          "Index2.L",
+          "Index3.L",
+          "Middle1.L",
+          "Middle2.L",
+          "Middle3.L",
+          "Pinky1.L",
+          "Pinky2.L",
+          "Pinky3.L",
+          "Ring1.L",
+          "Ring2.L",
+          "Ring3.L",
+          "Thumb1.L",
+          "Thumb2.L",
+          "Thumb3.L"
+        ],
+        "RIGHTHAND": [
+          "UpperArm.R",
+          "LowerArm.R"
+        ],
+        "WEPRIGHT": [
+          "Palm.R",
+          "Index1.R",
+          "Index2.R",
+          "Index3.R",
+          "Middle1.R",
+          "Middle2.R",
+          "Middle3.R",
+          "Pinky1.R",
+          "Pinky2.R",
+          "Pinky3.R",
+          "Ring1.R",
+          "Ring2.R",
+          "Ring3.R",
+          "Thumb1.R",
+          "Thumb2.R",
+          "Thumb3.R"
+        ]
+      },
+      "mounted_legs": {
+        "left": [
+          "LowerLeg.L",
+          "Foot.L"
+        ],
+        "right": [
+          "LowerLeg.R",
+          "Foot.R"
+        ]
+      },
+      "cuts": [
+        {
+          "parts": [
+            "BODY",
+            "HEAD"
+          ],
+          "method": "plane",
+          "bounds": [
+            [
+              -0.13,
+              -0.16,
+              0.6401
+            ],
+            [
+              0.13,
+              0.16,
+              0.72
+            ]
+          ],
+          "point": [
+            0,
+            0,
+            0.667
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "parts": [
+            "BODY",
+            "LEFTHAND"
+          ],
+          "method": "weight",
+          "bounds": [
+            [
+              0.12,
+              -0.15,
+              0.36
+            ],
+            [
+              0.3,
+              0.16,
+              0.64
+            ]
+          ],
+          "bones": [
+            "UpperArm.L",
+            "LowerArm.L"
+          ],
+          "threshold": 0.5
+        },
+        {
+          "parts": [
+            "LEFTHAND",
+            "WEPLEFT"
+          ],
+          "method": "plane",
+          "bounds": [
+            [
+              0.665,
+              -0.15,
+              0.36
+            ],
+            [
+              0.78,
+              0.16,
+              0.64
+            ]
+          ],
+          "point": [
+            0.715,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "parts": [
+            "BODY",
+            "RIGHTHAND"
+          ],
+          "method": "weight",
+          "bounds": [
+            [
+              -0.3,
+              -0.15,
+              0.36
+            ],
+            [
+              -0.12,
+              0.16,
+              0.64
+            ]
+          ],
+          "bones": [
+            "UpperArm.R",
+            "LowerArm.R"
+          ],
+          "threshold": 0.5
+        },
+        {
+          "parts": [
+            "RIGHTHAND",
+            "WEPRIGHT"
+          ],
+          "method": "plane",
+          "bounds": [
+            [
+              -0.78,
+              -0.15,
+              0.36
+            ],
+            [
+              -0.665,
+              0.16,
+              0.64
+            ]
+          ],
+          "point": [
+            -0.715,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "face_runs": {
+        "HAIR": [
+          [
+            105870,
+            121339
+          ],
+          [
+            121345,
+            121556
+          ],
+          [
+            121557,
+            121559
+          ],
+          [
+            121570,
+            121573
+          ],
+          [
+            121575,
+            121766
+          ],
+          [
+            121785,
+            121971
+          ],
+          [
+            121999,
+            122164
+          ],
+          [
+            122207,
+            122353
+          ],
+          [
+            123045,
+            123046
+          ],
+          [
+            123047,
+            123165
+          ],
+          [
+            123446,
+            123448
+          ],
+          [
+            123449,
+            123450
+          ],
+          [
+            123451,
+            123553
+          ],
+          [
+            123554,
+            123560
+          ],
+          [
+            123834,
+            123909
+          ],
+          [
+            123913,
+            123915
+          ],
+          [
+            124187,
+            124242
+          ],
+          [
+            124518,
+            124560
+          ],
+          [
+            124860,
+            124862
+          ],
+          [
+            124863,
+            124865
+          ],
+          [
+            124866,
+            124893
+          ],
+          [
+            125227,
+            125229
+          ],
+          [
+            125235,
+            125236
+          ],
+          [
+            125241,
+            125243
+          ],
+          [
+            125244,
+            125245
+          ]
+        ]
+      }
+    }
+  },
+  "absent": [
+    "MANTLE"
+  ],
+  "clean_body_under_hair": true,
+  "hair_regions": {
+    "back": [
+      {
+        "point": [
+          0,
+          0.13,
+          0.885
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      }
+    ]
+  },
+  "hair_motion": {
+    "stiffness": 55,
+    "damping": 14,
+    "gravity": 0.8,
+    "wind": 0.7,
+    "clearance": 0.025
+  },
+  "topology_sha256": {
+    "model": "9aebd425a6b1b49c58593c6846622336b7a2e91322be8ae5dfb586d53b547174"
+  },
+  "secondary_motion": {
+    "version": 3,
+    "binding": "Head",
+    "max_island_faces": 0,
+    "compression": 0.28,
+    "chains": [
+      {
+        "id": "guide0",
+        "type": "hair",
+        "solver": "rod",
+        "center": -0.03771602362394333,
+        "radius": 0.04188071750104427,
+        "segments": 7,
+        "stretch": 2e-06,
+        "root": 0.00036,
+        "bend": 0.0001,
+        "tipMass": 1,
+        "gravity": 5,
+        "air": 0.21,
+        "phase": 0.0,
+        "inertia": 0.12,
+        "damping": 8,
+        "collision": [
+          "body",
+          "arms"
+        ]
+      },
+      {
+        "id": "guide1",
+        "type": "hair",
+        "solver": "rod",
+        "center": 0.0041646938771009445,
+        "radius": 0.04188071750104427,
+        "segments": 7,
+        "stretch": 2e-06,
+        "root": 0.00036,
+        "bend": 0.0001,
+        "tipMass": 1,
+        "gravity": 5,
+        "air": 0.21,
+        "phase": 0.45,
+        "inertia": 0.12,
+        "damping": 8,
+        "collision": [
+          "body",
+          "arms"
+        ]
+      },
+      {
+        "id": "guide2",
+        "type": "hair",
+        "solver": "rod",
+        "center": 0.04604541137814522,
+        "radius": 0.04188071750104427,
+        "segments": 7,
+        "stretch": 2e-06,
+        "root": 0.00036,
+        "bend": 0.0001,
+        "tipMass": 1,
+        "gravity": 5,
+        "air": 0.21,
+        "phase": 0.9,
+        "inertia": 0.12,
+        "damping": 8,
+        "collision": [
+          "body",
+          "arms"
+        ]
+      }
+    ],
+    "collision": {
+      "method": "mesh",
+      "margin": 0.016,
+      "iterations": 10
+    }
+  }
+}
