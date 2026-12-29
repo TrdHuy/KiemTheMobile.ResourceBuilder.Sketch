@@ -1,7 +1,7 @@
 # Nhãn trên đầu nhân vật (KiemTheMobile#335)
 
 Bộ hình, shader và lớp vẽ mẫu cho tên, thanh máu, danh hiệu, tài phú, quan hàm, NPC, quái, đồ rơi, biển bày bán và
-bong bóng chat. Kiểu chữ tài phú đã được Owner duyệt, các phần khác là đề xuất, chưa được duyệt.
+bong bóng chat. Kiểu chữ tài phú và mức gọn của quan hàm đã được Owner duyệt, các phần khác là đề xuất, chưa được duyệt.
 
 ## Tệp
 
@@ -286,7 +286,7 @@ Nằm trên cùng, chỉ có chữ và hiệu ứng, không khung. Bậc cao th�
 
 Bản thân, người đang chọn (`uu_tien` lớn hơn 0) và 8 người có quan hàm gần bản thân nhất giữ hiệu ứng đủ. Những người còn lại dùng mức `gon`:
 chỉ có chữ màu bậc, viền và ánh sáng mỏng, đứng yên. Không ai có `uu_tien` 2 thì tính từ giữa màn hình. Từ 8 người trở xuống thì không ai dùng mức `gon`.
-Tài phú không đổi. Kiểu dáng mức `gon` chưa được duyệt.
+Tài phú không đổi. Kiểu dáng mức `gon` đã được Owner duyệt.
 
 Số liệu ở `dong_nguoi` trong `cau-hinh/nhan-ten.json`, chạy `dong_goi.py` để đưa vào `nhan.json`:
 
