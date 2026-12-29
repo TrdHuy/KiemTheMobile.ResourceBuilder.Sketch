@@ -40,7 +40,7 @@ Ticket: [#362](https://github.com/TrdHuy/KiemTheMobile/issues/362). Quy trình d
 
 | Khóa | Chỗ dùng trên server |
 |---|---|
-| `hoi_sinh` | Điểm về thành và hồi sinh, hiện là `5237, 2910` |
+| `hoi_sinh` | Giữa làng, cho hồi sinh, về thành và Truyền Tống Phù (Truyền Tống Phù hiện là `5237, 2910`) |
 | `xa_phu` | Đích Xa Phu và AutoPath tới map 5, hiện là `6141, 2227` |
 | `con_lon_ho_phap` | `ConLonHoPhap.lua`, hiện là `2750, 3090` |
 | `tu_map` | `ToX, ToY` của cổng về map 5, khóa là mã map xuất phát |
