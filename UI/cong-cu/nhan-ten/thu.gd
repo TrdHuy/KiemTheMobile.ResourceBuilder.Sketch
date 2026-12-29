@@ -71,7 +71,7 @@ func doc_hang(ti:float):
 		r.quan_ham = lop.bac_cua("quan_ham",r.office)
 		r.danh_hieu = lop.bac_cua("danh_hieu",112 if r.personal.begins_with("Quán Quân") else 111 if r.personal.begins_with("Tân nhân") else 3)
 		if not lop.hinh:   # client tự có tên bậc nên thiếu gói vẫn hiện chữ
-			r.tai_phu = {300000:{"khung":"tp_vo_song","chu":"Vô Song"},600:{"khung":"tp_sieu_pham","chu":"Siêu Phàm"}}.get(int(r.mantle),{})
+			r.tai_phu = {300000:{"chu":"Vô Song","mau":"ffe428"},600:{"chu":"Siêu Phàm","mau":"d6d9dd"}}.get(int(r.mantle),{})
 			r.quan_ham = {"chu":"Hoàng Đế"} if r.office==8 else {}
 			r.erase("danh_hieu")
 	hang.khac = [{"id":1,"kieu":"roi","point":Vector2(1010,600)*ti,"name":"Huyền Tinh (cấp 7)","color":Color("ffb35a"),"quy":true},{"id":2,"kieu":"roi","point":Vector2(1190,640)*ti,"name":"Kim Sang Dược","color":Color("f4f1e8")},

@@ -1,4 +1,4 @@
-"""Ảnh của 8 quan hàm Thủy Mặc: chữ dạng khoảng cách, vật trang trí, nhiễu. Đọc cau-hinh/quan-ham.json, hinh-ve.json và font Title.
+"""Ảnh của 8 quan hàm và 10 bậc tài phú Thủy Mặc: chữ dạng khoảng cách, vật trang trí, nhiễu. Đọc cau-hinh/quan-ham.json, tai-phu.json, hinh-ve.json và font.
 Các kênh màu theo đúng cách quan-ham.gdshader đọc. cong-cu/nhan-ten/dung_hieu_ung.py gọi anh()."""
 import heapq, json
 import numpy as np
@@ -97,6 +97,125 @@ def quang_nhan(o, hao, cao):
     return np.dstack([np.asarray(Image.fromarray(np.float32(o[..., i])).resize((w, cao), Image.LANCZOS)) for i in range(4)]).clip(0, 1)
 
 
+def diem_net(m, n, rng):
+    """n điểm rải trên nét, xếp từ trái sang phải."""
+    y, x = np.nonzero(m)
+    i = np.sort(rng.choice(len(x), n, replace=False))
+    i = i[np.argsort(x[i])]
+    return x[i], y[i]
+
+
+def mep_tren(m, chan, hop, cao):
+    """Điểm mép trên của các cột không có dấu thanh, dấu mũ và không sát dấu."""
+    tren = np.where(m.any(0), m.argmax(0), cao)
+    y = hop[1] + (tren + .5) / cao * hop[3]
+    dau = nd.binary_dilation(y < chan - 80, iterations=round(12 / hop[3] * cao))
+    x = np.flatnonzero((y < chan - 40) & ~dau)
+    return x, tren[x]
+
+
+def hai_ben(m, chan, hop):
+    """Chỗ bụi bay lên ở hai bên nhãn, cách nét 6 tới 20 đơn vị, để không giống dấu chữ hay dấu câu."""
+    h, w = m.shape
+    x = np.flatnonzero(m.any(0))
+    cach = np.arange(6, 20.5, .5) * w / hop[2]
+    x = np.concatenate([x[0] - cach, x[-1] + cach])
+    y = chan - 5 - 35 * np.random.default_rng(3).random(len(x))
+    return x, (y - hop[1]) / hop[3] * h
+
+
+def goc_dien(r, hop, ngoai=44, cau=20):
+    """Điểm trên mép ngoài của viền chữ: x, y, góc hướng ra ngoài, số của điểm bắc cầu sang.
+    `ngoai` điểm đầu có khoảng trống phía trước để phóng ra ngoài (số cuối là -1), `cau` điểm sau bắc cầu sang nét gần đó."""
+    f = nd.binary_fill_holes(r > .5 - 5.5 / 64)
+    h, w = f.shape
+    dv = w / hop[2]
+    gy, gx = np.gradient(nd.gaussian_filter(f.astype(float), 4))
+    q = np.argwhere(f & ~nd.binary_erosion(f))
+    huong = -np.array([gx[q[:, 0], q[:, 1]], gy[q[:, 0], q[:, 1]]]).T
+    huong /= np.hypot(*huong.T)[:, None] + 1e-9
+    p = np.array([hop[0] + (q[:, 1] + .5) / w * hop[2], hop[1] + (q[:, 0] + .5) / h * hop[3]]).T
+    g = np.arctan2(huong[:, 1], huong[:, 0])
+
+    def trong(lech, tam):
+        ra = np.ones(len(q), bool)
+        for a in lech:
+            for xa in range(9, tam, 5):
+                y, x = (q[:, 0] + np.sin(g + a) * xa * dv).round().astype(int), (q[:, 1] + np.cos(g + a) * xa * dv).round().astype(int)
+                ra &= ~f[y.clip(0, h - 1), x.clip(0, w - 1)] | (y < 0) | (y >= h) | (x < 0) | (x >= w)
+        return ra
+
+    def rai(ung, n):
+        chon, xa = [ung[0]], np.full(len(ung), np.inf)
+        for _ in range(n - 1):
+            xa = np.minimum(xa, np.hypot(*(p[ung] - p[chon[-1]]).T))
+            chon.append(ung[int(xa.argmax())])
+        return chon
+
+    ra = [[*p[i], g[i], -1] for i in rai(np.flatnonzero(trong((-.7, -.35, 0, .35, .7), 60)), ngoai)]
+    dau = rai(np.flatnonzero(trong((0,), 28)), cau * 3)
+    con, cap = list(dau), []
+    while con and len(cap) < cau:           # ghép từng đôi điểm nhìn về phía nhau, mỗi điểm dùng một lần
+        i = con.pop(0)
+        for k in con:
+            v = p[k] - p[i]
+            d = np.hypot(*v)
+            if 26 < d < 62 and v @ huong[i] > -.1 * d and -v @ huong[k] > -.1 * d:
+                con.remove(k)
+                cap += [i, k]
+                break
+    print(f'điện: {ngoai} điểm phóng ra ngoài, {len(cap) // 2} đôi bắc cầu')
+    cap = (cap * cau)[:cau]
+    ra += [[*p[i], g[i], ngoai + (n ^ 1)] for n, i in enumerate(cap)]
+    return [[round(float(a), 1), round(float(b), 1), round(float(c), 3), int(e)] for a, b, c, e in ra]
+
+
+def goc_net(m, n):
+    """n đầu nét nhọn hoặc góc ngoài, cách xa nhau."""
+    phu = nd.gaussian_filter(m.astype(float), 5)
+    phu[~(m & ~nd.binary_erosion(m))] = 9
+    ra = []
+    for i in np.argsort(phu, None)[:4000]:
+        y, x = divmod(int(i), m.shape[1])
+        if all(np.hypot(x - a, (y - b)) > m.shape[1] / (n + 3) for a, b in ra):
+            ra.append((x, y))
+        if len(ra) == n:
+            break
+    return np.array(ra).T
+
+
+def tai_phu(style):
+    """Chữ của 10 bậc tài phú và số đo từng chữ, đơn vị: cỡ chữ là 100."""
+    ch = json.loads((style / 'cau-hinh/tai-phu.json').read_bytes())
+    tep = style / 'asset/font' / (json.loads((style / 'cau-hinh/bo.json').read_bytes())['font'][ch['font']] + '.ttf')
+    chan = ((512 - 520 + ImageFont.truetype(str(tep), CO * 2).getmetrics()[0]) / 2 - 256) * 100 / CO
+    hinh, do, W, x, y, hang, cho = {}, {}, 512, 0, 0, 0, {}
+    for i, (ten, b) in enumerate(ch['bac'].items()):
+        hinh[ten], k = chu(b['chu'], tep)
+        h, w = hinh[ten].shape[:2]
+        doi = 100 / CO / DV                     # đơn vị quan hàm sang đơn vị tài phú
+        hop = [v * doi for v in k['hop']]
+        m = hinh[ten][..., 0] > .5
+        lay = lambda q: [[round(float(hop[0] + (a + .5) / w * hop[2]), 1), round(float(hop[1] + (b + .5) / h * hop[3]), 1)] for a, b in zip(*q)]
+        ys, xs = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0))
+        a, b0, c, d = (*lay(([xs[0]], [ys[0]]))[0], *lay(([xs[-1]], [ys[-1]]))[0])
+        do[ten] = {'rong': k['rong'] * doi, 'chan': round(chan, 1), 'hop': hop, 'muc': [a, b0, c - a, d - b0], 'dinh': lay(mep_tren(m, chan, hop, h)), 'ben': lay(hai_ben(m, chan, hop)), **({'dien': goc_dien(hinh[ten][..., 0], hop)} if 'dien' in b else {}), 'net': lay(diem_net(m, 40, np.random.default_rng(i))), 'goc': lay(goc_net(m, 6))}
+    for ten in sorted(hinh, key=lambda t: (-hinh[t].shape[0], -hinh[t].shape[1])):
+        h, w = hinh[ten].shape[:2]
+        if x + w + 4 > W:
+            x, y, hang = 0, y + hang, 0
+        cho[ten] = (x + 2, y + 2)
+        x, hang = x + w + 4, max(hang, h + 4)
+    H = 4 * -(-(y + hang) // 4)
+    A = np.zeros((H, W, 3))
+    for ten, (x, y) in cho.items():
+        h, w = hinh[ten].shape[:2]
+        A[y:y + h, x:x + w] = hinh[ten][..., :3]
+        do[ten]['uv'] = [x / W, y / H, w / W, h / H]
+    print(f'tai-phu.png {W}x{H}')
+    return Image.fromarray(np.uint8(A * 255 + .5)), {**ch, 'do': do}
+
+
 def anh(style):
     """Trả (các ảnh, số liệu cho dung_luoi.gd). Mỗi ảnh là (tên trong bảng kê, tên tệp, ảnh, có mipmap không)."""
     ch = json.loads((style / 'cau-hinh/quan-ham.json').read_bytes())
@@ -122,5 +241,6 @@ def anh(style):
         A[y:y + h, x:x + w] = hinh[ten]
         (bang['chu'] if ten in bang['chu'] else bang['hinh'])[ten]['o'] = [x, y, w, h]
     print(f'quan-ham.png {W}x{H}', {t: v['rong'] for t, v in bang['chu'].items()})
-    return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False)],
-            {**ch, 'atlas': [W, H], **bang})
+    tp, so_tp = tai_phu(style)
+    return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False), ('tai_phu', 'tai-phu.png', tp, True)],
+            {**ch, 'atlas': [W, H], **bang, 'tai_phu': so_tp})

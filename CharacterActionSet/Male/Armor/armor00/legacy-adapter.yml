@@ -12,6 +12,8 @@ chains:
   - bones: [UpperArm.R, LowerArm.R, Palm.R]
     length_factor: 0.88
     hand_factor: 0.90
+# Đầu và tóc A3 thu cùng tỷ lệ với bàn tay cho cân người.
+head_factor: 0.90
 # Đặt xương đòn gần cổ hơn. Giữ nguyên độ dài xương đòn.
 # Mỗi bên dịch 0,011 BU, quy đổi một lần sang trục cục bộ của xương.
 collar_local_bu:

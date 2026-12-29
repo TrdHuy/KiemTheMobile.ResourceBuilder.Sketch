@@ -1,0 +1,44 @@
+name: Bật hoặc tắt ASTC cho client Godot
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: "on: client tải gói ASTC. off: client quay về PNG. Kết quả là một PR trên Client.Resources_001"
+        required: true
+        type: choice
+        options: ['on', 'off']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-godot
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    name: Đổi khóa textures
+    if: github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: |
+            tools/godot_atlas
+            .github/scripts/character_sprites
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Kiểm gói rồi tạo PR
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          STATE: ${{ inputs.state }}
+          ORIGIN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
+          gh auth setup-git
+          python .github/scripts/character_sprites/godot_textures.py "$STATE" --work "$RUNNER_TEMP/target.git" \
+            --origin "$ORIGIN" --run "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"

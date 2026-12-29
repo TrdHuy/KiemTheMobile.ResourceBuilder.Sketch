@@ -9,16 +9,16 @@ const DAI := 420.0
 const MUC_CHUNG := {"sang":"#ffd257","quet":0.0,"giay":4,"tho":0.0,"tren":"#fff6cf","duoi":"#ffd257","vien":"#1a100a"}
 # Màu chữ khi thiếu nhan.json, để quái mạnh và bậc thấp vẫn phân biệt được.
 const MUC_THIEU := {"boss":{"tren":"#ffe2c0","duoi":"#ff5a3c","vien":"#360404"},"tinh_anh":{"tren":"#ffd9b0","duoi":"#ff8a4a","vien":"#360806"}}
-const NEN_PHANG := {"dh_ca_nhan":["5a1410","e0b04a"],"tp_vo_song":["3c0c10","e8b54a"],"tp_sieu_pham":["2b3034","a9b2b8"],
-	"dong_bang":["141c26",""],"nen_ten":["14141a",""],"npc_ten":["10301f",""],"npc_chuc":["1c1713","b8924c"],"o_cap":["11151a","b8924c"],
+const NEN_PHANG := {"dh_ca_nhan":["5a1410","e0b04a"],"dong_bang":["141c26",""],"nen_ten":["14141a",""],"npc_ten":["10301f",""],"npc_chuc":["1c1713","b8924c"],"o_cap":["11151a","b8924c"],
 	"thanh_hp":["0c0d10","e0b04a"],"thanh_mp":["0c0d10","e0b04a"],"thanh_boss":["0c0d10","e0b04a"],"bien_ban":["18222e","b8924c"],"bong_bong":["18222e","b8924c"]}
 # Các bảng từ đây tới KIEU chỉ dùng khi thiếu nhan.json, có gói thì số trong gói thay thế. Tính trên khung hình 2230x1080.
-const CAO := {"dh_ca_nhan":36,"tp_sieu_pham":32,"tp_vo_song":36,"dong_bang":36,"npc_ten":38,"npc_chuc":30,"o_cap":28,"thanh_hp":20,"thanh_mp":16,
+const CAO := {"dh_ca_nhan":36,"dong_bang":36,"npc_ten":38,"npc_chuc":30,"o_cap":28,"thanh_hp":20,"thanh_mp":16,
 	"thanh_boss":44,"bien_ban":42}
 const RONG_THANH := {"vai":170.0,"":140.0,"tinh_anh":180.0,"boss":220.0}
 const MAU := {"mp":"3d9dff","quai":"f2402c","bang":"cfe8f5","danh_hieu":"a9e6a0","npc":"d9f5d0","npc_chuc":"f2d48a","cap":"f3e6c4","ten_quai":"fff4e2",
 	"pk":"ff7a5a","bien":"ffe9a8","chat":"f4ecd8"}
 const RONG_CHAT := 350.0
+const LE_CANH := 14.0     # khe giữa chữ của bậc và thanh máu
 const TANG := 4          # số tầng tách nhãn đè nhau; tầng cuối cùng nữa dành cho bong bóng chat
 const MO_TANG := [0.55,0.6,0.72,1.0,1.0]   # độ mờ từng tầng, từ sau ra trước. Đặt ở lớp: độ mờ khác nhau trong một lớp sẽ làm vỡ mẻ vẽ
 const CHE_AN := 3        # bị từng này nhãn đang hiện che lên thì ẩn hẳn
@@ -35,7 +35,7 @@ const LOP := ["khung","ruot","hao_qh","vien_qh","vien_lon","vien_nho","chu_qh","
 var hinh:Texture2D
 var hieu := HieuUng.new()
 var xuat_hien := true    # màn xuất hiện của hiệu ứng khi người chơi vừa hiện ra hoặc vừa đổi bậc
-var dang_hien := {}      # khóa nhãn đang chạy màn xuất hiện -> lúc bắt đầu
+var dang_hien := {}      # khóa nhãn đang chạy màn xuất hiện -> {chỗ đặt: lúc bắt đầu}
 var bang := {}
 var font_ten:Font = ThemeDB.fallback_font
 var font_phu:Font = ThemeDB.fallback_font
@@ -325,6 +325,7 @@ func de_nhau(a:Dictionary,b:Dictionary) -> bool:
 func vung(khoa:String) -> Rect2:
 	return Rect2(song[khoa].goc+song[khoa].hop.position,song[khoa].hop.size) if song.has(khoa) else Rect2()
 
+# Bậc không khai khung thì vẽ bằng hiệu ứng tên muc, hoặc chữ có viền khi không có hiệu ứng đó.
 # Tra bậc trong nhan.json: tai_phu, quan_ham theo mốc lớn nhất không vượt giá trị; danh_hieu theo khoảng mã.
 func bac_cua(loai:String,gia_tri:float) -> Dictionary:
 	var ra := {}
@@ -333,7 +334,7 @@ func bac_cua(loai:String,gia_tri:float) -> Dictionary:
 			if gia_tri>=b.moc:
 				ra = b
 		elif gia_tri>=b.tu and gia_tri<=b.den:
-			return {"khung":b.khung,"chu":"","muc":b.muc}
+			return {"khung":b.get("khung",""),"chu":"","muc":b.muc}
 	return {"khung":ra.get("khung",""),"chu":ra.ten,"muc":ra.muc} if ra else {}
 
 func do_chu(kieu:String,noi_dung:String) -> float:
@@ -483,12 +484,7 @@ func xep_vai(row:Dictionary):
 		trai = than.position.x
 		phai = than.end.x
 	if row.get("tai_phu"):
-		var ten:String = row.tai_phu.khung
-		var bac:String = row.tai_phu.get("muc","")
-		var rong := do_chu("nho",row.tai_phu.chu)
-		var tam := Vector2(trai-2*ty-le_phai(ten)-rong/2,giua)
-		khung(ten,tam,rong,bac)
-		chu(row.tai_phu.chu,tam,"nho",Color.WHITE,bac if bac else "danh_hieu")
+		canh_thanh(row.tai_phu,trai,giua)
 	if row.get("doi"):
 		bieu_tuong("doi_truong" if row.doi=="truong" else "doi_vien",Vector2(phai+22*ty,giua))
 		phai += 42*ty
@@ -519,23 +515,58 @@ func xep_vai(row:Dictionary):
 	if row.get("quan_ham"):
 		dong_hieu_ung(row.quan_ham,y)
 
+# Bậc đặt bên trái thanh, mép phải cách `trai`. Khai khung thì là khung và chữ; không thì là hiệu ứng, thiếu hiệu ứng thì là chữ
+# có viền theo màu của muc, hoặc màu `mau` trong hàng khi thiếu cả nhan.json.
+func canh_thanh(d:Dictionary,trai:float,giua:float):
+	var ten:String = d.get("khung","")
+	var bac:String = d.get("muc","")
+	var noi_dung:String = d.get("chu","")
+	if ten:
+		var rong := do_chu("nho",noi_dung)
+		var tam := Vector2(trai-2*ty-le_phai(ten)-rong/2,giua)
+		khung(ten,tam,rong,bac)
+		chu(noi_dung,tam,"nho",Color.WHITE,bac if bac else "danh_hieu")
+		return
+	var m := muc_co(d)
+	if m:
+		var h:Dictionary = hieu.lay(bac,m)
+		var phai:float = h.vung.map(func(v): return v.end.x).max()
+		hieu_ung("canh",bac,m,Vector2(trai-LE_CANH*ty-phai*h.co*ty,giua+2*ty))
+		return
+	chu(noi_dung,Vector2(trai-LE_CANH*ty-do_chu("lon",noi_dung)/2,giua),"lon",Color(d.get("mau",MUC_CHUNG.sang)),bac if bang.get("muc",{}).has(bac) else "")
+
+# Mức hiệu ứng dùng cho một bậc, rỗng là gói không có hoặc không chạy được.
+func muc_co(d:Dictionary) -> String:
+	var ten:String = d.get("muc","")
+	if d.get("day_du",false) and hieu.co(ten,"day_du"):
+		return "day_du"
+	return "nhe" if hieu.co(ten,"nhe") else ""
+
+# Đặt hiệu ứng `ten` vào một chỗ của nhãn đang dựng, gốc lưới ở `tam`. Mỗi nhãn có thể có nhiều chỗ.
+func hieu_ung(cho:String,ten:String,m:String,tam:Vector2):
+	var h:Dictionary = hieu.lay(ten,m)
+	var f:float = h.co*ty
+	for v in h.vung:
+		noi(Rect2(tam+v.position*f,v.size*f))
+	if not bat.has("hu"): bat.hu = {}
+	if not bat.has("hu_cu"): bat.hu_cu = {}
+	var cu:Array = bat.hu_cu.get(cho,["",bat.pha])      # bậc và pha lần dựng trước
+	if xuat_hien and cu[0]!=ten:
+		if not dang_hien.has(bat.khoa): dang_hien[bat.khoa] = {}
+		dang_hien[bat.khoa][cho] = gio
+		cu[1] = hieu.pha_dau(ten,m,gio,cu[1])
+	bat.hu_cu[cho] = [ten,cu[1]]
+	bat.hu[cho] = [ten,m,Transform2D(0,Vector2(f,f),0,tam),cu[1]]
+	ve_hieu_ung(bat)
+
 # Dòng vẽ bằng gói hiệu ứng: {"muc": tên hiệu ứng, "chu": chữ thay thế, "day_du": dùng mức đầy đủ nếu có}. y là mép dưới.
 # Gói không có hoặc không chạy được hiệu ứng này thì còn chữ có viền sáng.
 func dong_hieu_ung(d:Dictionary,y:float):
 	var ten:String = d.get("muc","danh_hieu")
-	var m := "day_du" if d.get("day_du",false) and hieu.co(ten,"day_du") else "nhe"
-	if hieu.co(ten,m):
+	var m := muc_co({"muc":ten,"day_du":d.get("day_du",false)})
+	if m:
 		var h:Dictionary = hieu.lay(ten,m)
-		var f:float = h.co*ty
-		var tam := Vector2(0,y-h.nang*f-8*ty)
-		for v in h.vung:
-			noi(Rect2(tam+v.position*f,v.size*f))
-		bat.hu = [ten,m,Transform2D(0,Vector2(f,f),0,tam)]
-		if xuat_hien and bat.get("hu_cu","")!=ten:
-			dang_hien[bat.khoa] = gio
-			bat.pha = hieu.pha_dau(ten,m,gio,bat.pha)
-		bat.hu_cu = ten
-		ve_hieu_ung(bat,0.0 if dang_hien.has(bat.khoa) else 1.0)
+		hieu_ung("tren",ten,m,Vector2(0,y-h.nang*h.co*ty-8*ty))
 		return
 	var tam := Vector2(0,y-24*ty)
 	var cao_chu := co("qh")
@@ -544,10 +575,19 @@ func dong_hieu_ung(d:Dictionary,y:float):
 	font_quan.draw_string_outline(o("hao_qh"),at,noi_dung,HORIZONTAL_ALIGNMENT_LEFT,-1,cao_chu,roundi(cao_chu*0.42),Color(Color(muc(ten).sang),0.4))
 	chu(noi_dung,tam,"qh",Color.WHITE,ten)
 
-func ve_hieu_ung(nhan:Dictionary,tien:float):
-	var r:RID = o("hu_"+hieu.lay(nhan.hu[0],nhan.hu[1]).vat_lieu)
-	RenderingServer.canvas_item_clear(r)
-	hieu.ve(r,nhan.hu[0],nhan.hu[1],nhan.hu[2],tien,nhan.pha)
+# Vẽ lại mọi hiệu ứng của nhãn. Trả về true nếu còn màn xuất hiện đang chạy.
+func ve_hieu_ung(nhan:Dictionary) -> bool:
+	var dau:Dictionary = dang_hien.get(nhan.khoa,{})
+	var con := false
+	for h in nhan.hu.values():
+		RenderingServer.canvas_item_clear(o("hu_"+hieu.lay(h[0],h[1]).vat_lieu))
+	for cho in nhan.hu:
+		var h:Array = nhan.hu[cho]
+		var m:Dictionary = hieu.lay(h[0],h[1])
+		var tien:float = (gio-dau[cho])/maxf(m.hien,0.001) if dau.has(cho) else 1.0
+		con = con or tien<1.0
+		hieu.ve(o("hu_"+m.vat_lieu),h[0],h[1],h[2],tien,h[3])
+	return con
 
 func chay_man_hien():
 	for khoa in dang_hien.keys():
@@ -555,11 +595,9 @@ func chay_man_hien():
 		if nhan==null or not nhan.get("hu"):
 			dang_hien.erase(khoa)
 			continue
-		var tien:float = (gio-dang_hien[khoa])/maxf(hieu.lay(nhan.hu[0],nhan.hu[1]).hien,0.001)
-		if tien>=1.0:
-			dang_hien.erase(khoa)
 		bat = nhan
-		ve_hieu_ung(nhan,tien)
+		if not ve_hieu_ung(nhan):
+			dang_hien.erase(khoa)
 
 func xep_quai(row:Dictionary):
 	var y := 0.0

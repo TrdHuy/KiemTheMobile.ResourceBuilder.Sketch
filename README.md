@@ -111,6 +111,21 @@ Workflow **Đưa UI sang Godot** (`export-ui-godot.yml`) tạo một PR vào nh�
 - Hình giải nén từ gói phải qua `kiem.py` và `kiem_font.py` thì mới tạo PR.
 - Đổi một hình chỉ đổi gói của nhóm đó. Không có gì đổi thì không có commit mới.
 
+### Đưa map sang client Godot
+
+Workflow **Đưa map sang Godot** (`export-map-godot.yml`) tạo một PR vào nhánh `godot` của `Client.Resources_001` cho mọi thư mục trong `Terrain/` có `map.json` khai `map_id` và `goi`.
+
+| Cách chạy | Kết quả |
+|---|---|
+| Merge PR có đổi `Terrain/` vào `master` | PR lấy map từ `master` mới nhất, sẵn sàng duyệt |
+| **Run workflow** trên `master` | Như trên |
+| PR đang mở có đổi `Terrain/` và có `[map-godot]` trong tiêu đề | PR nháp lấy map từ PR đó. Nếu PR từ `master` đang chờ duyệt thì không ghi đè |
+
+- Mỗi map ra `map/<goi>/images.zip`, `layers.zip`, `grid-<id>.zip`, `preview.zip` và một mục trong `index/terrain.json`.
+- Workflow không đổi `index/map/<id>.json`, nên map trong game chỉ đổi khi client và server cùng chuyển.
+- NPC hoặc cổng đứng ở ô không đi được, lưới sai cỡ, thiếu hình cây thì dừng, không tạo PR.
+- Cách bày file trong một map: [Terrain/LangBenTruc/README.md](Terrain/LangBenTruc/README.md).
+
 ### Dùng lại model cho bộ khác
 
 Bộ dùng chung model và action với bộ khác chỉ cần một file `asset.yml`, không chép `model.yml`, `rig.yml` hay `actions/`:

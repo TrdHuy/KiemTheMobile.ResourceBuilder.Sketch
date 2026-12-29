@@ -65,7 +65,7 @@ Ví dụ `UI/NewStyle`. Không phải sửa `cong-cu/`, CI tự kiểm mọi th�
 
 Style có nhãn tên thì thêm:
 
-- `cau-hinh/nhan-ten.json`, ba shader `nhan-khung`, `nhan-chu` và shader hiệu ứng trong `asset/nhan-ten/`.
+- `cau-hinh/nhan-ten.json`, shader `nhan-khung`, `nhan-chu` và shader hiệu ứng trong `asset/nhan-ten/`.
 - `nguon/nhan-ten/dung_anh.py`, `dung_luoi.gd` nếu có hiệu ứng, `dung_khung.py` nếu có khung vẽ bằng lệnh. Cách viết ở [README nhãn tên](cong-cu/nhan-ten/README.md#phần-riêng-của-style).
 
 Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `cat.py` cắt hình từ tấm trong `nguon/tam/` thay cho bước 1. Workflow đưa UI sang Godot hiện chỉ xuất `ThuyMac`.

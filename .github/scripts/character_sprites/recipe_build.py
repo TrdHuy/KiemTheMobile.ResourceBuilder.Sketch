@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 
 from package import sha, write_package
-from variants import ADAPTER_REVISION, adapter_files, variant
+from variants import ADAPTER_REVISION, adapter_files, config_key, variant
 from parallel_render import execute, plan, resources
 from PIL import Image
 from ruamel.yaml import YAML
@@ -140,10 +140,15 @@ def build_adapter(model, action, tools, sprites, out, parts, profile, workers):
         frames = json.loads((render / "manifest.json").read_text())["frames"]
         for row in frames:
             key = f"{row['direction']}/{row['pose']:03}"
-            src = neck_dir / "parts" / key / "BODY.png"
-            if sha(src) != hashes[key]:
-                raise ValueError(f"Sai SHA BODY tại {key}")
-            shutil.copyfile(src, render / "parts" / key / "BODY.png")
+            # Model có tóc A3 rủ trước vai lấy thêm hai lớp tay từ lượt vẽ không có tóc.
+            for role in ("BODY", "LEFTHAND", "RIGHTHAND"):
+                name = key if role == "BODY" else f"{key}/{role}"
+                if role != "BODY" and name not in hashes:
+                    continue
+                src = neck_dir / "parts" / key / f"{role}.png"
+                if sha(src) != hashes[name]:
+                    raise ValueError(f"Sai SHA {role} tại {key}")
+                shutil.copyfile(src, render / "parts" / key / f"{role}.png")
 
 
 def render_sprites(sprites, blend, render, parts, profile, render_workers=None):
@@ -213,7 +218,7 @@ def package_render(model, clip, parts, profile, out, verifier=None, resolved=Non
                           rebuilt_blend_sha256=sha(out.parent / "rebuilt.blend"),
                           adapted_blend_sha256=sha(blend))
         provenance["config_sha256"].update({
-            str(p.relative_to(model.parent)): sha(p) for p in adapter_files(model, settings["client_action"])
+            config_key(p, model): sha(p) for p in adapter_files(model, settings["client_action"])
         })
         if (out / "neck/neck-hashes.json").is_file():
             provenance["neck_sha256"] = sha(out / "neck/neck-hashes.json")
@@ -254,6 +259,11 @@ def pack_sheets(render, asset, sex, manifest, groups, provenance, out):
             with Image.open(render / "parts" / direction / f"{pose:03}" / (role + ".png")) as part:
                 images[role].paste(part, xy)
                 tile.alpha_composite(part)
+        if provenance.get("qa_scope") == "before_neck":
+            # BODY đã dựng lại cổ cho đầu Legacy, xếp lên tóc A3 sẽ đè cổ áo lên mặt.
+            # Ảnh tổng của adapter lấy từ lượt render nguyên khối, đã qua QA với các lớp gốc.
+            with Image.open(render / "full" / direction / f"{pose:03}.png") as whole:
+                tile = whole.convert("RGBA")
         images["combined"].paste(tile, xy)
         cells.append(
             {
