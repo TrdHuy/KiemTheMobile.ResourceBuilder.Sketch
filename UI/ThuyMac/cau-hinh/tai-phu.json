@@ -1,19 +1,18 @@
 {
- "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. vien_chay: vệt chạy men viền chữ; nen độ sáng thường trực, vet số vệt (âm là chạy hai chiều), vong số vòng mỗi 6 giây, dai phần viền mỗi vệt chiếm, rang độ gấp khúc của tia sét. khung: khung sét rỗng quanh nhãn, le là khoảng cách tới chữ (trái, trên, phải, dưới), vat là độ vát góc. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ mép trên của nét, tránh dấu, sao lóe ở góc nét, tung bắn ra ở nhịp bùng.",
+ "ghi": "Tài phú: chỉ chữ và hiệu ứng trên chữ, không khung. Đơn vị: cỡ chữ là 100. co: nhân ra px trên khung 2230x1080. font: kiểu font khai trong bo.json. Thứ tự bậc là số hiệu ứng trong tai-phu.gdshader. mau: tren, giua, duoi là màu chuyển của chữ, vien là viền sẫm sát nét, sang là màu của hạt, tia, vệt sáng. day_vien: bề dày viền. khung: khung sét quanh nhãn vẽ bằng nét cong như bút lông, lòng rỗng; dang là hai_net (hai nét ôm hai bên) hoặc enso (một vòng gần kín), nua là nửa bề ngang và nửa bề cao, phong là số mũ của đường cong (2 là elip, càng lớn càng vuông). noi: nới ô vẽ lên trên cho lửa cao. hat: [loại, số hạt, cỡ, tầm bay]; loại bui bay lên từ mép trên của nét, tránh dấu, bay thì chỉ bay lên ở hai bên nhãn, sao lóe ở góc nét, tung bắn ra ở nhịp bùng.",
  "font": "NhanVat",
  "co": 0.3,
  "day_vien": 7,
- "rong": {"ghi": "rồng của Tiềm Long. nua_duong: nửa bề ngang đường bay, cao: tung độ lúc bay trên chữ, dai và day: thân, dau: bề rộng đầu", "nua_duong": 146, "cao": -67, "dai": 210, "day": 8.5, "dau": 84},
  "bac": {
-  "sieu_pham": {"chu": "Siêu Phàm", "vien_chay": {"mau": "#dfeaf5", "nen": 0, "vet": 1, "vong": 2, "dai": 0.1, "rang": 0}, "mau": {"tren": "#ffffff", "giua": "#dde6ee", "duoi": "#a4b3c1", "vien": "#0d1318", "sang": "#ffffff"}, "hat": []},
-  "xuat_tran": {"chu": "Xuất Trần", "vien_chay": {"mau": "#b9ffb0", "nen": 0.0, "vet": 0, "vong": 2, "dai": 0.1, "rang": 0}, "mau": {"tren": "#f4fff0", "giua": "#cdebc4", "duoi": "#94c79a", "vien": "#0f2418", "sang": "#f0ffd8"}, "hat": [["bui", 9, 15, 32]]},
-  "lang_tuyet": {"chu": "Lăng Tuyệt", "vien_chay": {"mau": "#c8f0ff", "nen": 0, "vet": 0, "vong": 2, "dai": 0.1, "rang": 0}, "mau": {"tren": "#d9f6ff", "giua": "#7fd0fa", "duoi": "#3a92dc", "vien": "#06213f", "sang": "#f4fdff"}, "hat": [["sao", 6, 24, 3]]},
-  "kinh_the": {"chu": "Kinh Thế", "vien_chay": {"mau": "#b070ff", "nen": 0, "vet": 2, "vong": 3, "dai": 0.16, "rang": 3.2}, "mau": {"tren": "#f0d9ff", "giua": "#b875ff", "duoi": "#7a35e6", "vien": "#1c063d", "sang": "#f3e4ff"}, "hat": []},
-  "ngu_khong": {"chu": "Ngự Không", "vien_chay": {"mau": "#9dffe0", "nen": 0, "vet": 2, "vong": 3, "dai": 0.24, "rang": 0}, "mau": {"tren": "#d8fff0", "giua": "#4fe3b4", "duoi": "#13a08a", "vien": "#032a27", "sang": "#eafff8"}, "hat": []},
-  "hon_thien": {"chu": "Hỗn Thiên", "vien_chay": {"mau": "#8fd0ff", "nen": 0.45, "vet": 2, "vong": 2, "dai": 0.06, "rang": 0}, "mau": {"tren": "#7fa4ff", "giua": "#3158ee", "duoi": "#1c2fb0", "vien": "#030929", "sang": "#eef6ff"}, "hat": [["sao", 4, 28, 2]]},
-  "so_phuong": {"chu": "Sồ Phượng", "vien_chay": {"mau": "#ff5a1c", "nen": 0.35, "vet": 0, "vong": 2, "dai": 0.1, "rang": 0}, "mau": {"tren": "#ffb45a", "giua": "#f2551c", "duoi": "#c41c12", "vien": "#360604", "sang": "#ffb050"}, "hat": [["bui", 8, 11, 32]]},
-  "tiem_long": {"chu": "Tiềm Long", "vien_chay": {"mau": "#8dffc8", "nen": 0.35, "vet": 0, "vong": 2, "dai": 0.1, "rang": 0}, "mau": {"tren": "#fffcd6", "giua": "#ffe25e", "duoi": "#f2ab2a", "vien": "#04352c", "sang": "#d8fff0"}, "hat": []},
-  "chi_ton": {"chu": "Chí Tôn", "vien_chay": {"mau": "#ffb43c", "nen": 0.45, "vet": -1, "vong": 2, "dai": 0.16, "rang": 0}, "mau": {"tren": "#fffdf0", "giua": "#ffd75e", "duoi": "#e39a1c", "vien": "#6a0408", "sang": "#fffbe8"}, "hat": [["sao", 5, 40, 2], ["bui", 9, 9, 36]]},
-  "vo_song": {"chu": "Vô Song", "vien_chay": {"mau": "#ffc040", "nen": 0.55, "vet": 0, "vong": 2, "dai": 0.1, "rang": 0}, "mau": {"tren": "#fffbdc", "giua": "#ffd23c", "duoi": "#ff8c12", "vien": "#3d0c02", "sang": "#ffe070"}, "hat": [["bui", 7, 11, 24]], "khung": {"le": [19, 12, 19, 9], "vat": 15}}
+  "sieu_pham": {"chu": "Siêu Phàm", "mau": {"tren": "#ffffff", "giua": "#dde6ee", "duoi": "#a4b3c1", "vien": "#0d1318", "sang": "#ffffff"}, "hat": []},
+  "xuat_tran": {"chu": "Xuất Trần", "mau": {"tren": "#f4fff0", "giua": "#cdebc4", "duoi": "#94c79a", "vien": "#0f2418", "sang": "#f0ffd8"}, "hat": [["bay", 7, 11, 46]]},
+  "lang_tuyet": {"chu": "Lăng Tuyệt", "mau": {"tren": "#d9f6ff", "giua": "#7fd0fa", "duoi": "#3a92dc", "vien": "#06213f", "sang": "#f4fdff"}, "hat": [["sao", 6, 24, 3]]},
+  "kinh_the": {"chu": "Kinh Thế", "mau": {"tren": "#f0d9ff", "giua": "#b875ff", "duoi": "#7a35e6", "vien": "#1c063d", "sang": "#f3e4ff"}, "hat": []},
+  "ngu_khong": {"chu": "Ngự Không", "mau": {"tren": "#d8fff0", "giua": "#4fe3b4", "duoi": "#13a08a", "vien": "#032a27", "sang": "#eafff8"}, "hat": []},
+  "hon_thien": {"chu": "Hỗn Thiên", "mau": {"tren": "#7fa4ff", "giua": "#3158ee", "duoi": "#1c2fb0", "vien": "#030929", "sang": "#eef6ff"}, "hat": [["sao", 4, 28, 2]]},
+  "so_phuong": {"chu": "Sồ Phượng", "mau": {"tren": "#ffb45a", "giua": "#f2551c", "duoi": "#c41c12", "vien": "#360604", "sang": "#ffb050"}, "hat": [["bui", 12, 11, 34]]},
+  "tiem_long": {"chu": "Tiềm Long", "mau": {"tren": "#fffcd6", "giua": "#ffe25e", "duoi": "#f2ab2a", "vien": "#04352c", "sang": "#d8fff0"}, "noi": 14, "hat": [["bui", 13, 12, 40]]},
+  "chi_ton": {"chu": "Chí Tôn", "mau": {"tren": "#fffdf0", "giua": "#ffd75e", "duoi": "#e39a1c", "vien": "#6a0408", "sang": "#fffbe8"}, "hat": [["sao", 5, 40, 2], ["bui", 9, 9, 36]]},
+  "vo_song": {"chu": "Vô Song", "mau": {"tren": "#fffbdc", "giua": "#ffd23c", "duoi": "#ff8c12", "vien": "#3d0c02", "sang": "#ffe070"}, "hat": [["bui", 7, 11, 24]], "khung": {"dang": "hai_net", "nua": [152, 61], "phong": 2.9}}
  }
 }
