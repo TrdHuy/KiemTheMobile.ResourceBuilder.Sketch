@@ -5,7 +5,8 @@ Khai báo nằm trong map.json, khóa "thay". Bỏ khóa đó thì lượt sau t
   goi   thư mục gói cũ trong map/     diem  {tên điểm trong diem-vao.json: tọa độ cũ của điểm tới đó}
 
 Chỗ được đổi: index/map/<id>.json, index/previews.json, lưới của các map có cổng dẫn tới, và trong base/world.zip:
-bảng maps, đường đi tự động (travel.json), mọi câu chữ có tên cũ. Từng giá trị cũ và mới được ghi vào map/<goi>/thay.json.
+bảng maps, đường đi tự động (travel.json), mọi câu chữ có tên cũ. index/map/<id>.json có thêm khóa "layers" trỏ tới gói cây và hiệu ứng.
+Từng giá trị cũ và mới được ghi vào map/<goi>/thay.json, giá trị cũ null là trước đó chưa có khóa.
 Lượt sau hoàn tác theo sổ đó rồi mới đổi lại từ đầu, nên chạy bao nhiêu lần cũng ra một kết quả.
 """
 import copy
@@ -77,17 +78,20 @@ class Docs:
         return self.docs[path, entry][0]
 
     def put(self, path, entry, keys, new, old, log=True):
-        """Đổi một giá trị. old là các giá trị được phép có ở đó."""
+        """Đổi một giá trị. old là các giá trị được phép có ở đó. None là không có khóa: old có None thì được thêm, new là None thì gỡ."""
         place = self.open(path, entry)
         try:
             for key in keys[:-1]:
                 place = place[key]
-            now = place[keys[-1]]
+            now = place.get(keys[-1]) if None in old else place[keys[-1]]
         except (KeyError, IndexError):
             fail(f"{path} {entry or ''} không còn {'/'.join(map(str, keys))}")
         if now not in old:
             fail(f"{path} {entry or ''} {'/'.join(map(str, keys))} là {now!r}, chờ đợi {old[0]!r}")
-        place[keys[-1]] = new
+        if new is None:
+            place.pop(keys[-1], None)
+        else:
+            place[keys[-1]] = new
         if log and now != new:
             self.edits.append([path, entry, list(keys), now, new])
 
@@ -164,8 +168,8 @@ def turn_on(docs, key, info, row, pack, spots, grids):
                 fail(f"điểm tới {point} nằm trong cổng {gate[1]}, nhân vật sẽ bị hút ngược lại")
         return list(point)
 
-    for field in ("bounds", "grid", "images", "side"):
-        docs.put(area, None, [field], row[field], [before[field]])
+    for field in ("bounds", "grid", "images", "side", "layers"):
+        docs.put(area, None, [field], row[field], [before.get(field)])
     docs.put(PREVIEWS, None, [key], row["preview"], [preview])
     width, height = old["cu"]
     for field, new, past in (("Name", name, old["ten"]), ("Width", row["width"], width), ("Height", row["height"], height),

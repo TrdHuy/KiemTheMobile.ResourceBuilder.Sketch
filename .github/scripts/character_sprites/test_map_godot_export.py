@@ -261,7 +261,9 @@ class MapSwapTests(Fixture):
         text = self.export()
         self.assertEqual(self.changed("godot", "sketch/map-1"), self.TOUCHED | self.ADDED | {self.LEDGER})
         self.assertEqual(json.loads(self.show("index/map/5.json")), {
-            "bounds": [2100, 2100, 104, 103], "grid": "map/lang/grid-5.zip", "images": "map/lang/images.zip", "map": 5, "side": SIDE})
+            "bounds": [2100, 2100, 104, 103], "grid": "map/lang/grid-5.zip", "images": "map/lang/images.zip", "map": 5, "side": SIDE,
+            "layers": "map/lang/layers.zip"})
+        self.assertIn(["index/map/5.json", None, ["layers"], None, "map/lang/layers.zip"], json.loads(self.show(self.LEDGER))["edits"])
         self.assertEqual(json.loads(self.show("index/previews.json")), {"5": "map/lang/preview.zip", "27": "map/thanh/preview.zip"})
         # Gói cũ còn được chỉ mục nhắc tới, nếu không content_tree.py publish của ktmcli từ chối cả nhánh.
         self.assertEqual(json.loads(self.show("index/terrain.json"))["maps"]["5"]["replaces"], {
@@ -313,6 +315,30 @@ class MapSwapTests(Fixture):
         for path in ("base/world.zip", "map/thanh/grid-27.zip"):
             old, new = (entries(self.show(path, ref)) for ref in (root, "sketch/map-7"))
             self.assertEqual({n: row[0] for n, row in old.items()}, {n: row[0] for n, row in new.items()})
+
+    def test_layers_key(self):
+        """Khóa layers: nhánh đã bật từ trước mà chưa có thì được thêm, bỏ khai báo thì chỉ mục về đúng từng byte cũ."""
+        area, was = "index/map/5.json", self.show("index/map/5.json", "godot")
+        self.export()
+        self.merge("sketch/map-1")
+        full = self.show(area, "godot"), self.show(self.LEDGER, "godot")
+        # Như nhánh được bật bằng bản CI trước khi có khóa này.
+        index, book = map(json.loads, full)
+        del index["layers"]
+        rows = ",\n".join(json.dumps(e, ensure_ascii=False) for e in book["edits"] if e[2] != ["layers"])
+        self.commit({area: self.table(index), self.LEDGER: f'{{"schema":1,"map":5,"edits":[\n{rows}\n]}}\n'.encode()})
+        self.export(run="2")
+        self.assertEqual(self.changed("godot", "sketch/map-2"), {area, self.LEDGER})
+        self.assertEqual((self.show(area, "sketch/map-2"), self.show(self.LEDGER, "sketch/map-2")), full)
+        self.merge("sketch/map-2")
+        # Chỉ mục vừa được xuất lại từ nguồn, không còn khóa, thì hoàn tác vẫn chạy.
+        for run, files in (("3", {}), ("4", {area: was})):
+            if files:
+                self.commit(files)
+            self.pulls.clear()
+            self.declare(None)
+            self.export(run=run)
+            self.assertEqual(self.show(area, f"sketch/map-{run}"), was)
 
     def test_base_moves_while_open(self):
         """Nhánh gốc có world.zip mới, còn ghi tên cũ, khi PR đang mở: lấy bản mới rồi đổi tên trên đó."""

@@ -67,5 +67,6 @@ Khóa `thay` trong `map.json` cho map này thay map cùng `map_id` đang chạy 
 | `cu` | Cỡ map cũ. Khác với bảng trong game thì CI dừng |
 | `diem` | Tọa độ cũ của các điểm tới dùng chung, khóa trùng với `diem-vao.json`. Tọa độ mới lấy từ file đó |
 
+CI cũng thêm khóa `layers` vào `index/map/<map_id>.json`, trỏ tới `layers.zip`. Client có hiệu ứng map đọc gói cây và nước từ khóa này, client cũ bỏ qua.
 CI ghi từng giá trị cũ và mới vào `map/<goi>/thay.json`. Bỏ khóa `thay` rồi merge thì CI trả lại đúng các giá trị cũ.
 Lưới và cổng phải lên CDN cùng lúc với `server/` trên GameServer.
