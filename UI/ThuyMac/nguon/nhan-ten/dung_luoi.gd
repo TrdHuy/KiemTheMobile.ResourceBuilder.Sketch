@@ -41,6 +41,8 @@ func dung(goi,so_lieu:Dictionary):
 			dung_bac(ten,du)
 			goi.muc(ten,m,[P,U,A,B,I],Rect2(-nua-620,-900,nua*2+1240,1300),{"vat_lieu":vl,"ma":thu_tu.find(ten)/16.0,"co":b.co,"nang":128.0+(b.day_du.nang if du else 0.0),"vung":vung,"hien":MUC[m].hien,"chu_ky":MUC[m].chu_ky})
 
+	load((get_script() as Script).resource_path.get_base_dir().path_join("luoi_tai_phu.gd")).new().dung(goi,so_lieu.tai_phu)
+
 # Bảng màu và mức hiệu ứng, mỗi bậc một phần tử.
 func mau() -> Dictionary:
 	var gui := {"loi":[],"than":[],"mep":[],"hao":[],"chu_tren":[],"chu_giua":[],"chu_duoi":[],"vien":[],"toi":[]}

@@ -8,7 +8,8 @@ from PIL import Image
 from scipy import ndimage as nd
 from hinh import rgb
 
-LE = 4  # khoảng trống giữa các hình, tránh lem màu khi thu nhỏ
+LE = 4   # khoảng trống giữa các hình, tránh lem màu khi thu nhỏ
+PHA = 4  # nhãn thu nhỏ tối đa khoảng 4 lần, tức hai mức ảnh thu nhỏ
 
 
 def phan_rieng(style, ten):
@@ -84,19 +85,25 @@ def main(style):
             m = ch['muc'][so_do['muc']] if 'muc' in so_do else {'hao': [0, 0], 'sang': '#ffffff'}
             hinh[ten] = quang(im, m['hao'], m['sang'])
             bang[ten] = {'le': m['hao'][0], **so_do}
-    # xếp theo hàng, hình cao trước
+    # Xếp theo hàng, hình cao trước. Khung đã có trong nhan.json giữ nguyên số dư của toạ độ khi chia PHA, nhờ vậy ảnh thu nhỏ của nó
+    # không đổi khi thêm hay bớt khung khác.
+    ra = style / 'asset/nhan-ten'
+    cu = json.loads((ra / 'nhan.json').read_bytes())['khung'] if (ra / 'nhan.json').exists() else {}
+    pha = {ten: [v % PHA for v in cu[ten]['o'][:2]] if ten in cu else [LE // 2, LE // 2] for ten in hinh}
+    dich = lambda ten, x, y: ((pha[ten][0] - LE // 2 - x) % PHA, (pha[ten][1] - LE // 2 - y) % PHA)
     tot = None
     for W in (512, 1024, 2048):
         x = y = hang = 0
         cho = {}
         for ten in sorted(hinh, key=lambda n: (-hinh[n].height, -hinh[n].width)):
             w, h = hinh[ten].width + LE, hinh[ten].height + LE
-            if w > W:
+            if dich(ten, 0, 0)[0] + w > W:
                 break
-            if x + w > W:
+            if x + dich(ten, x, y)[0] + w > W:
                 x, y, hang = 0, y + hang, 0
-            cho[ten] = (x, y)
-            x, hang = x + w, max(hang, h)
+            dx, dy = dich(ten, x, y)
+            cho[ten] = (x + dx, y + dy)
+            x, hang = x + dx + w, max(hang, dy + h)
         else:
             H = 4 * -(-(y + hang) // 4)
             if not tot or W * H < tot[0] * tot[1]:
@@ -114,7 +121,6 @@ def main(style):
     bac = json.loads(json.dumps(ch['bac']))
     for x in (x for ds in bac.values() for x in ds):
         x['muc'] = x.pop('khi') if 'khi' in x else bang[x['khung']]['muc']
-    ra = style / 'asset/nhan-ten'
     Image.fromarray(a).save(ra / 'nhan.png', optimize=True)
     json.dump({'schema': 'kiemthe.ui.nhan.v2', 'atlas': [W, H], 'ti_le': ch['ti_le'], 'kieu': ch['kieu'], 'rong_thanh': ch['rong_thanh'], 'mau': ch['mau'], 'khung': bang, 'muc': ch['muc'], 'bac': bac},
               open(ra / 'nhan.json', 'w'), ensure_ascii=False, indent=1)

@@ -14,12 +14,12 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
 | `xa-hoi/` | Kênh chat, thư, bạn bè, tổ đội, gia tộc, bang hội |
 | `bieu-cam/` | 148 biểu cảm chat 96 px. `bc_<N>` là hình của mã `#N`, tức thẻ `<sprite=N>`, N từ 0 đến 147 |
-| `nhan-ten/` | Nhãn trên đầu nhân vật: khung, thanh, ba shader, gói hiệu ứng quan hàm (chưa duyệt), xem [README](../cong-cu/nhan-ten/README.md) |
+| `nhan-ten/` | Nhãn trên đầu nhân vật: khung, thanh, bốn shader, gói hiệu ứng quan hàm và tài phú, xem [README](../cong-cu/nhan-ten/README.md) |
 | `hoat-dong/` | Phúc lợi, chúc phúc, bản đồ, mua bán, hồi sinh, hệ thống |
 
 ## Riêng cho style này
 
-- Nhãn tên: hình dáng và chuyển động của quan hàm nằm ở ba chỗ. Shader `asset/nhan-ten/quan-ham.gdshader`, lưới `nguon/nhan-ten/dung_luoi.gd`, số liệu `cau-hinh/quan-ham.json`. Khung vẽ bằng lệnh ở `nguon/nhan-ten/dung_khung.py` và `cau-hinh/hinh-ve.json`.
+- Nhãn tên: hình dáng và chuyển động của quan hàm nằm ở ba chỗ. Shader `asset/nhan-ten/quan-ham.gdshader`, lưới `nguon/nhan-ten/dung_luoi.gd`, số liệu `cau-hinh/quan-ham.json`. Tài phú cũng vậy: `tai-phu.gdshader`, `luoi_tai_phu.gd`, `tai-phu.json`. Khung vẽ bằng lệnh ở `nguon/nhan-ten/dung_khung.py` và `cau-hinh/hinh-ve.json`.
 - `chan-dung/` và `ky-nang/` là đĩa tròn đặc, vẽ dưới khung. Đường kính và tâm tính theo khung: `khung_chan_dung` 0,70 chiều rộng, tâm (0,506; 0,492); `khung_muc_tieu` 0,69, tâm (0,498; 0,522); `vong_ky_nang` 0,84, tâm (0,497; 0,508); `vong_dang_chon` 0,71, tâm (0,503; 0,512).
 - Màu nền icon kỹ năng cho biết loại chiêu: đỏ là đòn đánh, xanh mực là bị động, vàng là hỗ trợ và vòng sáng. Icon chưa có trong `ky-nang/` thì dùng hình cũ.
 - Tấm kỹ năng đã sửa tay: `725-1` thêm mặt trời thứ chín ở giữa, `715-1` thêm ngôi sao thứ bảy. Vẽ lại hai tấm này thì phải đếm lại.
@@ -37,8 +37,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Tiêu đề, nút, tab, nhãn chức năng | `ChiTangBong-Title` | từ 28 |
 | Nội dung, số liệu | `ChiTangBong-Text` | từ 22 |
 | Chat | Font client đang dùng | giữ nguyên |
-| Tên nhân vật, NPC, quái, danh hiệu trên đầu (chưa duyệt) | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
-| Bang hội, chức vụ, nhãn phụ trên đầu (chưa duyệt) | `ChiTangBong-BangHoi` | 23 |
+| Tên nhân vật, NPC, quái, danh hiệu trên đầu | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
+| Bang hội, chức vụ, nhãn phụ trên đầu | `ChiTangBong-BangHoi` | 23 |
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
 
