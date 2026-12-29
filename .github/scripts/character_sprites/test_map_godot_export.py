@@ -1,3 +1,4 @@
+import contextlib
 import hashlib
 import io
 import json
@@ -339,6 +340,49 @@ class MapSwapTests(Fixture):
             self.declare(None)
             self.export(run=run)
             self.assertEqual(self.show(area, f"sketch/map-{run}"), was)
+
+    def test_gate_codes(self):
+        """Hai cổng cùng mã ở map không dựng từ Sketch: đổi một cổng, xuất lại từ nguồn vẫn đổi, bỏ khai báo thì về đúng từng byte."""
+        grid, book = "map/rung/grid-9.zip", "map/rung/thay-9.json"
+        rows = lambda ref: json.loads(entries(self.show(grid, ref))["points.json"][0])["portal"]
+        gates = [[1, "A", 1, 2, 27, 1, 3, 4, 100], [1, "B", 5, 6, 8, 1, 7, 8, 100]]
+        first = points(portal=gates)
+        self.commit({grid: first, "index/map/9.json": self.table({"grid": grid, "images": "map/rung/images.zip", "map": 9, "side": 128})})
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            self.export()
+        self.assertIn("::warning::Map 9 có 2 cổng cùng mã 1", log.getvalue())
+        plain = self.git("rev-parse", "sketch/map-1^{tree}")
+        fix = {"map": 9, "toi": 27, "ma_cu": 1, "ma_moi": 2}
+        declare = lambda *fixes: (self.root / "Terrain/sua-diem.json").write_text(json.dumps({"cong": fixes}))
+        declare(fix)
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            self.assertIn("Sửa mã cổng ở map 9", self.export(run="2"))
+        self.assertNotIn("::warning::", log.getvalue())
+        self.assertEqual(self.changed(plain.strip(), "sketch/map-1"), {grid, book})
+        fixed = [[2, "A", 1, 2, 27, 2, 3, 4, 100], gates[1]]
+        self.assertEqual(rows("sketch/map-1"), fixed)
+        self.assertEqual(*(entries(self.show(grid, ref))["land.bin"] for ref in ("godot", "sketch/map-1")))
+        self.merge("sketch/map-1")
+        self.export(run="3")
+        self.assertEqual(self.pulls, [])
+        # Nguồn xuất lại, vẫn mang mã 1.
+        self.commit({grid: first})
+        self.export(run="4")
+        self.assertEqual((rows("sketch/map-4"), self.changed("godot", "sketch/map-4")), (fixed, {grid}))
+        self.merge("sketch/map-4")
+        declare()
+        self.export(run="5")
+        self.assertEqual(self.git("rev-parse", "sketch/map-5^{tree}"), plain)
+        # Nguồn đã ghi mã 2 thì không cần sổ.
+        self.merge("sketch/map-5")
+        self.commit({grid: points(portal=fixed)})
+        declare(fix)
+        self.export(run="6")
+        self.assertEqual(self.pulls, [])
+        for change, text in (({"toi": 99}, "có 0 cổng"), ({"map": 5}, "teleports.xml"), ({"map": 77}, "teleports.xml")):
+            declare({**fix, **change})
+            with self.assertRaisesRegex(SystemExit, text):
+                self.export(run="7")
 
     def test_base_moves_while_open(self):
         """Nhánh gốc có world.zip mới, còn ghi tên cũ, khi PR đang mở: lấy bản mới rồi đổi tên trên đó."""
