@@ -7,7 +7,8 @@
 Chỉ đưa các layer thuộc thư mục chứa model.yml và các thư mục có asset.yml trỏ về nó.
 Các layer khác trong ZIP không được ghi sang.
 
-Khi PR đổi lớp của bộ áo mặc định thì base/actors.zip được ghép lại trong cùng commit, xem godot_outfit.py.
+Khi PR đổi lớp của bộ áo mặc định thì base/actors.zip và bản ASTC của nó được làm lại trong cùng commit, xem
+godot_outfit.py và godot_base.py.
 
 Mỗi gói có hai bản do tools/godot_atlas tạo: PNG ở character/ và ASTC 4x4 ở astc4x4/character/, mỗi bản một chỉ mục
 theo action. Khóa "textures" trong index/layers.json quyết định client có dùng ASTC hay không. Script không đụng tới khóa đó.
@@ -358,7 +359,7 @@ class Target:
         before = self.listing(root)
         self.carry = {p: ours.get(p) for p in sorted(before.keys() | ours.keys()) if ours.get(p) != before.get(p)}
         if godot_outfit.ACTORS in self.carry:  # deliver ghép lại từ nhánh gốc mới, không gộp hai bản
-            for path in godot_outfit.BUILT:
+            for path in (*godot_outfit.BUILT, *godot_outfit.ASTC):
                 self.carry.pop(path, None)
         self.parents = [tip, self.parent]
         both = [p for p in self.carry if self.tree.get(p) not in (before.get(p), self.carry[p])]
@@ -525,7 +526,7 @@ def blob_id(data):
 
 
 OUTFIT = ("Bộ áo mặc định trong `base/actors.zip` dùng các gói vừa đổi nên đã được ghép lại trong PR này, "
-          f"bằng `content_tree.py outfit` của ktmcli `{godot_outfit.COMMIT[:12]}`.")
+          f"bằng `content_tree.py outfit` của ktmcli `{godot_outfit.COMMIT[:12]}`. Bản ASTC của gói này được làm lại cùng lúc.")
 
 
 def body(places, names, warnings, origin, skipped, outfit=False):
