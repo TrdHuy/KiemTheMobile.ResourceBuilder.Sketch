@@ -168,6 +168,18 @@ float cach_noi(sampler2D a, vec2 uv, vec3 o) { return cach(a, vec2(uv.x, max(uv.
 // Vệt sáng ngang nghiêng theo dáng chữ, đi từ trái sang phải. x, rong theo đơn vị chữ.
 float vet(vec2 p, float x, float rong) { float d = (p.x + p.y * 0.35 - x) / rong; return exp(-d * d); }
 
+// Lòng chữ kiểu dải sao xoáy quanh tâm chữ, bậc 6 và 7 dùng chung. x dải sáng, y mảng tối, z sao nhấp nháy. n: nhiễu tại điểm đang tô.
+vec3 dai_sao(vec2 p, float chan, float t, vec2 n) {
+	vec2 q = (p - vec2(0.0, chan - 35.0)) / vec2(150.0, 90.0);
+	float a = atan(q.y, q.x) / TAU + 0.35 * length(q) - t / 3.0;
+	float dai = 0.5 + 0.5 * sin(TAU * (2.0 * a + (n.r - 0.5) * 0.8));
+	vec2 o = (p + vec2(t * 60.0 / KY, 0.0)) / 20.0;       // mỗi ô lưới một ngôi sao, trôi chậm và nhấp nháy
+	vec2 so_o = fract(sin(vec2(dot(mod(floor(o), vec2(3.0, 64.0)), vec2(12.7, 31.1)), dot(mod(floor(o), vec2(3.0, 64.0)), vec2(26.9, 18.3)))) * 4375.5);
+	float nhay = 0.5 + 0.5 * sin(TAU * (t / 1.5 + so_o.x));
+	float ss = smoothstep(0.30, 0.08, length(fract(o) - 0.25 - 0.5 * so_o));
+	return vec3(smoothstep(0.45, 0.95, dai), smoothstep(0.52, 0.66, n.g) * (1.0 - smoothstep(0.3, 0.7, dai)), ss * nhay);
+}
+
 void fragment() {
 	vec3 mau = sang[bac].rgb;
 	if (bac == 7 || bac == 8) mau = fract(so.x * 7.0) < 0.5 ? vec3(1.0, 0.86, 0.32) : vec3(1.0, 0.40, 0.12);     // tàn lửa hai màu
@@ -272,16 +284,10 @@ void fragment() {
 			e = vec4(mau, 1.0) * g * 0.6 * smoothstep(-13.0, -5.0, d);
 			e += vec4(0.20, 0.52, 1.0, 0.6) * (0.50 + 0.15 * sin(TAU * t / 3.0)) * exp((d + 7.0) / 6.0) * smoothstep(-6.0, -8.5, d) * smoothstep(-26.0, -14.0, d) * (1.0 - e.a);
 		} else if (bac == 5) {  // Hỗn Thiên: dải sao xoáy trong lòng chữ
-			vec2 q = (p - vec2(0.0, chan - 35.0)) / vec2(150.0, 90.0);
-			float a = atan(q.y, q.x) / TAU + 0.35 * length(q) - t / 3.0;
-			float dai = 0.5 + 0.5 * sin(TAU * (2.0 * a + (n.r - 0.5) * 0.8));
-			vec2 o = (p + vec2(t * 60.0 / KY, 0.0)) / 20.0;       // mỗi ô lưới một ngôi sao, trôi chậm và nhấp nháy
-			vec2 so_o = fract(sin(vec2(dot(mod(floor(o), vec2(3.0, 64.0)), vec2(12.7, 31.1)), dot(mod(floor(o), vec2(3.0, 64.0)), vec2(26.9, 18.3)))) * 4375.5);
-			float nhay = 0.5 + 0.5 * sin(TAU * (t / 1.5 + so_o.x));
-			float ss = smoothstep(0.30, 0.08, length(fract(o) - 0.25 - 0.5 * so_o));
-			c = mix(c, vec3(0.84, 0.74, 1.0), smoothstep(0.45, 0.95, dai));
-			c = mix(c, vec3(0.38, 0.18, 0.86), smoothstep(0.52, 0.66, n.g) * (1.0 - smoothstep(0.3, 0.7, dai)) * 0.8);
-			c = mix(c, vec3(1.0), ss * nhay);
+			vec3 k = dai_sao(p, chan, t, n.rg);
+			c = mix(c, vec3(0.84, 0.74, 1.0), k.x);
+			c = mix(c, vec3(0.38, 0.18, 0.86), k.y * 0.8);
+			c = mix(c, vec3(1.0), k.z);
 			c = mix(c, vec3(0.76, 0.66, 1.0), ria * 0.4);
 		} else {                // bốn bậc cuối: lửa ở mép trên, ánh nóng sát viền, lòng chữ mỗi bậc một kiểu
 			float ngoai = mix(0.1, 1.0, smoothstep(0.4, 0.66, y));   // chừa lòng chữ cho dễ đọc
@@ -315,8 +321,10 @@ void fragment() {
 				vec3 ngon = bac == 6 ? vec3(1.0, 0.66, 0.94) : vec3(1.0, 0.96, 0.50);
 				e = vec4(mix(goc_lua, ngon, l1 * clamp(smoothstep(0.42, 0.62, luoi) + dot_, 0.0, 1.0)), 1.0) * l * ngoai * 0.95 * smoothstep(-31.0, -25.0, d);
 				if (bac == 6) {
-					c = mix(c, duoi[bac].rgb, 0.45 * smoothstep(0.55, 0.36, n.g));
-					c = mix(c, vec3(1.0, 0.82, 1.0), dot_);
+					vec3 k = dai_sao(p, chan, t, n.rg);         // không vẽ sao, để khỏi lẫn với lửa
+					c = mix(c, vec3(1.0, 0.76, 0.96), k.x);
+					c = mix(c, vec3(0.66, 0.05, 0.62), k.y * 0.8);
+					c = mix(c, vec3(1.0, 0.68, 0.96), ria * 0.35);
 				}
 			}
 			vec4 am = bac == 7 ? vec4(1.0, 0.42, 0.08, 0.6) * 0.45 : bac == 8 ? vec4(1.0, 0.22, 0.10, 0.6) * 0.75 : vec4(1.0, 0.84, 0.12, 0.55) * (0.92 + 0.15 * ti.z);
@@ -331,16 +339,26 @@ void fragment() {
 				float ong = 0.5 + 0.5 * sin(TAU * (p.x / 130.0 + hang * 0.13 - t / 2.0));
 				c *= mix(1.08, 0.76, smoothstep(0.62, 1.0, vay));
 				c = mix(c, vec3(1.0, 0.92, 0.48), ong * ong * smoothstep(1.0, 0.3, vay) * 0.7);
-			} else if (bac == 8) {  // hồng ngọc có gân vàng nóng chảy rẽ nhánh, gân đứng yên, sáng tối chậm dọc theo gân
-				float xa = smoothstep(0.8, 2.6, px);        // cỡ nhỏ: chỉ giữ gân lớn, gân dịu lại để chữ dễ đọc
-				vec2 q = p / 210.0 + 0.15 + (texture(nhieu, p / 260.0).rb - 0.5) * 0.35;
-				float g1 = abs(texture(nhieu, q).r - 0.5);
-				float g2 = abs(texture(nhieu, q * 1.7 + 0.31).r - 0.5) * 1.5 + 0.2 * xa;
-				float gan = max(smoothstep(0.075, 0.02, g1), 0.85 * smoothstep(0.07, 0.015, g2));
-				float am_ = max(smoothstep(0.20, 0.03, g1), 0.7 * smoothstep(0.18, 0.03, g2));
-				float nhip = 0.5 + 0.5 * sin(TAU * (t / 3.0 + texture(nhieu, p / 300.0 + 0.6).b * 3.0));
-				c = mix(c, vec3(1.0, 0.30, 0.06), am_ * (0.35 + 0.35 * nhip));       // đá quanh gân bị nung đỏ
-				c = mix(c, mix(vec3(1.0, 0.66, 0.10), vec3(1.0, 0.95, 0.55), nhip), gan * (1.0 - 0.25 * xa));
+			} else if (bac == 8) {  // dung nham vàng chảy trong hồng ngọc, từ trái sang phải và hơi xuống, còn lửa ngoài bốc lên
+				float xa = smoothstep(0.8, 2.6, px);        // cỡ nhỏ: mảng sáng to và mềm thay cho gân mảnh
+				float gi = t / KY;                          // mọi lớp trôi số nguyên lần cỡ nhiễu nên lặp liền
+				vec2 uon = texture(nhieu, p / 240.0 + vec2(-1.0, 1.0) * gi).rb - 0.5;
+				vec2 q = p / 270.0 + uon * 0.30;
+				float a1 = texture(nhieu, q + vec2(-2.0, -1.0) * gi).r;
+				float a2 = texture(nhieu, q * 1.2 + 0.31 + vec2(-3.0, 1.0) * gi).g;
+				float g = abs(a1 + a2 - 1.0);               // hai lớp trôi lệch nhau nên gân tách ra rồi nhập lại
+				float cuon = texture(nhieu, p / 170.0 + uon * 0.3 + vec2(-1.0, -1.0) * gi).b;
+				float chay = 0.5 + 0.5 * sin(TAU * (p.x / 120.0 + a1 * 1.5 - t / 1.0));      // đốm sáng chạy dọc gân, nhanh hơn dòng chảy
+				c = mix(c, vec3(0.52, 0.0, 0.07), smoothstep(0.54, 0.36, cuon) * (0.7 - 0.4 * xa));      // nền đỏ cuộn chỗ đậm chỗ sáng
+				c = mix(c, vec3(1.0, 0.16, 0.12), smoothstep(0.52, 0.68, cuon) * 0.6);
+				float am_ = smoothstep(0.30, 0.06, g);
+				float gan = smoothstep(0.13, 0.05, g);
+				vec3 to = mix(c, vec3(1.0, 0.30, 0.04), am_ * (0.45 + 0.4 * chay));
+				to = mix(to, mix(vec3(1.0, 0.60, 0.06), vec3(1.0, 0.97, 0.66), chay), gan);
+				float mang = 0.5 * (texture(nhieu, p / 330.0 + uon * 0.2 + vec2(-2.0, -1.0) * gi).g + texture(nhieu, p / 270.0 + 0.4 + vec2(-2.0, 0.0) * gi).r);
+				vec3 be = mix(c, vec3(1.0, 0.36, 0.05), smoothstep(0.42, 0.54, mang) * 0.85);
+				be = mix(be, vec3(1.0, 0.82, 0.30), smoothstep(0.51, 0.61, mang));
+				c = mix(to, be, xa);
 				c = mix(c, vec3(1.0, 0.62, 0.52), ria * smoothstep(0.55, 1.0, y) * 0.5);   // cạnh trên bắt sáng như đá mài
 			} else if (bac == 9) {  // vàng nóng chảy
 				float nong = texture(nhieu, vec2(p.x / 120.0 + t / KY, p.y / 170.0 - t / KY + n.r * 0.35)).r;

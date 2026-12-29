@@ -243,9 +243,9 @@ Nằm bên trái thanh máu, chỉ có chữ và hiệu ứng, không khung. Mà
 | 3.000 | Kinh Thế | xanh da trời | tia sét |
 | 6.000 | Ngự Không | xanh dương đậm | gió lướt, nét gợn |
 | 12.000 | Hỗn Thiên | tím chàm | dải sao |
-| 24.000 | Sồ Phượng | tím rực | lửa tím hồng |
+| 24.000 | Sồ Phượng | tím rực | dải sao tông tím hồng, lửa tím hồng |
 | 60.000 | Tiềm Long | đỏ cam | vảy ánh vàng, lửa vàng đỏ |
-| 120.000 | Chí Tôn | hồng ngọc | gân vàng nóng chảy, lửa đỏ vàng |
+| 120.000 | Chí Tôn | hồng ngọc | dung nham vàng chảy trong chữ, lửa đỏ vàng |
 | 300.000 | Vô Song | vàng tươi | điện tóe ngẫu nhiên từ viền chữ |
 
 - **Ở đâu:** màu, hạt, số khe điện ở `cau-hinh/tai-phu.json`; chuyển động ở `asset/nhan-ten/tai-phu.gdshader`; lưới ở `nguon/nhan-ten/luoi_tai_phu.gd`; ảnh chữ do `dung_anh.py` dựng.
