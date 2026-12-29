@@ -45,3 +45,17 @@ Ticket: [#362](https://github.com/TrdHuy/KiemTheMobile/issues/362). Quy trình d
 | `con_lon_ho_phap` | `ConLonHoPhap.lua`, hiện là `2750, 3090` |
 | `tu_map` | `ToX, ToY` của cổng về map 5, khóa là mã map xuất phát |
 | `hoi_dap_24` | 24 điểm của `KnowledgeChallenge.xml` |
+
+## Bật map trong game
+
+Khóa `thay` trong `map.json` cho map này thay map cùng `map_id` đang chạy trong game. Không có khóa này thì CI chỉ xuất gói, game không đổi.
+
+| Khóa | Nghĩa |
+|---|---|
+| `ten` | Tên cũ. CI đổi mọi chỗ có tên này trong `base/world.zip` và tên cổng ở map khác sang `ten` của map |
+| `goi` | Thư mục gói cũ trong `map/` ở repo Resources. Gói cũ được giữ nguyên |
+| `cu` | Cỡ map cũ. Khác với bảng trong game thì CI dừng |
+| `diem` | Tọa độ cũ của các điểm tới dùng chung, khóa trùng với `diem-vao.json`. Tọa độ mới lấy từ file đó |
+
+CI ghi từng giá trị cũ và mới vào `map/<goi>/thay.json`. Bỏ khóa `thay` rồi merge thì CI trả lại đúng các giá trị cũ.
+Lưới và cổng phải lên CDN cùng lúc với `server/` trên GameServer.
