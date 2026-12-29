@@ -144,3 +144,6 @@ source: CharacterActionSet/Male/Armor/armor00
 
 Để dùng script BANG cùng GLB, metadata và phiên bản Designer tương ứng, checkout Sketch tại commit [51ba412](https://github.com/TrdHuy/KiemTheMobile.ResourceBuilder.Sketch/tree/51ba4121a6aa696b3b170c3afe60e1e465c04e85). Ở commit đó, workflow `build-character-sprites.yml` ghi lệnh build và `CharacterActionSet/Male/Armor/armor00/model.json` ghi tên GLB trên release, SHA và đường dẫn clip.
 
+## Giấy phép
+
+Giữ toàn bộ bản quyền. Repo công khai chỉ để xem, không ai được sử dụng, sao chép, sửa hay phân phối nếu chưa có văn bản cho phép. Xem [LICENSE](LICENSE).
