@@ -149,6 +149,28 @@ class UiExportTests(unittest.TestCase):
             with Image.open(io.BytesIO(package.read("nut.webp"))) as image:
                 self.assertEqual(image.tobytes(), Image.open(self.source / "chung/mon/nut.png").tobytes())
 
+    def test_extra_files(self):
+        """Tệp cạnh ui.json vào gói nguyên từng byte, đổi riêng nó thì chỉ gói đó đổi."""
+        extra = {"a.json": b"{}", "a.png": b"khong phai anh", "a.luoi": bytes(range(256))}
+        for name, data in extra.items():
+            (self.source / "hud" / name).write_bytes(data)
+        text = self.export()
+        self.assertIn("| `hud` | Nhóm mới | 5 |", text)
+        with ZipFile(io.BytesIO(ui.build(self.style)["hud"])) as package:
+            self.assertEqual({n: package.read(n) for n in extra}, extra)
+        first = self.git("rev-parse", "sketch/ui-1").strip()
+        (self.source / "hud/a.luoi").write_bytes(b"moi")
+        self.export(run="2")
+        self.assertEqual(self.changed(first), ["ui/hud.zip"])
+        self.git("merge", "-q", first)
+        self.pulls.clear()
+        text = self.export(run="3")
+        self.assertIn("| `hud` | Đổi: `a.luoi` |", text)
+        self.assertNotIn("https://anh/", text)
+        (self.source / "hud/b.webp").write_bytes(b"")
+        with self.assertRaisesRegex(SystemExit, "b.webp"):
+            self.export(run="4")
+
     def test_bad_input_stops(self):
         self.items["chung"]["nut"]["lat"] = [12, 4, 12, 4]
         self.write()
