@@ -105,6 +105,41 @@ def diem_net(m, n, rng):
     return x[i], y[i]
 
 
+def mep_tren(m, chan, hop, cao):
+    """Điểm mép trên của các cột không có dấu thanh, dấu mũ và không sát dấu."""
+    tren = np.where(m.any(0), m.argmax(0), cao)
+    y = hop[1] + (tren + .5) / cao * hop[3]
+    dau = nd.binary_dilation(y < chan - 80, iterations=round(12 / hop[3] * cao))
+    x = np.flatnonzero((y < chan - 40) & ~dau)
+    return x, tren[x]
+
+
+def doc_vien(r, xa):
+    """Toạ độ 0..1 dọc đường viền ngoài cách nét một khoảng `xa`, để hiệu ứng chạy men theo viền. Mỗi cụm chữ dính nhau là một vòng."""
+    nhan, n = nd.label(nd.binary_fill_holes(np.pad(r > .5 - xa, 1)), np.ones((3, 3)))
+    u = np.full(nhan.shape, -1.)
+    QUANH = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
+    for i in range(1, n + 1):
+        m = nhan == i
+        y, x = dau = tuple(np.argwhere(m)[0])
+        duong, h = [dau], 0
+        while True:                             # lần theo mép, luôn giữ phần ngoài ở bên trái
+            for k in range(8):
+                g = (h + 5 + k) % 8 if len(duong) > 1 else k
+                if m[y + QUANH[g][0], x + QUANH[g][1]]:
+                    break
+            h = g
+            y, x = y + QUANH[g][0], x + QUANH[g][1]
+            if (y, x) == dau and len(duong) > 2 or len(duong) > 20000:
+                break
+            duong.append((y, x))
+        do_dai = np.cumsum([0] + [np.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(duong, duong[1:])])
+        for (y, x), s in zip(duong, do_dai / do_dai[-1]):
+            u[y, x] = s
+    gan = nd.distance_transform_edt(u < 0, return_distances=False, return_indices=True)
+    return u[tuple(gan)][1:-1, 1:-1]
+
+
 def goc_net(m, n):
     """n đầu nét nhọn hoặc góc ngoài, cách xa nhau."""
     phu = nd.gaussian_filter(m.astype(float), 5)
@@ -119,7 +154,22 @@ def goc_net(m, n):
     return np.array(ra).T
 
 
-def tai_phu(style):
+def rong_nho(ve, rong):
+    """Đầu rồng của quan hàm đổi sang vàng ngọc, viền đậm để đọc được ở cỡ nhỏ; màu nhân sẵn alpha."""
+    v = ve['vat']['rong_dau']
+    T = Tranh(*v['co'], 2, 0, 5, v['net_vien'], v['vat'], .095)
+    BoNet(ve).ve(T, v['net'], v['chat'], np.array([[1, 0, v['goc'][0]], [0, 1, v['goc'][1]]], float), 1.)
+    o = np.pad(T.anh(), ((14, 14), (14, 14), (0, 0)))
+    sang = np.clip((o[..., :3] @ [.35, .5, .15] - .16) / .56, 0, 1)
+    c = np.stack([np.interp(sang, [0, .3, .65, 1], k) for k in ([.02, .80, 1, 1], [.16, .42, .80, 1], [.12, .02, .16, .80])], -1)
+    a = o[..., 3:]
+    vien = np.clip(nd.gaussian_filter(nd.grey_dilation(a[..., 0], footprint=np.hypot(*np.mgrid[-7:8, -7:8]) < 7.5), 1) * 1.1, 0, 1)[..., None]
+    o = np.dstack([c * a + np.array([.01, .16, .13]) * vien * (1 - a), np.maximum(a, vien)])
+    h = round(o.shape[0] * rong / o.shape[1])
+    return np.dstack([np.asarray(Image.fromarray(np.float32(o[..., i])).resize((rong, h), Image.LANCZOS)) for i in range(4)]).clip(0, 1)
+
+
+def tai_phu(style, ve):
     """Chữ của 10 bậc tài phú và số đo từng chữ, đơn vị: cỡ chữ là 100."""
     ch = json.loads((style / 'cau-hinh/tai-phu.json').read_bytes())
     tep = style / 'asset/font' / (json.loads((style / 'cau-hinh/bo.json').read_bytes())['font'][ch['font']] + '.ttf')
@@ -131,10 +181,11 @@ def tai_phu(style):
         doi = 100 / CO / DV                     # đơn vị quan hàm sang đơn vị tài phú
         hop = [v * doi for v in k['hop']]
         m = hinh[ten][..., 0] > .5
+        hinh[ten][..., 2] = doc_vien(hinh[ten][..., 0], 6 / 64)
         lay = lambda q: [[round(float(hop[0] + (a + .5) / w * hop[2]), 1), round(float(hop[1] + (b + .5) / h * hop[3]), 1)] for a, b in zip(*q)]
         ys, xs = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0))
         a, b0, c, d = (*lay(([xs[0]], [ys[0]]))[0], *lay(([xs[-1]], [ys[-1]]))[0])
-        do[ten] = {'rong': k['rong'] * doi, 'chan': round(chan, 1), 'hop': hop, 'muc': [a, b0, c - a, d - b0], 'net': lay(diem_net(m, 40, np.random.default_rng(i))), 'goc': lay(goc_net(m, 6))}
+        do[ten] = {'rong': k['rong'] * doi, 'chan': round(chan, 1), 'hop': hop, 'muc': [a, b0, c - a, d - b0], 'dinh': lay(mep_tren(m, chan, hop, h)), 'net': lay(diem_net(m, 40, np.random.default_rng(i))), 'goc': lay(goc_net(m, 6))}
     for ten in sorted(hinh, key=lambda t: (-hinh[t].shape[0], -hinh[t].shape[1])):
         h, w = hinh[ten].shape[:2]
         if x + w + 4 > W:
@@ -142,11 +193,17 @@ def tai_phu(style):
         cho[ten] = (x + 2, y + 2)
         x, hang = x + w + 4, max(hang, h + 4)
     H = 4 * -(-(y + hang) // 4)
-    A = np.zeros((H, W, 3))
+    A = np.zeros((H, W, 4))
+    A[..., 3] = 1
     for ten, (x, y) in cho.items():
         h, w = hinh[ten].shape[:2]
-        A[y:y + h, x:x + w] = hinh[ten][..., :3]
+        A[y:y + h, x:x + w, :3] = hinh[ten][..., :3]
         do[ten]['uv'] = [x / W, y / H, w / W, h / H]
+    r = rong_nho(ve, 150)            # cột phải của ảnh còn trống
+    h, w = r.shape[:2]
+    A[2:h + 6, W - w - 6:] = 0
+    A[4:h + 4, W - w - 4:W - 4] = r
+    ch['rong'].update(uv=[(W - w - 4) / W, 4 / H, w / W, h / H], ti_le=h / w)
     print(f'tai-phu.png {W}x{H}')
     return Image.fromarray(np.uint8(A * 255 + .5)), {**ch, 'do': do}
 
@@ -176,6 +233,6 @@ def anh(style):
         A[y:y + h, x:x + w] = hinh[ten]
         (bang['chu'] if ten in bang['chu'] else bang['hinh'])[ten]['o'] = [x, y, w, h]
     print(f'quan-ham.png {W}x{H}', {t: v['rong'] for t, v in bang['chu'].items()})
-    tp, so_tp = tai_phu(style)
+    tp, so_tp = tai_phu(style, ve)
     return ([('chu', 'quan-ham.png', Image.fromarray(np.uint8(A * 255 + .5)), True), ('nhieu', 'nhieu.png', nhieu(), False), ('tai_phu', 'tai-phu.png', tp, True)],
             {**ch, 'atlas': [W, H], **bang, 'tai_phu': so_tp})
