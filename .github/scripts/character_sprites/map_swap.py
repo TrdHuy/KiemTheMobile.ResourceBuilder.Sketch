@@ -8,7 +8,10 @@ Chỗ được đổi: index/map/<id>.json, index/previews.json, lưới của c
 bảng maps, đường đi tự động (travel.json), mọi câu chữ có tên cũ. index/map/<id>.json có thêm khóa "layers" trỏ tới gói cây và hiệu ứng.
 Từng giá trị cũ và mới được ghi vào map/<goi>/thay.json, giá trị cũ null là trước đó chưa có khóa.
 Lượt sau hoàn tác theo sổ đó rồi mới đổi lại từ đầu, nên chạy bao nhiêu lần cũng ra một kết quả.
+
+Terrain/sua-diem.json sửa mã cổng cho map không dựng từ Sketch, sổ là thay-<id>.json cạnh lưới của map đó, hoàn tác cùng cách.
 """
+from collections import Counter
 import copy
 import hashlib
 import io
@@ -221,11 +224,24 @@ def turn_on(docs, key, info, row, pack, spots, grids):
                     docs.put(WORLD, entry, trail, text.replace(old["ten"], name), [text])
 
 
-def swap(tree, load, read, maps, index, packs):
-    """({file cần đổi so với nhánh đích: byte, None là xóa}, {mã map: các chỗ đã đổi}). maps là {mã map: (map.json, diem-vao.json)}."""
-    ledgers = [p for p in tree if PurePosixPath(p).match("map/*/thay.json")]
+def fix_gate(docs, grid, fix):
+    """Đổi mã một cổng. Nguồn xuất gói đã ghi mã mới thì không còn gì để đổi."""
+    codes = fix["ma_cu"], fix["ma_moi"]
+    found = [i for i, gate in enumerate(docs.open(grid, "points.json")["portal"]) if gate[4] == fix["toi"] and gate[5] in codes]
+    if len(found) != 1:
+        fail(f"sua-diem.json: map {fix['map']} có {len(found)} cổng tới map {fix['toi']} mang mã {codes[0]} hoặc {codes[1]}, cần đúng một")
+    for at in (0, 5):  # Code và Key trong teleports.xml
+        docs.put(grid, "points.json", ["portal", found[0], at], codes[1], codes)
+
+
+def swap(tree, load, read, maps, index, packs, fixes=()):
+    """({file cần đổi so với nhánh đích: byte, None là xóa}, {mã map: các chỗ đã đổi}).
+
+    maps là {mã map: (map.json, diem-vao.json)}, fixes là các dòng "cong" trong sua-diem.json.
+    """
+    ledgers = [p for p in tree if PurePosixPath(p).match("map/*/thay*.json")]
     wanted = {key: value for key, value in maps.items() if "thay" in value[0]}
-    if not ledgers and not wanted:
+    if not ledgers and not wanted and not fixes:
         return {}, {}
     load([PREVIEWS, WORLD, CATALOG, *ledgers, *(p for p in tree if PurePosixPath(p).match("index/map/*.json"))])
     areas = {PurePosixPath(p).stem: json.loads(read(p)) for p in tree if PurePosixPath(p).match("index/map/*.json")}
@@ -239,11 +255,31 @@ def swap(tree, load, read, maps, index, packs):
     grids = {key: docs.open(f"index/map/{key}.json")["grid"] for key in areas}
     load(grids.values())  # hoàn tác xong mới biết lưới của map cũ
     books, done = dict.fromkeys(ledgers), {}
+
+    def book(key, path):
+        lines = ",\n".join(json.dumps(edit, ensure_ascii=False) for edit in done[key])
+        books[path] = f'{{"schema":1,"map":{key},"edits":[\n{lines}\n]}}\n'.encode()
+
     for key, (info, spots) in wanted.items():
         if key not in areas:
             fail(f"nhánh đích không có index/map/{key}.json để thay")
         docs.edits = done[key] = []
         turn_on(docs, key, info, index[key], packs[index[key]["grid"]], spots, grids)
-        lines = ",\n".join(json.dumps(edit, ensure_ascii=False) for edit in docs.edits)
-        books[f"map/{info['goi']}/thay.json"] = f'{{"schema":1,"map":{key},"edits":[\n{lines}\n]}}\n'.encode()
+        book(key, f"map/{info['goi']}/thay.json")
+    for key in dict.fromkeys(str(fix["map"]) for fix in fixes):
+        if key not in grids or key in wanted:
+            fail(f"sua-diem.json: map {key} không có trên nhánh đích hoặc dựng từ Sketch, khi đó sửa thẳng server/teleports.xml")
+        docs.edits = edits = []
+        for fix in fixes:
+            if str(fix["map"]) == key:
+                fix_gate(docs, grids[key], fix)
+        if edits:
+            done[key] = edits
+            book(key, str(PurePosixPath(grids[key]).with_name(f"thay-{key}.json")))
+    for key in areas:
+        grid = docs.open(f"index/map/{key}.json")["grid"]
+        gates = json.loads(members(packs[grid])["points.json"]) if grid in packs else docs.open(grid, "points.json")
+        for code, count in Counter(gate[5] for gate in gates["portal"]).items():
+            if count > 1:  # không dừng, để bỏ được khai báo khi nguồn vẫn còn trùng
+                print(f"::warning::Map {key} có {count} cổng cùng mã {code}, server chỉ nhận một. Khai mã mới trong Terrain/sua-diem.json.")
     return {**docs.output(), **books}, done

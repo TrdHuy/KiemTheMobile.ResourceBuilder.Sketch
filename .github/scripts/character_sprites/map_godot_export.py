@@ -4,7 +4,7 @@ Mỗi thư mục có map.json khai `map_id` và `goi` thành bốn gói trong ma
   images.zip   t<n>.webp 2048x2048, đánh số từ góc dưới bên trái, đủ cho client chưa có hiệu ứng
   layers.zip   ô nền đã bỏ cây (cùng số ô), vật lay nền trong suốt, mặt nạ nước, hướng chảy, khói, đèn, cánh hoa
   grid-<id>.zip, preview.zip  cùng định dạng với các map đang có
-index/terrain.json trỏ tới các gói. Map trong game chỉ đổi khi map.json có khóa "thay", xem map_swap.py.
+index/terrain.json trỏ tới các gói. Map trong game chỉ đổi khi map.json có khóa "thay" hoặc sua-diem.json có khai, xem map_swap.py.
 """
 import argparse
 from collections import Counter
@@ -186,7 +186,7 @@ def build(root):
     return packs, index, views, maps
 
 
-def output(target, packs, index, maps):
+def output(target, packs, index, maps, fixes):
     """(File cần ghi, các chỗ đã đổi của map được bật). Luôn dựng từ nhánh gốc.
 
     PR đang mở có file nào khác nhánh gốc mà lượt này không dựng ra thì trả về như nhánh gốc.
@@ -200,7 +200,7 @@ def output(target, packs, index, maps):
         if readme.count(ANCHOR) != 1:
             raise SystemExit("README nhánh đích không còn dòng sound/ trong bảng cấu trúc")
         readme = readme.replace(ANCHOR, "\n" + README_ROW + ANCHOR[1:])
-    changed, done = swap(base, load, read, maps, index, packs)
+    changed, done = swap(base, load, read, maps, index, packs, fixes)
     old = json.loads(read("index/terrain.json") or b'{"maps":{}}')
     gone = {row[k] for row in old["maps"].values() for k in ("grid", "images", "preview", "layers")} - packs.keys()
     table = json.dumps({"schema": 1, "maps": index}, ensure_ascii=False, indent=1) + "\n"
@@ -215,7 +215,12 @@ def body(target, packs, index, views, done, args, image):
     lines = [f"Map nền A3 từ Sketch, commit nguồn [`{args.sha[:12]}`](https://github.com/{SKETCH}/commit/{args.sha}), do [CI]({args.origin}) tạo.", ""]
     if args.draft:
         lines += ["Đây là bản thử từ PR chưa merge. Merge xong CI sẽ cập nhật từ `master` và chuyển sang sẵn sàng duyệt.", ""]
-    for key, edits in done.items():
+    for key in sorted(done.keys() - index.keys()):
+        edits = done[key]
+        lines += [f"**Sửa mã cổng ở map {key}** theo `Terrain/sua-diem.json`, {len(edits)} giá trị trong `{edits[0][0]}`. "
+                  "Mã phải khớp `teleports.xml` trên GameServer. Bỏ khai báo thì CI trả lại mã cũ.", ""]
+    for key in sorted(done.keys() & index.keys()):
+        edits = done[key]
         row, places = index[key], Counter(f"{path} › {entry}" if entry else path for path, entry, *_ in edits)
         lines += [f"**Đưa bản này lên CDN là đổi map {key} trong game**: {row['replaces']['name']} thành {row['name']}. "
                   "Lưới tường và cổng phải lên cùng lúc với dữ liệu map mới trên GameServer, lệch nhau thì nhân vật bị giật lùi.", "",
@@ -241,11 +246,13 @@ def body(target, packs, index, views, done, args, image):
 
 
 def export(args, packs, index, views, maps):
+    path = args.source / "sua-diem.json"
+    fixes = json.loads(path.read_bytes())["cong"] if path.is_file() else []
     repo = args.repo
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
     if args.out:
         target.fetch(args.base)
-        changed, done = output(target, packs, index, maps)
+        changed, done = output(target, packs, index, maps, fixes)
         files = {p: d for p, d in changed.items() if d is not None}
         text = body(target, packs, index, views, done, args, lambda name, data: files.update({name: data}) or name)
         for path, data in {**files, "mo-ta.md": text.encode()}.items():
@@ -257,7 +264,7 @@ def export(args, packs, index, views, maps):
         if args.draft and opened and not opened[0]["draft"]:
             print(f"::notice::{opened[0]['html_url']} lấy từ master và đang chờ duyệt, lượt thử không ghi đè.")
             raise SystemExit(0)
-        return output(target, packs, index, maps)
+        return output(target, packs, index, maps, fixes)
 
     opened, branch, commit, (done,) = deliver(target, repo, "sketch/map-", args.run, files,
                                         f"Cập nhật map nền từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
