@@ -1,7 +1,7 @@
 # Nhãn trên đầu nhân vật (KiemTheMobile#335)
 
 Bộ hình, shader và lớp vẽ mẫu cho tên, thanh máu, danh hiệu, tài phú, quan hàm, NPC, quái, đồ rơi, biển bày bán và
-bong bóng chat. Kiểu dáng là đề xuất, chưa được duyệt.
+bong bóng chat. Kiểu chữ tài phú đã được Owner duyệt, các phần khác là đề xuất, chưa được duyệt.
 
 ## Tệp
 
@@ -11,8 +11,8 @@ Gói, nằm trong `ThuyMac/asset/nhan-ten/`, đưa lên server:
 |---|---|
 | `nhan.png`, `nhan.json` | Atlas, thông số khung, thanh, biểu tượng, cỡ chữ, màu, bậc nào dùng khung nào |
 | `nhan-khung.gdshader`, `nhan-chu.gdshader` | Shader của khung và của chữ có hiệu ứng |
-| `hieu-ung.json` | Bảng kê gói hiệu ứng, hiện gồm 8 quan hàm |
-| `*.luoi`, `quan-ham.gdshader`, `quan-ham.png`, `nhieu.png` | Lưới, shader, chữ, vật trang trí và nhiễu mà bảng kê trỏ tới |
+| `hieu-ung.json` | Bảng kê gói hiệu ứng, hiện gồm 8 quan hàm và 10 bậc tài phú |
+| `*.luoi`, `quan-ham.gdshader`, `tai-phu.gdshader`, `quan-ham.png`, `tai-phu.png`, `nhieu.png` | Lưới, shader, chữ, vật trang trí và nhiễu mà bảng kê trỏ tới |
 
 Script chép vào client:
 
@@ -34,13 +34,15 @@ Riêng Thủy Mặc:
 
 | Tệp trong `ThuyMac/` | Dùng để |
 |---|---|
-| `asset/nhan-ten/*.gdshader` | Ba shader. Sửa thẳng ở đây rồi dựng lại gói để cập nhật mã băm |
+| `asset/nhan-ten/*.gdshader` | Bốn shader. Sửa thẳng ở đây rồi dựng lại gói để cập nhật mã băm |
 | `nguon/nhan-ten/dung_luoi.gd` | Lưới và tham số quan hàm: khí, chữ, hạt, vương miện, sen, trúc, rồng |
+| `nguon/nhan-ten/luoi_tai_phu.gd` | Lưới và tham số tài phú, `dung_luoi.gd` gọi |
 | `nguon/nhan-ten/dung_anh.py` | Chữ dạng khoảng cách, vật trang trí, nhiễu |
 | `nguon/nhan-ten/dung_khung.py` | Khung sơn mài, khung và ruột thanh máu |
 | `cau-hinh/nhan-ten.json` | Vùng cắt, chiều cao, màu và hiệu ứng từng bậc, bậc nào dùng khung nào |
 | `cau-hinh/quan-ham.json` | Chữ, màu, nét khí và mức hiệu ứng của 8 quan hàm |
-| `cau-hinh/hinh-ve.json` | Hình dáng 11 khung và các vật trang trí quan hàm |
+| `cau-hinh/tai-phu.json` | Chữ, màu, hạt của 10 bậc tài phú |
+| `cau-hinh/hinh-ve.json` | Hình dáng 3 khung danh hiệu và các vật trang trí quan hàm |
 
 File mới đặt ở đâu: xem [Đặt file ở đâu](../../README.md#đặt-file-ở-đâu). Sửa `hinh-ve.json` thì chạy cả hai lệnh.
 Dựng lại từ cùng nguồn cho ra tệp giống hệt.
@@ -80,7 +82,8 @@ lop.dat(nguoi, vat, khac)        # gọi mỗi khung hình
 | `vat` | NPC: `bar` = false, `name`, `title`, `nhiem_vu` (`nv_nhan`, `nv_tra`). Quái: `bar` = true, `percent`, `name`, `title`, `cap`, `bac` (rỗng, `tinh_anh`, `boss`), `he` (1 kim, 2 mộc, 3 thủy, 4 hỏa, 5 thổ), `uu_tien` |
 | `khac` | `kieu` = `roi`: `name`, `color`, `quy` (true thì có khung). `kieu` = `bien`: `name` |
 
-- `bac_cua("tai_phu", tổng tài phú chia 10.000)`, `bac_cua("quan_ham", mã)`, `bac_cua("danh_hieu", mã)` trả về khung và màu. Tài phú và quan hàm có sẵn chữ; danh hiệu lấy chữ từ `personal`.
+- `bac_cua("tai_phu", tổng tài phú chia 10.000)`, `bac_cua("quan_ham", mã)`, `bac_cua("danh_hieu", mã)` trả về `khung`, `chu`, `muc`, đưa thẳng vào hàng. Tài phú và quan hàm có sẵn chữ; danh hiệu lấy chữ từ `personal`.
+- `tai_phu` có `khung` thì vẽ khung và chữ như gói cũ; `khung` rỗng thì vẽ hiệu ứng tên `muc`, thiếu hiệu ứng thì vẽ chữ có viền.
 - Biển bày bán chỉ được vẽ. Client bắt bấm bằng `vung("k" + id)`.
 - Bong bóng chat dùng `chat_mo` để mờ dần, client giữ đồng hồ như hiện nay.
 
@@ -88,14 +91,14 @@ lop.dat(nguoi, vat, khac)        # gọi mỗi khung hình
 
 1. **Đổi màu, chữ, nét khí, nhịp của quan hàm:** sửa `cau-hinh/quan-ham.json`. Đổi cách chuyển động thì sửa `asset/nhan-ten/quan-ham.gdshader`.
 2. **Hiệu ứng mới với shader khác hẳn:** đặt shader vào `asset/nhan-ten/`, thêm ảnh vào `dung_anh.py` và lưới vào `dung_luoi.gd` của style. Công cụ ghi lại cả bảng kê nên không sửa tay `hieu-ung.json`.
-3. **Gắn vào quan hàm:** trong `bac.quan_ham` của `cau-hinh/nhan-ten.json`, trường `khi` là tên hiệu ứng. Khai cùng tên ở `muc` để chữ thay thế có màu.
+3. **Gắn vào quan hàm hoặc tài phú:** trong `bac` của `cau-hinh/nhan-ten.json`, trường `khi` là tên hiệu ứng, thay cho `khung`. Khai cùng tên ở `muc` để chữ thay thế có màu.
 4. Chạy lệnh dựng, xem bằng `thu.gd`, đẩy gói lên server.
 
 Đã thử một hiệu ứng thứ chín có lưới và shader riêng: chạy được mà không sửa script. Hiệu ứng thử không nằm trong gói.
 
 ### Ghép riêng quan hàm trước
 
-Client giữ nhãn hiện tại, chỉ thay ảnh quan hàm. Chỉ cần `hieu_ung.gd` và 13 tệp: `hieu-ung.json` cùng các tệp nó trỏ tới.
+Client giữ nhãn hiện tại, chỉ thay ảnh quan hàm. Chỉ cần `hieu_ung.gd`, `hieu-ung.json` và các tệp nó trỏ tới.
 
 ```gdscript
 var hieu := preload("hieu_ung.gd").new()
@@ -125,13 +128,13 @@ else:
 - Màu viền chữ thường, kích thước bong bóng chat và biển bày bán, và các bảng dự phòng khi thiếu gói.
 - Đổi định dạng gói, tức tăng `phien_ban`.
 
-Đổi được bằng gói: khung và màu của từng bậc tài phú, danh hiệu, khoảng mã danh hiệu, tên và mốc của bậc, chiều cao khung, bề rộng thanh, cỡ chữ,
+Đổi được bằng gói: chữ, màu, hiệu ứng của từng bậc tài phú, khung và màu danh hiệu, khoảng mã danh hiệu, tên và mốc của bậc, chiều cao khung, bề rộng thanh, cỡ chữ,
 màu chữ mặc định. Khung cao hơn nhiều so với hiện nay thì vẫn phải sửa khoảng cách dòng trong app. Tối đa 31 mục `muc`.
 
-### Phần còn thiếu để đẩy gói
+### Đẩy gói
 
-`ui_godot_export.py` của CI hiện chỉ đóng `ui.json` và hình trong `mon/`, chưa đưa các tệp của gói này vào `ui/nhan-ten.zip`. Cần sửa thêm ở
-đó và phần tải ở client trước khi đẩy được lên server.
+`ui_godot_export.py` của CI đóng `ui.json`, hình trong `mon/` và mọi tệp nằm cạnh `ui.json` vào `ui/nhan-ten.zip`, tệp đi kèm giữ nguyên từng
+byte. Client vẫn cần phần tải và nạp gói này.
 
 ## Gói hiệu ứng
 
@@ -160,7 +163,7 @@ Tệp `.luoi`, little-endian, không có mã chạy được:
 | Chỉ số tam giác | k số nguyên 32 bit |
 
 **Khi dữ liệu hỏng.** Script kiểm cỡ tệp, mã băm, kiểu và số lượng uniform, định dạng lưới, chỉ số không vượt số đỉnh. Sai thì bỏ mọi hiệu ứng
-dùng tệp đó, phần còn lại vẫn chạy; `co()` trả về false và nhãn dùng chữ. Tám quan hàm chung ảnh và shader, nên hỏng ảnh hay shader là cả tám về chữ. Mã băm chỉ phát hiện tệp hỏng, không chứng minh nguồn gốc: client phải tải gói
+dùng tệp đó, phần còn lại vẫn chạy; `co()` trả về false và nhãn dùng chữ. Tám quan hàm chung ảnh và shader, nên hỏng ảnh hay shader là cả tám về chữ; mười bậc tài phú cũng vậy. Mã băm chỉ phát hiện tệp hỏng, không chứng minh nguồn gốc: client phải tải gói
 qua kênh tin cậy.
 
 **Khi shader lỗi.** Godot không báo lỗi qua giá trị trả về, nên script làm hai bước:
@@ -175,8 +178,8 @@ hình sai màu, hoặc làm máy quá chậm, thì script không phát hiện đ
 
 | Font | Dùng cho | Cỡ |
 |---|---|---|
-| `ChiTangBong-NhanVat` | Tên người chơi, NPC, quái; danh hiệu | 31 |
-| `ChiTangBong-BangHoi` | Bang hội, chức vụ, chức năng NPC, tài phú, cấp quái, số PK, đồ rơi, biển bày bán, bong bóng chat | 23 |
+| `ChiTangBong-NhanVat` | Tên người chơi, NPC, quái; danh hiệu; tài phú khi thiếu hiệu ứng | 31 |
+| `ChiTangBong-BangHoi` | Bang hội, chức vụ, chức năng NPC, cấp quái, số PK, đồ rơi, biển bày bán, bong bóng chat | 23 |
 | `ChiTangBong-Title` | Chữ quan hàm trong `quan-ham.png`, và chữ quan hàm khi thiếu hình (cỡ 34) | |
 
 Hai font đầu dựng theo bảng chữ CTB NhanVat và CTB BangHoi trong concept của #335, dùng chung bộ nét gốc `nguon/net-goc-nhan-ten/`.
@@ -189,7 +192,7 @@ Tính trên khung hình 2230x1080, lớp vẽ tự co theo cỡ màn hình. Ngư
 | Phần | Cao | Rộng | Chữ |
 |---|---|---|---|
 | Thanh MP, thanh HP | 16, 20 | 170 | |
-| Tài phú (bên trái thanh) | 32 đến 54 cả hoạ tiết | theo chữ | BangHoi 23 |
+| Tài phú (bên trái thanh, cách 14) | chữ hoa 21, lửa và điện vượt lên tối đa một nửa | 64 đến 90 | hình dựng từ font NhanVat, cỡ 30 |
 | Đội, PK (bên phải thanh) | 26 đến 36, 32 | theo hình | số PK BangHoi 23 |
 | Tên | 34 | theo chữ | NhanVat 31 |
 | Bang | 36, cờ 42 | theo chữ | BangHoi 23 |
@@ -223,17 +226,32 @@ hai màu này chưa thử trên ảnh. MP là `3d9dff`, máu quái `f2402c`.
 
 ## Khung vẽ bằng lệnh
 
-Tám khung tài phú từ Xuất Trần đến Chí Tôn và ba khung danh hiệu kiếm, hoa, mây khai trong `hinh-ve.json`. `dong_goi.py`
-vẽ thẳng vào atlas nên không có tệp hình riêng. Siêu Phàm, Vô Song và đầu rồng vẫn dùng hình có sẵn.
-
-| Bậc | Chất liệu, hoạ tiết |
-|---|---|
-| Xuất Trần, Lăng Tuyệt | đồng, đinh thoi; đồng xanh, ba lá |
-| Kinh Thế, Ngự Không | bạc, sóng cuộn; ngọc, cánh lông vũ |
-| Hỗn Thiên, Sồ Phượng | bạc tím, trăng khuyết; vàng đỏ, cánh phượng |
-| Tiềm Long, Chí Tôn | vàng, sừng rồng và mây; vàng trắng khảm vàng, kim cương |
+Ba khung danh hiệu kiếm, hoa, mây khai trong `hinh-ve.json`. `dong_goi.py`
+vẽ thẳng vào atlas nên không có tệp hình riêng. Đầu rồng dùng hình có sẵn.
 
 Chiều cao mỗi khung nằm ở trường `cao` trong `nhan.json`, bằng nửa số px trong atlas.
+
+## Tài phú
+
+Nằm bên trái thanh máu, chỉ có chữ và hiệu ứng, không khung. Màu theo nhóm bậc của game.
+
+| Mốc | Bậc | Màu | Hiệu ứng |
+|---|---|---|---|
+| 600 | Siêu Phàm | ghi bạc | ánh sáng lướt |
+| 1.000 | Xuất Trần | xanh lá sáng | hạt bay hai bên |
+| 1.500 | Lăng Tuyệt | xanh lục bảo | sương giá lan, tinh thể lóe |
+| 3.000 | Kinh Thế | xanh da trời | tia sét |
+| 6.000 | Ngự Không | xanh dương đậm | gió lướt, nét gợn |
+| 12.000 | Hỗn Thiên | tím chàm | dải sao |
+| 24.000 | Sồ Phượng | tím rực | lửa tím hồng |
+| 60.000 | Tiềm Long | đỏ cam | vảy ánh vàng, lửa vàng đỏ |
+| 120.000 | Chí Tôn | hồng ngọc | gân vàng nóng chảy, lửa đỏ vàng |
+| 300.000 | Vô Song | vàng tươi | điện tóe ngẫu nhiên từ viền chữ |
+
+- **Ở đâu:** màu, hạt, số khe điện ở `cau-hinh/tai-phu.json`; chuyển động ở `asset/nhan-ten/tai-phu.gdshader`; lưới ở `nguon/nhan-ten/luoi_tai_phu.gd`; ảnh chữ do `dung_anh.py` dựng.
+- **Chi phí:** mười bậc chung một shader và một ảnh. Mỗi người có tài phú tốn một lệnh vẽ, lưới 4 đến 296 đỉnh.
+- **Không cùng nhịp:** pha của từng nhãn lấy từ `id`, điện của Vô Song dùng pha đó làm hạt giống. Các bậc khác lặp mỗi 6 giây, điện thì không lặp.
+- **Thiếu gói hoặc gói hỏng:** còn chữ NhanVat 31 có viền, màu lấy từ `muc` cùng tên trong `nhan-ten.json`. Đổi màu bậc thì sửa cả hai tệp cấu hình.
 
 ## Quan hàm
 
@@ -297,7 +315,7 @@ Quầng sáng nằm sẵn trong atlas, cỡ và độ đậm ở `muc.hao`. Shad
 
 - **Tắt hiệu ứng:** đưa `null` cho hai shader khi gọi `nap`. Khung và chữ đứng yên, chữ mất màu chuyển.
 - **Thiếu shader:** giống như tắt.
-- **Thiếu gói hình:** đưa `null` và `{}`. Khung thành ô phẳng, biểu tượng thành chữ. `bac_cua` trả về rỗng, client phải tự đưa `khung` và `chu` của tài phú, quan hàm.
+- **Thiếu gói hình:** đưa `null` và `{}`. Khung thành ô phẳng, biểu tượng thành chữ. `bac_cua` trả về rỗng, client phải tự đưa `chu` của tài phú, quan hàm; thêm `mau` nếu muốn tài phú có màu bậc.
 
 ## Nhãn đè nhau
 
@@ -308,35 +326,38 @@ Quầng sáng nằm sẵn trong atlas, cỡ và độ đậm ở `muc.hao`. Shad
 
 ## Số đo
 
-Đo bằng Godot 4.7.2, `gl_compatibility`, llvmpipe trên PC, 50 người chơi đủ nhãn. **Android chưa đo**, kể cả tốc độ tô điểm ảnh của quan hàm.
+Đo bằng Godot 4.7.2, `gl_compatibility`, llvmpipe trên PC, 50 người chơi đủ nhãn. Chưa đo lại trên Android sau khi tài phú đổi sang chữ có hiệu ứng.
 Các dòng CPU khi di chuyển, khi thanh máu đổi, khi quan hàm xuất hiện của nhãn mới đo lúc PC đang chạy nhiều việc khác; cột client hiện tại đo lúc máy rảnh hơn.
 
 | | Nhãn mới | Client hiện tại |
 |---|---|---|
 | Lệnh vẽ, 16 người không đè nhau, không quan hàm | 8 | |
-| Lệnh vẽ, 50 người đè nhau, không quan hàm | 32 | |
-| Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 39 | |
-| Cả 50 người có quan hàm (32 người hiện) | 64 | 450 |
+| Lệnh vẽ, 50 người đè nhau, đủ 10 bậc tài phú, không quan hàm | 60 | |
+| Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 67 | |
+| Cả 50 người có tài phú và quan hàm (32 người hiện) | 92 | 450 |
+| Cả 50 người có quan hàm, không ai có tài phú | 60 | |
 | CPU mỗi khung khi mọi nhãn di chuyển | 0,5 đến 1,1 ms | 1,5 đến 1,7 ms |
 | CPU mỗi khung khi mọi thanh máu đổi | 0,9 đến 1,7 ms | |
 | CPU mỗi khung khi 10 quan hàm đang xuất hiện | 0,6 đến 1,1 ms | |
 | CPU một lần xếp tầng, dồn cục | khoảng 0,45 ms | |
 | Dựng 50 nhãn lần đầu | 20 đến 29 ms | |
-| Bộ nhớ hình, gồm font | 10,9 MB, trong đó quan hàm khoảng 3,8 MB | 4,9 MB |
+| Bộ nhớ hình, gồm font | 11,0 MB, trong đó quan hàm khoảng 3,8 MB | 4,9 MB |
+
+Tài phú là phần tốn lệnh vẽ nhất: mỗi người hiện ra thêm một lệnh, vì mỗi hiệu ứng là một lưới riêng.
 
 Mức đầy đủ của Hoàng Đế so với mức nhẹ, cùng điều kiện trên:
 
 | | Mức nhẹ | Mức đầy đủ |
 |---|---|---|
 | Lệnh vẽ mỗi người | 1 | 1 |
-| Lệnh vẽ, 50 người trong đó 10 có quan hàm, 1 hoặc 2 người đổi mức | 39 | 39 |
+| Lệnh vẽ, 50 người trong đó 10 có quan hàm, 1 hoặc 2 người đổi mức (không tính tài phú) | 35 | 35 |
 | CPU mỗi khung khi mọi nhãn di chuyển | 0,8 ms | 0,7 đến 0,9 ms |
 | Lưới | 1.810 đỉnh | 2.388 đỉnh |
 | Dựng lưới | sẵn trong gói | sẵn trong gói |
 | Tô một nhãn ở cỡ thật, llvmpipe | 2,8 ms | 3,6 ms |
 | Bộ nhớ hình | dùng chung | dùng chung, hình rồng thêm khoảng 0,4 MB cho cả hai mức |
 
-Nạp gói hiệu ứng, 13 tệp, đo lúc PC đang chạy nhiều việc khác và đã tắt bộ nhớ đệm shader của trình điều khiển:
+Nạp gói hiệu ứng khi mới có 8 quan hàm (13 tệp), đo lúc PC đang chạy nhiều việc khác và đã tắt bộ nhớ đệm shader của trình điều khiển:
 
 | | |
 |---|---|

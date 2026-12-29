@@ -9,7 +9,7 @@
   "lang_tuyet": {"chu": "Lăng Tuyệt", "mau": {"tren": "#9ff5c8", "giua": "#22cf82", "duoi": "#0a8c56", "vien": "#02241a", "sang": "#dcfff0"}, "hat": [["sao", 6, 24, 3]]},
   "kinh_the": {"chu": "Kinh Thế", "mau": {"tren": "#dcf9ff", "giua": "#52d2ff", "duoi": "#1a98e8", "vien": "#05233f", "sang": "#e4fbff"}, "hat": []},
   "ngu_khong": {"chu": "Ngự Không", "mau": {"tren": "#a6ccff", "giua": "#3a80ff", "duoi": "#1c50f2", "vien": "#040f38", "sang": "#cfe2ff"}, "hat": []},
-  "hon_thien": {"chu": "Hỗn Thiên", "mau": {"tren": "#b3a4ff", "giua": "#6c4cf0", "duoi": "#3e22b8", "vien": "#0d0530", "sang": "#ece6ff"}, "hat": [["sao", 4, 28, 2]]},
+  "hon_thien": {"chu": "Hỗn Thiên", "mau": {"tren": "#c6baff", "giua": "#8463ff", "duoi": "#5434dc", "vien": "#0d0530", "sang": "#ece6ff"}, "hat": [["sao", 4, 28, 2]]},
   "so_phuong": {"chu": "Sồ Phượng", "mau": {"tren": "#ffb4ff", "giua": "#da3ef5", "duoi": "#8e16cc", "vien": "#2c0440", "sang": "#ffa0ee"}, "hat": [["bui", 12, 11, 34]]},
   "tiem_long": {"chu": "Tiềm Long", "mau": {"tren": "#ffd070", "giua": "#ff7a1e", "duoi": "#dc380c", "vien": "#400a02", "sang": "#ffd070"}, "noi": 14, "hat": [["bui", 13, 12, 40]]},
   "chi_ton": {"chu": "Chí Tôn", "mau": {"tren": "#ff5048", "giua": "#ee1426", "duoi": "#b80a1c", "vien": "#2c0206", "sang": "#ffe9a8"}, "noi": 14, "hat": [["sao", 4, 40, 2], ["bui", 10, 12, 40]]},

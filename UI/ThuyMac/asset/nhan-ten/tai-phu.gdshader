@@ -280,7 +280,7 @@ void fragment() {
 			float nhay = 0.5 + 0.5 * sin(TAU * (t / 1.5 + so_o.x));
 			float ss = smoothstep(0.30, 0.08, length(fract(o) - 0.25 - 0.5 * so_o));
 			c = mix(c, vec3(0.84, 0.74, 1.0), smoothstep(0.45, 0.95, dai));
-			c = mix(c, vec3(0.30, 0.10, 0.72), smoothstep(0.52, 0.66, n.g) * (1.0 - smoothstep(0.3, 0.7, dai)) * 0.8);
+			c = mix(c, vec3(0.38, 0.18, 0.86), smoothstep(0.52, 0.66, n.g) * (1.0 - smoothstep(0.3, 0.7, dai)) * 0.8);
 			c = mix(c, vec3(1.0), ss * nhay);
 			c = mix(c, vec3(0.76, 0.66, 1.0), ria * 0.4);
 		} else {                // bốn bậc cuối: lửa ở mép trên, ánh nóng sát viền, lòng chữ mỗi bậc một kiểu
