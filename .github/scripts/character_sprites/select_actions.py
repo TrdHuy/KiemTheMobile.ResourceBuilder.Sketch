@@ -5,6 +5,8 @@ import re
 import subprocess
 from pathlib import Path
 
+from variants import base_adapter
+
 
 def pilot(title):
     # Giới hạn lượt nghiệm thu cấu hình chung cho các action chỉ định.
@@ -29,6 +31,13 @@ def select(model, changed):
         }
         for p in sorted((model.parent / "actions").glob("*.action.yml"))
     }
+    adapter = model.with_name("legacy-adapter.yml")
+    base = base_adapter(adapter) if adapter.is_file() else None
+    if base:
+        # Đổi adapter của model gốc thì dựng lại cả các model kế thừa.
+        shared.add(base)
+        for name, paths in clips.items():
+            paths.add(base.parent / "actions" / f"{name}.legacy-adapter.yml")
     if any(not re.fullmatch(r"[A-Za-z0-9_]+", name) for name in clips):
         raise ValueError("Tên action không hợp lệ")
     if not changed or changed & shared or any(p.is_relative_to(scripts) for p in changed):

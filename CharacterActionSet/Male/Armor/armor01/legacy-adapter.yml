@@ -1,0 +1,8 @@
+version: 3
+# Dùng lại toàn bộ hình thể, khung và tệp căn dáng của armor00. Dưới đây chỉ ghi phần khác.
+base: armor00
+neck:
+  # Điểm lấy màu da cổ trên texture của armor01.
+  skin_uv: [0.71156, 0.92064]
+  # Đuôi tóc A3 đè lên vai và tay, nên vẽ lại tay khi không có tóc.
+  redraw_hands: true

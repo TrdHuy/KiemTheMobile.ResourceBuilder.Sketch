@@ -28,7 +28,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 import godot_outfit
 from legacy_profile import character
 from select_actions import select, pilot
-from variants import ADAPTER_REVISION, variant, adapter_files
+from variants import ADAPTER_REVISION, variant, adapter_files, config_key
 
 # Mã layer của client, trùng PART trong scripts/layer_packs.py của ktmcli.
 PART = {"HEAD": 0, "HAIR": 1, "BODY": 5, "LEFTHAND": 6, "RIGHTHAND": 7, "WEPLEFT": 8, "WEPRIGHT": 9,
@@ -124,7 +124,7 @@ def matches(meta, model, mode="auto"):
     if chosen == "legacy":
         if source.get("adapter_revision") != ADAPTER_REVISION:
             return False
-        needed.update(p.relative_to(model.parent).as_posix() for p in adapter_files(model, action))
+        needed.update(config_key(p, model) for p in adapter_files(model, action))
     for name, digest in source.get("animation_inputs", {}).items():
         path = (model.parent.parent / name).resolve()
         if (not path.is_relative_to(model.parent.parent.resolve()) or not path.is_file()
