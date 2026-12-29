@@ -1,7 +1,7 @@
 # Nhãn trên đầu nhân vật (KiemTheMobile#335)
 
 Bộ hình, shader và lớp vẽ mẫu cho tên, thanh máu, danh hiệu, tài phú, quan hàm, NPC, quái, đồ rơi, biển bày bán và
-bong bóng chat. Kiểu chữ tài phú đã được Owner duyệt, các phần khác là đề xuất, chưa được duyệt.
+bong bóng chat. Kiểu chữ tài phú và mức gọn của quan hàm đã được Owner duyệt, các phần khác là đề xuất, chưa được duyệt.
 
 ## Tệp
 
@@ -12,7 +12,7 @@ Gói, nằm trong `ThuyMac/asset/nhan-ten/`, đưa lên server:
 | `nhan.png`, `nhan.json` | Atlas, thông số khung, thanh, biểu tượng, cỡ chữ, màu, bậc nào dùng khung nào |
 | `nhan-khung.gdshader`, `nhan-chu.gdshader` | Shader của khung và của chữ có hiệu ứng |
 | `hieu-ung.json` | Bảng kê gói hiệu ứng, hiện gồm 8 quan hàm và 10 bậc tài phú |
-| `*.luoi`, `quan-ham.gdshader`, `tai-phu.gdshader`, `quan-ham.png`, `tai-phu.png`, `nhieu.png` | Lưới, shader, chữ, vật trang trí và nhiễu mà bảng kê trỏ tới |
+| `*.luoi`, `quan-ham.gdshader`, `chu-gon.gdshader`, `tai-phu.gdshader`, `quan-ham.png`, `tai-phu.png`, `nhieu.png` | Lưới, shader, chữ, vật trang trí và nhiễu mà bảng kê trỏ tới |
 
 Script chép vào client:
 
@@ -34,7 +34,7 @@ Riêng Thủy Mặc:
 
 | Tệp trong `ThuyMac/` | Dùng để |
 |---|---|
-| `asset/nhan-ten/*.gdshader` | Bốn shader. Sửa thẳng ở đây rồi dựng lại gói để cập nhật mã băm |
+| `asset/nhan-ten/*.gdshader` | Năm shader. Sửa thẳng ở đây rồi dựng lại gói để cập nhật mã băm |
 | `nguon/nhan-ten/dung_luoi.gd` | Lưới và tham số quan hàm: khí, chữ, hạt, vương miện, sen, trúc, rồng |
 | `nguon/nhan-ten/luoi_tai_phu.gd` | Lưới và tham số tài phú, `dung_luoi.gd` gọi |
 | `nguon/nhan-ten/dung_anh.py` | Chữ dạng khoảng cách, vật trang trí, nhiễu |
@@ -84,6 +84,8 @@ lop.dat(nguoi, vat, khac)        # gọi mỗi khung hình
 
 - `bac_cua("tai_phu", tổng tài phú chia 10.000)`, `bac_cua("quan_ham", mã)`, `bac_cua("danh_hieu", mã)` trả về `khung`, `chu`, `muc`, đưa thẳng vào hàng. Tài phú và quan hàm có sẵn chữ; danh hiệu lấy chữ từ `personal`.
 - `tai_phu` có `khung` thì vẽ khung và chữ như gói cũ; `khung` rỗng thì vẽ hiệu ứng tên `muc`, thiếu hiệu ứng thì vẽ chữ có viền.
+- `uu_tien`: bản thân 2, người đang chọn 1, còn lại 0. Ngoài thứ tự che nhau, trường này còn quyết định ai giữ hiệu ứng đủ khi đông người.
+- Quái có `name` rỗng thì chỉ vẽ thanh máu, cấp và hệ, dùng khi người chơi tắt tên quái.
 - Biển bày bán chỉ được vẽ. Client bắt bấm bằng `vung("k" + id)`.
 - Bong bóng chat dùng `chat_mo` để mờ dần, client giữ đồng hồ như hiện nay.
 
@@ -147,9 +149,13 @@ byte. Client vẫn cần phần tải và nạp gói này.
 | `vat_lieu.<tên>` | `shader` (tệp), `bien_the` (danh sách `#define` thêm vào sau dòng đầu), `hinh` (ảnh gắn vào `TEXTURE`), `dong_ho` (uniform nhận giờ và chu kỳ, bỏ trống nếu dùng `TIME`), `uniform` |
 | `vat_lieu.<tên>.uniform.<tên>` | `kieu` là `float`, `vec4`, `vec4[]` hoặc `anh`, và `gia_tri`. Phải khai đủ mọi uniform của shader |
 | `hieu_ung.<tên>.chu` | Chữ thay thế. `nhan_lop.gd` dùng chữ của hàng dữ liệu trước |
-| `hieu_ung.<tên>.muc.<mức>` | `luoi` (tệp), `vat_lieu`, `ma` (số 0..1 gửi cho shader), `co` (nhân ra px trên khung 2230x1080), `nang` (từ mép dưới tới gốc lưới), `vung` (các ô chiếm chỗ), `hien` (giây xuất hiện), `chu_ky` (giây một vòng, chỉ để ghi nhớ) |
+| `hieu_ung.<tên>.muc.<mức>` | `luoi` (tệp), `vat_lieu`, `ma` (số 0..1 gửi cho shader), `co` (nhân ra px trên khung 2230x1080), `nang` (từ mép dưới tới gốc lưới), `vung` (các ô chiếm chỗ), `hien` (giây xuất hiện), `chu_ky` (giây một vòng, chỉ để ghi nhớ); tùy chọn `gom` |
 
-`co`, `nang`, `vung` của lưới tính theo đơn vị lưới. Mức `nhe` là bắt buộc, `day_du` là tùy chọn. Mỗi vật liệu là một mẻ vẽ riêng nên cố dùng chung, tối đa 16.
+`co`, `nang`, `vung` của lưới tính theo đơn vị lưới. Mức `nhe` là bắt buộc, `day_du` và `gon` là tùy chọn. Mỗi vật liệu là một mẻ vẽ riêng nên cố dùng chung, tối đa 16.
+
+`gom` = true: lưới chỉ là một ô bốn đỉnh và shader không đọc `CUSTOM0`, `CUSTOM1`. Script vẽ mức này bằng ô chữ nhật, Godot gom mọi người dùng chung
+vật liệu vào một lệnh vẽ. Script cũ không biết trường này thì vẽ bằng lưới, hình như nhau. `gon` phải cùng `co`, `nang` và toạ độ chữ với `nhe`, vật liệu của nó
+khai trước vật liệu của `nhe` để nằm dưới lúc mờ chéo.
 
 Màu vẽ gửi cho shader: r là tiến độ xuất hiện, g là pha, b là `ma`, a là độ mờ.
 
@@ -210,6 +216,7 @@ Tên biển bày bán dài hơn 300 px sẽ tràn khung, client cần cắt bớ
 **Co giãn.** Khung ngang gồm đầu, đoạn giữa và cuối. Hai đầu giữ nguyên tỉ lệ, đoạn giữa kéo theo chữ. Trong `nhan.json`,
 `o` là ô trong atlas, `trai`, `phai` là bề rộng hai đầu, `chu` là lề vùng chữ, `tam` là tâm chữ, `le` là phần quầng sáng
 thêm quanh hình, `lan` là lòng thanh. Bong bóng chat là khung chín mảnh, góc `chin`. `cao` là chiều cao lúc hiện, khai bằng `hien` trong cấu hình.
+`manh` là ô [x, y, rộng, cao] ôm sát hình trong từng đoạn, do `dong_goi.py` đo; lớp vẽ chỉ tô phần này. Thiếu `manh` thì tô cả ô.
 
 **Màu.** Client đưa màu qua `color` và `hp_color`, lớp vẽ không tự đoán quan hệ. Các màu còn lại ở `mau` trong `cau-hinh/nhan-ten.json`. Màu trong ảnh thử: bản thân `fff1c9`,
 người thường `f4f1e8`, thanh HP `3ddc62`. Đề xuất giữ màu client đang dùng cho đối địch `ff5200` và nguy hiểm `ff52df`;
@@ -275,6 +282,25 @@ Nằm trên cùng, chỉ có chữ và hiệu ứng, không khung. Bậc cao th�
 - **Số lần lấy mẫu mỗi điểm ảnh:** ánh nền 1, mỗi nét khí 2, chữ 3, vật trang trí 1, hạt và sao 0. Chỗ nhiều nét khí chồng nhau thì cộng dồn.
 - **Vật trang trí:** vương miện, hoa sen, lá trúc vẽ bằng lệnh, khai ở `vat` trong `hinh-ve.json`.
 
+### Khi đông người
+
+Bản thân, người đang chọn (`uu_tien` lớn hơn 0) và 8 người có quan hàm gần bản thân nhất giữ hiệu ứng đủ. Những người còn lại dùng mức `gon`:
+chỉ có chữ màu bậc, viền và ánh sáng mỏng, đứng yên. Không ai có `uu_tien` 2 thì tính từ giữa màn hình. Từ 8 người trở xuống thì không ai dùng mức `gon`.
+Tài phú không đổi. Kiểu dáng mức `gon` đã được Owner duyệt.
+
+Số liệu ở `dong_nguoi` trong `cau-hinh/nhan-ten.json`, chạy `dong_goi.py` để đưa vào `nhan.json`:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `so` | Số người giữ hiệu ứng đủ |
+| `gan_hon` | Phải gần hơn từng này phần mới giành được chỗ, để hai người đứng xấp xỉ nhau không đổi qua đổi lại |
+| `cho` | Mỗi người đổi mức cách nhau ít nhất mấy giây |
+| `mo` | Chuyển mức mờ dần mấy giây |
+
+- `nhan_lop.gd` chọn mức cho mọi hiệu ứng ở vị trí quan hàm có mức `gon`, không theo tên bậc. Gói không có mức này thì vẫn dùng `nhe`.
+- Xét lại cùng nhịp với việc xếp tầng. Nhãn đang ẩn không chiếm chỗ; khi nó hiện lại, số người đủ hiệu ứng có thể là 9 trong tối đa khoảng một giây.
+- Client không phải truyền thêm trường nào ngoài `uu_tien` đã có.
+
 ### Hoàng Đế mức đầy đủ
 
 Kiểu dáng là đề xuất, chưa được duyệt. Thêm `day_du = true` vào `quan_ham` của hàng để bật, chỉ có tác dụng với bậc có
@@ -300,7 +326,7 @@ Tắt lớp nào thì ghi số của lớp đó vào `tat` trong `day_du`, ví d
 
 ## Shader
 
-Phần này nói về hai shader của khung và chữ. Tham số từng khung đi qua màu vẽ nên không cần tạo material riêng.
+Phần này nói về hai shader của khung và chữ. Khung không khai `muc` thì đứng yên, vẽ ở lớp riêng không qua shader. Tham số từng khung đi qua màu vẽ nên không cần tạo material riêng.
 
 | Kênh | Khung | Chữ |
 |---|---|---|
@@ -332,16 +358,19 @@ Các dòng CPU khi di chuyển, khi thanh máu đổi, khi quan hàm xuất hi�
 | | Nhãn mới | Client hiện tại |
 |---|---|---|
 | Lệnh vẽ, 16 người không đè nhau, không quan hàm | 8 | |
-| Lệnh vẽ, 50 người đè nhau, đủ 10 bậc tài phú, không quan hàm | 60 | |
-| Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 67 | |
-| Cả 50 người có tài phú và quan hàm (32 người hiện) | 92 | 450 |
-| Cả 50 người có quan hàm, không ai có tài phú | 60 | |
+| Lệnh vẽ, 50 người đè nhau, đủ 10 bậc tài phú, không quan hàm | 64 | |
+| Thêm 10 người có quan hàm (7 người hiện, 3 bị che nên ẩn) | 71 | |
+| Cả 50 người có tài phú và quan hàm (32 người hiện, 8 người mức đủ) | 82 | 450 |
+| Cả 50 người có quan hàm, không ai có tài phú | 50 | |
 | CPU mỗi khung khi mọi nhãn di chuyển | 0,5 đến 1,1 ms | 1,5 đến 1,7 ms |
 | CPU mỗi khung khi mọi thanh máu đổi | 0,9 đến 1,7 ms | |
 | CPU mỗi khung khi 10 quan hàm đang xuất hiện | 0,6 đến 1,1 ms | |
 | CPU một lần xếp tầng, dồn cục | khoảng 0,45 ms | |
 | Dựng 50 nhãn lần đầu | 20 đến 29 ms | |
 | Bộ nhớ hình, gồm font | 11,0 MB, trong đó quan hàm khoảng 3,8 MB | 4,9 MB |
+| Điểm ảnh tô, 50 người ở 1920x1200, có tài phú: không ai có quan hàm | 4,10 triệu | |
+| Như trên, cả 50 người có quan hàm (nếu ai cũng đủ hiệu ứng thì 5,79 triệu) | 3,84 triệu | |
+| CPU một lần chọn mức hiệu ứng, 0, 10, 50 quan hàm | 0,02, 0,03, 0,1 đến 0,17 ms | |
 
 Tài phú là phần tốn lệnh vẽ nhất: mỗi người hiện ra thêm một lệnh, vì mỗi hiệu ứng là một lưới riêng.
 
