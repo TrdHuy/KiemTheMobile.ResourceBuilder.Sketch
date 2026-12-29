@@ -1,0 +1,47 @@
+# Giang Tân Thôn (map 5) phong cách A3
+
+Map vẽ mới hoàn toàn, thay cho Giang Tân Thôn cũ. Cỡ trong game 7080×4920 px, nhân vật A3 cao 99 px, ô va chạm 20 px.
+Ticket: [#362](https://github.com/TrdHuy/KiemTheMobile/issues/362). Quy trình dựng: skill `kiemthe-map-2d` ở repo tổng.
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `map.json` | Khai báo của map: cỡ, NPC, cổng, vùng va chạm chỉnh tay, cây, hiệu ứng |
+| `nguon/lang.blend`, `bo_cuc.py`, `khoi.png` | Khối 3D, bố cục và khung dùng để vẽ |
+| `nguon/tranh/<cột>-<hàng>.webp` | Tranh gốc 9440×6560, không mất dữ liệu, cắt ô 2048 từ góc trên bên trái |
+| `lay/nen-tach.webp` | Phần nền thay vào chỗ đã bỏ cây, cờ, lau. Chỗ trong suốt là giữ tranh gốc |
+| `lay/<tên>.webp`, `lay/lay.json` | 87 vật lay nền trong suốt và vị trí |
+| `hieu-ung/` | `mask.webp`, `huong.bin`, `effects.json` |
+| `server/` | `Obs.txt`, `Blur.txt`, `Obs.xml`, `npcs.xml`, `teleports.xml` cho `Config/MapConfig/jiangjincun`, và `diem-vao.json` |
+
+## Hai hệ tọa độ
+
+- `server/` dùng pixel map, gốc ở góc **dưới** bên trái, Y hướng lên.
+- `lay/` và `hieu-ung/` dùng pixel map, gốc ở góc **trên** bên trái, Y hướng xuống. Đổi qua lại: `y_server = 4920 - y`.
+
+## `layers.zip` trong game
+
+`t<n>.webp` là ô nền đã bỏ cây, dùng thay ô cùng số trong `images.zip`. Số ô không có trong gói thì dùng ô của `images.zip`.
+
+`effects.json`:
+
+| Khóa | Nghĩa |
+|---|---|
+| `lay` | Vật lay: `f` tên hình, `x y w h` khung hình, `cx cy` chỗ chân, `loai` là `cay`, `tre`, `lau`, `co`; `hoa` là cây hoa, `dinh` là hàng ảnh nối với cán cờ, từ đó xuống mới bay |
+| `ti_le` | `mask.webp` nhỏ hơn map bao nhiêu lần. Kênh R là độ phủ của nước, 0 là không có. Kênh G là tốc độ chảy, dưới 8 (0,03) là mặt ao đứng yên chỉ gợn nhẹ. Chỗ R bằng 0 thì G là biên độ lay lá của cách cũ, bỏ qua khi đã vẽ vật lay |
+| `huong` | `[rộng, cao, cỡ ô]` của `huong.bin`: mỗi ô hai số int16, cos và sin của hướng chảy nhân 32767 |
+| `khoi`, `den` | Chỗ nhả khói `[x, y]` và chỗ đèn `[x, y]` |
+| `hoa` | Chỗ rơi cánh hoa `[x, y, bán kính]` |
+| `o`, `o_dong` | Cỡ ô hiệu ứng và danh sách ô `[cột, hàng]` có nước hoặc lá. Ô ngoài danh sách không cần vẽ lớp nước |
+
+- Vật lay xếp trước sau với nhân vật theo `cy`. Gốc đứng yên, chỉ phần trên 24% chiều cao đung đưa.
+- Bản mẫu chạy được: `hieu-ung.js` trong skill `kiemthe-map-2d`.
+
+## `server/diem-vao.json`
+
+| Khóa | Chỗ dùng trên server |
+|---|---|
+| `hoi_sinh` | Điểm về thành và hồi sinh, hiện là `5237, 2910` |
+| `xa_phu` | Đích Xa Phu và AutoPath tới map 5, hiện là `6141, 2227` |
+| `con_lon_ho_phap` | `ConLonHoPhap.lua`, hiện là `2750, 3090` |
+| `tu_map` | `ToX, ToY` của cổng về map 5, khóa là mã map xuất phát |
+| `hoi_dap_24` | 24 điểm của `KnowledgeChallenge.xml` |
