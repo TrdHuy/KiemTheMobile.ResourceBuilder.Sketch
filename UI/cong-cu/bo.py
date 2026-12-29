@@ -42,6 +42,7 @@ class Bo:
         lap = self.doc('lap.json')
         self.lat, self.quang, self.co = lap['lat'], set(lap['quang']), {}
         self.nhan = lap.get('nhan', {})
+        self.khung = lap.get('khung', {})
         for px, ds in lap['co']:                        # dòng sau đè dòng trước
             for x in ds:
                 nhom, _, duoi = x.partition('/')

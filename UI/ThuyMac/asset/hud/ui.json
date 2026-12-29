@@ -427,6 +427,83 @@
    "tam": "pk",
    "rong": 157,
    "cao": 160
+  },
+  "nen_vai": {
+   "tam": "nen_man_chinh",
+   "rong": 1000,
+   "cao": 400
+  },
+  "bang_nhiem_vu": {
+   "tam": "nen_man_chinh",
+   "rong": 800,
+   "cao": 560,
+   "lat": [
+    230,
+    200,
+    230,
+    200
+   ]
+  },
+  "bang_chat": {
+   "tam": "nen_man_chinh",
+   "rong": 1240,
+   "cao": 180,
+   "lat": [
+    90,
+    60,
+    420,
+    60
+   ]
+  },
+  "nen_ten_ban_do": {
+   "tam": "nen_man_chinh",
+   "rong": 540,
+   "cao": 200
+  },
+  "bt_mau": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 96,
+   "cao": 96
+  },
+  "bt_noi": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 96,
+   "cao": 96
+  },
+  "bt_the": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 96,
+   "cao": 96
+  },
+  "nut_hao_huu": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 180,
+   "cao": 178
+  },
+  "nut_bang_hoi": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 180,
+   "cao": 178
+  },
+  "vong_phu": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 320,
+   "cao": 320
+  },
+  "bt_auto_pk": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 96,
+   "cao": 96
+  },
+  "bt_auto_train": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 96,
+   "cao": 96
+  },
+  "bt_quai": {
+   "tam": "bieu_tuong_man_chinh",
+   "rong": 160,
+   "cao": 160
   }
  },
  "man": {
@@ -467,10 +544,17 @@
    "chung/nut_cong",
    "chung/o_thuong",
    "hud/auto_*",
+   "hud/bang_chat",
    "hud/bang_muc",
    "hud/bang_muc_chat",
+   "hud/bang_nhiem_vu",
    "hud/bien_ban_do",
    "hud/bien_ten",
+   "hud/bt_auto_*",
+   "hud/bt_mau",
+   "hud/bt_noi",
+   "hud/bt_quai",
+   "hud/bt_the",
    "hud/can_*",
    "hud/cn_*",
    "hud/huy_hieu_*",
@@ -478,10 +562,14 @@
    "hud/khung_chan_dung",
    "hud/lop_hoi",
    "hud/nen_ky_nang_trong",
+   "hud/nen_ten_ban_do",
+   "hud/nen_vai",
    "hud/nut_auto",
+   "hud/nut_bang_hoi",
    "hud/nut_chat",
    "hud/nut_doi_*",
    "hud/nut_gan",
+   "hud/nut_hao_huu",
    "hud/nut_khinh_cong",
    "hud/nut_khoa_di_chuyen",
    "hud/nut_len_ngua",
@@ -501,8 +589,12 @@
   "13": [
    "chan-dung/*",
    "hud/bien_ten",
+   "hud/bt_mau",
+   "hud/bt_noi",
+   "hud/bt_the",
    "hud/huy_hieu_*",
    "hud/khung_chan_dung",
+   "hud/nen_vai",
    "hud/nut_gan",
    "hud/nut_pk",
    "hud/ruot_*",
@@ -512,11 +604,13 @@
    "hud/bien_ban_do",
    "hud/cn_*",
    "hud/khung_ban_do",
+   "hud/nen_ten_ban_do",
    "hud/nut_mo_rong"
   ],
   "15": [
    "chung/dau_check",
    "hud/bang_muc",
+   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -526,6 +620,7 @@
   "16": [
    "chung/dau_check",
    "hud/bang_muc",
+   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -536,6 +631,8 @@
    "chung/nut_cong",
    "chung/o_thuong",
    "hud/auto_*",
+   "hud/bt_auto_*",
+   "hud/bt_quai",
    "hud/can_*",
    "hud/lop_hoi",
    "hud/nen_ky_nang_trong",
@@ -547,10 +644,13 @@
   ],
   "18": [
    "bieu-cam/*",
+   "hud/bang_chat",
    "hud/bang_muc_chat",
    "hud/nut_auto",
+   "hud/nut_bang_hoi",
    "hud/nut_chat",
    "hud/nut_gan",
+   "hud/nut_hao_huu",
    "hud/nut_khoa_di_chuyen",
    "hud/nut_len_ngua",
    "hud/nut_ngoi"
@@ -579,6 +679,7 @@
   "23": [
    "chung/dau_check",
    "hud/bang_muc",
+   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
