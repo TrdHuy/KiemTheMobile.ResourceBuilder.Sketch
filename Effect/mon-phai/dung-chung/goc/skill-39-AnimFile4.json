@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Hồi Phong Lạc Nhạn, Truy Tâm Tiễn · nổ",
+  "goi": ["skill/39/AnimFile4"],
+  "shader": "cau-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [3, -22],
+  "thong_so": {
+    "ban_kinh": 48,
+    "than_cau": 0.25,
+    "so_dai": 0,
+    "so_nan": 22,
+    "vanh_rong": 1.1,
+    "may": 0.9,
+    "loi_chop": 1.6,
+    "manh_vang": 1.4,
+    "toi": "#0a5a14",
+    "giua": "#38d048",
+    "sang": "#e0ffd0"
+  }
+}

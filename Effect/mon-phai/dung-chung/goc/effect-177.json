@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Ảnh Tung Trận, Thiên Canh Địa Sát · ra chiêu",
+  "goi": ["effect/177"],
+  "shader": "khoi-mem",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 18],
+  "thong_so": {
+    "ban_kinh": 84,
+    "det": 0.72,
+    "so_cum": 15,
+    "co_cum": 0.4,
+    "boc_len": 14,
+    "sao_lap_lanh": 1.6,
+    "toi": "#081c10",
+    "giua": "#1c6c34",
+    "sang": "#7ce88c"
+  }
+}

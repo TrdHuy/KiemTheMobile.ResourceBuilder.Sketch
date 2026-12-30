@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Diệp Để Tàng Hoa, Nhất Chỉ Càn Khôn · ra chiêu",
+  "goi": ["effect/279"],
+  "shader": "xoay-nuoc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [40, 58],
+  "thong_so": {
+    "ban_kinh": 84,
+    "nghieng": 0.95,
+    "so_canh": 3,
+    "do_xoan": 2.2,
+    "canh_day": 0.42,
+    "hat_sang": 2,
+    "toon": 0.15,
+    "suong": 1.2
+  }
+}
