@@ -20,6 +20,23 @@
    "mat_khau": "closed padlock icon with keyhole",
    "email": "envelope icon",
    "dien_thoai": "handheld phone icon"}},
+  {"ten": "mat", "kho": "1600x600", "luoi": [2, 1], "ghi": "Drawn by nguon/vao-game/ve_mat.py, not by gen.py. Same style as the last four icons of bieu_tuong.", "mon": {
+   "mat_hien": "open eye icon, password is visible",
+   "mat_an": "eye icon crossed by a diagonal bar, password is hidden"}},
+  {"ten": "nut_vao", "kho": "1600x820", "luoi": [4, 2], "ghi": "Assembled by nguon/vao-game/ghep_nut.py, not by gen.py. Brand marks are the official ones, never redraw them.", "mon": {
+   "dn_google": "parchment tile, thin gold frame, Google mark",
+   "dn_apple": "the same tile, Apple mark",
+   "dn_facebook": "the same tile, Facebook mark",
+   "dn_tay_cam": "the same tile, green game controller",
+   "thoi_thong_bao": "indigo diamond button with gold frame and a cream megaphone, empty dark label plaque below",
+   "thoi_ho_tro": "the same button with a cream headset, the same empty plaque",
+   "thoi_cai_dat": "the same button with a cream gear, the same empty plaque"}},
+  {"ten": "khung_vao", "kho": "1536x1024", "luoi": [2, 1], "ghi": "Both objects are EMPTY panels for 9-slice stretching: ornaments only at the four corners, all four edges perfectly straight and plain between the corners, flat even fill in the middle, no scenery, no icons, no slots, no tassel. Object 1 about 700 px wide and 640 px tall, object 2 about 480 px wide and 800 px tall. Clear gap between them.", "mon": {
+   "khung_dang_nhap": "large parchment panel: smooth warm cream paper fill, double thin polished gold border with a narrow dark jade band between the gold lines, each corner has a dark jade green cap with a gold ruyi cloud scroll",
+   "khung_tai_khoan": "tall dark panel: deep indigo ink-wash lacquer fill, thin polished gold border, each corner has a gold ruyi cloud scroll"}},
+  {"ten": "the_ngang", "kho": "1536x1024", "luoi": [1, 2], "ghi": "Both objects are the same long horizontal EMPTY tab plate, about 1200 px wide and 250 px tall, both ends taper to a symmetric point, one small gold diamond ornament just inside each end, edges perfectly straight and plain between the ends, for 3-slice stretching.", "mon": {
+   "the_ngang": "deep indigo ink lacquer fill, thin aged gold border",
+   "the_ngang_chon": "warm glowing golden parchment fill, brighter in the middle, polished bright gold border"}},
   {"ten": "the", "kho": "1536x1024", "luoi": [1, 4], "ghi": "Each about 1000 px wide and 200 px tall, aligned, clear gaps between them, no text.", "mon": {
    "the_nv": "character slot card: dark indigo ink-wash fill, thin bronze border, notched corners, a round empty portrait socket at the left end",
    "the_nv_chon": "the same card with cream parchment fill and a glowing gold border, the same round empty portrait socket at the left end",

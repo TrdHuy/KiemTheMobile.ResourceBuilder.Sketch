@@ -2,16 +2,14 @@
   "phien_ban": 1,
   "ten": "Côn Lôn · Hô Phong Pháp · nổ",
   "goi": ["skill/117/AnimFile4"],
-  "shader": "khien-set",
+  "shader": "tu-set-no",
   "khung": 15,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-8, -2],
-  "thong_so": {
-    "ban_kinh": 50,
-    "toi": "#a85a08",
-    "giua": "#ffc83c",
-    "sang": "#fffbd0"
-  }
+  "lech": [
+    0,
+    -6
+  ],
+  "thong_so": {}
 }
