@@ -14,7 +14,8 @@
   "chan-dung",
   "ky-nang",
   "nhan-ten",
-  "bieu-cam"
+  "bieu-cam",
+  "chuyen-dong"
  ],
  "ve": {
   "anh_mau": "nguon/concept/concept-ui.png",
