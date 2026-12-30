@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Bác Cập Nhi Phục · ra chiêu",
+  "goi": ["effect/211"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -14],
+  "thong_so": {
+    "ban_kinh": 62,
+    "so_dai": 6,
+    "lech_mat": 0.5,
+    "nghieng": 0.62,
+    "so_vong": 1,
+    "be_rong": 0.14,
+    "duoi": 0.85,
+    "cao_dai": 62,
+    "vong_nen": 0.9,
+    "toi": "#12539a",
+    "giua": "#2cc4d8",
+    "sang": "#d2fff8"
+  }
+}

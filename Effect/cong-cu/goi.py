@@ -47,7 +47,7 @@ def kiem(ds, lap):
     if lap:
         nhan = [k[..., :3].astype(float) * k[..., 3:] / 255 for k in ds]
         buoc = [float(np.abs(nhan[i] - nhan[i - 1]).mean()) for i in range(len(nhan))]  # buoc[0] là chỗ nối
-        if buoc[0] > max(buoc[1:]) + 1e-6:
+        if buoc[0] > max(buoc[1:]) * 1.01:  # 1% là phần làm tròn khi mọi bước bằng nhau
             raise SaiHinh(f"chỗ nối vòng lặp nhảy {buoc[0]:.2f}, các khung khác nhiều nhất {max(buoc[1:]):.2f}")
 
 

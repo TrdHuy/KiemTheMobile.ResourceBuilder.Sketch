@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Nhân Kiếm Hợp Nhất · ra chiêu",
+  "goi": ["effect/217"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 5],
+  "thong_so": {
+    "ban_kinh": 68,
+    "so_dai": 4,
+    "lech_mat": 0.22,
+    "nghieng": 0.62,
+    "be_rong": 0.13,
+    "duoi": 0.85,
+    "vong_nen": 0.9,
+    "bui_sang": 0.8,
+    "toi": "#2a2ea6",
+    "giua": "#4a78f4",
+    "sang": "#d8e4ff"
+  }
+}

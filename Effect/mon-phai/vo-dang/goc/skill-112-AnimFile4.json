@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Tam Hoàn Sáo Nguyệt · nổ",
+  "goi": ["skill/112/AnimFile4"],
+  "shader": "vong-set",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, -20],
+  "thong_so": {
+    "ban_kinh": 66,
+    "rong_ngang": 0.68,
+    "vong_ngoai": 0.6,
+    "ruot": 1,
+    "chop": 1.6,
+    "vun": 1.2
+  }
+}

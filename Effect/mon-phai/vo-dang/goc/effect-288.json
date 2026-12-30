@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Thuần Dương Vô Cực · ra chiêu",
+  "goi": ["effect/288"],
+  "shader": "tran-do",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 30],
+  "thong_so": {
+    "ban_kinh": 68,
+    "la_bua": 1,
+    "cao_bua": 44,
+    "set_dat": 1,
+    "vong_que": 0.75,
+    "buoc_quay": 1,
+    "toi": "#2a2ea6",
+    "giua": "#4a78f4",
+    "sang": "#d8e4ff"
+  }
+}
