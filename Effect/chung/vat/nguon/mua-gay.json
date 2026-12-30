@@ -1,0 +1,136 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 2 rows of equal 512x512 cells. Cells 1 to 5 (reading order) hold five consecutive animation frames of the SAME man swinging a long fighting staff; cell 6 stays empty. NO grid lines, NO text, NO watermark.",
+    "poses.png shows the small blurry original frames in exactly the same cells. Copy each POSE faithfully: same limb positions, same stance, same staff angle and staff length, same size and same position of the body inside its cell. The faint thin extra staffs, streaks and sparkles in it are motion effects: do NOT draw them. Draw exactly ONE staff per frame.",
+    "costume.png is a finished sheet of the same man seen from another direction. Match its drawing style, scale, head size, gray values and costume exactly: topknot hair, knee-length tunic with short wide sleeves and light cuffs, tight dark under-sleeves covering the forearms down to the wrists, sash knotted at the waist, light embroidered hem, dark trousers, flat shoes with light soles. Do not copy its poses. Keep head size, body proportions, costume and drawing scale identical in all five frames.",
+    "Hands must really grip the staff with closed fists; correct anatomy: two arms, two legs, five fingers. Where a hand or the body is in front of the staff it covers the staff.",
+    "Rendering: clean semi-toon 3D look, crisp silhouette, strong sculpted volume with large simple cloth folds, dark gray shadow, light gray, near white highlight, key light from the upper right. The man is strictly NEUTRAL GRAYSCALE, every part at least 35 percent gray. The staff is flat pure BLUE #0000FF, straight, slim, constant thickness about 11 pixels. Background perfectly flat pure black #000000: no ground, no shadow, no glow, no particles, no fire. Nothing may touch or cross a cell border.",
+    "Tấm mua-gay-phai.png vẽ đầu tiên theo hình armor00; các tấm sau lấy nó làm costume.png. poses.png là 5 khung gốc skill/20/AnimFile2 phóng lớn."
+  ],
+  "o": [375, 300],
+  "dang": 5,
+  "hang": [
+    {
+      "tam": "mua-gay-xuong.png",
+      "dat": [
+        [53, 116, 184],
+        [53, 76, 184],
+        [107, 100, 184],
+        [114, 80, 184],
+        [112, 82, 184]
+      ],
+      "bat_dau": 4,
+      "mo_ta": [
+        "The character moves and attacks TOWARD the viewer, toward the BOTTOM of the picture; the body and face are seen from the FRONT.",
+        "one leg forward, one arm raised out to the picture right with open hand, the other hand at the picture left holding the staff which points almost straight at the viewer, so the staff looks strongly foreshortened: short, thick end toward the viewer",
+        "deep crouch, body bent forward, staff held behind the head pointing at the viewer, strongly foreshortened, short, upper end to the right",
+        "low stance, both hands on the staff at the picture left, staff diagonal from the lower right up to the upper left",
+        "low stance, both arms stretched to the picture right, staff nearly vertical at the right side of the body and somewhat foreshortened",
+        "upright low stance, both hands at the picture right side of the chest, staff short and foreshortened, tilted down to the right"
+      ]
+    },
+    {
+      "tam": "mua-gay-xuong-trai.png",
+      "dat": [
+        [17, 52, 238],
+        [45, 30, 238],
+        [38, 42, 238],
+        [39, 37, 238],
+        [62, 38, 238]
+      ],
+      "bat_dau": 0,
+      "mo_ta": [
+        "The character moves and attacks toward the BOTTOM LEFT of the picture; the body is seen from the three-quarter FRONT, facing lower left.",
+        "wide low stance, staff thrust horizontally straight to the left with one hand, other arm stretched to the right with open hand",
+        "deep crouch leaning to the left, one empty hand low at the left, staff held behind the shoulders, almost horizontal, right end slightly lower",
+        "wide low stance, staff held in both hands diagonally, upper end at the upper left",
+        "wide low stance, both arms stretched to the right, staff diagonal in front of the body, right end lower",
+        "wide low stance, staff held in both hands across the chest, right end slightly higher"
+      ]
+    },
+    {
+      "lat": 6
+    },
+    {
+      "tam": "mua-gay-len-trai.png",
+      "dat": [
+        [87, 48, 225],
+        [101, 59, 225],
+        [69, 42, 225],
+        [57, 44, 225],
+        [37, 52, 225]
+      ],
+      "bat_dau": 2,
+      "mo_ta": [
+        "The character moves and attacks AWAY from the viewer, toward the TOP LEFT of the picture; the body is seen from the three-quarter BACK, facing upper left, face almost hidden.",
+        "low stance, both arms up, staff over the shoulder pointing steeply to the upper left",
+        "standing low lunge, one fist at the left, staff behind the back, diagonal, upper end at the upper left",
+        "low stance, both hands high on the staff at the right of the head, staff nearly vertical leaning slightly to the left",
+        "low stance, one arm stretched to the right, staff on the left side, diagonal, upper end at the upper left",
+        "low stance, both arms stretched to the upper left, staff diagonal pointing to the upper left"
+      ]
+    },
+    {
+      "tam": "mua-gay-len.png",
+      "dat": [
+        [117, 46, 225],
+        [116, 58, 225],
+        [64, 48, 225],
+        [56, 49, 225],
+        [56, 43, 225]
+      ],
+      "bat_dau": 1,
+      "mo_ta": [
+        "The character moves and attacks AWAY from the viewer, toward the TOP of the picture; the body is seen from the BACK, only the back of the head is visible, no face.",
+        "low lunge, left arm stretched out to the left with open hand, right hand holding the staff out to the right, staff nearly vertical",
+        "body crouched and twisted, staff held close along the left side of the body, tilted so the upper end leans to the right",
+        "low stance, both arms reaching to the right, staff on the right side, tilted so the upper end leans to the right",
+        "low stance leaning left, both hands on the staff at the left side, staff nearly vertical, upper end leaning slightly to the left",
+        "upright low stance, one arm raised, staff held high above the left shoulder pointing up, other arm hanging at the right"
+      ]
+    },
+    {
+      "tam": "mua-gay-len-phai.png",
+      "dat": [
+        [125, 58, 225],
+        [99, 57, 225],
+        [104, 72, 225],
+        [104, 49, 225],
+        [82, 35, 225]
+      ],
+      "bat_dau": 4,
+      "mo_ta": [
+        "The character moves and attacks AWAY from the viewer, toward the TOP RIGHT of the picture; the body is seen from the three-quarter BACK, facing upper right, face almost hidden.",
+        "wide low stance, left arm raised to the left with open hand, right arm stretched to the right holding the staff, staff diagonal, upper end at the upper right",
+        "wide low lunge, one empty arm to the right, staff on the left side behind the shoulders, diagonal, upper end at the upper right",
+        "low stance, both arms reaching to the right, staff diagonal on the right side, upper end at the upper right",
+        "low stance leaning, both hands on the staff at the left side, staff steep, upper end at the upper right",
+        "low lunge to the right, both arms raised above the head, staff thrust to the upper right"
+      ]
+    },
+    {
+      "tam": "mua-gay-phai.png",
+      "dat": [
+        [116, 78, 225],
+        [67, 53, 225],
+        [82, 59, 225],
+        [80, 56, 225],
+        [108, 55, 225]
+      ],
+      "bat_dau": 3,
+      "mo_ta": [
+        "The character moves and attacks toward the RIGHT; the body is seen from the side / three-quarter front, facing right.",
+        "deep low lunge, right hand raised high behind the head, the other hand holding the staff in front of the waist, staff tilted slightly upward to the right",
+        "body turning, back shoulder forward, one empty arm stretched low to the right, staff held behind the shoulders, tilted slightly upward to the right",
+        "upright twist in a low stance, staff held in both hands diagonally across the front of the body, upper end to the right",
+        "wide low stance, one arm stretched back to the left, staff thrust diagonally up to the right over the shoulder",
+        "low lunge to the right, both arms raised above the head, staff held overhead and thrust to the right, almost horizontal"
+      ]
+    },
+    {
+      "lat": 1
+    }
+  ]
+}
