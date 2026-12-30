@@ -50,6 +50,7 @@ Trong mỗi style:
 | `asset/font/` | Font khai trong `bo.json`: `Title`, `Text`, và hai font nhãn tên `NhanVat`, `BangHoi` nếu có | Có |
 | `asset/nhan-vat-dong/` | Dữ liệu nhân vật chuyển động, xem [README](cong-cu/nhan-vat-dong/README.md) | Có |
 | `asset/icon/` | Icon ứng dụng, `xuat/` là file đủ cỡ cho Android | Trong bản cài |
+| `asset/chuyen-dong/` | Shader và thông số chuyển động giao diện, xem [README](cong-cu/chuyen-dong/README.md) | Có, khi đã duyệt |
 | `asset/nhan-ten/` | Gói nhãn trên đầu nhân vật: atlas, shader, lưới, bảng kê, xem [README](cong-cu/nhan-ten/README.md) | Có |
 | `asset/am/` | Âm giao diện, nếu có, xem [README](cong-cu/am/README.md) | Có |
 | `cau-hinh/` | Cấu hình của style | Không |

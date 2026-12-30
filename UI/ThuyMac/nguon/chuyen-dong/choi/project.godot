@@ -1,0 +1,22 @@
+config_version=5
+
+[application]
+config/name="Chuyển động và âm thanh giao diện (#416)"
+run/main_scene="res://choi.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.09, 0.1, 0.1, 1)
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1200
+
+[input_devices]
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=3
+environment/defaults/default_clear_color=Color(0.09, 0.1, 0.1, 1)

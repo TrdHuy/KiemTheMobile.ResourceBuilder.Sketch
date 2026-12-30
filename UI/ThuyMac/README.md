@@ -16,6 +16,7 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | `bieu-cam/` | 148 biểu cảm chat 96 px. `bc_<N>` là hình của mã `#N`, tức thẻ `<sprite=N>`, N từ 0 đến 147 |
 | `nhan-ten/` | Nhãn trên đầu nhân vật: khung, thanh, năm shader, gói hiệu ứng quan hàm và tài phú, xem [README](../cong-cu/nhan-ten/README.md) |
 | `am/` | 12 âm giao diện, 34 file WAV tổng hợp bằng thuật toán, xem [README](../cong-cu/am/README.md) |
+| `chuyen-dong/` | Shader, vết mực, con dấu và thông số chuyển động của nút, kỹ năng, thanh máu, thông báo, xem [README](../cong-cu/chuyen-dong/README.md). Đang chờ duyệt |
 | `hoat-dong/` | Phúc lợi, chúc phúc, bản đồ, mua bán, hồi sinh, hệ thống |
 
 ## Riêng cho style này
