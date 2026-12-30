@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thiên Vương Chiến Ý · trạng thái",
+  "goi": ["effect/18"],
+  "shader": "linh-cau",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -134],
+  "thong_so": {
+    "ban_kinh": 12,
+    "vong_dia": 1.5,
+    "nghieng": 0.5,
+    "vanh_lan": 0.5,
+    "sao_roi": 1.2,
+    "cao_roi": 60,
+    "toi": "#8a5a10",
+    "giua": "#f4cc5c",
+    "sang": "#fff8dc"
+  }
+}

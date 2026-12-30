@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Đoạn Hồn Thích · ra chiêu",
+  "goi": ["effect/159"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 34],
+  "thong_so": {
+    "ban_kinh": 17,
+    "no_vong": 3.0,
+    "cao_cot": 104,
+    "nghieng": 0.5,
+    "tu_khi": 0,
+    "than_cot": 1.5,
+    "toi": "#8a8018",
+    "giua": "#ece05a",
+    "sang": "#fffff0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Kim Chung Tráo · trạng thái",
+  "goi": ["effect/19"],
+  "shader": "vat-dung",
+  "vat": "chuong",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-2, -8],
+  "thong_so": {
+    "vao_ra": 0,
+    "cao_vat": 128,
+    "do_ro": 0.42,
+    "hao_quang": 0.6,
+    "vong_dat": 0.5,
+    "bui_sang": 0.5,
+    "toi": "#a86a08",
+    "giua": "#ffd23c",
+    "sang": "#fffbd0"
+  }
+}

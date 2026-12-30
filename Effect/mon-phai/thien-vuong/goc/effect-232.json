@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thừa Long Quyết · ra chiêu",
+  "goi": ["effect/232"],
+  "shader": "cau-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [6, -6],
+  "thong_so": {
+    "ban_kinh": 48,
+    "than_cau": 0.2,
+    "so_dai": 4,
+    "nga_dai": 0.62,
+    "may": 0.5,
+    "so_nan": 16,
+    "loi_chop": 1.6,
+    "toon": 0.3,
+    "toi": "#a86a08",
+    "giua": "#ffd23c",
+    "sang": "#fffbd0"
+  }
+}

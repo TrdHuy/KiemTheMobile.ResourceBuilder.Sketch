@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Hành Vân Quyết · ra chiêu",
+  "goi": ["effect/230"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, 40],
+  "thong_so": {
+    "ban_kinh": 30,
+    "no_vong": 1.7,
+    "cao_cot": 108,
+    "dai_luon": 1,
+    "tu_khi": 0.8,
+    "mau_khi": "#4cc83c",
+    "toi": "#8a8018",
+    "giua": "#ece05a",
+    "sang": "#fffff0"
+  }
+}

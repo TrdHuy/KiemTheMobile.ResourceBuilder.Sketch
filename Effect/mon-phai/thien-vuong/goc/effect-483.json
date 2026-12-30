@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Hoành Hành Vô Kỵ · trạng thái",
+  "goi": ["effect/483"],
+  "shader": "vat-cheo",
+  "vat": "chuy",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -146],
+  "thong_so": {
+    "dai_vat": 58,
+    "toon": 0.2,
+    "vien": 0.3
+  }
+}

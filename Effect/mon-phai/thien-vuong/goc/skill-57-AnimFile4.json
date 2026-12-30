@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thừa Long Quyết · nổ",
+  "goi": ["skill/57/AnimFile4"],
+  "shader": "khoi-mem",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-7, -4],
+  "thong_so": {
+    "ban_kinh": 64,
+    "det": 0.9,
+    "so_cum": 13,
+    "co_cum": 0.42,
+    "vong_khi": 0.8,
+    "boc_len": 12,
+    "loi_sang": 1,
+    "toi": "#0c5a1c",
+    "giua": "#46c850",
+    "sang": "#dcffc8"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thừa Long Quyết · bay",
+  "goi": ["skill/164/AnimFile2"],
+  "shader": "vat-bay",
+  "vat": "chuy",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -14],
+  "thong_so": {
+    "dai_vat": 104,
+    "dai_duoi": 0.6,
+    "rong_duoi": 0.2,
+    "hao_quang": 1.3,
+    "toi": "#a86a08",
+    "giua": "#ffd23c",
+    "sang": "#fffbd0"
+  }
+}

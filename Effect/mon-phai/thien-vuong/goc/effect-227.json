@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Hồi Phong Lạc Nhạn · ra chiêu",
+  "goi": ["effect/227"],
+  "shader": "vong-chong",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 14],
+  "thong_so": {
+    "ban_kinh": 52,
+    "nghieng": 0.52,
+    "so_tang": 3,
+    "cao_tang": 70,
+    "no_tang": 0.72,
+    "nga_tang": 0.55,
+    "day_vong": 3,
+    "rong_song": 1.8,
+    "cot_sang": 0,
+    "sao": 1,
+    "mau_dat": "#3cc84a",
+    "toi": "#a86a08",
+    "giua": "#ffd23c",
+    "sang": "#fffbd0"
+  }
+}

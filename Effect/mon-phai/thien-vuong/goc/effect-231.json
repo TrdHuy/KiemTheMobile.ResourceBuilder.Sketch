@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Truy Phong Quyết · ra chiêu",
+  "goi": ["effect/231"],
+  "shader": "vong-chong",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 32],
+  "thong_so": {
+    "ban_kinh": 44,
+    "so_tang": 4,
+    "cao_tang": 112,
+    "no_tang": 1.25,
+    "nga_tang": 0.25,
+    "day_vong": 0.9,
+    "rong_song": 1.6,
+    "song_dat": 1.3,
+    "cot_sang": 0,
+    "sao": 2,
+    "mau_dat": "#e6d228",
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}

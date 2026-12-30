@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thiên Vương Chiến Ý · ra chiêu",
+  "goi": ["effect/160"],
+  "shader": "no-canh",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [6, 24],
+  "thong_so": {
+    "ban_kinh": 150,
+    "cao_vet": 150,
+    "toon": 0.2,
+    "mau_lua": "#f8701c"
+  }
+}
