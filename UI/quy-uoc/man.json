@@ -153,7 +153,7 @@
   "chi_tiet": ["chung/khung_chi_tiet", "chung/sao_*", "chung/dau_muc*", "@o_vat_pham", "@nut"],
   "danh_sach": ["chung/dong_ds*", "chung/duong_ke", "@thanh_cuon"],
   "o_chon": ["chung/o_tick*", "chung/cong_tac_*", "chung/o_tron*"],
-  "dang_nhap": ["vao-game/nen_dang_nhap", "vao-game/logo", "chung/khung_hop_thoai", "chung/tab_doc*", "chung/o_nhap_toi", "vao-game/tai_khoan", "vao-game/mat_khau", "chung/nut_chinh"]
+  "dang_nhap": ["vao-game/nen_dang_nhap", "vao-game/logo", "chung/khung_hop_thoai", "chung/tab_doc*", "chung/o_nhap_toi", "vao-game/tai_khoan", "vao-game/mat_khau", "vao-game/mat_hien", "vao-game/mat_an", "chung/nut_chinh"]
  },
  "mon": [
   ["1", ["vao-game/logo"]],

@@ -20,6 +20,9 @@
    "mat_khau": "closed padlock icon with keyhole",
    "email": "envelope icon",
    "dien_thoai": "handheld phone icon"}},
+  {"ten": "mat", "kho": "1600x600", "luoi": [2, 1], "ghi": "Drawn by nguon/vao-game/ve_mat.py, not by gen.py. Same style as the last four icons of bieu_tuong.", "mon": {
+   "mat_hien": "open eye icon, password is visible",
+   "mat_an": "eye icon crossed by a diagonal bar, password is hidden"}},
   {"ten": "the", "kho": "1536x1024", "luoi": [1, 4], "ghi": "Each about 1000 px wide and 200 px tall, aligned, clear gaps between them, no text.", "mon": {
    "the_nv": "character slot card: dark indigo ink-wash fill, thin bronze border, notched corners, a round empty portrait socket at the left end",
    "the_nv_chon": "the same card with cream parchment fill and a glowing gold border, the same round empty portrait socket at the left end",

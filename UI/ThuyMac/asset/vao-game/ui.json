@@ -69,6 +69,16 @@
    "rong": 142,
    "cao": 180
   },
+  "mat_hien": {
+   "tam": "mat",
+   "rong": 180,
+   "cao": 140
+  },
+  "mat_an": {
+   "tam": "mat",
+   "rong": 180,
+   "cao": 140
+  },
   "the_nv": {
    "tam": "the",
    "rong": 800,
@@ -145,6 +155,8 @@
    "chung/o_tick*",
    "chung/tab_doc*",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
    "vao-game/tai_khoan"
@@ -158,6 +170,8 @@
    "vao-game/dien_thoai",
    "vao-game/email",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
    "vao-game/tai_khoan"
@@ -171,6 +185,8 @@
    "vao-game/dien_thoai",
    "vao-game/email",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
    "vao-game/tai_khoan"
@@ -182,6 +198,8 @@
    "chung/tab_doc*",
    "vao-game/email",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
    "vao-game/tai_khoan"
