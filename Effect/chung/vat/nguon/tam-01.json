@@ -1,0 +1,80 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 3 rows, 12 separate objects, one per cell, each centered and filling about 78 percent of its cell, never touching another cell. NO grid lines, NO text, NO numbers, NO watermark.",
+    "Purpose: grayscale relief masks for a wuxia game's spell effects; a shader will colorize them later. Style: clean semi-toon 3D render look, crisp confident silhouette, sculpted volume in three readable tones (mid gray shadow, light gray body, near white highlight), key light from the upper right, only a few large well-designed details, smooth surfaces, no noise.",
+    "Strictly neutral grayscale only. Every part of an object is at least 35 percent gray, so the whole silhouette stands out; the only black is the background and real holes in the shape. Background: perfectly flat pure black #000000, no glow, no shadow, no particles, no flames.",
+    "The attached image shows the small, blurry original of each object in the same order; keep its subject, pose and direction, but draw it properly and beautifully. Objects in reading order:"
+  ],
+  "vat": [
+    {
+      "ten": "ban-tay",
+      "mo_ta": "an open right-hand palm strike seen from the front: five straight, natural, well separated fingers pointing up, thumb out to the right side, strong martial artist hand, correct anatomy, clear palm creases and finger joints, cut cleanly at the wrist",
+      "cat": [
+        70,
+        5,
+        350,
+        330
+      ],
+      "khung": [
+        256,
+        288
+      ],
+      "cao": 232,
+      "bo_goc": [
+        258,
+        109,
+        64,
+        50
+      ]
+    },
+    {
+      "ten": "an-hoa-lan",
+      "mo_ta": "an elegant Buddhist goddess hand in a graceful orchid mudra, long slender fingers, a little of the wrist"
+    },
+    {
+      "ten": "hoa-sen",
+      "mo_ta": "an open lotus flower, front three-quarter view, layered pointed petals"
+    },
+    {
+      "ten": "phat",
+      "mo_ta": "a serene seated meditating Buddha on a small lotus base, front view"
+    },
+    {
+      "ten": "chuong",
+      "mo_ta": "a large ancient Chinese temple bell with raised bands and studs, front view"
+    },
+    {
+      "ten": "dau-lau",
+      "mo_ta": "a menacing human skull, front view, empty eye sockets, jaw closed"
+    },
+    {
+      "ten": "mong-vuot",
+      "mo_ta": "a demonic clawed hand reaching horizontally to the LEFT, long sharp talons, sinewy fingers"
+    },
+    {
+      "ten": "rong-cuon",
+      "mo_ta": "a coiled Chinese dragon forming a ring, head on top with horns and whiskers, scales visible"
+    },
+    {
+      "ten": "kiem",
+      "mo_ta": "a straight Chinese jian sword lying horizontally, tip pointing LEFT, guard and tassel-free hilt at the right"
+    },
+    {
+      "ten": "thai-cuc",
+      "mo_ta": "a round taiji yin-yang disc with a bagua trigram ring around it, flat front view"
+    },
+    {
+      "ten": "buom",
+      "mo_ta": "a butterfly with wide open ornate wings, seen from above"
+    },
+    {
+      "ten": "phi-tieu",
+      "mo_ta": "a three-bladed throwing star with curved sharp blades, top view"
+    }
+  ]
+}

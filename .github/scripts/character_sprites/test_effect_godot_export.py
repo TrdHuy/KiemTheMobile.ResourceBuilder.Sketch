@@ -1,0 +1,199 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+
+import numpy as np
+
+import effect_godot_export as effect
+import goi
+import nguon
+import ve
+
+GOC = Path(__file__).resolve().parents[3] / "Effect"
+GOI = "skill/107/AnimFile4"
+FILE = "mon-phai/vo-dang/goc/skill-107-AnimFile4.json"
+
+
+def khung(n=4, o=64, dich=0, trong=()):
+    ds = []
+    for i in range(n):
+        a = np.zeros((o, o, 4), np.uint8)
+        if i not in trong:
+            a[20 + dich:40 + dich, 20 + i:44 + i] = 100, 180, 200, 90
+        ds.append(a)
+    return ds
+
+
+def nen_gia(atlas, *_):
+    h, w = atlas.shape[:2]
+    return goi.bundle.ASTC_MAGIC + bytes((4, 4, 1)) + w.to_bytes(3, "little") + h.to_bytes(3, "little") + b"\1\0\0" + bytes(w * h)
+
+
+class Nguon(unittest.TestCase):
+    def setUp(self):
+        tam = tempfile.TemporaryDirectory()
+        self.addCleanup(tam.cleanup)
+        self.goc = Path(tam.name) / "Effect"
+        shutil.copytree(GOC, self.goc)
+
+    def sua(self, path, **doi):
+        p = self.goc / path
+        data = json.loads(p.read_bytes()) if p.is_file() else {"phien_ban": 1}
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({**data, **doi}))
+
+    def loi(self):
+        with self.assertRaises(nguon.SaiNguon) as e:
+            nguon.Kho(self.goc)
+        return str(e.exception)
+
+    def test_repo_sources_are_valid(self):
+        self.assertIn("vo-dang/goc/skill-107-AnimFile4", nguon.Kho(GOC).hieu_ung)
+
+    def test_contract_examples_are_valid(self):
+        shutil.rmtree(self.goc / "mon-phai")
+        shutil.copytree(self.goc / "quy-uoc/mau", self.goc / "mon-phai")
+        kho = nguon.Kho(self.goc).hieu_ung
+        skin, goc = kho["vo-dang/han-bang/skill-107-AnimFile4"], kho["vo-dang/goc/skill-107-AnimFile4"]
+        self.assertEqual(skin.du_lieu["thong_so"]["giua"], "#7fd6e8")
+        self.assertEqual({k for k in goc.du_lieu["thong_so"] if goc.du_lieu["thong_so"][k] != skin.du_lieu["thong_so"][k]},
+                         {"toi", "giua", "sang"})
+        self.assertNotEqual(skin.nguon, goc.nguon)
+
+    def test_changing_shader_drops_inherited_values_and_vat(self):
+        goc = {"shader": "vat-lua", "vat": "ban-tay", "thong_so": {"lua_boc": 2}}
+        self.assertEqual(nguon.Kho.ghep(goc, {"phien_ban": 1, "shader": "khien-set"}),
+                         {"shader": "khien-set", "phien_ban": 1, "thong_so": {}})
+        self.assertEqual(nguon.Kho.ghep(goc, {"thong_so": {"toon": 1}})["thong_so"], {"lua_boc": 2, "toon": 1})
+
+    def test_bad_values_are_reported_together(self):
+        self.sua(FILE, thong_so={"toon": 3, "la": 1, "giua": 0.5})
+        self.sua("mon-phai/cai-bang/goc/skill-89-AnimFile4.json", vat="khong-co")
+        loi = self.loi()
+        for phan in ("toon: 3 ngoài khoảng", "không có thông số la", "giua: sai kiểu", "không có khuôn khong-co"):
+            self.assertIn(phan, loi)
+
+    def test_skin_needs_base_file_and_skin_json(self):
+        self.sua("mon-phai/vo-dang/moi/skill-5-AnimFile4.json", co=1.2)
+        loi = self.loi()
+        self.assertIn("không có file gốc cùng tên", loi)
+        self.assertIn("vo-dang/moi: thiếu skin.json", loi)
+
+    def test_one_pack_has_one_owner(self):
+        self.sua("mon-phai/con-lon/goc/skin.json", ten="Gốc")
+        shutil.copy(self.goc / FILE, self.goc / "mon-phai/con-lon/goc/")
+        self.assertIn(f"gói {GOI} đã có ở", self.loi())
+
+    def test_shader_rules(self):
+        p = self.goc / "chung/shader/khien-set.gdshader"
+        p.write_text(p.read_text() + "uniform float x = 1.0;\nuniform float toon : hint_range(0.0, 1.0) = 0.5; // Nét\nfloat f(){return TIME;}\n")
+        loi = self.loi()
+        for phan in ("uniform khai sai contract: uniform float x", "khai lại uniform chung: toon", "không được dùng TIME"):
+            self.assertIn(phan, loi)
+
+    def test_hash_follows_everything_drawn_but_not_the_name(self):
+        ma = lambda: nguon.Kho(self.goc).hieu_ung["vo-dang/goc/skill-107-AnimFile4"].nguon
+        cu = ma()
+        self.sua(FILE, ten="Tên khác")
+        self.assertEqual(ma(), cu)
+        self.sua(FILE, hat_giong=3)
+        moi = ma()
+        self.assertNotEqual(moi, cu)
+        p = self.goc / "chung/shader/chung.gdshaderinc"
+        p.write_text(p.read_text() + "// x\n")
+        self.assertNotEqual(ma(), moi)
+
+
+class Hinh(unittest.TestCase):
+    def kiem(self, ds, lap=False):
+        goi.kiem([goi.thuong(k) for k in ds], lap)
+
+    def test_glow_keeps_color_with_straight_alpha(self):
+        k = np.zeros((1, 1, 4), np.uint8)
+        k[0, 0] = 200, 100, 50, 40
+        self.assertEqual(goi.thuong(k)[0, 0].tolist(), [255, 128, 64, 200])
+
+    def test_blank_in_the_middle_clipped_edge_and_all_blank(self):
+        self.kiem(khung(trong=(0, 3)))
+        for ds, loi in ((khung(trong=(1,)), "trống ở giữa"), (khung(dich=24), "chạm mép"), (khung(trong=range(4)), "đều trống")):
+            with self.assertRaisesRegex(goi.SaiHinh, loi):
+                self.kiem(ds)
+
+    def test_loop_seam(self):
+        ds = khung(8)
+        self.kiem([*ds, *ds[-2:0:-1]], True)
+        with self.assertRaisesRegex(goi.SaiHinh, "chỗ nối"):
+            self.kiem(ds, True)
+
+    def test_directions_match_client_table(self):
+        import math
+        for d, goc in enumerate(ve.goc_bay(16)):  # magic.gd direction(), trục y hướng lên
+            self.assertEqual((12 - math.floor((math.degrees(-goc) % 360 + 11.25) / 22.5)) % 16, d)
+
+
+class Xuat(unittest.TestCase):
+    def setUp(self):
+        tam = tempfile.TemporaryDirectory()
+        self.addCleanup(tam.cleanup)
+        self.root = Path(tam.name)
+        self.repo = self.root / "repo"
+        subprocess.run(["git", "init", "-q", "-b", "godot", self.repo], check=True)
+        (self.repo / "index").mkdir()
+        self.lan = 0
+
+    def dich(self, bo=()):
+        ds = [g for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc" for g in h.du_lieu["goi"]]
+        for duoi, dau in (("", ""), (".astc4x4", "astc4x4/")):
+            spells = {}
+            for g in ds:
+                loai, ma, pha = g.split("/")
+                if g not in bo:
+                    spells.setdefault(ma, {})[effect.PHA[pha]] = [f"{dau}{g}.zip"]
+            (self.repo / f"index/spells{duoi}.json").write_text(json.dumps(spells))
+            (self.repo / f"index/auras{duoi}.json").write_text("{}")
+        self.commit()
+
+    def commit(self):
+        for lenh in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"], ["config", "uploadpack.allowFilter", "true"],
+                     ["config", "uploadpack.allowAnySHA1InWant", "true"]):
+            subprocess.run(["git", "-C", self.repo, *lenh], check=True)
+
+    def chay(self):
+        def ve_gia(kho, ds, godot):
+            self.ve = [h.ten for h in ds]
+            for h in ds:
+                yield h, [khung(h.du_lieu["khung"])]
+        self.lan += 1
+        out = self.root / f"out{self.lan}"
+        out.mkdir()
+        with mock.patch.object(ve, "ve", ve_gia), mock.patch.object(goi.texture_compress, "verify", lambda x: x), \
+                mock.patch.object(goi.texture_compress, "compress", nen_gia), contextlib.redirect_stdout(io.StringIO()):
+            effect.main(["xuat", "--source", str(GOC), "--url", str(self.repo), "--work", str(self.root / f"w{self.lan}.git"), "--godot", "g",
+                         "--astcenc", "a", "--sha", "a" * 40, "--origin", "o", "--run", "1", "--out", str(out)])
+        return out
+
+    def test_second_run_keeps_packs_and_missing_index_stops(self):
+        self.dich()
+        out = self.chay()
+        self.assertEqual(len(self.ve), len([h for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc"]))
+        self.assertTrue((out / f"astc4x4/{GOI}.zip").is_file())
+        self.assertIn(GOI, (out / "mo-ta.md").read_text())
+        for ten in ("skill", "astc4x4"):
+            shutil.copytree(out / ten, self.repo / ten)
+        self.commit()
+        self.ve = []
+        out = self.chay()
+        self.assertEqual((self.ve, [p.name for p in out.iterdir()]), ([], ["mo-ta.md"]))
+        self.dich(bo=(GOI,))
+        with self.assertRaisesRegex(SystemExit, "không có gói " + GOI):
+            self.chay()
+
+
+if __name__ == "__main__":
+    unittest.main()

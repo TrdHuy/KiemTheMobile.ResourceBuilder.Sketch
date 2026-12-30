@@ -113,7 +113,7 @@ Workflow **Đưa UI sang Godot** (`export-ui-godot.yml`) tạo một PR vào nh�
 
 ### Hiệu ứng kỹ năng
 
-Hình hiệu ứng dựng từ shader và file thông số trong `Effect/`. Contract: [Effect/README.md](Effect/README.md).
+Hình hiệu ứng dựng từ shader và file thông số trong `Effect/`. Contract: [Effect/README.md](Effect/README.md). Dựng ở máy: [Effect/cong-cu/README.md](Effect/cong-cu/README.md).
 
 ### Đưa map sang client Godot
 
