@@ -1,0 +1,20 @@
+{
+ "schema": "kiemthe.ui.am.v1",
+ "tan_so": 48000,
+ "kenh": 1,
+ "kieu": "PCM16",
+ "am": {
+  "jade_click": {"nhom": "nut", "tep": ["jade_click_1.wav", "jade_click_2.wav", "jade_click_3.wav", "jade_click_4.wav"], "gain_db": -3, "toi_da": 2, "cach_ms": 50, "lech_cao_do": 0.03},
+  "antique_metal": {"nhom": "nut", "tep": ["antique_metal_1.wav", "antique_metal_2.wav", "antique_metal_3.wav"], "gain_db": -3, "toi_da": 2, "cach_ms": 80, "lech_cao_do": 0.03},
+  "paper_touch": {"nhom": "nut", "tep": ["paper_touch_1.wav", "paper_touch_2.wav", "paper_touch_3.wav", "paper_touch_4.wav"], "gain_db": -5, "toi_da": 2, "cach_ms": 50, "lech_cao_do": 0.05},
+  "brush_stroke": {"nhom": "cua_so", "tep": ["brush_stroke_1.wav", "brush_stroke_2.wav", "brush_stroke_3.wav"], "gain_db": -4, "toi_da": 1, "cach_ms": 150, "lech_cao_do": 0.04},
+  "sword_whoosh": {"nhom": "chien_dau", "tep": ["sword_whoosh_1.wav", "sword_whoosh_2.wav", "sword_whoosh_3.wav", "sword_whoosh_4.wav"], "gain_db": -3, "toi_da": 2, "cach_ms": 90, "lech_cao_do": 0.05},
+  "qi_release": {"nhom": "ky_nang", "tep": ["qi_release_1.wav", "qi_release_2.wav", "qi_release_3.wav"], "gain_db": -2, "toi_da": 2, "cach_ms": 100, "lech_cao_do": 0.04},
+  "jade_chime": {"nhom": "phan_thuong", "tep": ["jade_chime_1.wav", "jade_chime_2.wav"], "gain_db": -2, "toi_da": 1, "cach_ms": 250, "lech_cao_do": 0.02},
+  "wooden_knock": {"nhom": "bao_loi", "tep": ["wooden_knock_1.wav", "wooden_knock_2.wav"], "gain_db": -2, "toi_da": 1, "cach_ms": 200, "lech_cao_do": 0.02},
+  "golden_shimmer": {"nhom": "phan_thuong", "tep": ["golden_shimmer_1.wav", "golden_shimmer_2.wav"], "gain_db": -3, "toi_da": 1, "cach_ms": 300, "lech_cao_do": 0.02},
+  "seal_impact": {"nhom": "phan_thuong", "tep": ["seal_impact_1.wav", "seal_impact_2.wav"], "gain_db": 0, "toi_da": 1, "cach_ms": 300, "lech_cao_do": 0.02},
+  "silk_whoosh": {"nhom": "cua_so", "tep": ["silk_whoosh_1.wav", "silk_whoosh_2.wav", "silk_whoosh_3.wav"], "gain_db": -5, "toi_da": 1, "cach_ms": 150, "lech_cao_do": 0.04},
+  "energy_recharge": {"nhom": "ky_nang", "tep": ["energy_recharge_1.wav", "energy_recharge_2.wav"], "gain_db": -4, "toi_da": 1, "cach_ms": 200, "lech_cao_do": 0.02}
+ }
+}
