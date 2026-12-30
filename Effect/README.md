@@ -177,18 +177,18 @@ CI dừng và không tạo PR khi:
 - file thông số, `skin.json` hoặc shader sai contract, hoặc skin đổi một hiệu ứng không có file gốc;
 - thiếu gói, thiếu hướng, có khung trống ở giữa, hoặc hình chạm mép ô vẽ;
 - hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau quá 15%;
-- atlas có cạnh quá 2048, hoặc hiệu ứng nặng quá trần bộ nhớ;
+- atlas có cạnh quá 2048, hiệu ứng nặng quá mức chặn, hoặc cả phái vượt quỹ bộ nhớ;
 - hàm nạp của ktmcli không đọc được gói.
 
-**Trần bộ nhớ** tính theo byte ASTC, ghi bằng KB trong [`quy-uoc/tran.json`](quy-uoc/tran.json):
+**Bộ nhớ** tính theo byte ASTC, tức phần RAM hình chiếm khi đã nạp, ghi bằng KB trong [`quy-uoc/tran.json`](quy-uoc/tran.json). Quỹ tính chung cho mỗi thư mục `<phái>/<skin>`, nên một chiêu được nặng hơn nếu các chiêu khác bù lại:
 
-| Hiệu ứng | Trần |
-|---|---|
-| Một hướng | 600 KB |
-| Đạn 16 hướng | 1024 KB cho cả 16 hướng |
-| Hình gốc đã nặng quá 600 KB, liệt kê ở `kho_lon` | Bằng hình gốc |
+| Mức | Khóa | Giá trị | Khi vượt |
+|---|---|---|---|
+| Quỹ của phái | `trung_binh`, `it_nhat` | Số hiệu ứng × 600 KB, ít nhất tính 10 hiệu ứng | CI dừng, liệt kê các hiệu ứng nặng nhất |
+| Một hiệu ứng, mức nên giữ | `canh_bao` | 600 KB; đạn 16 hướng 1024 KB cho cả 16 hướng | CI ghi ⚠ trong comment, vẫn đạt |
+| Một hiệu ứng, mức chặn | `chan` | 1536 KB | CI dừng |
 
-Hiệu ứng ghi nhiều gói thì lấy trần thấp nhất trong các gói đó.
+Hình gốc đã nặng quá 600 KB được liệt kê ở `kho_lon`: mức nên giữ bằng hình gốc, mức chặn là số lớn hơn giữa hình gốc và `chan`. Hiệu ứng ghi nhiều gói thì lấy hình gốc nhẹ nhất trong các gói đó.
 
 Lùi bản bằng cách revert PR ở `Client.Resources_001`.
 
@@ -203,5 +203,6 @@ Nằm trong `tools/unity3d-preview-extension` của repo tổng.
 - Sửa một file trong skin thì chỉ ghi phần khác file gốc. Thông số đưa về đúng giá trị gốc thì bỏ khỏi file.
 - **Save & Create PR** tạo nhánh từ commit đang mở và PR vào `master`, tiêu đề bắt đầu bằng `[effect-godot]`. Mở từ một PR thì **Save to PR** thêm commit vào nhánh của PR đó.
 - Commit trên GitHub đã đổi kể từ lúc mở thì không ghi, giữ bản đang sửa thành nháp.
+- Hiện dung lượng ước tính của hiệu ứng đang mở so với mức nên giữ và mức chặn. Vượt mức nên giữ thì nhắc, vượt mức chặn thì phải xác nhận mới lưu.
 - Shader lỗi biên dịch thì không lưu được. Trước khi lưu shader, editor liệt kê mọi hiệu ứng dùng shader đó.
 - Khi lưu JSON chỉ đổi giá trị đã chỉnh, giữ nguyên thứ tự khóa và phần còn lại.
