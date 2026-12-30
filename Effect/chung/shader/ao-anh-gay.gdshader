@@ -31,7 +31,7 @@ vec3 khuon(vec2 p,float khung_,float hang){
 
 void fragment(){
 	vec2 u=vec2(cos(huong),sin(huong)),n=vec2(-u.y,u.x),p=diem(UV)+vec2(0.0,nang)-u*vec2(lao,lao*0.7);
-	float hang=mod(floor((huong-PI*0.5)/(PI*0.25)+0.5)+16.0,8.0),k=mod(floor(t*5.0+0.01),5.0);vec4 o=vec4(0.0);vec2 tam=vec2(0.0,12.0);   // tâm thân: động tác chồm tới trước
+	float hang=mod(floor((huong-PI2*0.25)/(PI2*0.125)+0.5)+16.0,8.0),k=mod(floor(t*5.0+0.01),5.0);vec4 o=vec4(0.0);vec2 tam=vec2(0.0,12.0);   // tâm thân: động tác chồm tới trước
 	float n1=texture(nhieu,p*0.011+vec2(0.0,t)).r,n2=texture(nhieu,p*0.027+vec2(t,t)).r,nx=n1*0.6+n2*0.4;
 	vec3 m=khuon(p,k,hang);float d=(m.g-0.5)*32.0*co_nguoi;if(m.g<0.002)d=-16.0;
 	// vệt lao: sợi mảnh song song hướng bay, chỉ ở phía sau
@@ -40,10 +40,10 @@ void fragment(){
 	// hào quang và lưỡi lửa liếm quanh thân
 	float hq=exp(-max(-d,0.0)*0.24)*smoothstep(-13.0,-6.0,d);o=tren(quang(hq*(0.34+0.5*smoothstep(0.35,0.7,nx)),toi,giua,sang,0.42),o);
 	// bóng gậy xòe: bốn tư thế còn lại, mảnh và mờ dần theo tuổi, cộng vài đường quét quanh tay
-	float bg=0.0;for(float i=1.0;i<3.0;i+=1.0){float q=khuon(p,mod(k+5.0-i,5.0),hang).b;bg+=smoothstep(0.03,0.12,q)*(0.72-0.16*i);}
+	float bg=0.0;for(float i=1.0;i<3.0;i+=1.0){float q=khuon(p,mod(k+5.0-i,5.0),hang).b;bg+=smoothstep(0.03,0.12,q)*(hang<0.5?0.0:1.0)*(0.72-0.16*i);}
 	for(float i=0.0;i<4.0;i+=1.0){vec2 z=bam(i*6.3+k*11.0+1.0);float g=(i+z.x*0.8)*0.785+k*0.63;vec2 v=vec2(cos(g),sin(g)*0.85)*(30.0+10.0*z.y),c=tam;
 		float x=doan(p,c-v*0.8,c+v),r=length(p-c)/42.0;bg+=exp(-x*x*1.7)*0.55*(1.0-smoothstep(0.55,1.05,r));}
-	bg=min(bg*bong_gay,1.0);o=cong(o,vec4(mix(giua,mau_gay,0.4)*bg,bg*0.75));
+	bg*=1.0-smoothstep(34.0,70.0,length(p-tam));bg=min(bg*bong_gay,1.0);o=cong(o,vec4(mix(giua,mau_gay,0.4)*bg,bg*0.75));
 	// thân: lửa trong, sáng ở khối nổi, viền rực thay cho nét đen
 	float a=smoothstep(-0.8,0.9,d),e=smoothstep(0.08,0.92,m.r)*0.92+0.08+(nx-0.5)*lua_xe*0.5,ria=(1.0-smoothstep(0.0,3.2,d))*a;
 	vec3 c=mix(mix(toi,giua,smoothstep(0.05,0.55,e)),sang,smoothstep(0.60,1.05,e));c=mix(c,mix(toi,giua,0.7),ria*0.6);float day=a*than_trong*mix(0.70,1.12,clamp(e,0.0,1.0))*(1.0-lua_xe*0.45*smoothstep(0.62,0.36,nx));
