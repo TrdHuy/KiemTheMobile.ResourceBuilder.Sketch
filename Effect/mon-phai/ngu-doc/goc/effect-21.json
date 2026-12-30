@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Vô Hình Cổ · trạng thái",
+  "goi": ["effect/21"],
+  "shader": "gieng-khi",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 25],
+  "thong_so": {
+    "ban_kinh": 49,
+    "nghieng": 0.78,
+    "mat_guong": 0.55,
+    "rang": 22,
+    "tia_khi": 0.5,
+    "tam_tia": 1.22,
+    "toon": 0,
+    "bui_sang": 1.2,
+    "toi": "#1c5c08",
+    "giua": "#58d42c",
+    "sang": "#f0ff80"
+  }
+}

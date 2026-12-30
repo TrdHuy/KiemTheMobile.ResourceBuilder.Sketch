@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Âm Phong Thực Cốt · bay",
+  "goi": ["skill/65/AnimFile2"],
+  "shader": "linh-cot",
+  "vat": "dau-lau",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -20],
+  "thong_so": {
+    "ban_kinh": 60,
+    "cao_vat": 84,
+    "do_ro": 0.75,
+    "khoi": 1.2,
+    "toi": "#062c18",
+    "giua": "#1c9c50",
+    "sang": "#a0f4b0"
+  }
+}

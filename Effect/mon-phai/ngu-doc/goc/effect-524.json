@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Thất Tâm Cổ · trạng thái",
+  "goi": ["effect/524"],
+  "shader": "khoi-mem",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -18],
+  "hat_giong": 5,
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 46,
+    "det": 1.4,
+    "so_cum": 14,
+    "co_cum": 0.4,
+    "boc_len": 40,
+    "loi_sang": 1.6,
+    "sao_lap_lanh": 0.4,
+    "toi": "#4c0810",
+    "giua": "#dc2c1c",
+    "sang": "#ffe49c"
+  }
+}

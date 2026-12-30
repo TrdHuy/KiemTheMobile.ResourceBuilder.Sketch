@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Bách Độc Xuyên Tâm · nổ",
+  "goi": ["skill/56/AnimFile4"],
+  "shader": "tu-no",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [7, -8],
+  "hat_giong": 2,
+  "thong_so": {
+    "ban_kinh": 108,
+    "tu_vao": 0,
+    "so_manh": 0,
+    "khi_mau": 1.2,
+    "loi_chop": 1.1,
+    "mau_cuoi": "#6c3c9c",
+    "toi": "#083c14",
+    "giua": "#30b840",
+    "sang": "#d0ffb8"
+  }
+}

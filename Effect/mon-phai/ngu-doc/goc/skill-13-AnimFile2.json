@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Chu Cáp Thanh Minh · bay 2",
+  "goi": ["skill/13/AnimFile2"],
+  "shader": "am-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 36],
+  "thong_so": {
+    "ban_kinh": 86,
+    "nghieng": 0.62,
+    "quang_dat": 0.5,
+    "vet_nut": 0,
+    "cao_khoi": 100,
+    "rong_khoi": 22,
+    "khoi": 0.7,
+    "so_vong": 3,
+    "nang_vong": 62,
+    "con_lai": 0.25,
+    "mau_dat": "#2c7c1c",
+    "toi": "#1c5c08",
+    "giua": "#58d42c",
+    "sang": "#f0ff80"
+  }
+}
