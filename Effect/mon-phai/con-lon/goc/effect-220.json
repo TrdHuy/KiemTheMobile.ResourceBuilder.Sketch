@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Cuồng Phong Sậu Điện · ra chiêu",
+  "goi": ["effect/220"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 0],
+  "thong_so": {
+    "ban_kinh": 92,
+    "nghieng": 0.52,
+    "so_dai": 6,
+    "lech_mat": 0.1,
+    "cao_dai": 66,
+    "be_rong": 0.06,
+    "duoi": 0.85,
+    "vong_nen": 1,
+    "bui_sang": 1.4,
+    "toi": "#a83c08",
+    "giua": "#ff9430",
+    "sang": "#fff0c8"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Túy Tiên Thác Cốt · bay",
+  "goi": ["skill/160/AnimFile2"],
+  "shader": "sam-set",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 1024,
+  "lech": [0, 22],
+  "hat_giong": 3,
+  "thong_so": {
+    "cao_set": 490,
+    "ban_kinh": 40,
+    "day_set": 2.8,
+    "gay_khuc": 54,
+    "toi": "#2418a8",
+    "giua": "#5a6cff",
+    "sang": "#dfe6ff"
+  }
+}

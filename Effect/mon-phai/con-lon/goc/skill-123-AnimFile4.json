@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Cuồng Lôi Chấn Địa · nổ",
+  "goi": ["skill/123/AnimFile4"],
+  "shader": "no-tia",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 28],
+  "thong_so": {
+    "ban_kinh": 60,
+    "nghieng": 0.62,
+    "so_tia": 14,
+    "vong_song": 1.2,
+    "set_le": 0.8,
+    "toi": "#a85a08",
+    "giua": "#ffc83c",
+    "sang": "#fffbd0"
+  }
+}

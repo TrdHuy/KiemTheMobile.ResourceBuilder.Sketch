@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Nhất Khí Tam Thanh · trạng thái",
+  "goi": ["effect/41"],
+  "shader": "tran-do",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [1, 37],
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 40,
+    "nghieng": 0.66,
+    "buoc_quay": 1,
+    "nen_sang": 0.8,
+    "bui_sang": 1.5,
+    "toi": "#7a5a30",
+    "giua": "#e0c08c",
+    "sang": "#fff8e4"
+  }
+}

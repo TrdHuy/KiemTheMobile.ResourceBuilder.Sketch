@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Nhất Khí Tam Thanh · ra chiêu",
+  "goi": ["effect/221"],
+  "shader": "bua-bay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, 28],
+  "thong_so": {
+    "toi": "#7c7420",
+    "giua": "#e4e07c",
+    "sang": "#fffff0"
+  }
+}

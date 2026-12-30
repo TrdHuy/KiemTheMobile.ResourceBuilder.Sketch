@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Ngạo Tuyết Tiếu Phong · bay",
+  "goi": ["skill/121/AnimFile2"],
+  "shader": "loc-gio",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [4, 30],
+  "thong_so": {
+    "than_gio": 1.6,
+    "cao_loc": 166,
+    "ban_kinh_mieng": 63,
+    "soi_khi": 0.62,
+    "soi_manh": 0.35
+  }
+}

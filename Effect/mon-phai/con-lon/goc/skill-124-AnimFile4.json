@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Thiên Tế Tấn Lôi · nổ",
+  "goi": ["skill/124/AnimFile4"],
+  "shader": "chum-no",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 8],
+  "thong_so": {}
+}

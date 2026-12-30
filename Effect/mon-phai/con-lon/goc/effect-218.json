@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Hô Phong Pháp · ra chiêu",
+  "goi": ["effect/218"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -6],
+  "thong_so": {
+    "ban_kinh": 66,
+    "nghieng": 0.55,
+    "so_dai": 5,
+    "lech_mat": 0.62,
+    "be_rong": 0.07,
+    "duoi": 0.7,
+    "vong_nen": 0.8,
+    "bui_sang": 0.6,
+    "toi": "#a85a08",
+    "giua": "#ffc83c",
+    "sang": "#fffbd0"
+  }
+}

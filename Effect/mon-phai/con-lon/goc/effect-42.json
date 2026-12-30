@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Đạo Cốt Tiên Phong · trạng thái",
+  "goi": ["effect/42"],
+  "shader": "suong-than",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -14],
+  "thong_so": {}
+}

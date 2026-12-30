@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Lôi Động Cửu Thiên · ra chiêu",
+  "goi": ["effect/226"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, 42],
+  "thong_so": {
+    "toi": "#4a6c10",
+    "giua": "#c8e03c",
+    "sang": "#fdffd8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Nhất Khí Tam Thanh · nổ",
+  "goi": ["skill/120/AnimFile4"],
+  "shader": "bua-bay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, 16],
+  "thong_so": {
+    "ha_xuong": 1,
+    "toi": "#7c7420",
+    "giua": "#e4e07c",
+    "sang": "#fffff0"
+  }
+}

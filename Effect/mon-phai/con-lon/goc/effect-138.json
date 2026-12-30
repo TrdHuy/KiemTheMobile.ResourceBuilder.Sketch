@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Khai Thần Thuật · trạng thái",
+  "goi": ["effect/138"],
+  "shader": "mat-than",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [1, -126],
+  "thong_so": {
+    "rong_mat": 13
+  }
+}
