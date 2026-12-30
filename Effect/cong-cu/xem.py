@@ -1,4 +1,5 @@
 """GIF hình cũ và hình mới cạnh nhau, trên nền map và nhân vật, đúng nhịp client phát rồi chậm bốn lần."""
+import functools
 import io
 from pathlib import Path
 
@@ -9,6 +10,7 @@ CANH = 256
 BUOC = 40  # mili giây mỗi khung GIF
 
 
+@functools.cache
 def nen():
     anh = Image.open(NEN / "nen.png").convert("RGBA")
     nguoi = Image.open(NEN / "nguoi.png").convert("RGBA")
@@ -20,7 +22,7 @@ def nen():
 
 def o_xem(khung, t, lap, giay):
     """Một ô tại giây t. khung là danh sách của goi.mo, None khi chưa có hình cũ."""
-    anh = nen()
+    anh = nen().copy()
     if not khung or t >= giay and not lap:
         return anh
     hinh, dx, dy = khung[int(t % giay / giay * len(khung)) % len(khung)]

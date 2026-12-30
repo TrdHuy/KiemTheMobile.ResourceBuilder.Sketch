@@ -196,7 +196,7 @@ class Xuat(unittest.TestCase):
         self.assertEqual(len(self.ve), len([h for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc"]))
         self.assertTrue((out / f"astc4x4/{GOI}.zip").is_file())
         self.assertIn(GOI, (out / "mo-ta.md").read_text())
-        for ten in ("skill", "astc4x4"):
+        for ten in ("skill", "effect", "astc4x4"):
             shutil.copytree(out / ten, self.repo / ten)
         self.commit()
         self.ve = []
