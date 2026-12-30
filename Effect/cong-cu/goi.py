@@ -71,9 +71,30 @@ def ghi(ten, data, atlas, poses, ban, nguon):
     return block.getvalue()
 
 
-def tran(d):
-    """Trần KB ASTC của hiệu ứng."""
-    return TRAN["muoi_sau_huong"] if d["huong"] == 16 else min(TRAN["kho_lon"].get(g, TRAN["mot_huong"]) for g in d["goi"])
+def muc(d):
+    """(mức nên giữ, mức chặn) của một hiệu ứng, KB ASTC."""
+    nen = TRAN["canh_bao"]
+    nen = nen["muoi_sau_huong"] if d["huong"] == 16 else min(TRAN["kho_lon"].get(g, nen["mot_huong"]) for g in d["goi"])
+    return nen, max(nen, TRAN["chan"])
+
+
+def quy(so):
+    """Quỹ KB ASTC của một thư mục <phái>/<skin> có số hiệu ứng này."""
+    return max(so, TRAN["it_nhat"]) * TRAN["trung_binh"]
+
+
+def tinh_quy(nang):
+    """nang là {<phái>/<skin>/<file>: byte} của trọn các thư mục. Trả {thư mục: (KB đang dùng, KB quỹ)} và danh sách lỗi."""
+    nhom, loi = {}, []
+    for ten, byte in nang.items():
+        nhom.setdefault(ten.rpartition("/")[0], {})[ten] = byte / 1024
+    bang = {k: (sum(v.values()), quy(len(v))) for k, v in sorted(nhom.items())}
+    for k, (dung, co) in bang.items():
+        if dung > co:
+            top = sorted(nhom[k].items(), key=lambda x: -x[1])[:5]
+            loi.append(f"{k}: cả phái nặng {dung:.0f} KB ASTC, quỹ {co} KB. Nặng nhất: "
+                       + ", ".join(f"{t.rpartition('/')[2]} {kb:.0f} KB" for t, kb in top))
+    return bang, loi
 
 
 def dong(h, huong, astcenc):
@@ -87,8 +108,8 @@ def dong(h, huong, astcenc):
             c = CAU_HINH["atlas"]
             atlas, rows = atlas_pack.pack(sprites, c["padding"], c["block"], c["max_size"], c["align"])
             nang += atlas.shape[0] * atlas.shape[1]
-            if nang > tran(h.du_lieu) * 1024:
-                raise SaiHinh(f"nặng {nang / 1024:.0f} KB ASTC, trần {tran(h.du_lieu)} KB")
+            if nang > muc(h.du_lieu)[1] * 1024:
+                raise SaiHinh(f"nặng {nang / 1024:.0f} KB ASTC, mức chặn {muc(h.du_lieu)[1]} KB")
         except (SaiHinh, ValueError) as error:
             raise SaiHinh(f"{h.ten}{f' hướng {i}' if len(huong) > 1 else ''}: {error}") from None
         atlas = texture_compress.bleed(atlas, CAU_HINH["astc4x4"]["bleed"])  # mép không ngả đen khi client lọc

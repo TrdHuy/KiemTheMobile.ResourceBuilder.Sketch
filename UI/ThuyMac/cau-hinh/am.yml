@@ -1,0 +1,164 @@
+# Âm giao diện Thủy Mặc (KiemTheMobile#416). Dựng bằng cong-cu/am/dung_am.py, khóa giải thích ở cong-cu/am/README.md.
+# Thời gian tính bằng ms, mức bằng dB, tần số bằng Hz. bao: [vào, giữ, tắt].
+schema: kiemthe.ui.am.v1
+nguon: Tổng hợp bằng thuật toán, không dùng mẫu thu
+chung:
+  do_to: -24        # mọi file cùng độ to này; to nhỏ trong game chỉnh bằng choi.gain
+  dinh: -2          # đỉnh cao nhất cho phép, dBFS
+  cat_tram: 120
+  cat_cao: 7500
+  cat_duoi: -55     # bỏ đuôi khi đã nhỏ hơn đỉnh chừng này
+  vao: 0.5
+  ra: 10
+  le: 2             # khoảng lặng cuối file
+
+am:
+  jade_click:       # viên ngọc nhỏ chạm nhau: hai âm cao tắt rất nhanh, thân đá ở dưới
+    mo_ta: Ngọc chạm nhẹ
+    seed: 4161
+    bien_the: 4
+    lech: {cao_do: 70, muc: 1.5}
+    dai: [80, 200]
+    choi: {gain: -3, toi_da: 2, cach_ms: 50, lech_cao_do: 0.03}
+    lop:
+      - {loai: cong_huong, goc: 1760, vao: 1.2, lech: 12, mode: [[1, 0, 150], [1.52, -5, 100], [2.44, -11, 60], [3.63, -18, 35]]}
+      - {loai: cong_huong, goc: 840, vao: 1.5, muc: -6, mode: [[1, 0, 60], [1.36, -6, 40]]}
+      - {loai: nhieu, tan_so: 3600, q: 1.2, bao: [0.8, 0, 14], muc: -12}
+
+  antique_metal:    # chốt đồng cổ: nhiều âm không hòa, hai cái chạm cách nhau 48 ms
+    mo_ta: Chốt đồng cổ
+    seed: 4162
+    bien_the: 3
+    lech: {cao_do: 60, muc: 1.5, nhip: 0.12}
+    dai: [180, 420]
+    cat_cao: 5500
+    choi: {gain: -3, toi_da: 2, cach_ms: 80, lech_cao_do: 0.03}
+    lop:
+      - {loai: cong_huong, goc: 610, vao: 1.5, lech: 10, muc: -5, mode: [[1, -2, 150], [1.37, -2, 130], [1.93, -5, 100], [2.71, -8, 70]]}
+      - {loai: nhieu, tan_so: 1700, q: 1, bao: [1, 0, 25], muc: -10}
+      - {loai: cong_huong, goc: 705, vao: 1.5, cham: 48, lech: 14, mode: [[1, 0, 330], [1.008, -4, 330], [1.41, -3, 260], [2.09, -6, 210], [2.87, -9, 160], [4.16, -15, 90]]}
+      - {loai: nhieu, tan_so: 2300, q: 1, cham: 48, bao: [1, 0, 20], muc: -12}
+
+  paper_touch:      # đầu ngón tay chạm giấy dó: hơi xốp, vài thớ giấy sột soạt
+    mo_ta: Chạm giấy dó
+    seed: 4163
+    bien_the: 4
+    lech: {cao_do: 150, muc: 2}
+    dai: [60, 180]
+    cat_cao: 5000
+    choi: {gain: -5, toi_da: 2, cach_ms: 50, lech_cao_do: 0.05}
+    lop:
+      - {loai: nhieu, tan_so: [[0, 2600], [90, 1300]], q: 0.6, bao: [5, 4, 120], nham: [260, 0.7]}
+      - {loai: hat, so: 7, khoang: [6, 75], tan_so: [1800, 4200], q: 1.5, bao: [0.8, 0, 14], nhat_dan: 0.7, muc: -5}
+      - {loai: nhieu, loc: thap, tan_so: 420, q: 0.7, bao: [3, 0, 60], muc: -7}
+
+  brush_stroke:     # nét cọ kéo trên giấy: lông cọ rung sần, cuối nét nhấc bút
+    mo_ta: Nét cọ
+    seed: 4164
+    bien_the: 3
+    lech: {cao_do: 120, muc: 1.5}
+    dai: [260, 460]
+    cat_cao: 5500
+    choi: {gain: -4, toi_da: 1, cach_ms: 150, lech_cao_do: 0.04}
+    lop:
+      - {loai: nhieu, tan_so: [[0, 520], [120, 1150], [300, 700]], q: 0.9, bao: [55, 90, 300], nham: [95, 0.95]}
+      - {loai: hat, so: 26, khoang: [15, 270], tan_so: [1100, 2800], q: 2, bao: [1.5, 0, 20], nhat_dan: 0.5, muc: -4}
+
+  sword_whoosh:     # lưỡi kiếm xé gió: dải hẹp vút lên rồi rơi, vệt thép rất mỏng
+    mo_ta: Kiếm vút
+    seed: 4165
+    bien_the: 4
+    lech: {cao_do: 200, muc: 1.5}
+    dai: [160, 320]
+    cat_cao: 8000
+    choi: {gain: -3, toi_da: 2, cach_ms: 90, lech_cao_do: 0.05}
+    lop:
+      - {loai: nhieu, tan_so: [[0, 520], [75, 3300], [210, 800]], q: 2.6, bao: [70, 6, 170]}
+      - {loai: nhieu, tan_so: [[0, 900], [70, 5200], [170, 2200]], q: 1, bao: [62, 0, 110], muc: -9}
+      - {loai: cong_huong, goc: 2950, vao: 25, cham: 45, lech: 8, muc: -21, mode: [[1, 0, 170], [1.47, -4, 130], [1.83, -8, 100]]}
+
+  qi_release:       # chân khí bung ra: hơi và âm thân cùng đi lên, phần trầm đẩy
+    mo_ta: Xuất chân khí
+    seed: 4166
+    bien_the: 3
+    lech: {cao_do: 120, muc: 1.5}
+    dai: [260, 460]
+    choi: {gain: -2, toi_da: 2, cach_ms: 100, lech_cao_do: 0.04}
+    lop:
+      - {loai: dao_dong, tan_so: [[0, 170], [180, 520], [360, 600]], chum: [-9, 0, 9], bao: [35, 25, 330]}
+      - {loai: dao_dong, tan_so: [[0, 340], [180, 1040], [360, 1200]], chum: [-6, 6], bao: [60, 10, 220], muc: -12}
+      - {loai: nhieu, tan_so: [[0, 380], [150, 2300], [330, 1400]], q: 1.1, bao: [45, 20, 260], muc: 4}
+
+  jade_chime:       # khánh ngọc: hai tiếng ngân cách quãng bốn, tắt êm
+    mo_ta: Khánh ngọc
+    seed: 4167
+    bien_the: 2
+    lech: {cao_do: 100, nhip: 0.1}
+    dai: [450, 850]
+    choi: {gain: -2, toi_da: 1, cach_ms: 250, lech_cao_do: 0.02}
+    lop:
+      - {loai: cong_huong, goc: 1175, vao: 2, lech: 4, muc: -2, mode: [[1, 0, 620], [1.003, -8, 620], [2.76, -13, 260], [5.1, -26, 90]]}
+      - {loai: cong_huong, goc: 1568, vao: 2, cham: 105, lech: 4, mode: [[1, 0, 700], [1.003, -8, 700], [2.76, -14, 240], [4.9, -27, 80]]}
+
+  wooden_knock:     # gõ mõ gỗ: khô, trầm, gần như không ngân
+    mo_ta: Gõ gỗ
+    seed: 4168
+    bien_the: 2
+    lech: {cao_do: 80, muc: 1}
+    dai: [60, 170]
+    cat_cao: 3500
+    choi: {gain: -2, toi_da: 1, cach_ms: 200, lech_cao_do: 0.02}
+    lop:
+      - {loai: cong_huong, goc: 395, vao: 1.5, lech: 10, mode: [[1, 0, 95], [1.68, -5, 60], [2.55, -11, 40]]}
+      - {loai: nhieu, tan_so: 850, q: 1.4, bao: [1, 0, 22], muc: -9}
+
+  golden_shimmer:   # bụi vàng lấp lánh: nhiều chuông li ti, không có tiếng gõ đầu
+    mo_ta: Lấp lánh vàng
+    seed: 4169
+    bien_the: 2
+    lech: {cao_do: 100}
+    dai: [500, 900]
+    choi: {gain: -3, toi_da: 1, cach_ms: 300, lech_cao_do: 0.02}
+    lop:
+      - {loai: hat, so: 15, khoang: [0, 430], tan_so: [1760, 2093, 2349, 2794, 3136, 3520], bao: [6, 0, 260], nhat_dan: 0.4}
+      - {loai: dao_dong, tan_so: 880, chum: [-5, 5], bao: [120, 60, 420], muc: -13}
+      - {loai: nhieu, tan_so: [[0, 3200], [400, 5200]], q: 1.6, bao: [120, 40, 350], muc: -22}
+
+  seal_impact:      # đóng triện xuống giấy: cú nện trầm, giấy bẹp, mặt gỗ gõ bàn
+    mo_ta: Đóng triện
+    seed: 4170
+    bien_the: 2
+    lech: {cao_do: 60, muc: 1}
+    dai: [160, 340]
+    cat_tram: 70
+    cat_cao: 4000
+    bao_hoa: 1.8
+    choi: {gain: 0, toi_da: 1, cach_ms: 300, lech_cao_do: 0.02}
+    lop:
+      - {loai: dao_dong, song: tam_giac, tan_so: [[0, 210], [45, 115], [220, 88]], bao: [2.5, 15, 260]}
+      - {loai: nhieu, loc: thap, tan_so: [[0, 1500], [80, 380]], q: 0.7, bao: [1.5, 4, 110], muc: -4}
+      - {loai: cong_huong, goc: 300, vao: 1.5, cham: 4, mode: [[1, 0, 90], [1.7, -6, 55]], muc: -7}
+
+  silk_whoosh:      # dải lụa lướt: rất êm, rộng dải, không sần và không có cao độ
+    mo_ta: Lụa lướt
+    seed: 4171
+    bien_the: 3
+    lech: {cao_do: 120, muc: 1}
+    dai: [260, 460]
+    cat_tram: 300
+    choi: {gain: -5, toi_da: 1, cach_ms: 150, lech_cao_do: 0.04}
+    lop:
+      - {loai: nhieu, tan_so: [[0, 1700], [170, 3600], [380, 2300]], q: 0.55, bao: [130, 10, 300]}
+      - {loai: nhieu, tan_so: [[0, 900], [200, 1500], [380, 1100]], q: 0.8, cham: 40, bao: [120, 10, 250], muc: -6}
+
+  energy_recharge:  # nội lực đầy lại: hai nốt trồi lên, chạm ngọc nhỏ báo đã xong
+    mo_ta: Hồi đầy nội lực
+    seed: 4172
+    bien_the: 2
+    lech: {cao_do: 80}
+    dai: [380, 700]
+    choi: {gain: -4, toi_da: 1, cach_ms: 200, lech_cao_do: 0.02}
+    lop:
+      - {loai: dao_dong, tan_so: [[0, 392], [240, 784]], chum: [-7, 7], bao: [190, 20, 200]}
+      - {loai: nhieu, tan_so: [[0, 700], [250, 2600]], q: 2, bao: [200, 10, 90], muc: -14}
+      - {loai: cong_huong, goc: 1175, vao: 3, cham: 225, lech: 4, muc: -1, mode: [[1, 0, 380], [1.5, -9, 260], [2.76, -17, 120]]}
