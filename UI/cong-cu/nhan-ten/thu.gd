@@ -47,9 +47,11 @@ func dung():   # gọi kèm await
 		var tat := co("khong-shader")
 		var hinh := Image.new()
 		hinh.load_png_from_buffer(tep["nhan.png"])
+		var so_do:Dictionary = JSON.parse_string(tep["nhan.json"].get_string_from_utf8())
+		Lop.duc_ruot(hinh,so_do.khung)
 		hinh.generate_mipmaps()
 		var dich := func(ten): return null if tat else Lop.HieuUng.dich(tep[ten].get_string_from_utf8())
-		lop.nap(ImageTexture.create_from_image(hinh),JSON.parse_string(tep["nhan.json"].get_string_from_utf8()),dich.call("nhan-khung.gdshader"),dich.call("nhan-chu.gdshader"),chu.call("NhanVat"),chu.call("BangHoi"),chu.call("Title"))
+		lop.nap(ImageTexture.create_from_image(hinh),so_do,dich.call("nhan-khung.gdshader"),dich.call("nhan-chu.gdshader"),chu.call("NhanVat"),chu.call("BangHoi"),chu.call("Title"))
 		await lop.nap_hieu_ung({} if tat else tep)
 		for l in lop.hieu.loi:
 			printerr("GOI ",l)
