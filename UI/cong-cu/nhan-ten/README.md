@@ -65,7 +65,7 @@ Khung phải đủ các tên mà `nhan_lop.gd` dùng, kể cả `thanh_hp`, `tha
 **Vào app một lần:** `hieu_ung.gd`, `nhan_lop.gd` và phần tải gói. **Nằm trong gói, đổi không cần build app:** mọi tệp ở bảng thứ nhất.
 
 ```gdscript
-# tep: tên tệp -> PackedByteArray, là mọi tệp của gói vừa giải nén
+# tep: tên tệp -> PackedByteArray, là mọi tệp của gói vừa giải nén. Gọi Lop.duc_ruot(anh, thong_so.khung) trước khi tạo anh_nhan
 var dich = func(ten): return Lop.HieuUng.dich(tep[ten].get_string_from_utf8())   # null nếu shader sai
 lop.nap(anh_nhan, thong_so, dich.call("nhan-khung.gdshader"), dich.call("nhan-chu.gdshader"), font_nhan_vat, font_bang_hoi, font_title)
 await lop.nap_hieu_ung(tep)      # gọi sau nap, lúc đang tải và lop đang hiện
@@ -216,6 +216,9 @@ Tên biển bày bán dài hơn 300 px sẽ tràn khung, client cần cắt bớ
 **Co giãn.** Khung ngang gồm đầu, đoạn giữa và cuối. Hai đầu giữ nguyên tỉ lệ, đoạn giữa kéo theo chữ. Trong `nhan.json`,
 `o` là ô trong atlas, `trai`, `phai` là bề rộng hai đầu, `chu` là lề vùng chữ, `tam` là tâm chữ, `le` là phần quầng sáng
 thêm quanh hình, `lan` là lòng thanh. Bong bóng chat là khung chín mảnh, góc `chin`. `cao` là chiều cao lúc hiện, khai bằng `hien` trong cấu hình.
+Ruột thanh ôm đúng lòng khung (KiemTheMobile#425): trước khi tạo ảnh có mipmap, client gọi `Lop.duc_ruot(anh, thong_so.khung)`. Hàm này tìm vùng tối liền với
+giữa khung, cắt `ruot` và `bong` theo vùng đó rồi ghi thêm vào đáy ảnh, nên khung thanh mới không cần vẽ ruột riêng. Viền phải sáng hơn lòng và khép kín.
+Không gọi thì ruột là hình chữ nhật theo `lan`.
 `manh` là ô [x, y, rộng, cao] ôm sát hình trong từng đoạn, do `dong_goi.py` đo; lớp vẽ chỉ tô phần này. Thiếu `manh` thì tô cả ô.
 
 **Màu.** Client đưa màu qua `color` và `hp_color`, lớp vẽ không tự đoán quan hệ. Các màu còn lại ở `mau` trong `cau-hinh/nhan-ten.json`. Màu trong ảnh thử: bản thân `fff1c9`,
