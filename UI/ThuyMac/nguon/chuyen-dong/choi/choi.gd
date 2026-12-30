@@ -68,7 +68,7 @@ func _ready():
 	add_child(nen)
 	khung.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(khung)
-	var vet := bo.image("vet-muc")
+	var vet := bo.image("vet_muc")
 	add_child(am)
 	am.nap(JSON.parse_string(FileAccess.get_file_as_string("res://du-lieu/am.json")).am,func(tep): return BoHinh.tieng(tep.get_basename()),so)
 	add_child(phan_hoi)
