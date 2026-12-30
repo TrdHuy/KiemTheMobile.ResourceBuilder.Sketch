@@ -42,6 +42,7 @@ Effect/
 | Khuôn vật thể shader đọc | `chung/vat/<vật>.png` |
 | Tấm vật thể gốc và mô tả để vẽ lại | `chung/vat/nguon/` |
 | Mẫu JSON và ví dụ | `quy-uoc/` |
+| Nền và nhân vật để ghép GIF xem trước | `quy-uoc/xem/` |
 | Công cụ vẽ, kiểm, đóng gói | `cong-cu/` |
 
 - Tên thư mục phái: `thieu-lam`, `thien-vuong`, `duong-mon`, `ngu-doc`, `nga-my`, `thuy-yen`, `cai-bang`, `thien-nhan`, `vo-dang`, `con-lon`, `minh-giao`, `doan-thi`, và `dung-chung`.
@@ -120,10 +121,11 @@ uniform vec3 giua : source_color = vec3(0.24, 0.56, 0.95); // Màu chính
 | `nhieu` | Ảnh nhiễu, lặp hai chiều |
 | `vat` | Khuôn vật thể, chỉ khai ở shader cần tới |
 
-`toon` và `vien` là thông số chung trong `chung.gdshaderinc`, shader nào cũng có: `toon` gom màu thành ba dải, `vien` là nét viền theo màu đậm của chiêu.
+Thông số chung khai trong `chung.gdshaderinc`, shader nào cũng có: `toon` gom màu thành ba dải, `vien` là nét viền theo màu đậm của chiêu, `do_duc` độ đục, `do_sang` độ sáng, `do_ruc` độ rực màu, `mep_mem` độ mềm của mép.
 
 **Quy tắc viết**
 
+- Lấy tọa độ bằng `diem(UV)`: điểm ảnh trong game, gốc là tâm hình, y hướng xuống. `co`, `lech` và `o` đã tính sẵn trong `UV`, shader không cần biết.
 - Chỉ dùng `UV`, `COLOR`, `texture()` và hàm có trong cả GLSL ES 3.00 lẫn Godot. Không dùng `TIME`, texture màn hình, hay `#include` file khác ngoài `chung.gdshaderinc`.
 - Số ngẫu nhiên lấy từ hàm `bam()` tính bằng số nguyên. Cách `fract(sin(x)*43758.5)` ra số khác nhau theo GPU.
 - Kết quả là màu đã nhân alpha. `rgb` lớn hơn `a` là phần cộng sáng.
@@ -132,7 +134,7 @@ uniform vec3 giua : source_color = vec3(0.24, 0.56, 0.95); // Màu chính
 
 ## Khuôn vật thể
 
-PNG RGB: `R` là sáng tối của khối, `G` là khoảng cách tới mép với 0,5 là đúng mép và lớn hơn là bên trong, `B` bỏ trống. Vật nằm giữa ảnh, cạnh tối đa 512.
+PNG RGB: `R` là sáng tối của khối, `G` là khoảng cách tới mép với 0,5 là đúng mép và lớn hơn là bên trong, `B` bỏ trống. Vật nằm giữa ảnh, cạnh tối đa 512. Hai điểm của khuôn là một điểm ảnh trong game.
 
 Vật thể vẽ thang xám theo đúng dáng hình gốc, nhiều vật một tấm. Shader tô màu, nên một khuôn dùng được cho nhiều chiêu. Owner xem tấm hình trước khi đưa vào chiêu.
 
@@ -152,10 +154,11 @@ Vật thể vẽ thang xám theo đúng dáng hình gốc, nhiều vật một t
 - `AnimFile2` là đạn bay, `AnimFile3` là tan, `AnimFile4` là nổ.
 - `poses.json`: mỗi khung là `[x, y, rộng, cao, dx, dy]`, `dx, dy` tính từ điểm đặt hiệu ứng.
 - `clip.astc` và `texture.json` theo [định dạng version 1](../tools/godot_atlas/README.md#định-dạng-version-1). Dùng chung bộ xếp atlas và bộ nén ở `tools/godot_atlas`.
+- `texture.json` của gói hiệu ứng có thêm khóa `nguon`: mã băm SHA-256 của mọi thứ quyết định hình (thông số đã ghép với file gốc, shader, khuôn, ảnh nhiễu và phiên bản công cụ). Client bỏ qua khóa này.
 - Client trộn hình kiểu thường, nên công cụ đổi màu đã nhân alpha sang alpha thường với `a' = max(a, r, g, b)`. Quầng sáng vì vậy dịu hơn shader một chút.
 - Bảng trên là skin `goc`. Skin khác giữ chỗ ở `skin/<phái>/<skin>/` và `astc4x4/skin/<phái>/<skin>/`, bên trong cùng đường dẫn gói như trên, chỉ gồm gói có đổi, và có chỉ mục riêng để client chỉ tải khi cần. Định dạng chỉ mục chốt ở ticket chọn skin.
 - Trong chỉ mục chỉ đổi các mục của gói có hình mới.
-- Nguồn không đổi thì gói giữ nguyên byte.
+- Gói trên nhánh đích có `nguon` trùng thì CI không vẽ lại, giữ nguyên byte.
 
 ## CI
 
