@@ -10,6 +10,7 @@ Hỏi một câu: **làm một style khác thì file này có phải viết lạ
 |---|---|---|
 | Hình client dùng | `<Style>/asset/<nhóm>/mon/` | `ThuyMac/asset/nhan-ten/mon/dh_ca_nhan.png` |
 | Font | `<Style>/asset/font/` | `ThuyMac/asset/font/ChiTangBong-Title.ttf` |
+| Âm giao diện | `<Style>/asset/am/`, do `dung_am.py` dựng từ `cau-hinh/am.yml` | `ThuyMac/asset/am/jade_click_1.wav` |
 | Shader | `<Style>/asset/<nhóm>/` | `ThuyMac/asset/nhan-ten/quan-ham.gdshader` |
 | File do công cụ dựng ra cho client | `<Style>/asset/<nhóm>/` | `ThuyMac/asset/nhan-ten/hoang-de-nhe.luoi`, `hieu-ung.json` |
 | Code dựng lưới, dựng ảnh riêng của thiết kế | `<Style>/nguon/<nhóm>/` | `ThuyMac/nguon/nhan-ten/dung_luoi.gd` |
@@ -18,12 +19,12 @@ Hỏi một câu: **làm một style khác thì file này có phải viết lạ
 | Ảnh để người xem | `<Style>/xem/` | `ThuyMac/xem/font-nhan-ten.png` |
 | Công cụ chung: cắt, đóng gói, kiểm | `cong-cu/` | `cong-cu/nhan-ten/dung_hieu_ung.py` |
 | Code chép vào app | `cong-cu/<nhóm>/` | `cong-cu/nhan-ten/hieu_ung.gd` |
-| Tên món, bảng màn | `quy-uoc/` | `quy-uoc/mon.json` |
+| Tên món, bảng màn, tên âm | `quy-uoc/` | `quy-uoc/mon.json`, `quy-uoc/am.json` |
 
 - **Mỗi file nguồn chỉ có một bản.** Shader sửa thẳng ở `asset/` của style; công cụ chỉ đọc, không chép.
 - Không sửa tay file do công cụ dựng ra. Sửa cấu hình hoặc phần riêng của style rồi dựng lại.
 - Code trong `cong-cu/` nhận style qua đối số, không ghi tên style.
-- `kiem.py` chặn shader, lưới, ảnh, font và tên style nằm trong `cong-cu/`. CI chạy phép kiểm này.
+- `kiem.py` chặn shader, lưới, ảnh, font, âm và tên style nằm trong `cong-cu/`. CI chạy phép kiểm này.
 
 **Thêm một style mới:** làm theo mục [Thêm style mới](#thêm-style-mới). Không sửa `cong-cu/`.
 
@@ -38,7 +39,7 @@ Hỏi một câu: **làm một style khác thì file này có phải viết lạ
 | Thư mục | Nội dung |
 |---|---|
 | `cong-cu/` | Code dùng chung: vẽ tấm, cắt món, kiểm, vẽ bảng xem, font, icon ứng dụng, màn mẫu Godot, nhân vật chuyển động |
-| `quy-uoc/` | `mon.json`: tên món theo nhóm. `man.json`: món dùng cho từng màn 1 đến 141, bản đọc nhanh là [BANG-MAN.md](quy-uoc/BANG-MAN.md) |
+| `quy-uoc/` | `mon.json`: tên món theo nhóm. `man.json`: món dùng cho từng màn 1 đến 141, bản đọc nhanh là [BANG-MAN.md](quy-uoc/BANG-MAN.md). `am.json`: tên âm, nhóm và chỗ dùng |
 | [`ThuyMac/`](ThuyMac/README.md) | Style Thủy Mặc |
 
 Trong mỗi style:
@@ -50,7 +51,8 @@ Trong mỗi style:
 | `asset/nhan-vat-dong/` | Dữ liệu nhân vật chuyển động, xem [README](cong-cu/nhan-vat-dong/README.md) | Có |
 | `asset/icon/` | Icon ứng dụng, `xuat/` là file đủ cỡ cho Android | Trong bản cài |
 | `asset/nhan-ten/` | Gói nhãn trên đầu nhân vật: atlas, shader, lưới, bảng kê, xem [README](cong-cu/nhan-ten/README.md) | Có |
-| `cau-hinh/` | Cấu hình JSON của style | Không |
+| `asset/am/` | Âm giao diện, nếu có, xem [README](cong-cu/am/README.md) | Có |
+| `cau-hinh/` | Cấu hình của style | Không |
 | `nguon/` | Tấm gốc, concept, nét chữ gốc, mô tả chuyển động nhân vật, code dựng riêng của style | Không |
 | `xem/` | Bảng xem từng nhóm, `man/` là ảnh màn mẫu | Không |
 
@@ -67,6 +69,8 @@ Style có nhãn tên thì thêm:
 
 - `cau-hinh/nhan-ten.json`, shader `nhan-khung`, `nhan-chu` và shader hiệu ứng trong `asset/nhan-ten/`.
 - `nguon/nhan-ten/dung_anh.py`, `dung_luoi.gd` nếu có hiệu ứng, `dung_khung.py` nếu có khung vẽ bằng lệnh. Cách viết ở [README nhãn tên](cong-cu/nhan-ten/README.md#phần-riêng-của-style).
+
+Style có âm thì thêm `cau-hinh/am.yml` rồi chạy `dung_am.py`, xem [README âm](cong-cu/am/README.md).
 
 Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `cat.py` cắt hình từ tấm trong `nguon/tam/` thay cho bước 1. Workflow đưa UI sang Godot hiện chỉ xuất `ThuyMac`.
 
@@ -94,6 +98,8 @@ python cong-cu/font/dung_font.py ThuyMac NhanVat        # dựng một font từ
 python cong-cu/font/kiem_font.py ThuyMac                # kiểm font như CI
 python cong-cu/nhan-ten/dong_goi.py ThuyMac             # ghép atlas khung nhãn tên
 python cong-cu/nhan-ten/dung_hieu_ung.py ThuyMac godot  # dựng gói hiệu ứng nhãn tên, godot là đường dẫn Godot 4.7
+python cong-cu/am/dung_am.py ThuyMac                    # dựng lại âm giao diện từ cau-hinh/am.yml
+python cong-cu/am/kiem_am.py ThuyMac                    # kiểm âm như CI
 python cong-cu/bang_man.py                              # ghi lại BANG-MAN.md sau khi sửa quy-uoc/
 ```
 
