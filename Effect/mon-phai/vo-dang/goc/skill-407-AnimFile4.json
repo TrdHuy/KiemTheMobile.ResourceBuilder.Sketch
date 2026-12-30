@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Vạn Kiếm Quy Tông · nổ",
+  "goi": ["skill/407/AnimFile4"],
+  "shader": "hoa-kiem",
+  "vat": "kiem",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, 12],
+  "thong_so": {
+    "ban_kinh": 232,
+    "dai_kiem": 88
+  }
+}
