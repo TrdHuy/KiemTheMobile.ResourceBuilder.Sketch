@@ -26,6 +26,8 @@ def dung(x, s):
         ok = s.get('nv', (0, ''))[1] == 'ready'
     elif k == 'panel':
         ok = s.get('bang') == x['name']
+    elif k == 'map':
+        ok = s.get('map', 6) == x['id']
     elif k in ('idle', 'moved', 'level'):
         ok = s.get(k, 0) >= x[{'idle': 'seconds', 'moved': 'cells', 'level': 'min'}[k]]
     else:
@@ -97,6 +99,15 @@ class ChuoiTanThu(unittest.TestCase):
             ('san-du', dict(nv=(117, 'ready'), auto=1, read=1)),
             ('gap-mon-phai', dict(nv=(123, 'offered'))),
             ('chon-phai', dict(nv=(136, 'taken'), loai=9)),
+            ('ban-do-phai', dict(nv=(136, 'taken'), loai=9, bang='local_map')),
+            ('ban-do-phai', dict(nv=(136, 'taken'), loai=9, bang='local_map', pathing=1)),
+            ('bat-chuyen', dict(nv=(136, 'taken'), loai=9)),
+            ('toi-phai', dict(nv=(136, 'taken'), loai=9, bang='dialogue')),
+            ('tim-chuong-mon', dict(nv=(136, 'taken'), loai=9, map=17)),
+            ('ban-do-chuong-mon', dict(nv=(136, 'taken'), loai=9, map=17, bang='local_map')),
+            ('bat-chuyen', dict(nv=(136, 'taken'), loai=9, map=17)),
+            ('bai-su', dict(nv=(136, 'taken'), loai=9, map=17, bang='dialogue')),
+            ('bat-chuyen', dict(nv=(136, 'taken'), loai=9, map=17, idle=60)),
             ('nhan-qua', dict(nv=(136, 'ready'), joined=1)),
             ('cong-ky-nang', dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1)),
             (None, dict(nv=(137, 'offered'), xong={136}, joined=1, idle=60)),
