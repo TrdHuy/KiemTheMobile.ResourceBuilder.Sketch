@@ -16,7 +16,7 @@ import texture_compress  # noqa: E402
 
 CAU_HINH = json.loads((ATLAS / "profiles.json").read_bytes())
 NHO, RO = 8, 24  # mờ hơn NHO là trong suốt, từ NHO tới RO tắt dần để quầng sáng không lộ mép
-TRAN = 600 * 1024  # byte ASTC của hiệu ứng một hướng
+TRAN = json.loads((Path(__file__).resolve().parents[1] / "quy-uoc/tran.json").read_bytes())  # KB ASTC
 
 
 class SaiHinh(Exception):
@@ -71,6 +71,11 @@ def ghi(ten, data, atlas, poses, ban, nguon):
     return block.getvalue()
 
 
+def tran(d):
+    """Trần KB ASTC của hiệu ứng."""
+    return TRAN["muoi_sau_huong"] if d["huong"] == 16 else min(TRAN["kho_lon"].get(g, TRAN["mot_huong"]) for g in d["goi"])
+
+
 def dong(h, huong, astcenc):
     """{bản: [gói mỗi hướng]}, byte ASTC của mọi hướng. Trả sau khi mọi hướng đạt."""
     goi, nang = {"png": [], "astc4x4": []}, 0
@@ -82,8 +87,8 @@ def dong(h, huong, astcenc):
             c = CAU_HINH["atlas"]
             atlas, rows = atlas_pack.pack(sprites, c["padding"], c["block"], c["max_size"], c["align"])
             nang += atlas.shape[0] * atlas.shape[1]
-            if len(huong) == 1 and nang > TRAN:
-                raise SaiHinh(f"nặng {nang / 1024:.0f} KB ASTC, trần {TRAN // 1024} KB")
+            if nang > tran(h.du_lieu) * 1024:
+                raise SaiHinh(f"nặng {nang / 1024:.0f} KB ASTC, trần {tran(h.du_lieu)} KB")
         except (SaiHinh, ValueError) as error:
             raise SaiHinh(f"{h.ten}{f' hướng {i}' if len(huong) > 1 else ''}: {error}") from None
         atlas = texture_compress.bleed(atlas, CAU_HINH["astc4x4"]["bleed"])  # mép không ngả đen khi client lọc

@@ -138,6 +138,12 @@ class Hinh(unittest.TestCase):
         with self.assertRaisesRegex(goi.SaiHinh, "chỗ nối"):
             self.kiem(ds, True)
 
+    def test_memory_ceiling(self):
+        lon = next(iter(goi.TRAN["kho_lon"]))
+        for huong, ds, tran in ((1, ["effect/0"], 600), (16, ["skill/0/AnimFile2"], 1024), (1, [lon], goi.TRAN["kho_lon"][lon]),
+                                (1, [lon, "effect/0"], 600)):
+            self.assertEqual(goi.tran({"huong": huong, "goi": ds}), tran)
+
     def test_directions_match_client_table(self):
         import math
         for d, goc in enumerate(ve.goc_bay(16)):  # magic.gd direction(), trục y hướng lên
