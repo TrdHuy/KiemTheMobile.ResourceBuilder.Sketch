@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Thiên Ngoại Lưu Tinh · nổ",
+  "goi": ["skill/105/AnimFile4"],
+  "shader": "khoi-mem",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [0, -13],
+  "thong_so": {
+    "ban_kinh": 52,
+    "det": 0.95,
+    "no_ra": 0.75,
+    "loi_sang": 2,
+    "tia_cheo": 0.8,
+    "sao_lap_lanh": 2,
+    "boc_len": 6,
+    "toi": "#a03c04",
+    "giua": "#ffa020",
+    "sang": "#fff4a8"
+  }
+}

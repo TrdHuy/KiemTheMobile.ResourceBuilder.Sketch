@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Vân Long Kích · nổ",
+  "goi": ["skill/100/AnimFile4"],
+  "shader": "khoi-mem",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -26],
+  "thong_so": {
+    "ban_kinh": 70,
+    "det": 0.8,
+    "co_cum": 0.4,
+    "so_cum": 15,
+    "tia_cheo": 1.4,
+    "loi_sang": 1.6,
+    "vong_khi": 0.8,
+    "boc_len": 26,
+    "toi": "#8c2c08",
+    "giua": "#f08434",
+    "sang": "#ffeac0"
+  }
+}

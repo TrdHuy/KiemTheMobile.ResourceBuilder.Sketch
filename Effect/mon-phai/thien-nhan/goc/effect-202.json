@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Liệt Hỏa Tình Thiên · ra chiêu",
+  "goi": ["effect/202"],
+  "shader": "cau-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-5, -14],
+  "thong_so": {
+    "ban_kinh": 68,
+    "than_cau": 0,
+    "vo_cau": 0.5,
+    "loi_chop": 0,
+    "vanh_rong": 0.5,
+    "so_dai": 4,
+    "nga_dai": 0.45,
+    "may": 0.7,
+    "toon": 0.2,
+    "manh_vang": 0.5,
+    "mau_dai": "#ffb088",
+    "toi": "#b02c14",
+    "giua": "#ff7a48",
+    "sang": "#ffe6d0"
+  }
+}

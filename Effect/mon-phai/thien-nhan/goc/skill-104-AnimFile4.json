@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Nhiếp Hồn Loạn Tâm · nổ",
+  "goi": ["skill/104/AnimFile4"],
+  "shader": "vong-kinh",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-96, -96],
+  "thong_so": {
+    "ban_kinh": 44,
+    "so_chu": 11,
+    "di_xuong": 70,
+    "vong_dat": 1,
+    "lech_vong": 46,
+    "sao_chop": 1,
+    "bui_theo": 1.2,
+    "toi": "#6a4448",
+    "giua": "#e8c0c0",
+    "sang": "#fff6f2"
+  }
+}

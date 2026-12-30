@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Đạn Chỉ Liệt Diệm · ra chiêu",
+  "goi": ["effect/206"],
+  "shader": "cong-vong",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -20],
+  "thong_so": {
+    "so_lop": 9,
+    "tia_phun": 2,
+    "toon": 0.3,
+    "vien": 0.3,
+    "toi": "#a81a08",
+    "giua": "#ff5a1c",
+    "sang": "#ffe09a"
+  }
+}

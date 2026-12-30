@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Thôi Sơn Điền Hải · tan",
+  "goi": ["skill/102/AnimFile3"],
+  "shader": "dam-lua",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-5, 50],
+  "thong_so": {
+    "nua_rong": 54,
+    "cao": 156,
+    "lui_dan": 1
+  }
+}

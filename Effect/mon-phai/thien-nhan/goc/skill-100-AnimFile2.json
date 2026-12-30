@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Vân Long Kích · bay",
+  "goi": ["skill/100/AnimFile2"],
+  "shader": "vat-bay",
+  "vat": "kiem",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -19],
+  "thong_so": {
+    "dai_vat": 112,
+    "dai_duoi": 1.1,
+    "rong_duoi": 0.18,
+    "duoi_khi": 1.5,
+    "hao_quang": 1.2,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}
