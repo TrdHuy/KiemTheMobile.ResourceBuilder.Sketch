@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phần một skin đổi so với hiệu ứng gốc",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phien_ban"
+  ],
+  "minProperties": 2,
+  "properties": {
+    "phien_ban": {
+      "$ref": "hieu-ung.schema.json#/properties/phien_ban"
+    },
+    "shader": {
+      "$ref": "hieu-ung.schema.json#/properties/shader"
+    },
+    "vat": {
+      "$ref": "hieu-ung.schema.json#/properties/vat"
+    },
+    "khung": {
+      "$ref": "hieu-ung.schema.json#/properties/khung"
+    },
+    "o": {
+      "$ref": "hieu-ung.schema.json#/properties/o"
+    },
+    "co": {
+      "$ref": "hieu-ung.schema.json#/properties/co"
+    },
+    "lech": {
+      "$ref": "hieu-ung.schema.json#/properties/lech"
+    },
+    "hat_giong": {
+      "$ref": "hieu-ung.schema.json#/properties/hat_giong"
+    },
+    "thong_so": {
+      "$ref": "hieu-ung.schema.json#/properties/thong_so"
+    }
+  }
+}

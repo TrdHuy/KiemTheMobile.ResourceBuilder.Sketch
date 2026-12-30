@@ -6,9 +6,9 @@ File này là contract chung của ba nơi: công cụ và CI ở repo này, Eff
 
 ```mermaid
 flowchart LR
-  V[A3/vat: hình vật thể] --> C
-  S[A3/shader: shader dùng chung] --> C
-  H[A3/hieu-ung: thông số] --> C
+  V[chung/vat: hình vật thể] --> C
+  S[chung/shader: shader dùng chung] --> C
+  H[mon-phai: thông số từng skin] --> C
   X[Effect Editor] -->|Save tạo PR| H
   X -->|Save tạo PR| S
   C[CI: Godot vẽ từng khung] --> G[PNG + ASTC 4x4]
@@ -18,32 +18,64 @@ flowchart LR
 
 ## Đặt file ở đâu
 
+```text
+Effect/
+├── chung/                 dùng cho mọi phái, mọi skin
+│   ├── shader/
+│   └── vat/
+├── mon-phai/
+│   ├── vo-dang/
+│   │   ├── goc/           skin mặc định, style A3
+│   │   └── <skin>/        chỉ ghi phần khác skin gốc
+│   └── dung-chung/goc/    hiệu ứng từ hai phái trở lên cùng dùng
+├── quy-uoc/
+└── cong-cu/
+```
+
 | Loại file | Chỗ đặt |
 |---|---|
-| Thông số một hiệu ứng | `A3/hieu-ung/<tên>.json` |
-| Shader của một họ hình (khiên, lửa, sét, vệt đạn…) | `A3/shader/<họ>.gdshader` |
-| Hàm chung của shader | `A3/shader/chung.gdshaderinc` |
-| Ảnh nhiễu dùng chung | `A3/shader/nhieu.png` |
-| Khuôn vật thể shader đọc | `A3/vat/<vật>.png` |
-| Tấm vật thể gốc và mô tả để vẽ lại | `A3/vat/nguon/` |
+| Thông số một hiệu ứng | `mon-phai/<phái>/<skin>/<tên>.json` |
+| Thông tin skin | `mon-phai/<phái>/<skin>/skin.json` |
+| Shader của một họ hình (khiên, lửa, sét, vệt đạn…) | `chung/shader/<họ>.gdshader` |
+| Hàm chung của shader | `chung/shader/chung.gdshaderinc` |
+| Ảnh nhiễu dùng chung | `chung/shader/nhieu.png` |
+| Khuôn vật thể shader đọc | `chung/vat/<vật>.png` |
+| Tấm vật thể gốc và mô tả để vẽ lại | `chung/vat/nguon/` |
 | Mẫu JSON và ví dụ | `quy-uoc/` |
 | Công cụ vẽ, kiểm, đóng gói | `cong-cu/` |
 
+- Tên thư mục phái: `thieu-lam`, `thien-vuong`, `duong-mon`, `ngu-doc`, `nga-my`, `thuy-yen`, `cai-bang`, `thien-nhan`, `vo-dang`, `con-lon`, `minh-giao`, `doan-thi`, và `dung-chung`.
 - Hiệu ứng mới dùng lại shader có sẵn và chỉ thêm file JSON. Chỉ thêm shader khi không họ nào vẽ được hình đó.
 - Mỗi file nguồn có một bản. Hình dựng ra không commit vào repo này.
-- `cong-cu/` không ghi tên style, tên shader hay mã hiệu ứng.
+- `cong-cu/` không ghi tên phái, tên skin, tên shader hay mã hiệu ứng.
+
+## Skin
+
+Mỗi phái có skin `goc` và có thể thêm nhiều skin khác. Thêm skin là thêm thư mục, không sửa công cụ hay CI. Tên thư mục là mã của skin và không đổi sau khi phát hành.
+
+- `skin.json` có `phien_ban` và `ten`, thêm `mo_ta` nếu cần. Mẫu: [`quy-uoc/skin.schema.json`](quy-uoc/skin.schema.json).
+- File trong skin khác `goc` trùng tên file gốc và chỉ ghi khóa thay đổi. Khóa không ghi lấy từ file gốc, trong `thong_so` cũng vậy.
+- Đổi `shader` thì không kế thừa `thong_so` và `vat`, vì mỗi shader có thông số riêng. Phần không ghi lấy mặc định của shader mới.
+- Không đổi được `ten`, `goi`, `huong` và `lap`.
+- Hiệu ứng không có file trong skin thì dùng hình gốc.
+- File gốc nằm ở `<phái>/goc/` hoặc `dung-chung/goc/`. Skin của một phái được đổi hiệu ứng dùng chung, và chỉ đổi cho phái đó. `dung-chung` chỉ có `goc`.
+- Kế thừa một cấp, skin không kế thừa skin khác ngoài `goc`.
+
+Ví dụ skin chỉ đổi màu: [`quy-uoc/mau/vo-dang/han-bang/`](quy-uoc/mau/vo-dang/han-bang/).
+
+Client và server hiện chưa có chọn skin. Cho tới khi có ticket làm phần đó, CI vẽ, kiểm và đăng GIF cho skin khác `goc` nhưng không xuất gói sang `Client.Resources_001`.
 
 ## File thông số
 
-Mẫu: [`quy-uoc/hieu-ung.schema.json`](quy-uoc/hieu-ung.schema.json). Ví dụ: [`quy-uoc/mau/`](quy-uoc/mau/).
+Bảng dưới là file của skin `goc`. Mẫu: [`quy-uoc/hieu-ung.schema.json`](quy-uoc/hieu-ung.schema.json), file của skin khác theo [`quy-uoc/hieu-ung-skin.schema.json`](quy-uoc/hieu-ung-skin.schema.json). Ví dụ: [`quy-uoc/mau/`](quy-uoc/mau/).
 
 | Khóa | Bắt buộc | Nghĩa |
 |---|---|---|
 | `phien_ban` | Có | `1` |
 | `ten` | Có | Tên để người đọc, ví dụ `Cái Bang · Kiến Nhân Thân Thủ · nổ` |
 | `goi` | Có | Các gói nhận hình này, không có `_<hướng>` và `.zip`. Hiệu ứng trùng hình thì ghi nhiều gói |
-| `shader` | Có | Tên file trong `A3/shader/`, không có đuôi |
-| `vat` | Không | Tên file trong `A3/vat/`, không có đuôi. Có khi và chỉ khi shader khai `uniform vat` |
+| `shader` | Có | Tên file trong `chung/shader/`, không có đuôi |
+| `vat` | Không | Tên file trong `chung/vat/`, không có đuôi. Có khi và chỉ khi shader khai `uniform vat` |
 | `khung` | Có | Số khung, 2–30. Mặc định khi tạo mới là 15 |
 | `huong` | Có | `1` hoặc `16` |
 | `lap` | Có | `true` khi client phát lặp |
@@ -54,7 +86,7 @@ Mẫu: [`quy-uoc/hieu-ung.schema.json`](quy-uoc/hieu-ung.schema.json). Ví dụ:
 | `thong_so` | Có | Giá trị của `uniform`, theo tên. Màu ghi `#rrggbb`. Không ghi thì lấy mặc định của shader |
 
 - Tên file là gói đầu tiên trong `goi`, thay `/` bằng `-`: `skill/89/AnimFile4` thành `skill-89-AnimFile4.json`.
-- Mỗi gói chỉ được một file nhận. Gói phải có sẵn trong chỉ mục của nhánh `godot`: pipeline này thay hình, không thêm mã mới.
+- Trong các thư mục `goc`, mỗi gói chỉ được một file nhận. Gói phải có sẵn trong chỉ mục của nhánh `godot`: pipeline này thay hình, không thêm mã mới.
 - `lap` và `huong` phải khớp chỉ mục của client. File thông số không đổi được cách client phát.
 - Khóa lạ, `uniform` không có trong shader, hoặc giá trị ngoài khoảng là lỗi.
 
@@ -121,6 +153,7 @@ Vật thể vẽ thang xám theo đúng dáng hình gốc, nhiều vật một t
 - `poses.json`: mỗi khung là `[x, y, rộng, cao, dx, dy]`, `dx, dy` tính từ điểm đặt hiệu ứng.
 - `clip.astc` và `texture.json` theo [định dạng version 1](../tools/godot_atlas/README.md#định-dạng-version-1). Dùng chung bộ xếp atlas và bộ nén ở `tools/godot_atlas`.
 - Client trộn hình kiểu thường, nên công cụ đổi màu đã nhân alpha sang alpha thường với `a' = max(a, r, g, b)`. Quầng sáng vì vậy dịu hơn shader một chút.
+- Bảng trên là skin `goc`. Skin khác giữ chỗ ở `skin/<phái>/<skin>/` và `astc4x4/skin/<phái>/<skin>/`, bên trong cùng đường dẫn gói như trên, chỉ gồm gói có đổi, và có chỉ mục riêng để client chỉ tải khi cần. Định dạng chỉ mục chốt ở ticket chọn skin.
 - Trong chỉ mục chỉ đổi các mục của gói có hình mới.
 - Nguồn không đổi thì gói giữ nguyên byte.
 
@@ -134,11 +167,11 @@ Workflow `export-effect-godot.yml` theo cách chạy của [UI](../README.md#đ�
 | PR đang mở có `[effect-godot]` trong tiêu đề | Như trên, thêm PR nháp sang nhánh `godot` của `Client.Resources_001` |
 | Merge vào `master`, hoặc **Run workflow** trên `master` | PR sang nhánh `godot`, sẵn sàng duyệt |
 
-Sửa một shader, khuôn hay ảnh nhiễu là vẽ lại mọi hiệu ứng dùng nó.
+Sửa một shader, khuôn hay ảnh nhiễu là vẽ lại mọi hiệu ứng dùng nó, ở mọi skin. Sửa file gốc là vẽ lại cả các skin kế thừa file đó.
 
 CI dừng và không tạo PR khi:
 
-- file thông số hoặc shader sai contract;
+- file thông số, `skin.json` hoặc shader sai contract, hoặc skin đổi một hiệu ứng không có file gốc;
 - thiếu gói, thiếu hướng, có khung trống ở giữa, hoặc hình chạm mép ô vẽ;
 - hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau;
 - atlas có cạnh quá 2048, hoặc hiệu ứng một hướng quá 600 KB ASTC. Trần cho đạn 16 hướng chốt sau khi làm bộ Võ Đang và đo trên tablet;
@@ -150,9 +183,11 @@ Lùi bản bằng cách revert PR ở `Client.Resources_001`.
 
 Nằm trong `tools/unity3d-preview-extension` của repo tổng.
 
-- Mở được từ trang file `A3/hieu-ung/*.json`, `A3/shader/*.gdshader` trên `master`, và từ PR có đổi các file đó.
-- Đọc file thông số, shader, `chung.gdshaderinc`, ảnh nhiễu và khuôn tại cùng một commit. Hình cũ lấy từ nhánh `godot`.
-- Chỉ ghi `Effect/A3/hieu-ung/*.json` và `Effect/A3/shader/*`. Không ghi thẳng vào `master`.
+- Mở được từ trang file `mon-phai/**/*.json`, `chung/shader/*.gdshader` trên `master`, và từ PR có đổi các file đó.
+- Đọc file thông số, file gốc nếu là skin, shader, `chung.gdshaderinc`, ảnh nhiễu và khuôn tại cùng một commit. Hình cũ lấy từ nhánh `godot`.
+- Chỉ ghi `Effect/mon-phai/**/*.json` và `Effect/chung/shader/*`. Không ghi thẳng vào `master`.
+- **Tạo skin từ chiêu này** ghi file mới vào thư mục skin được chọn, chỉ gồm phần đã đổi, kèm `skin.json` nếu là skin mới.
+- Sửa một file trong skin thì chỉ ghi phần khác file gốc. Thông số đưa về đúng giá trị gốc thì bỏ khỏi file.
 - **Save & Create PR** tạo nhánh từ commit đang mở và PR vào `master`, tiêu đề bắt đầu bằng `[effect-godot]`. Mở từ một PR thì **Save to PR** thêm commit vào nhánh của PR đó.
 - Commit trên GitHub đã đổi kể từ lúc mở thì không ghi, giữ bản đang sửa thành nháp.
 - Shader lỗi biên dịch thì không lưu được. Trước khi lưu shader, editor liệt kê mọi hiệu ứng dùng shader đó.

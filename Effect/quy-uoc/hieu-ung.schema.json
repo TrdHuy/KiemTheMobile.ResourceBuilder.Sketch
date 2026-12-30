@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Thông số một hiệu ứng kỹ năng",
+  "title": "Thông số một hiệu ứng kỹ năng, skin gốc",
   "type": "object",
   "additionalProperties": false,
   "required": ["phien_ban", "ten", "goi", "shader", "khung", "huong", "lap", "o", "thong_so"],

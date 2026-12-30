@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thông tin một skin của môn phái",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phien_ban",
+    "ten"
+  ],
+  "properties": {
+    "phien_ban": {
+      "const": 1
+    },
+    "ten": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mo_ta": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
