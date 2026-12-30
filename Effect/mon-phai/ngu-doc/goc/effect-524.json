@@ -11,15 +11,15 @@
   "hat_giong": 5,
   "thong_so": {
     "vao_ra": 0,
-    "ban_kinh": 46,
+    "ban_kinh": 36,
     "det": 1.4,
-    "so_cum": 14,
-    "co_cum": 0.4,
-    "boc_len": 40,
-    "loi_sang": 1.6,
-    "sao_lap_lanh": 0.4,
-    "toi": "#4c0810",
-    "giua": "#dc2c1c",
+    "so_cum": 16,
+    "co_cum": 0.44,
+    "boc_len": 24,
+    "loi_sang": 2,
+    "sao_lap_lanh": 0.3,
+    "toi": "#5c0a08",
+    "giua": "#f04818",
     "sang": "#ffe49c"
   }
 }
