@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 import jsonschema
 
-PHIEN_BAN = 1  # tăng khi ve.gd hoặc goi.py đổi cách ra hình: mọi gói sẽ được vẽ lại
+PHIEN_BAN = 2  # tăng khi ve.gd hoặc goi.py đổi cách ra hình: mọi gói sẽ được vẽ lại
 SO = r"-?\d+(?:\.\d+)?"
 KHAI = re.compile(rf"uniform float (\w+) : hint_range\(({SO}), ({SO})(?:, {SO})?\) = ({SO}); // (\S.*)|"
                   rf"uniform vec3 (\w+) : source_color = vec3\(({SO}), ({SO}), ({SO})\); // (\S.*)")

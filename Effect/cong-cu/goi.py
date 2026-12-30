@@ -15,7 +15,7 @@ import bundle  # noqa: E402
 import texture_compress  # noqa: E402
 
 CAU_HINH = json.loads((ATLAS / "profiles.json").read_bytes())
-NHO = 8  # mờ hơn mức này thì coi là trong suốt
+NHO, RO = 8, 24  # mờ hơn NHO là trong suốt, từ NHO tới RO tắt dần để quầng sáng không lộ mép
 TRAN = 600 * 1024  # byte ASTC của hiệu ứng một hướng
 
 
@@ -26,9 +26,10 @@ class SaiHinh(Exception):
 def thuong(khung):
     """Client trộn hình kiểu thường: đổi màu đã nhân alpha sang alpha thường, giữ đúng màu sáng nhất."""
     a = khung.max(2)
-    a = np.where(a < NHO, 0, a)
-    mau = np.where(a[..., None] > 0, khung[..., :3] * 255.0 / np.maximum(a, 1)[..., None], 0)
-    return np.dstack([np.rint(mau).clip(0, 255), a]).astype(np.uint8)
+    mau = khung[..., :3] * 255.0 / np.maximum(a, 1)[..., None]
+    a = np.where(a < RO, (a.clip(NHO) - NHO) * (RO / (RO - NHO)), a)
+    a = np.rint(a)
+    return np.dstack([np.where(a[..., None] > 0, np.rint(mau).clip(0, 255), 0), a]).astype(np.uint8)
 
 
 def kiem(ds, lap):

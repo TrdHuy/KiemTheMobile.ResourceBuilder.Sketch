@@ -119,6 +119,13 @@ class Hinh(unittest.TestCase):
         k[0, 0] = 200, 100, 50, 40
         self.assertEqual(goi.thuong(k)[0, 0].tolist(), [255, 128, 64, 200])
 
+    def test_faint_glow_fades_out_without_an_edge(self):
+        k = np.zeros((1, 40, 4), np.uint8)
+        k[0, :, 0] = range(40)
+        a = goi.thuong(k)[0, :, 3].astype(int)
+        self.assertEqual((a[:9].max(), a[24:].tolist()), (0, list(range(24, 40))))
+        self.assertLessEqual(np.diff(a).max(), 2)
+
     def test_blank_in_the_middle_clipped_edge_and_all_blank(self):
         self.kiem(khung(trong=(0, 3)))
         for ds, loi in ((khung(trong=(1,)), "trống ở giữa"), (khung(dich=24), "chạm mép"), (khung(trong=range(4)), "đều trống")):
