@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Càn Dương Thần Chỉ · bay",
+  "goi": ["skill/224/AnimFile2"],
+  "shader": "tia-bay",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -20],
+  "thong_so": {
+    "dai_tia": 76,
+    "day_tia": 3.4,
+    "dinh": 0.55,
+    "mui_nhon": 0.8,
+    "lui": 9,
+    "duoi_xe": 1.3,
+    "toi": "#5c6c80",
+    "giua": "#c8d6e4",
+    "sang": "#ffffff"
+  }
+}

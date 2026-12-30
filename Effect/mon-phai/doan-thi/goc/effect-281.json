@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Càn Dương Thần Chỉ · ra chiêu",
+  "goi": ["effect/281"],
+  "shader": "vong-no",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 18],
+  "thong_so": {
+    "so_vong": 6,
+    "ban_kinh": 30,
+    "rai": 74,
+    "nghieng": 0.62,
+    "net_vong": 0,
+    "mang": 0,
+    "gai_bang": 1.1,
+    "so_le": 0.5,
+    "nen_khi": 1.2,
+    "rong_nen": 80,
+    "do_duc": 1.6,
+    "toi": "#0c4c8c",
+    "giua": "#2cc4e8",
+    "sang": "#d8fcff"
+  }
+}

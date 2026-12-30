@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Phong Vân Biến Huyễn · ra chiêu",
+  "goi": ["effect/282"],
+  "shader": "dong-xoay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, 40],
+  "thong_so": {
+    "ban_kinh": 74,
+    "nghieng": 0.52,
+    "loi_sang": 1.6,
+    "mat_nuoc": 1.2,
+    "do_duc": 1.3,
+    "canh_nuoc": 5,
+    "giot": 1,
+    "cao_giot": 100,
+    "vao_ra": 1,
+    "toi": "#1238a4",
+    "giua": "#3c94fa",
+    "sang": "#d4f0ff"
+  }
+}

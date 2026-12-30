@@ -1,0 +1,28 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Lăng Ba Vi Bộ · ra chiêu",
+  "goi": ["effect/280"],
+  "shader": "canh-xoay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, 30],
+  "thong_so": {
+    "ban_kinh": 74,
+    "so_canh": 8,
+    "canh_ho": 1,
+    "day_canh": 1.6,
+    "mang": 0.4,
+    "so_buoc": 3,
+    "nang": 104,
+    "loi_chop": 0.3,
+    "vong_may": 1.3,
+    "ban_kinh_may": 90,
+    "than_noi": 0.8,
+    "toi": "#2838b0",
+    "giua": "#7c98fc",
+    "sang": "#ecf0ff",
+    "mau_hai": "#c48cf8"
+  }
+}

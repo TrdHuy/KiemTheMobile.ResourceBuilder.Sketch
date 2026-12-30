@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Bắc Minh Thần Công · trạng thái",
+  "goi": ["effect/47"],
+  "shader": "gieng-khi",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [4, 34],
+  "thong_so": {
+    "ban_kinh": 36,
+    "nghieng": 0.78,
+    "tam_tia": 1.75,
+    "toi": "#1238a4",
+    "giua": "#3c94fa",
+    "sang": "#d4f0ff"
+  }
+}

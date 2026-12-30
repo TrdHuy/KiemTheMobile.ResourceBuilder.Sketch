@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Nhất Dương Chỉ · bay",
+  "goi": ["skill/237/AnimFile2"],
+  "shader": "luoi-khi",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -15],
+  "thong_so": {
+    "nua_cao": 29,
+    "day_luoi": 30,
+    "do_cong": 1.2,
+    "toon": 0.1,
+    "dai_duoi": 66,
+    "duoi_khi": 1.5,
+    "chop_dau": 0.8,
+    "tan_lua": 1.5,
+    "toi": "#a87008",
+    "giua": "#ffcc34",
+    "sang": "#fffbd0"
+  }
+}

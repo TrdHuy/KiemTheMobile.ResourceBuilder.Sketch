@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Thiên Nam Bộ Pháp · trạng thái",
+  "goi": ["effect/52"],
+  "shader": "man-tia",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 512,
+  "lech": [0, -26],
+  "thong_so": {
+    "nua_rong": 42,
+    "cao": 220,
+    "so_vong": 2,
+    "ban_kinh": 36,
+    "toi": "#1c4c6c",
+    "giua": "#74ccd0",
+    "sang": "#e8fffa"
+  }
+}
