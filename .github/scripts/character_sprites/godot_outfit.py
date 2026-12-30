@@ -16,6 +16,9 @@ URL = "https://github.com/TrdHuy/ktmcli.git"
 COMMIT = "79c39cb085f713b36dd51de8b6f8ce34d46c2006"
 ACTORS = "base/actors.zip"
 BUILT = (ACTORS, "base/catalog.json")
+# Bản ASTC của actors.zip, xem godot_base.py.
+ASTC_TABLE = "index/base.astc4x4.json"
+ASTC = ("astc4x4/base/actors.zip", ASTC_TABLE)
 
 
 def scripts():
@@ -50,7 +53,28 @@ def used():
 
 
 def rebuild(target, touched, files):
-    """Các file base/ cần ghi thêm. touched là những đường dẫn PR đổi, files là nội dung mới của lượt này."""
+    """Các file cần ghi thêm. touched là những đường dẫn PR đổi, files là nội dung mới của lượt này."""
+    built = png(target, touched, files)
+    return {**built, **astc(target, built)}
+
+
+def astc(target, built):
+    """Bản ASTC khi actors.zip vừa đổi, hoặc khi bản đang có lệch với actors.zip (PR mở từ trước khi có bước này)."""
+    if ASTC_TABLE not in target.tree or not (built or os.environ.get("ASTCENC")):
+        return {}
+    target.load([ASTC_TABLE, "base/catalog.json"])
+    table = json.loads(target.read(ASTC_TABLE))
+    if not built:
+        if json.loads(target.read("base/catalog.json"))["packs"]["actors"]["sha256"] == table.get("actors", {}).get("source"):
+            return {}
+        target.load([ACTORS])
+    import godot_base  # cần numpy, Pillow; bước chọn action của CI chạy khi chưa cài
+    data, table["actors"] = godot_base.item(ASTC[0], built.get(ACTORS) or target.read(ACTORS), os.environ.get("ASTCENC"))
+    return {ASTC[0]: data, ASTC_TABLE: (json.dumps(table, indent=1) + "\n").encode()}
+
+
+def png(target, touched, files):
+    """base/actors.zip và catalog.json ghép lại, rỗng khi PR không đổi gói nào của bộ áo."""
     if ACTORS not in target.tree or not any(path.startswith("character/") for path in touched):
         return {}
     tool, layers = scripts(), used()

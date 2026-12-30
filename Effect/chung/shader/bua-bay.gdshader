@@ -20,6 +20,13 @@ uniform vec3 giua : source_color = vec3(0.80, 0.86, 0.90); // Màu chính
 uniform vec3 sang : source_color = vec3(1.0, 1.0, 1.0); // Màu sáng
 group_uniforms;
 
+// nét chữ trên lá bùa cao `cao_`, nửa rộng w: ấn vuông ở trên, nét gấp khúc chạy xuống
+float net_bua(vec2 e,float w,float cao_){
+	float yb=e.y/cao_,ch=abs(hop(e+vec2(0.0,cao_*0.17),vec2(w*0.50,cao_*0.10)));
+	ch=min(ch,min(hop(e+vec2(0.0,cao_*0.17),vec2(w*0.16,cao_*0.02)),hop(e+vec2(0.0,cao_*0.36),vec2(w*0.62,0.3))));
+	return min(ch,max(abs(e.x-w*0.42*(abs(fract(yb*5.0)*2.0-1.0)*2.0-1.0))*0.62,max(-0.02-yb,yb-0.40)*cao_));
+}
+
 void fragment(){
 	vec2 p=diem(UV);vec4 o=vec4(0.0);float T=mix(t,1.0-t,ha_xuong),len=T*T*(3.0-2.0*T)*quang_duong,env=max(bien(0.14,0.72),mo_nhat),R=ban_kinh;
 	vec2 c=vec2(sin(T*7.0)*5.0,-len);
