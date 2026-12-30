@@ -136,6 +136,14 @@ Thông số chung khai trong `chung.gdshaderinc`, shader nào cũng có: `toon` 
 
 PNG RGB: `R` là sáng tối của khối, `G` là khoảng cách tới mép với 0,5 là đúng mép và lớn hơn là bên trong, `B` bỏ trống. Vật nằm giữa ảnh, cạnh tối đa 512. Hai điểm của khuôn là một điểm ảnh trong game.
 
+Vật có nhiều hướng và nhiều dáng, như người múa gậy, dùng **khuôn lưới**: một ảnh gồm 8 hàng là 8 hướng, mỗi cột là một dáng, các ô bằng nhau.
+
+- Hàng 0 là hướng xuống, các hàng sau xoay theo chiều kim đồng hồ, mỗi hàng 45 độ. Hiệu ứng 16 hướng dùng hàng gần nhất.
+- Mỗi hàng là một vòng lặp, dáng cuối nối về dáng đầu. Các hàng được bắt đầu ở dáng khác nhau.
+- `B` là mặt nạ của phần tô riêng, như cây gậy. Chỗ gậy bị che ghi mức 0,13 để shader vẽ được bóng gậy liền nét.
+- Ba điểm của khuôn là hai điểm ảnh trong game. Ô tối đa 384 × 384, cả ảnh tối đa 2048 × 3072.
+- Số hàng và số cột khai bằng hằng `LUOI` trong shader dùng khuôn đó. File thông số không có khóa mới.
+
 Vật thể vẽ thang xám theo đúng dáng hình gốc, nhiều vật một tấm. Shader tô màu, nên một khuôn dùng được cho nhiều chiêu. Owner xem tấm hình trước khi đưa vào chiêu.
 
 ## Vẽ khung
