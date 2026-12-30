@@ -1,0 +1,38 @@
+{
+ "ghi": "Khối nổi nướng sẵn vào món, dựng bằng cong-cu/khoi.py. Số đo theo px của ảnh, ảnh lớn gấp đôi cỡ hiện. dung: mức đang áp khi cat.py cắt món, trống là để nguyên nét vẽ. muc: manh nhân các độ đậm, xa nhân tầm bóng. le: chỗ cho bóng ở trái, trên, phải, dưới. noi: true thì nới ảnh và ghi quang trong ui.json, không thì thu món trong đúng cỡ ảnh cũ. kim: cách tìm viền, vang là theo màu vàng trong vành rộng vien, mep là dải rộng vien sát mép. day: bề dày tối thiểu của viền vàng, viền vẽ mảnh hơn thì đắp thêm. tron: độ tròn của viền. vat: [sáng, tối] của cạnh vát. bong_kim: phần tăng sáng của chính viền. dom: ánh kim ở góc trên trái. trong: [tối, sáng] viền hắt vào lòng món. bong: [độ đậm, rơi xuống, độ mờ], sat là lớp bóng sát chân.",
+ "dung": "dam",
+ "muc": {"nhe": {"manh": 0.75, "xa": 0.9}, "vua": {"manh": 1.25, "xa": 1.2}, "dam": {"manh": 1.8, "xa": 1.5}},
+ "mau": {"sang": "#ffebb8", "toi": "#0a0d10"},
+ "loai": {
+  "tron":     {"le": [3, 1, 3, 8], "kim": "vang", "vien": 13, "day": 6, "tron": 1.8, "vat": [0.75, 0.6], "dom": 0.55, "bong_kim": 0.4, "trong": [0.55, 0.22], "bong": [0.7, 5, 4.5], "sat": [0.6, 1, 1.6]},
+  "can":      {"le": [3, 1, 3, 8], "kim": "vang", "vien": 13, "tron": 1.8, "vat": [0.75, 0.6], "dom": 0.55, "bong_kim": 0.4, "trong": [0.55, 0.22], "bong": [0.7, 5, 4.5], "sat": [0.6, 1, 1.6]},
+  "tron_nho": {"le": [2, 1, 2, 5], "kim": "vang", "vien": 22, "day": 6, "tron": 1.5, "vat": [0.75, 0.6], "dom": 0.5, "bong_kim": 0.4, "trong": [0.5, 0.2], "bong": [0.6, 3, 2.2], "sat": [0.55, 1, 1.2]},
+  "thoi":     {"le": [3, 1, 3, 6], "kim": "vang", "vien": 34, "day": 6, "tron": 1.6, "vat": [0.75, 0.6], "dom": 0.5, "bong_kim": 0.4, "trong": [0.6, 0.25], "bong": [0.7, 5, 4.5], "sat": [0.6, 1, 1.6]},
+  "vong":     {"le": [0, 0, 0, 0], "kim": "mep", "vien": 60, "tron": 2.6, "vat": [0.6, 0.55], "dom": 0.5, "bong_kim": 0.25, "trong": [0, 0], "bong": [0.6, 5, 4], "sat": [0.5, 1, 1.6]},
+  "nut":      {"noi": true, "le": [9, 5, 9, 15], "kim": "vang", "vien": 40, "tron": 1.6, "vat": [0.7, 0.6], "dom": 0.45, "bong_kim": 0.18, "trong": [0.4, 0.3], "bong": [0.6, 6, 4.5], "sat": [0.5, 1, 1.8]},
+  "nut_manh": {"noi": true, "le": [9, 5, 9, 15], "kim": "vang", "vien": 40, "day": 7, "tron": 1.6, "vat": [0.7, 0.6], "dom": 0.45, "bong_kim": 0.18, "trong": [0.4, 0.3], "bong": [0.6, 6, 4.5], "sat": [0.5, 1, 1.8]},
+  "nut_giay": {"noi": true, "le": [9, 5, 9, 15], "kim": "mep", "vien": 14, "tron": 2, "vat": [0.7, 0.55], "dom": 0.4, "bong_kim": 0.15, "trong": [0.28, 0], "bong": [0.6, 6, 4.5], "sat": [0.5, 1, 1.8]},
+  "chat":     {"noi": true, "le": [12, 6, 12, 20], "kim": "vang", "vien": 30, "tron": 1.4, "vat": [0.7, 0.5], "dom": 0.3, "bong_kim": 0.4, "trong": [0.4, 0], "bong": [0.6, 7, 6], "sat": [0.5, 2, 2]},
+  "nut_bac":  {"noi": true, "le": [9, 5, 9, 15], "kim": "mep", "vien": 11, "tron": 1.8, "vat": [0.5, 0.5], "dom": 0.2, "bong_kim": 0.1, "trong": [0.35, 0.2], "bong": [0.5, 6, 4.5], "sat": [0.45, 1, 1.8]},
+  "o":        {"le": [0, 0, 0, 0], "kim": "mep", "vien": 13, "tron": 2, "vat": [0.45, 0.5], "dom": 0.35, "bong_kim": 0.12, "trong": [0.55, 0.2], "bong": [0, 0, 1], "sat": [0, 0, 1]},
+  "bang":     {"noi": true, "le": [12, 6, 12, 20], "kim": "mep", "vien": 17, "tron": 2.4, "vat": [0.6, 0.55], "dom": 0.4, "bong_kim": 0.2, "trong": [0.38, 0], "bong": [0.6, 7, 6], "sat": [0.5, 2, 2]},
+  "khung":    {"noi": true, "le": [16, 8, 16, 26], "kim": "mep", "vien": 60, "tron": 2.6, "vat": [0.55, 0.5], "dom": 0.3, "bong_kim": 0.18, "trong": [0, 0], "bong": [0.6, 9, 8], "sat": [0.5, 2, 2.4]},
+  "giay":     {"le": [0, 0, 0, 0], "kim": "mep", "vien": 1, "tron": 6, "vat": [0, 0], "dom": 0, "bong_kim": 0, "trong": [0, 0], "bong": [0.4, 6, 5], "sat": [0, 0, 1], "net": 1.35}
+ },
+ "mon": {
+  "tron": ["hud/cn_*", "hud/menu_*", "hud/auto_bat", "hud/auto_tat"],
+  "can": ["hud/can_num"],
+  "tron_nho": ["hud/bt_quai", "hud/nut_thu_gon", "hud/nut_mo_rong", "chung/nut_dong", "chung/nut_cong", "chung/nut_tru", "chung/nut_them", "chung/nut_mui_ten_xuong"],
+  "thoi": ["hud/nut_ngoi", "hud/nut_khinh_cong", "hud/nut_len_ngua", "hud/nut_khoa_di_chuyen", "hud/nut_gan", "hud/nut_chat", "hud/nut_auto", "hud/nut_doi_muc_tieu", "hud/nut_muc_tieu_quai", "hud/nut_muc_tieu_nguoi", "hud/nut_doi_ky_nang", "hud/nut_pk", "hud/nut_hao_huu", "hud/nut_bang_hoi"],
+  "vong": ["hud/vong_ky_nang", "hud/vong_phu", "hud/khung_chan_dung", "hud/khung_muc_tieu"],
+  "nut": ["chung/nut_chinh", "chung/nut_nguy_hiem", "chung/nut_nho", "chung/bien_tieu_de", "hud/bien_ten"],
+  "nut_manh": ["hud/the_muc", "chung/nhan_nho"],
+  "nut_giay": ["chung/nut_phu", "hud/the_muc_chon"],
+  "chat": ["hud/bang_chat"],
+  "nut_bac": ["chung/nut_khoa", "chung/tab_ngang", "chung/tab_ngang_chon", "chung/tab_doc"],
+  "o": ["chung/o_thuong", "chung/o_tot", "chung/o_hiem", "chung/o_tran_quy", "chung/o_tuyet_pham"],
+  "bang": ["hud/bang_nhiem_vu"],
+  "khung": ["hud/khung_ban_do", "chung/khung", "chung/khung_hop_thoai"],
+  "giay": ["hud/nen_vai", "hud/nen_ten_ban_do"]
+ }
+}
