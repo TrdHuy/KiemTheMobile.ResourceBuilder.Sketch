@@ -2,6 +2,7 @@
 
 Mỗi nhóm có mon/ và ui.json, trừ icon ứng dụng, thành ui/<nhóm>.zip, các font thành ui/font.zip, index/ui.json trỏ tới các gói.
 Tệp khác nằm cạnh ui.json (atlas, lưới, shader, bảng thông số) vào gói nguyên từng byte.
+Âm giao diện ở asset/am/ thành ui/am.zip: am.json và các file nó khai, không có ui.json.
 Mọi phép kiểm chạy trên hình giải nén từ chính gói vừa tạo. Sai thì dừng trước khi ghi repo đích.
 """
 import argparse
@@ -61,6 +62,9 @@ def build(style):
                                      *((f"{name}.webp", encode(folder / "mon" / f"{name}.png")) for name in items),
                                      *((p.name, p.read_bytes()) for p in extras(folder))])
     packs["font"] = stored((p.name, p.read_bytes()) for p in sorted((source / "font").glob("*.ttf")))
+    if (table := source / "am/am.json").is_file():
+        names = [name for row in json.loads(table.read_bytes())["am"].values() for name in row["tep"]]
+        packs["am"] = stored((name, (table.parent / name).read_bytes()) for name in ("am.json", *names))
     return packs
 
 
@@ -81,6 +85,10 @@ def check(style, packs, copy):
         with ZipFile(io.BytesIO(data)) as package:
             if group == "font":
                 package.extractall(work / "font")
+                continue
+            if group == "am":
+                package.extractall(work / "am")
+                shutil.copy(source / "am/manifest.json", work / "am")  # client không cần, chỉ để kiểm mã băm
                 continue
             (work / group / "mon").mkdir(parents=True)
             package.extract("ui.json", work / group)
@@ -108,6 +116,7 @@ def check(style, packs, copy):
         (work / group / "ui.json").write_text(json.dumps(table))
     run("kiem.py", copy, "--nhom", ",".join(errors))
     run("font/kiem_font.py", copy)
+    run("am/kiem_am.py", copy, "--nhanh")
     return errors
 
 
