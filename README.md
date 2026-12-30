@@ -111,6 +111,10 @@ Workflow **Đưa UI sang Godot** (`export-ui-godot.yml`) tạo một PR vào nh�
 - Hình giải nén từ gói phải qua `kiem.py` và `kiem_font.py` thì mới tạo PR.
 - Đổi một hình chỉ đổi gói của nhóm đó. Không có gì đổi thì không có commit mới.
 
+### Hiệu ứng kỹ năng
+
+Hình hiệu ứng dựng từ shader và file thông số trong `Effect/`. Contract: [Effect/README.md](Effect/README.md).
+
 ### Đưa map sang client Godot
 
 Workflow **Đưa map sang Godot** (`export-map-godot.yml`) tạo một PR vào nhánh `godot` của `Client.Resources_001` cho mọi thư mục trong `Terrain/` có `map.json` khai `map_id` và `goi`.

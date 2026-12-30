@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thông số một hiệu ứng kỹ năng, skin gốc",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phien_ban", "ten", "goi", "shader", "khung", "huong", "lap", "o", "thong_so"],
+  "properties": {
+    "phien_ban": {"const": 1},
+    "ten": {"type": "string", "minLength": 1},
+    "goi": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^(skill/[0-9]+/AnimFile[234]|effect/[0-9]+)$"}
+    },
+    "shader": {"$ref": "#/$defs/ten_file"},
+    "vat": {"$ref": "#/$defs/ten_file"},
+    "khung": {"type": "integer", "minimum": 2, "maximum": 30},
+    "huong": {"enum": [1, 16]},
+    "lap": {"type": "boolean"},
+    "o": {"enum": [128, 256, 384, 512, 1024]},
+    "co": {"type": "number", "minimum": 0.25, "maximum": 4},
+    "lech": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": -256, "maximum": 256}},
+    "hat_giong": {"type": "integer", "minimum": 0, "maximum": 999},
+    "thong_so": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "number"},
+          {"type": "string", "pattern": "^#[0-9a-f]{6}$"}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "ten_file": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}
+  }
+}

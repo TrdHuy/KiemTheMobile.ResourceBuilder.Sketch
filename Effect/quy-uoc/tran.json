@@ -1,0 +1,19 @@
+{
+  "mot_huong": 600,
+  "muoi_sau_huong": 1024,
+  "kho_lon": {
+    "effect/157": 1360,
+    "effect/160": 657,
+    "effect/196": 609,
+    "effect/199": 866,
+    "effect/210": 999,
+    "effect/274": 803,
+    "effect/276": 660,
+    "effect/498": 1424,
+    "skill/123/AnimFile2": 888,
+    "skill/126/AnimFile4": 755,
+    "skill/160/AnimFile2": 755,
+    "skill/407/AnimFile2": 2374,
+    "skill/407/AnimFile4": 2374
+  }
+}
