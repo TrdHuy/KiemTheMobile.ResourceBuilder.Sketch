@@ -44,7 +44,7 @@ jobs:
           python-version: '3.12'
       - name: Cài thư viện
         run: |
-          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'fonttools==4.60.1'
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'scipy==1.18.1' 'fonttools==4.60.1'
       - name: Kiểm, đóng gói và ghi PR
         env:
           GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
