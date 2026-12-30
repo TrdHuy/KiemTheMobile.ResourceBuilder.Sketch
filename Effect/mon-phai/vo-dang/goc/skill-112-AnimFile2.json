@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Tam Hoàn Sáo Nguyệt · bay",
+  "goi": ["skill/112/AnimFile2"],
+  "shader": "vong-set",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -5],
+  "thong_so": {
+    "ban_kinh": 50,
+    "vong_ngoai": 0.8,
+    "khi_cuon": 1,
+    "so_tia": 7
+  }
+}

@@ -72,7 +72,7 @@ jobs:
       - if: steps.changes.outputs.test == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/test"
-          "$RUNNER_TEMP/test/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4' 'ruamel.yaml==0.19.1' 'numpy==2.4.6' 'scipy==1.18.1' 'fonttools==4.60.1'
+          "$RUNNER_TEMP/test/bin/pip" install 'Pillow==12.2.0' 'UnityPy==1.25.4' 'ruamel.yaml==0.19.1' 'numpy==2.4.6' 'scipy==1.18.1' 'fonttools==4.60.1' 'jsonschema==4.26.0'
           "$RUNNER_TEMP/test/bin/python" -m unittest discover -s .github/scripts/character_sprites -v
 
   select:

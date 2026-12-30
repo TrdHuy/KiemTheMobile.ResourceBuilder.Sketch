@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Vạn Kiếm Quy Tông · trạng thái",
+  "goi": ["effect/390"],
+  "shader": "tran-do",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [3, 32],
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 60,
+    "buoc_quay": 1,
+    "co_thai_cuc": 0.42,
+    "cau_sang": 1,
+    "nen_sang": 0.9,
+    "toi": "#1e58c0",
+    "giua": "#4cb8f6",
+    "sang": "#dcf8ff"
+  }
+}

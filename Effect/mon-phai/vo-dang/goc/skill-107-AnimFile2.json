@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Bác Cập Nhi Phục · bay",
+  "goi": ["skill/107/AnimFile2"],
+  "shader": "tran-do",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 10],
+  "thong_so": {
+    "ban_kinh": 64,
+    "buoc_quay": 1,
+    "set_troi": 1,
+    "bui_sang": 1.2,
+    "nen_sang": 1,
+    "vo_vun": 0.6
+  }
+}

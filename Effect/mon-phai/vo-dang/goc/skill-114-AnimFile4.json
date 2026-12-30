@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Nhân Kiếm Hợp Nhất · nổ",
+  "goi": ["skill/114/AnimFile4"],
+  "shader": "vong-set",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, -6],
+  "thong_so": {
+    "ban_kinh": 48,
+    "so_tia": 9,
+    "vong_ngoai": 1.2
+  }
+}

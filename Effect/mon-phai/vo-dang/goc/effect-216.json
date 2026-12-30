@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Tam Hoàn Sáo Nguyệt · ra chiêu",
+  "goi": ["effect/216"],
+  "shader": "thai-cuc",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-7, -19],
+  "thong_so": {
+    "ban_kinh": 30,
+    "vao_ra": 1,
+    "so_vong": 1,
+    "canh_xoay": 1,
+    "tam_xoay": 112,
+    "hao_quang": 0.7,
+    "tia_sang": 0.5,
+    "toi": "#1f4fae",
+    "giua": "#5aa6ec",
+    "sang": "#def4ff"
+  }
+}

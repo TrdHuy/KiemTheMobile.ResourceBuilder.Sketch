@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Thiên Địa Vô Cực · bay",
+  "goi": ["skill/110/AnimFile2"],
+  "shader": "tran-do",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, 30],
+  "thong_so": {
+    "ban_kinh": 88,
+    "cot_sang": 1,
+    "cao_cot": 120,
+    "buoc_quay": 1,
+    "bui_sang": 1.4,
+    "vo_vun": 0.7,
+    "toi": "#17606a",
+    "giua": "#4fc4c4",
+    "sang": "#e6fffa"
+  }
+}

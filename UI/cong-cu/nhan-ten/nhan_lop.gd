@@ -132,6 +132,68 @@ func nap_hieu_ung(tep:Dictionary):
 	await hieu.lam_nong(self)
 	xoa_het()
 
+# Ruột thanh ôm lòng khung: với mỗi khung thanh_*, cắt `ruot` và `bong` theo lòng của chính khung đó rồi ghi thêm vào đáy ảnh. Lòng là
+# vùng tối liền với giữa khung, viền kim loại sáng hơn hẳn; chừa lại một điểm sát viền cho nét tối. Gọi một lần trước khi đưa ảnh lên GPU,
+# gọi ở luồng nền được. Không gọi thì ruột là hình chữ nhật.
+static func duc_ruot(anh:Image,khung:Dictionary):
+	var xep := []            # [khung, [trái, trên, phải, dưới] của lòng, độ mờ từng điểm]
+	for ten:String in khung:
+		if not ten.begins_with("thanh_") or not khung.has("ruot") or not khung.has("bong"):
+			continue
+		var k:Dictionary = khung[ten]
+		var o := Rect2i(k.o[0],k.o[1],k.o[2],k.o[3]).intersection(Rect2i(Vector2i.ZERO,anh.get_size()))
+		var dau := Vector2i(o.size.x/2,int(k.le+(k.lan[1]+k.lan[3])/2.0))
+		var long := {}
+		var cho:Array[Vector2i] = [dau]
+		var bien := Rect2i(dau,Vector2i.ONE)
+		while cho:
+			var p:Vector2i = cho.pop_back()
+			if long.has(p) or not Rect2i(Vector2i.ZERO,o.size).has_point(p):
+				continue
+			var m := anh.get_pixelv(o.position+p)
+			if m.v>=0.3 or m.a<0.9:
+				continue
+			long[p] = true
+			bien = bien.merge(Rect2i(p,Vector2i.ONE))
+			for d:Vector2i in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				cho.append(p+d)
+		if long:
+			xep.append([k,bien,long])
+	var x := 0
+	var y := anh.get_height()+4
+	var cao := 0
+	for h in xep:
+		cao = maxi(cao,h[1].size.y+4)
+		x += 2*(h[1].size.x+4)
+	if not xep or x>anh.get_width():
+		return
+	anh.crop(anh.get_width(),y+cao)
+	anh.fill_rect(Rect2i(0,y-4,anh.get_width(),cao+4),Color(1,1,1,0))
+	x = 2
+	for h in xep:
+		var k:Dictionary = h[0]
+		var bien:Rect2i = h[1]
+		var long:Dictionary = h[2]
+		var tren:float = k.le+k.lan[1]
+		var day:float = k.le+k.lan[3]
+		var duc := []
+		for ten:String in ["ruot","bong"]:
+			var dai:Array = khung[ten].o
+			for i in bien.size.y:
+				var v:float = clampf((bien.position.y+i+0.5-tren)/(day-tren),0,1)*(float(dai[3])-1.0)
+				var m := anh.get_pixel(int(dai[0]+dai[2]/2),int(dai[1]+floorf(v))).lerp(anh.get_pixel(int(dai[0]+dai[2]/2),int(dai[1]+ceilf(v))),fposmod(v,1.0))
+				for j in bien.size.x:
+					var p := bien.position+Vector2i(j,i)
+					var kin := 0
+					for d in 9:
+						kin += int(long.has(p+Vector2i(d%3-1,d/3-1)))
+					anh.set_pixel(x+j,y+i,Color(m,m.a*clampf((kin-6)/3.0,0,1)))
+			var o_duc := Vector2i(x,y)-bien.position
+			duc.append(k.merged({"o":[o_duc.x,o_duc.y,k.o[2],k.o[3]],"manh":[[bien.position.x,bien.position.y,bien.size.x,bien.size.y]]},true))
+			x += bien.size.x+4
+		k.duc = duc
+		k.long = [bien.position.x+1,k.o[2]-bien.end.x+1]
+
 func muc(ten:String) -> Dictionary:
 	return bang.get("muc",{}).get(ten,MUC_THIEU.get(ten,MUC_CHUNG))
 
@@ -388,16 +450,21 @@ func khung(ten:String,tam:Vector2,rong:float,bac:="") -> Rect2:
 		rect = rect.grow_individual(thieu/2,0,thieu/2,0)
 	var r := rect.grow(k.le*f)
 	noi(rect)
-	var ve := lop_khung(bac if bac else k.get("muc",""),r.position.x)
+	ba_doan(lop_khung(bac if bac else k.get("muc",""),r.position.x),k,r,f)
+	return rect
+
+# Đầu, giữa, cuối của khung k trong ô r. Chỉ vẽ tới hoành độ `het`.
+func ba_doan(ve:Array,k:Dictionary,r:Rect2,f:float,het:=INF):
+	var v:Array = k.o
 	var t:float = k.trai+k.le
 	var p:float = k.phai+k.le
 	var giua:float = maxf(0,r.size.x-(t+p)*f)
-	ve_o(ve,k,Rect2(r.position,Vector2(t*f,r.size.y)),Rect2(0,0,t,v[3]))
-	if giua>0:
-		# Đoạn giữa hẹp thì chỉ lấy đúng phần cần, không nén cả đoạn: nén sẽ rơi xuống mipmap nhỏ và lem màu.
-		ve_o(ve,k,Rect2(r.position+Vector2(t*f,0),Vector2(giua,r.size.y)),Rect2(t,0,minf(v[2]-t-p,giua/f),v[3]))
-	ve_o(ve,k,Rect2(r.position+Vector2(t*f+giua,0),Vector2(p*f,r.size.y)),Rect2(v[2]-p,0,p,v[3]))
-	return rect
+	# Đoạn giữa hẹp thì chỉ lấy đúng phần cần, không nén cả đoạn: nén sẽ rơi xuống mipmap nhỏ và lem màu.
+	for d in [[0.0,t*f,0.0,t],[t*f,giua,t,minf(v[2]-t-p,giua/f)],[t*f+giua,p*f,v[2]-p,p]]:
+		var x:float = r.position.x+d[0]
+		if d[1]>0 and x<het:
+			var con := minf(1.0,(het-x)/d[1])
+			ve_o(ve,k,Rect2(x,r.position.y,d[1]*con,r.size.y),Rect2(d[2],0,d[3]*con,v[3]))
 
 # Khung đứng yên vẽ ở lớp không shader cho nhẹ. Trong một nhãn, đã có khung động thì các khung sau cũng lên lớp đó để giữ thứ tự trước sau.
 func lop_khung(m:String,trai:float) -> Array:
@@ -464,10 +531,16 @@ func thanh(ten:String,tam:Vector2,rong:float,day:float,mau:Color) -> Rect2:
 	var than := khung(ten,tam,rong)
 	var k:Dictionary = bang.get("khung",{}).get(ten,{})
 	var long := than.grow(-2*ty)
+	var duc := []
 	if hinh and k:
 		var f:float = than.size.y/(k.o[3]-2*k.le)
 		long = Rect2(than.position+Vector2(k.lan[0],k.lan[1])*f,Vector2(than.size.x-(k.lan[0]+k.lan[2])*f,(k.lan[3]-k.lan[1])*f))
-	bat.thanh.append([long,mau])
+		if k.has("duc"):
+			var r := than.grow(k.le*f)
+			long.position.x = r.position.x+k.long[0]*f
+			long.end.x = r.end.x-k.long[1]*f
+			duc = [k.duc,r,f]
+	bat.thanh.append([long,mau,duc])
 	ruot(bat.thanh[-1],day)
 	return than
 
@@ -475,6 +548,10 @@ func ruot(t:Array,day:float):
 	var long:Rect2 = t[0]
 	long.size.x *= clampf(day/100.0,0,1)
 	if not long.has_area():
+		return
+	if t[2]:
+		for i in 2:
+			ba_doan([o("ruot"),[t[1],Color.WHITE][i]],t[2][0][i],t[2][1],t[2][2],long.end.x)
 		return
 	if not hinh or not bang.get("khung",{}).has("ruot"):
 		RenderingServer.canvas_item_add_rect(o("ruot"),long,t[1])

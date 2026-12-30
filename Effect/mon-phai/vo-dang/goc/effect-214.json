@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Thiên Địa Vô Cực · ra chiêu",
+  "goi": ["effect/214"],
+  "shader": "tran-do",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 30],
+  "thong_so": {
+    "ban_kinh": 60,
+    "co_thai_cuc": 0.52,
+    "cot_sang": 1,
+    "cao_cot": 110,
+    "buoc_quay": 2,
+    "toi": "#17606a",
+    "giua": "#4fc4c4",
+    "sang": "#e6fffa"
+  }
+}

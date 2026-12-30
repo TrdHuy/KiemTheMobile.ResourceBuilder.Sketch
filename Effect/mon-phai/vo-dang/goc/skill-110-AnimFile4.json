@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Thiên Địa Vô Cực · nổ",
+  "goi": ["skill/110/AnimFile4"],
+  "shader": "no-tia",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -16],
+  "thong_so": {
+    "ban_kinh": 62,
+    "so_tia": 16,
+    "khi_mau": 0.6,
+    "toi": "#17606a",
+    "giua": "#4fc4c4",
+    "sang": "#e6fffa"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Vạn Kiếm Quy Tông · độc nổ",
+  "goi": ["skill/410/AnimFile4"],
+  "shader": "khoi-doc",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [5, -15],
+  "thong_so": {
+    "ban_kinh": 58
+  }
+}

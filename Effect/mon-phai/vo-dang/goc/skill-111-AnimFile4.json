@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Kiếm Phi Kinh Thiên · nổ",
+  "goi": ["skill/111/AnimFile4"],
+  "shader": "no-tia",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -20],
+  "thong_so": {
+    "ban_kinh": 88,
+    "so_tia": 22,
+    "set_le": 1,
+    "khi_mau": 1
+  }
+}

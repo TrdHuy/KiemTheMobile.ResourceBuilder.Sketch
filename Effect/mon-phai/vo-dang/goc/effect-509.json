@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Chân Vũ Thất Tiệt · trạng thái 2",
+  "goi": ["effect/509"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -2],
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 52,
+    "nghieng": 0.85,
+    "so_dai": 2,
+    "lech_mat": 0.1,
+    "be_rong": 0.15,
+    "duoi": 0.55,
+    "vong_nen": 0,
+    "hat_cau": 1,
+    "co_hat": 5,
+    "toi": "#1c3796",
+    "giua": "#2fc8cc",
+    "sang": "#dcfffb"
+  }
+}

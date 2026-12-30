@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Thuần Dương Vô Cực · trạng thái",
+  "goi": ["effect/137"],
+  "shader": "tran-do",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [0, 14],
+  "thong_so": {
+    "ban_kinh": 62,
+    "nghieng": 0.72,
+    "vong_que": 0,
+    "nen_sang": 0,
+    "vao_ra": 0,
+    "la_bua": 1,
+    "cao_bua": 44,
+    "toi": "#174a9c",
+    "giua": "#3e96e6",
+    "sang": "#cfeeff"
+  }
+}
