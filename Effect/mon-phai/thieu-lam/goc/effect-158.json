@@ -2,7 +2,7 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Thất Tinh La Sát Côn · ra chiêu",
   "goi": ["effect/158"],
-  "shader": "vong-no",
+  "shader": "dia-no",
   "khung": 12,
   "huong": 1,
   "lap": false,
