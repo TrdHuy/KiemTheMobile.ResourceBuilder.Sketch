@@ -21,6 +21,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 
 - Nhãn tên: hình dáng và chuyển động của quan hàm nằm ở ba chỗ. Shader `asset/nhan-ten/quan-ham.gdshader` (mức gọn khi đông người: `chu-gon.gdshader`), lưới `nguon/nhan-ten/dung_luoi.gd`, số liệu `cau-hinh/quan-ham.json`. Tài phú cũng vậy: `tai-phu.gdshader`, `luoi_tai_phu.gd`, `tai-phu.json`. Khung vẽ bằng lệnh ở `nguon/nhan-ten/dung_khung.py` và `cau-hinh/hinh-ve.json`.
 - `chan-dung/` và `ky-nang/` là đĩa tròn đặc, vẽ dưới khung. Đường kính và tâm tính theo khung: `khung_chan_dung` 0,70 chiều rộng, tâm (0,506; 0,492); `khung_muc_tieu` 0,69, tâm (0,498; 0,522); `vong_ky_nang` 0,84, tâm (0,497; 0,508); `vong_dang_chon` 0,71, tâm (0,503; 0,512).
+- `hud/vong_phu` là vòng cho nút kỹ năng nhỏ, tâm ở giữa ảnh, lòng vòng 0,83 chiều rộng ảnh. Đĩa kỹ năng đặt 0,87 để không hở mép.
+- Hai tấm `hud/nen_man_chinh` và `hud/bieu_tuong_man_chinh` là tấm đã sửa. Tấm Codex vẽ nằm ở `nguon/hud/`; vẽ lại thì chuyển tấm mới vào đó rồi chạy `nguon/hud/dung_tam.py` trước `cat.py`.
 - Màu nền icon kỹ năng cho biết loại chiêu: đỏ là đòn đánh, xanh mực là bị động, vàng là hỗ trợ và vòng sáng. Icon chưa có trong `ky-nang/` thì dùng hình cũ.
 - Tấm kỹ năng đã sửa tay: `725-1` thêm mặt trời thứ chín ở giữa, `715-1` thêm ngôi sao thứ bảy. Vẽ lại hai tấm này thì phải đếm lại.
 
