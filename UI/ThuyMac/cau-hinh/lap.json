@@ -32,7 +32,7 @@
   "nen_vai": [1000, 400], "bang_nhiem_vu": [800, 560], "bang_chat": [1240, 180], "nen_ten_ban_do": [540, 200],
   "bt_mau": [96, 96], "bt_noi": [96, 96], "bt_the": [96, 96], "bt_auto_pk": [96, 96], "bt_auto_train": [96, 96], "bt_quai": [160, 160],
   "nut_hao_huu": [180, 178], "nut_bang_hoi": [180, 178], "vong_phu": [320, 320],
-  "mat_hien": [180, 128], "mat_an": [180, 128]
+  "mat_hien": [180, 140], "mat_an": [180, 140]
  },
  "lat": {
   "the_nv": [0.24, 0.5, 0.06, 0.5],

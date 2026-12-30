@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 TAM=Path(__file__).resolve().parent.parent/'tam/vao-game'
-W,H,V=720,470,34   # khung bao của mắt, độ dày viền mực
+W,H=720,520   # khung bao của mắt
 def giay(sang,co=300):
     """Miếng vân `co` px lấy ở thân ổ khóa: vùng kem hoặc vùng mực, đã bỏ chênh sáng lớn, lát gương cho kín hình."""
     A=np.asarray(Image.open(TAM/'bieu_tuong.png').convert('RGBA')).astype(float); o=A[512:,384:768]; g=o[...,:3].mean(-1)
@@ -19,12 +19,10 @@ def hinh(gach):
     rung=nd.gaussian_filter(rng.standard_normal(x.shape),8); rung=rung/rung.std()*1.7   # mép bút hơi rung
     a=W/2-6; h=H/2-52; r=(a*a+h*h)/(2*h)   # hai cung mí gặp nhau ở khóe
     mi=np.maximum(np.hypot(x,y+(r-h)),np.hypot(x,y-(r-h)))-r+rung   # âm là trong mắt
-    d=np.hypot(x,y); muc=mi<0; kem=mi<-V
-    trong=d+rung<118; muc_trong=trong&~(np.hypot(x-38,y+40)+rung<30)
-    kem&=~muc_trong
+    muc=mi<0; kem=((mi<-30)&(mi>-88))|(np.hypot(x,y)+rung<66)   # mắt vẽ nét, để ở cỡ 36 đến 50 điểm vẫn tách khỏi vạch chéo
     if gach:
-        cx,cy=W/2-62,190; L=np.hypot(cx,cy); ux,uy=cx/L,-cy/L; doc=x*ux+y*uy; ngang=np.abs(x*uy-y*ux)
-        t=np.hypot(np.maximum(np.abs(doc)-L,0),ngang)+rung; muc|=t<54; kem=(kem&~(t<54))|(t<25)
+        cx,cy=W/2-84,H/2-64; L=np.hypot(cx,cy); ux,uy=cx/L,-cy/L; doc=x*ux+y*uy; ngang=np.abs(x*uy-y*ux)
+        t=np.hypot(np.maximum(np.abs(doc)-L,0),ngang)+rung; muc|=t<78; kem=(kem&~(t<78))|(t<37)
     f=lambda m:nd.gaussian_filter(m.astype(float),1.3)[...,None]
     K,M=giay(True),giay(False); mau=M*(1-f(kem))+K*f(kem); A=np.dstack([mau,f(muc|kem)[...,0]*255]); A[A[...,3]<2]=0; return np.uint8(A.round())
 if __name__=='__main__':
