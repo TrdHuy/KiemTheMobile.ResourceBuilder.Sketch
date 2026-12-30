@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Phi Long Tại Thiên · bay",
+  "goi": ["skill/91/AnimFile2"],
+  "shader": "vat-bay",
+  "vat": "rong-bay",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -13],
+  "thong_so": {
+    "dai_vat": 110,
+    "uon": 5,
+    "dai_duoi": 0.95,
+    "duoi_khi": 1.8,
+    "hao_quang": 1.3,
+    "rong_duoi": 0.21,
+    "tan_lua": 1.4
+  }
+}

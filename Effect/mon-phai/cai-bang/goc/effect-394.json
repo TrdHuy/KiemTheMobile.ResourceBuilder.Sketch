@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Đả Cẩu Trận Pháp · ra chiêu",
+  "goi": ["effect/394"],
+  "shader": "cau-khi",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [5, -5],
+  "thong_so": {
+    "ban_kinh": 78,
+    "than_cau": 0.35,
+    "vo_cau": 0.2,
+    "loi_chop": 0,
+    "so_dai": 2,
+    "nga_dai": 0.6,
+    "may": 0,
+    "net_day": 1.2,
+    "cot_khoi": 1.2,
+    "mau_dai": "#ffb84c",
+    "toi": "#8c1a08",
+    "giua": "#f4561c",
+    "sang": "#ffc878"
+  }
+}

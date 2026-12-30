@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Bổng Đả Ác Cẩu · nổ",
+  "goi": ["skill/94/AnimFile4"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-3, -14],
+  "thong_so": {
+    "ban_kinh": 76,
+    "nghieng": 0.36,
+    "so_dai": 4,
+    "lech_mat": 0.45,
+    "be_rong": 0.07,
+    "duoi": 0.9,
+    "vong_nen": 1,
+    "bui_sang": 1.4,
+    "toi": "#8c3c18",
+    "giua": "#f4a068",
+    "sang": "#fff0d0"
+  }
+}

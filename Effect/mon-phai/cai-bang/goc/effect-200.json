@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Thiên Hạ Vô Cẩu · ra chiêu",
+  "goi": ["effect/200"],
+  "shader": "kiem-roi",
+  "vat": "gay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 14],
+  "thong_so": {
+    "so_kiem": 14,
+    "ban_kinh": 70,
+    "dai_kiem": 64,
+    "dan_vong": 1,
+    "trong_long": 0,
+    "tuong_khi": 1,
+    "dat_no": 0.8,
+    "toi": "#a86a08",
+    "giua": "#ffd23c",
+    "sang": "#fffbd0"
+  }
+}

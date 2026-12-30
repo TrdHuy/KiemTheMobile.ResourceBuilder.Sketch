@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Hoạt Bất Lưu Thủ · ra chiêu",
+  "goi": ["effect/196"],
+  "shader": "cau-khi",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [5, -20],
+  "thong_so": {
+    "ban_kinh": 80,
+    "than_cau": 0,
+    "so_dai": 0,
+    "so_nan": 12,
+    "vanh_rong": 1,
+    "may": 0.3,
+    "loi_chop": 0.8,
+    "manh_vang": 0.5
+  }
+}

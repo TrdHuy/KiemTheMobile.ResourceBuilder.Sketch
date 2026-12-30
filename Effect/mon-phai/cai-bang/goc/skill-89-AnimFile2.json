@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Kiến Nhân Thân Thủ · bay",
+  "goi": ["skill/89/AnimFile2"],
+  "shader": "luoi-khi",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -6],
+  "thong_so": {
+    "nua_cao": 50,
+    "day_luoi": 24,
+    "do_cong": 0.22,
+    "dai_duoi": 70,
+    "duoi_khi": 1.3,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}

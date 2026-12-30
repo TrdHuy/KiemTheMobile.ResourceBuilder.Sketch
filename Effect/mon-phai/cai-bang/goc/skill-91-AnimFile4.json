@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Phi Long Tại Thiên · nổ",
+  "goi": ["skill/91/AnimFile4"],
+  "shader": "no-tia",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -14],
+  "thong_so": {
+    "ban_kinh": 58,
+    "so_tia": 16,
+    "khi_mau": 1.4,
+    "manh_vang": 1.5,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}

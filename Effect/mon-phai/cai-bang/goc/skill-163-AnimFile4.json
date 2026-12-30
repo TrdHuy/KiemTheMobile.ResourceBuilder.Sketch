@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Hàng Long Hữu Hối · nổ 2",
+  "goi": ["skill/163/AnimFile4"],
+  "shader": "cau-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, -20],
+  "thong_so": {
+    "ban_kinh": 62,
+    "det": 1.15,
+    "so_dai": 3,
+    "may": 1.1,
+    "manh_vang": 1.2,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}

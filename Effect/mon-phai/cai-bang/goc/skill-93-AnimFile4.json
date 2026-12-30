@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Duyên Môn Thác Bát · nổ",
+  "goi": ["skill/93/AnimFile4"],
+  "shader": "cau-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, -15],
+  "thong_so": {
+    "ban_kinh": 58,
+    "than_cau": 0,
+    "so_dai": 1,
+    "so_nan": 20,
+    "vanh_rong": 1,
+    "may": 1.2,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}

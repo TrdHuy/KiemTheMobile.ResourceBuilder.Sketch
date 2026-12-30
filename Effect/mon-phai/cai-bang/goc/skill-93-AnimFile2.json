@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Duyên Môn Thác Bát · bay",
+  "goi": ["skill/93/AnimFile2"],
+  "shader": "luoi-khi",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -17],
+  "thong_so": {
+    "nua_cao": 34,
+    "day_luoi": 10,
+    "do_cong": 0.8,
+    "so_luoi": 4,
+    "cach": 20,
+    "dai_duoi": 72,
+    "duoi_khi": 0.7,
+    "chop_dau": 0.7,
+    "toi": "#8c1a08",
+    "giua": "#f4561c",
+    "sang": "#ffc878"
+  }
+}
