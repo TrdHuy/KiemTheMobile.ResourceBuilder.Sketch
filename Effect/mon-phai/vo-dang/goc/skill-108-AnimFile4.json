@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Vô Ngã Vô Kiếm · nổ",
+  "goi": ["skill/108/AnimFile4"],
+  "shader": "tran-do",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -2],
+  "thong_so": {
+    "ban_kinh": 66,
+    "nghieng": 1,
+    "buoc_quay": 1,
+    "nen_sang": 1,
+    "vo_vun": 0.8,
+    "no_ra": 0.6,
+    "bui_sang": 0.6
+  }
+}

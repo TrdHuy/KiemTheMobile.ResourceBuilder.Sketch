@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Nhân Kiếm Hợp Nhất · bay",
+  "goi": ["skill/114/AnimFile2"],
+  "shader": "kiem-bay",
+  "vat": "kiem",
+  "khung": 3,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -15],
+  "thong_so": {
+    "dai_kiem": 150,
+    "toi": "#1c62b8",
+    "giua": "#46c4f4",
+    "sang": "#e2fcff"
+  }
+}

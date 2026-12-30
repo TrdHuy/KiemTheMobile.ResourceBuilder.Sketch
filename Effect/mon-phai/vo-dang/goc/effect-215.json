@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Kiếm Phi Kinh Thiên · ra chiêu",
+  "goi": ["effect/215"],
+  "shader": "tran-do",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 28],
+  "thong_so": {
+    "ban_kinh": 64,
+    "cot_sang": 1.2,
+    "cao_cot": 130,
+    "buoc_quay": 2,
+    "bui_sang": 0.8,
+    "nen_sang": 1
+  }
+}

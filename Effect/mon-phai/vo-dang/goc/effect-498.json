@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Tử Tiêu Hoành Vân · trạng thái",
+  "goi": ["effect/498"],
+  "shader": "dai-xoay",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 512,
+  "lech": [5, 22],
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 205,
+    "nghieng": 0.66,
+    "so_dai": 2,
+    "lech_mat": 0.06,
+    "be_rong": 0.07,
+    "duoi": 0.8,
+    "vong_nen": 0.9,
+    "vet_kiem": 1,
+    "bui_sang": 1
+  }
+}

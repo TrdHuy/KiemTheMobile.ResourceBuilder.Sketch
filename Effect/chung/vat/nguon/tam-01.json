@@ -62,7 +62,18 @@
     },
     {
       "ten": "kiem",
-      "mo_ta": "a straight Chinese jian sword lying horizontally, tip pointing LEFT, guard and tassel-free hilt at the right"
+      "mo_ta": "a straight Chinese jian sword lying horizontally, tip pointing LEFT, guard and tassel-free hilt at the right",
+      "cat": [
+        15,
+        770,
+        380,
+        880
+      ],
+      "khung": [
+        352,
+        112
+      ],
+      "cao": 88
     },
     {
       "ten": "thai-cuc",

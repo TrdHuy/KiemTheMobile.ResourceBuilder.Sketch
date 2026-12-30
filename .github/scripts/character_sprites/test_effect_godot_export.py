@@ -169,15 +169,18 @@ class Xuat(unittest.TestCase):
         self.lan = 0
 
     def dich(self, bo=()):
-        ds = [g for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc" for g in h.du_lieu["goi"]]
+        ds = [(g, h) for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc" for g in h.du_lieu["goi"] if g not in bo]
         for duoi, dau in (("", ""), (".astc4x4", "astc4x4/")):
-            spells = {}
-            for g in ds:
-                loai, ma, pha = g.split("/")
-                if g not in bo:
-                    spells.setdefault(ma, {})[effect.PHA[pha]] = [f"{dau}{g}.zip"]
+            spells, auras = {}, {}
+            for g, h in ds:
+                loai, ma, *pha = g.split("/")
+                goi_ = [dau + effect.dung.duong_dan(h, g, i) for i in range(h.du_lieu["huong"])]
+                if pha:
+                    spells.setdefault(ma, {})[effect.PHA[pha[0]]] = goi_
+                else:
+                    auras[ma] = {"item": goi_[0], "Loop": h.du_lieu["lap"]}
             (self.repo / f"index/spells{duoi}.json").write_text(json.dumps(spells))
-            (self.repo / f"index/auras{duoi}.json").write_text("{}")
+            (self.repo / f"index/auras{duoi}.json").write_text(json.dumps(auras))
         self.commit()
 
     def commit(self):
@@ -189,7 +192,9 @@ class Xuat(unittest.TestCase):
         def ve_gia(kho, ds, godot):
             self.ve = [*self.ve, *(h.ten for h in ds)]
             for h in ds:
-                yield h, [khung(h.du_lieu["khung"])]
+                n = h.du_lieu["khung"]
+                ds = khung(n)
+                yield h, [[ds[min(i, n - i)] for i in range(n)] if h.du_lieu["lap"] else ds] * h.du_lieu["huong"]  # lặp thì đi tới rồi lui
         self.lan += 1
         self.ve = []
         out = self.root / f"out{self.lan}"
@@ -206,7 +211,7 @@ class Xuat(unittest.TestCase):
         self.assertEqual(len(self.ve), len([h for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc"]))
         self.assertTrue((out / f"astc4x4/{GOI}.zip").is_file())
         self.assertIn(GOI, (out / "mo-ta.md").read_text())
-        for ten in ("skill", "astc4x4"):
+        for ten in ("skill", "effect", "astc4x4"):
             shutil.copytree(out / ten, self.repo / ten)
         self.commit()
         self.ve = []

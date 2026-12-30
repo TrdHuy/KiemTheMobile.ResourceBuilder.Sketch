@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Vô Ngã Vô Kiếm · bay",
+  "goi": ["skill/108/AnimFile2"],
+  "shader": "kiem-roi",
+  "vat": "kiem",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, 20],
+  "thong_so": {
+    "so_kiem": 9,
+    "ban_kinh": 56,
+    "dai_kiem": 62,
+    "cao_roi": 110,
+    "toi": "#1c62b8",
+    "giua": "#46c4f4",
+    "sang": "#e2fcff"
+  }
+}

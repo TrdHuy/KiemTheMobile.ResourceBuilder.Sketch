@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Tọa Vọng Vô Ngã · trạng thái",
+  "goi": ["effect/37"],
+  "shader": "thai-cuc",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-1, -140],
+  "thong_so": {
+    "ban_kinh": 17
+  }
+}

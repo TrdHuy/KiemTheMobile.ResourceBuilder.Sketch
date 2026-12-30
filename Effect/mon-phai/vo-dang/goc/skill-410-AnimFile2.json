@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Vạn Kiếm Quy Tông · độc bay",
+  "goi": ["skill/410/AnimFile2"],
+  "shader": "khoi-doc",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -14],
+  "thong_so": {
+    "ban_kinh": 44,
+    "dan_bay": 1
+  }
+}
