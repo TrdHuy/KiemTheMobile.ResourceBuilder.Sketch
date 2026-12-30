@@ -1,0 +1,95 @@
+name: Đưa hiệu ứng sang Godot
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, closed]
+    paths:
+      - 'Effect/**'
+      - '.github/workflows/export-effect-godot.yml'
+      - '.github/scripts/character_sprites/effect_godot_export.py'
+      - '.github/scripts/character_sprites/test_effect_godot_export.py'
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    name: Vẽ, kiểm hiệu ứng, đăng GIF và tạo PR
+    # PR đang mở luôn đăng GIF, có [effect-godot] trong tiêu đề thì thêm PR nháp. Sửa mô tả PR không chạy lại.
+    if: >-
+      github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        ((github.event.action == 'closed' && github.event.pull_request.merged && github.event.pull_request.base.ref == 'master') ||
+         (github.event.pull_request.state == 'open' && (github.event.action != 'edited' || github.event.changes.title != null)))))
+    # Lượt thử xếp hàng riêng để không đẩy lượt từ master đang chờ ra khỏi hàng.
+    concurrency:
+      group: effect-godot-${{ github.event.pull_request.state == 'open' && github.event.number || 'master' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.state == 'open' && github.event.pull_request.head.sha || 'master' }}
+          sparse-checkout: |
+            Effect
+            .github/scripts/character_sprites
+            tools/godot_atlas
+          persist-credentials: false
+      - name: Lấy nguồn của nhánh gốc để biết hiệu ứng nào đổi
+        if: github.event.pull_request.state == 'open'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: truoc
+          sparse-checkout: Effect
+          persist-credentials: false
+      - name: Lấy hàm nạp gói của client
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/ktmcli
+          ref: master
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: ktmcli
+          sparse-checkout: client
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Cài công cụ
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends xvfb xauth libgl1 libgl1-mesa-dri libegl1 libxcursor1 libxinerama1 libxrandr2 libxi6 libfontconfig1
+          python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'jsonschema==4.26.0'
+          echo "GODOT=$(python Effect/cong-cu/cai_godot.py "$RUNNER_TEMP/godot")" >> "$GITHUB_ENV"
+          echo "ASTCENC=$(python tools/godot_atlas/texture_compress.py install "$RUNNER_TEMP/astcenc")" >> "$GITHUB_ENV"
+      - name: Chạy test công cụ
+        run: python -m unittest discover -s .github/scripts/character_sprites -p 'test_effect_godot_export.py' -v
+      - name: Vẽ hiệu ứng đã đổi, đăng GIF lên PR
+        if: github.event.pull_request.state == 'open'
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ORIGIN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
+          gh auth setup-git
+          python .github/scripts/character_sprites/effect_godot_export.py xem --truoc truoc/Effect --pr '${{ github.event.number }}' \
+            --work "$RUNNER_TEMP/target.git" --godot "$GODOT" --astcenc "$ASTCENC" --client ktmcli/client \
+            --sha "$(git rev-parse HEAD)" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Tạo hoặc cập nhật PR sang client Godot
+        if: github.event.pull_request.state != 'open' || contains(github.event.pull_request.title, '[effect-godot]')
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          ORIGIN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DRAFT: ${{ github.event.pull_request.state == 'open' && '--draft' || '' }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Thiếu secret KIEMTHE_PROJECT_TOKEN}"
+          gh auth setup-git
+          python .github/scripts/character_sprites/effect_godot_export.py xuat \
+            --work "$RUNNER_TEMP/target.git" --godot "$GODOT" --astcenc "$ASTCENC" --client ktmcli/client \
+            --sha "$(git rev-parse HEAD)" --origin "$ORIGIN" --run "$GITHUB_RUN_ID" $DRAFT | tee -a "$GITHUB_STEP_SUMMARY"

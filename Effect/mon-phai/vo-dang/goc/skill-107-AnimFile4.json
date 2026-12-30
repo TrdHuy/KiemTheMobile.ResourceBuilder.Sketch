@@ -1,0 +1,29 @@
+{
+  "phien_ban": 1,
+  "ten": "Võ Đang · Bác Cập Nhi Phục · nổ",
+  "goi": ["skill/107/AnimFile4"],
+  "shader": "khien-set",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, -13],
+  "thong_so": {
+    "toon": 0.53,
+    "vien": 0.28,
+    "giua": "#0073ff",
+    "toi": "#1a3d9e",
+    "sang": "#fafeff",
+    "mep_mem": 0.88,
+    "do_ruc": 1.03,
+    "do_sang": 1.14,
+    "do_duc": 0.93,
+    "vo_cau": 1.93,
+    "ban_kinh": 55,
+    "vanh_ria": 0.99,
+    "tia_set": 1.01,
+    "set_day": 0.81,
+    "chop_no": 1.96
+  },
+  "hat_giong": 283
+}

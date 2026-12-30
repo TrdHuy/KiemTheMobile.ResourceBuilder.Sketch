@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Tàn Dương Như Huyết · nổ",
+  "goi": ["skill/96/AnimFile4"],
+  "shader": "cot-lua",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-7, 32],
+  "thong_so": {
+    "toon": 0.5,
+    "vien": 0.6
+  }
+}
