@@ -2,21 +2,11 @@
   "phien_ban": 1,
   "ten": "Côn Lôn · Thiên Tế Tấn Lôi · nổ",
   "goi": ["skill/124/AnimFile4"],
-  "shader": "no-tia",
+  "shader": "chum-no",
   "khung": 15,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [4, 0],
-  "thong_so": {
-    "ban_kinh": 72,
-    "so_tia": 20,
-    "khi_mau": 1.2,
-    "manh_vang": 1.6,
-    "set_le": 0.8,
-    "vong_song": 0.3,
-    "toi": "#a83c08",
-    "giua": "#ff9430",
-    "sang": "#fff0c8"
-  }
+  "lech": [4, 8],
+  "thong_so": {}
 }

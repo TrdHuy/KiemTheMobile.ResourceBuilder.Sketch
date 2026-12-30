@@ -2,21 +2,17 @@
   "phien_ban": 1,
   "ten": "Côn Lôn · Ngạo Tuyết Tiếu Phong · bay",
   "goi": ["skill/121/AnimFile2"],
-  "shader": "loc-xoay",
-  "khung": 8,
+  "shader": "loc-gio",
+  "khung": 10,
   "huong": 1,
   "lap": true,
   "o": 384,
-  "lech": [4, 58],
+  "lech": [4, 30],
   "thong_so": {
-    "ban_kinh_day": 30,
-    "ban_kinh_mieng": 76,
-    "cao_loc": 180,
-    "day_vong": 5,
-    "bui_day": 1.8,
-    "mau_chan": "#3c86f4",
-    "toi": "#3a5a96",
-    "giua": "#a8c8ec",
-    "sang": "#f4fbff"
+    "than_gio": 1.6,
+    "cao_loc": 166,
+    "ban_kinh_mieng": 63,
+    "soi_khi": 0.62,
+    "soi_manh": 0.35
   }
 }
