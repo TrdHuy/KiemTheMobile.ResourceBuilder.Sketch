@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Thiên Trúc Tuyệt Đao · ra chiêu",
+  "goi": ["effect/154"],
+  "shader": "tran-kinh",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, 34],
+  "thong_so": {
+    "vao_ra": 1,
+    "ban_kinh": 70,
+    "nghieng": 0.52,
+    "cot_sang": 1,
+    "cao_cot": 126,
+    "lua_vanh": 1,
+    "khung_vuong": 0.5,
+    "toi": "#8a5204",
+    "giua": "#ffc42c",
+    "sang": "#fffbd0"
+  }
+}

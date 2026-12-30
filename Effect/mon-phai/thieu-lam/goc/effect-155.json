@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Phổ Độ Côn Pháp · ra chiêu",
+  "goi": ["effect/155"],
+  "shader": "cot-khi",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, 26],
+  "thong_so": {
+    "ban_kinh": 42,
+    "no_vong": 1.5,
+    "cao_cot": 120,
+    "nghieng": 0.5,
+    "dai_luon": 1,
+    "tu_khi": 0.7,
+    "bui_sang": 1.6,
+    "mau_khi": "#ffb43c",
+    "toi": "#8a5204",
+    "giua": "#ffc42c",
+    "sang": "#fffbd0"
+  }
+}

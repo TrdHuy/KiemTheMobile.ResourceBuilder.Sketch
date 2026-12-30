@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Bồ Đề Tâm Pháp · trạng thái",
+  "goi": ["effect/16"],
+  "shader": "suong-than",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -40],
+  "thong_so": {
+    "nua_rong": 50,
+    "nua_cao": 88,
+    "sao": 2,
+    "net_gio": 0.5,
+    "suong": 0.9,
+    "toi": "#6c5c0c",
+    "giua": "#dcd048",
+    "sang": "#ffffcc"
+  }
+}

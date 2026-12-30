@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · A La Hán Thần Công · trạng thái 2",
+  "goi": ["effect/500"],
+  "shader": "tran-kinh",
+  "khung": 9,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 25],
+  "thong_so": {
+    "ban_kinh": 63,
+    "toi": "#8a5204",
+    "giua": "#ffc42c",
+    "sang": "#fffbd0"
+  }
+}

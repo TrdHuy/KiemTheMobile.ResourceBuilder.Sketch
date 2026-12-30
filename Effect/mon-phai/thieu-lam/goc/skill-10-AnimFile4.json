@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Túy Bát Tiên Côn · nổ",
+  "goi": ["skill/10/AnimFile4"],
+  "shader": "tu-no",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, 32],
+  "thong_so": {
+    "tia_ria": 0.6,
+    "toi": "#8a5204",
+    "giua": "#ffc81c",
+    "sang": "#fffcb0"
+  }
+}

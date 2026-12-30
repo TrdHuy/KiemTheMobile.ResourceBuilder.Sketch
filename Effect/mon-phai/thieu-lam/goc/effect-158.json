@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Thất Tinh La Sát Côn · ra chiêu",
+  "goi": ["effect/158"],
+  "shader": "vong-no",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [4, 24],
+  "thong_so": {
+    "ban_kinh": 98,
+    "nghieng": 0.62,
+    "vanh_day": 0.6,
+    "vanh_manh": 1,
+    "nen_trong": 0.7,
+    "loi_sang": 0.8,
+    "nang_loi": 62,
+    "tia_sao": 0.9,
+    "bui_dat": 0.7,
+    "sao": 1.4,
+    "toi": "#8a5204",
+    "giua": "#ffc42c",
+    "sang": "#fffbd0"
+  }
+}

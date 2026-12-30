@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Sư Tử Hống · ra chiêu",
+  "goi": ["effect/157"],
+  "shader": "phat-quang",
+  "vat": "phat",
+  "khung": 9,
+  "huong": 1,
+  "lap": false,
+  "o": 1024,
+  "lech": [4, 44],
+  "thong_so": {
+    "cao_vat": 150,
+    "tam_song": 236
+  }
+}

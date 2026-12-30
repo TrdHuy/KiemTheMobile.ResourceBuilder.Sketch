@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Hàng Long Bất Vũ · trạng thái",
+  "goi": ["effect/482"],
+  "shader": "rong-luon",
+  "vat": "rong-bay",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [6, -4],
+  "thong_so": {
+    "vao_ra": 0,
+    "so_rong": 2,
+    "ban_kinh": 46,
+    "nghieng": 0.75,
+    "cung": 0.55,
+    "nga": 0.7,
+    "bay_len": 40,
+    "dia_sang": 0.35,
+    "toi": "#a02c08",
+    "giua": "#ff8c28",
+    "sang": "#ffeaa8"
+  }
+}

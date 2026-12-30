@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Thiên Trúc Tuyệt Đao · nổ",
+  "goi": ["skill/24/AnimFile4"],
+  "shader": "vong-no",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, -10],
+  "thong_so": {
+    "ban_kinh": 84,
+    "nghieng": 0.7,
+    "cot_dung": 1,
+    "nut_dat": 0.6,
+    "loi_sang": 1.4,
+    "toi": "#a83c06",
+    "giua": "#ff9430",
+    "sang": "#fff0c0"
+  }
+}
