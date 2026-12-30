@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Vẽ hai ảnh của nhóm chuyển động: vet-muc.png (nhiễu lặp cho mực loang) và dau_an.png (con dấu hoàn thành).
+"""Vẽ hai món của nhóm chuyển động: vet_muc.png (nhiễu lặp cho mực loang) và dau_an.png (con dấu hoàn thành).
 Chạy trong UI/: python ThuyMac/nguon/chuyen-dong/ve_anh.py. Cùng hạt giống nên chạy lại ra đúng ảnh cũ."""
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 BO = Path(__file__).resolve().parents[2]
-RA = BO / 'asset/chuyen-dong'
+RA = BO / 'asset/chuyen-dong/mon'
 
 
 def nhieu(co, song, rng, bep=(1, 1)):
@@ -22,7 +22,7 @@ def vet_muc():
     """R: vệt loang. G: thớ chổi kéo ngang."""
     rng = np.random.default_rng(416)
     r, g = nhieu(128, 40, rng), nhieu(128, 30, rng, (7, .8))
-    Image.fromarray(np.uint8(np.dstack([r, g, r * 0]) * 255)).save(RA / 'vet-muc.png', optimize=True)
+    Image.fromarray(np.uint8(np.dstack([r, g, r * 0, r * 0 + 1]) * 255)).save(RA / 'vet_muc.png', optimize=True)
 
 
 def dau_an():
