@@ -48,7 +48,8 @@ Công cụ dừng khi gói sai header, sai kích thước, thiếu hàng, hình 
 ## Bộ áo mặc định
 
 `base/actors.zip` là tấm ghép sẵn từ `armor00`, `helm00`, `kongshou` và `danshoujian01` của 8 action. PR nào đổi các gói đó thì
-script ghép lại file này trong cùng PR, cho cả hai workflow. Cách ghép là lệnh `content_tree.py outfit` của ktmcli, ghim
+script ghép lại file này trong cùng PR, cho cả hai workflow. Khi nhánh đích có `index/base.astc4x4.json`, bản
+`astc4x4/base/actors.zip` cũng được làm lại cùng lúc bằng `godot_base.py`. Cách ghép là lệnh `content_tree.py outfit` của ktmcli, ghim
 theo `COMMIT` trong `.github/scripts/character_sprites/godot_outfit.py`. ktmcli đổi cách ghép hoặc đổi danh sách action thì
 đổi commit ghim.
 

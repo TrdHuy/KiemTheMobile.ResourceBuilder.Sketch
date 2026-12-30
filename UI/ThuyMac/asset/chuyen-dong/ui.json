@@ -1,0 +1,14 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "chuyen-dong",
+ "mon": {
+  "vet_muc": {
+   "rong": 128,
+   "cao": 128
+  },
+  "dau_an": {
+   "rong": 288,
+   "cao": 288
+  }
+ }
+}
