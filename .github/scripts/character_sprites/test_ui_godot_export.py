@@ -171,6 +171,20 @@ class UiExportTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "b.webp"):
             self.export(run="4")
 
+    def test_sounds(self):
+        """Âm vào gói riêng nguyên từng byte, kèm bảng cho client. File hỏng thì dừng."""
+        shutil.copytree(REAL / "ThuyMac/asset/am", self.source / "am")
+        shutil.copy(REAL / "quy-uoc/am.json", self.root / "UI/quy-uoc")
+        text = self.export()
+        self.assertEqual(json.loads(self.git("show", "sketch/ui-1:index/ui.json"))["packs"]["am"], "ui/am.zip")
+        self.assertIn("| `am` | Nhóm mới |", text)
+        with ZipFile(io.BytesIO(ui.build(self.style)["am"])) as package:
+            real = {p.name: p.read_bytes() for p in (self.source / "am").iterdir() if p.name != "manifest.json"}
+            self.assertEqual({n: package.read(n) for n in package.namelist()}, real)
+        (self.source / "am/jade_click_1.wav").write_bytes(real["paper_touch_1.wav"])
+        with self.assertRaisesRegex(SystemExit, "kiem_am.py"):
+            self.export(run="2")
+
     def test_bad_input_stops(self):
         self.items["chung"]["nut"]["lat"] = [12, 4, 12, 4]
         self.write()

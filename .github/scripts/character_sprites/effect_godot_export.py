@@ -57,6 +57,32 @@ def dung_goi(kho, ds, args):
     return ket_qua
 
 
+def bo_nho(nang):
+    """{<phái>/<skin>: (KB dùng, KB quỹ)}, dừng khi có thư mục vượt quỹ."""
+    bang, loi = goi.tinh_quy(nang)
+    if loi:
+        raise SystemExit("Vượt quỹ bộ nhớ, không tạo PR:\n" + "\n".join(loi))
+    for ten, (kb, quy) in bang.items():
+        print(f"{ten}: dùng {kb:.0f} trong quỹ {quy} KB ASTC")
+    return bang
+
+
+def nang_goi(target, h):
+    """Byte ASTC của hiệu ứng trên nhánh đích, None khi ở đó chưa phải hình của nguồn này."""
+    ds = [target.read("astc4x4/" + dung.duong_dan(h, h.du_lieu["goi"][0], i)) for i in range(h.du_lieu["huong"])]
+    return sum(map(goi.nang, ds)) if all(goi.dau_nguon(x) == h.nguon for x in ds) else None
+
+
+def nang_ca_phai(kho, target, nang, args):
+    """Thêm vào nang mọi hiệu ứng cùng thư mục: đọc từ nhánh đích, chưa có ở đó thì vẽ để đo."""
+    nhom = {t.rpartition("/")[0] for t in nang}
+    con = [h for t, h in kho.hieu_ung.items() if t not in nang and t.rpartition("/")[0] in nhom]
+    target.load(["astc4x4/" + dung.duong_dan(h, h.du_lieu["goi"][0], i) for h in con for i in range(h.du_lieu["huong"])])
+    co = {h.ten: nang_goi(target, h) for h in con}
+    do = dung_goi(kho, [h for h in con if co[h.ten] is None], argparse.Namespace(**{**vars(args), "client": None}))
+    return {**nang, **{t: b for t, b in co.items() if b is not None}, **{t: b for t, (_, b) in do.items()}}
+
+
 def nap_thu(ds, ket_qua, args):
     with tempfile.TemporaryDirectory() as tam:
         so = {}
@@ -118,7 +144,9 @@ def bang(target, ds, packs, image):
         d = h.du_lieu
         nang = sum(goi.nang(p) for p in packs[h.ten]["astc4x4"])
         lines.append(f"| {d['ten']}{'' if h.skin == 'goc' else f' · skin `{h.skin}`'} | {', '.join(f'`{g}`' for g in d['goi'])} "
-                     f"| {d['huong']} | {d['khung']} | {nang / 1024:.0f} KB |")
+                     f"| {d['huong']} | {d['khung']} | {nang / 1024:.0f} KB{' ⚠' if nang > goi.muc(d)[0] * 1024 else ''} |")
+    if any(x.endswith("⚠ |") for x in lines):
+        lines += ["", "⚠ là nặng quá mức nên giữ, vẫn đạt vì cả phái còn trong quỹ."]
     lines += ["", "Trái là hình đang có trong game, phải là hình mới. Mỗi GIF phát đúng tốc độ rồi chậm bốn lần."]
     for h in ds[:MAX_GIF]:
         lines += ["", f"**{h.du_lieu['ten']}**{'' if h.skin == 'goc' else f' · skin `{h.skin}`'}", "",
@@ -149,13 +177,17 @@ def lenh_xem(args):
     target = Target(args.work, args.url or f"https://github.com/{args.repo}.git", args.base)
     target.fetch(args.base)
     kiem_chi_muc(target, goc(kho))
-    packs = {t: p for t, (p, _) in dung_goi(kho, ds, args).items()}
+    ket_qua = dung_goi(kho, ds, args)
+    packs = {t: p for t, (p, _) in ket_qua.items()}
+    quy = bo_nho(nang_ca_phai(kho, target, {t: b for t, (_, b) in ket_qua.items()}, args))
     bo = sorted(truoc.keys() - kho.hieu_ung.keys())
     if not ds and not bo:
         print("Không hiệu ứng nào đổi hình.")
     nap_hinh_cu(target, ds)
     lines = [DAU, f"## {len(ds)} hiệu ứng đổi hình", "", f"Dựng từ `{args.sha[:12]}`, [lượt CI]({args.origin}). "
              "Đạt kiểm hình, client nạp được mọi gói."]
+    if quy:
+        lines += ["", "Bộ nhớ: " + ", ".join(f"`{t}` dùng {kb / 1024:.1f} trong quỹ {co / 1024:.1f} MB" for t, (kb, co) in quy.items()) + "."]
 
     def viet(image):
         than = bang(target, ds, packs, image) if ds else []
@@ -192,6 +224,7 @@ def lenh_xuat(args):
         can = [h for h in ds if any(goi.dau_nguon(target.read(p)) != h.nguon for p in duong[h.ten])]
         for ten, (packs, _) in dung_goi(kho, [h for h in can if h.ten not in da_dung], args).items():
             da_dung[ten] = packs
+        bo_nho({h.ten: sum(map(goi.nang, da_dung[h.ten]["astc4x4"])) if h in can else nang_goi(target, h) for h in ds})
         ra = {}
         for h in can:
             ra.update(dung.tep(h, da_dung[h.ten]))

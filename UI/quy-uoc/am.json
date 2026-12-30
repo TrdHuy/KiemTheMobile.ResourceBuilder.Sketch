@@ -1,0 +1,16 @@
+{
+ "am": {
+  "jade_click": {"nhom": "nut", "it_nhat": 3, "dung": "Nút chính, menu, chân dung"},
+  "paper_touch": {"nhom": "nut", "it_nhat": 3, "dung": "Nút phụ, hủy, tab"},
+  "antique_metal": {"nhom": "nut", "it_nhat": 3, "dung": "Bật, tắt; chọn trang bị"},
+  "brush_stroke": {"nhom": "cua_so", "it_nhat": 1, "dung": "Đổi trang, mở bảng"},
+  "silk_whoosh": {"nhom": "cua_so", "it_nhat": 1, "dung": "Mở, đóng cửa sổ"},
+  "sword_whoosh": {"nhom": "chien_dau", "it_nhat": 3, "dung": "Đòn đánh thật thực thi"},
+  "qi_release": {"nhom": "ky_nang", "it_nhat": 3, "dung": "Server nhận chiêu"},
+  "energy_recharge": {"nhom": "ky_nang", "it_nhat": 1, "dung": "Chiêu hồi xong"},
+  "jade_chime": {"nhom": "phan_thuong", "it_nhat": 1, "dung": "Nhận vật phẩm"},
+  "golden_shimmer": {"nhom": "phan_thuong", "it_nhat": 1, "dung": "Nhận thưởng lớn"},
+  "seal_impact": {"nhom": "phan_thuong", "it_nhat": 1, "dung": "Hoàn thành nhiệm vụ"},
+  "wooden_knock": {"nhom": "bao_loi", "it_nhat": 1, "dung": "Thao tác không hợp lệ"}
+ }
+}
