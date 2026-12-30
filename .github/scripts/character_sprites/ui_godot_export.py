@@ -2,6 +2,7 @@
 
 Mỗi nhóm có mon/ và ui.json, trừ icon ứng dụng, thành ui/<nhóm>.zip, các font thành ui/font.zip, index/ui.json trỏ tới các gói.
 Tệp khác nằm cạnh ui.json (atlas, lưới, shader, bảng thông số) vào gói nguyên từng byte.
+Style có cau-hinh/khoi.json thì món được thêm khối nổi ngay trước khi đóng gói, theo mức ghi trong đó. asset/ giữ bản phẳng.
 Âm giao diện ở asset/am/ thành ui/am.zip: am.json và các file nó khai, không có ui.json.
 Mọi phép kiểm chạy trên hình giải nén từ chính gói vừa tạo. Sai thì dừng trước khi ghi repo đích.
 """
@@ -66,6 +67,24 @@ def build(style):
         names = [name for row in json.loads(table.read_bytes())["am"].values() for name in row["tep"]]
         packs["am"] = stored((name, (table.parent / name).read_bytes()) for name in ("am.json", *names))
     return packs
+
+
+def raised(style, work):
+    """Bản sao của style ở work, các món trong khoi.json đã thêm khối nổi. Không có mức nào thì trả chính style."""
+    if not (style / "cau-hinh/khoi.json").is_file():
+        return style
+    sys.path.insert(0, str(TOOLS))
+    from bo import Bo
+    from khoi import ap
+    copy = work / style.name
+    (copy / "asset").mkdir(parents=True)
+    if not ap(Bo(style), copy / "asset"):
+        return style
+    for link, source in ((work / "quy-uoc", style.parent / "quy-uoc"), (copy / "cau-hinh", style / "cau-hinh"),
+                         *((copy / "asset" / p.name, p) for p in (style / "asset").iterdir())):
+        if not link.exists():
+            link.symlink_to(source.resolve())
+    return copy
 
 
 def run(script, *args):
@@ -246,10 +265,11 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, help="chỉ ghi kết quả ra thư mục này, không gọi GitHub")
     args = parser.parse_args(argv)
     run("kiem.py", args.source)
-    packs = build(args.source)
     with tempfile.TemporaryDirectory() as work:
+        source = raised(args.source, Path(work) / "khoi")
+        packs = build(source)
         copy = Path(work) / args.source.name
-        export(args, packs, check(args.source, packs, copy), copy)
+        export(args, packs, check(source, packs, copy), copy)
 
 
 if __name__ == "__main__":

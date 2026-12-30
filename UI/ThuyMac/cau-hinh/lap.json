@@ -15,6 +15,8 @@
   [1100, ["banh_xe"]],
   [180, ["vao-game/bieu_tuong"]],
   [800, ["vao-game/the"]],
+  [900, ["vao-game/the_ngang"]],
+  [840, ["vao-game/khung_vao"]],
   [320, ["chan-dung/nam", "chan-dung/nu"]],
   [200, ["ky-nang/*"]],
   [160, ["vat-pham/*"]],
@@ -31,7 +33,10 @@
  "khung": {
   "nen_vai": [1000, 400], "bang_nhiem_vu": [800, 560], "bang_chat": [1240, 180], "nen_ten_ban_do": [540, 200],
   "bt_mau": [96, 96], "bt_noi": [96, 96], "bt_the": [96, 96], "bt_auto_pk": [96, 96], "bt_auto_train": [96, 96], "bt_quai": [160, 160],
-  "nut_hao_huu": [180, 178], "nut_bang_hoi": [180, 178], "vong_phu": [320, 320]
+  "nut_hao_huu": [180, 178], "nut_bang_hoi": [180, 178], "vong_phu": [320, 320],
+  "mat_hien": [180, 140], "mat_an": [180, 140],
+  "dn_google": [176, 176], "dn_apple": [176, 176], "dn_facebook": [176, 176], "dn_tay_cam": [176, 176],
+  "thoi_thong_bao": [280, 300], "thoi_ho_tro": [280, 300], "thoi_cai_dat": [280, 300]
  },
  "lat": {
   "the_nv": [0.24, 0.5, 0.06, 0.5],
@@ -39,6 +44,10 @@
   "the_nv_moi": [0.24, 0.5, 0.06, 0.5],
   "o_ten": [0.08, 0.5, 0.08, 0.5],
   "khung": [0.16, 0.16, 0.16, 0.16],
+  "khung_dang_nhap": [0.15, 0.14, 0.15, 0.14],
+  "khung_tai_khoan": [0.21, 0.11, 0.21, 0.11],
+  "the_ngang": [0.1, 0.5, 0.1, 0.5],
+  "the_ngang_chon": [0.1, 0.5, 0.1, 0.5],
   "bien_tieu_de": [0.2, 0.5, 0.2, 0.5],
   "nut_chinh": [0.14, 0.5, 0.14, 0.5],
   "nut_phu": [0.14, 0.5, 0.14, 0.5],
