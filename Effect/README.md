@@ -80,7 +80,7 @@ Bảng dưới là file của skin `goc`. Mẫu: [`quy-uoc/hieu-ung.schema.json`
 | `khung` | Có | Số khung, 2–30. Mặc định khi tạo mới là 15 |
 | `huong` | Có | `1` hoặc `16` |
 | `lap` | Có | `true` khi client phát lặp |
-| `o` | Có | Cạnh ô vẽ: 128, 256, 384 hoặc 512. Một điểm ảnh của ô là một điểm ảnh trong game ở mức phóng 1 |
+| `o` | Có | Cạnh ô vẽ: 128, 256, 384, 512 hoặc 1024. Một điểm ảnh của ô là một điểm ảnh trong game ở mức phóng 1 |
 | `co` | Không | Phóng cả hình quanh tâm, mặc định `1.0` |
 | `lech` | Không | Dời tâm `[x, y]`, y hướng xuống, mặc định `[0, 0]` |
 | `hat_giong` | Không | Số cho phần ngẫu nhiên, mặc định `0` |

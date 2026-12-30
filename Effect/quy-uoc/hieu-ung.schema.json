@@ -18,7 +18,7 @@
     "khung": {"type": "integer", "minimum": 2, "maximum": 30},
     "huong": {"enum": [1, 16]},
     "lap": {"type": "boolean"},
-    "o": {"enum": [128, 256, 384, 512]},
+    "o": {"enum": [128, 256, 384, 512, 1024]},
     "co": {"type": "number", "minimum": 0.25, "maximum": 4},
     "lech": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": -256, "maximum": 256}},
     "hat_giong": {"type": "integer", "minimum": 0, "maximum": 999},
