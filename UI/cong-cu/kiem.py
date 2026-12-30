@@ -69,6 +69,7 @@ def kiem_nhan_vat_dong(d, loi):
 
 
 CHO_DUNG = {**dict.fromkeys(('.gdshader', '.luoi'), 'asset/<nhóm>/'), **dict.fromkeys(('.ttf', '.otf', '.woff', '.woff2'), 'asset/font/'),
+            **dict.fromkeys(('.wav', '.ogg'), 'asset/am/'),
             **dict.fromkeys(('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'), 'asset/<nhóm>/ hoặc nguon/')}
 CHU = re.compile(r'''"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|#.*''')
 
