@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Diệp Để Tàng Hoa · trạng thái",
+  "goi": ["effect/490"],
+  "shader": "sao-tu",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [2, -28],
+  "thong_so": {
+    "ban_kinh": 30
+  }
+}

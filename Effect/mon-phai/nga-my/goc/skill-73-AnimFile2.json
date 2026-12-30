@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phong Sương Toái Ảnh · bay",
+  "goi": ["skill/73/AnimFile2"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [6, 34],
+  "thong_so": {
+    "ban_kinh": 36,
+    "no_vong": 1.9,
+    "cao_cot": 196,
+    "nghieng": 0.55,
+    "tu_khi": 1,
+    "tam_tu": 90,
+    "bui_sang": 1.6,
+    "mau_khi": "#4cd858",
+    "toi": "#7c1c9c",
+    "giua": "#e068ec",
+    "sang": "#ffe6ff"
+  }
+}

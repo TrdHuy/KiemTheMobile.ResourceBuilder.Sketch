@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Âm Chiến Ý · ra chiêu",
+  "goi": ["effect/184"],
+  "shader": "tinh-van",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -6],
+  "thong_so": {
+    "ban_kinh": 78,
+    "nghieng": 0.66,
+    "so_canh": 3,
+    "do_xoan": 4.4,
+    "nen_khi": 0.6,
+    "rong_giua": 0.18,
+    "vien_tia": 1.6,
+    "bui_sao": 1.8,
+    "vao_ra": 1,
+    "toon": 0.2,
+    "toi": "#3c1a9c",
+    "giua": "#9c62f4",
+    "sang": "#f2e2ff"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Mộng Điệp · trạng thái",
+  "goi": ["effect/28"],
+  "shader": "buom-vu",
+  "vat": "buom",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 34],
+  "thong_so": {
+    "ban_kinh": 54,
+    "rong_vat": 98,
+    "nang": 2,
+    "toon": 0.3,
+    "vien": 0.25
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Lưu Thủy Quyết · trạng thái",
+  "goi": ["effect/27"],
+  "shader": "tinh-van",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 34],
+  "thong_so": {
+    "ban_kinh": 58,
+    "nghieng": 0.72,
+    "so_canh": 7,
+    "do_xoan": 3.6,
+    "toon": 0.1,
+    "loi_sang": 0.7,
+    "do_ruc": 1.35,
+    "toi": "#3c1a9c",
+    "giua": "#9c62f4",
+    "sang": "#f2e2ff"
+  }
+}

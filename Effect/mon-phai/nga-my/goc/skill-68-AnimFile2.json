@@ -1,0 +1,28 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Từ Hàng Phổ Độ · bay",
+  "goi": ["skill/68/AnimFile2"],
+  "shader": "vong-chong",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, 30],
+  "thong_so": {
+    "ban_kinh": 50,
+    "nghieng": 0.42,
+    "so_tang": 5,
+    "cao_tang": 150,
+    "no_tang": 0.8,
+    "nga_tang": 0.3,
+    "day_vong": 0.8,
+    "cot_sang": 1.3,
+    "rong_song": 1.2,
+    "sao": 0.8,
+    "toon": 0.25,
+    "mau_dat": "#8a4cf0",
+    "toi": "#3c1a9c",
+    "giua": "#9c62f4",
+    "sang": "#f2e2ff"
+  }
+}

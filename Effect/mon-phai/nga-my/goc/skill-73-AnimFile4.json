@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phong Sương Toái Ảnh · nổ",
+  "goi": ["skill/73/AnimFile4"],
+  "shader": "bong-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, -4],
+  "thong_so": {
+    "ban_kinh": 56,
+    "so_bong": 7,
+    "co_bong": 0.46,
+    "chop_sao": 1,
+    "vao_ra": 1,
+    "mau_hai": "#ec48c8",
+    "toi": "#1c3cb0",
+    "giua": "#5a9cff",
+    "sang": "#e4f2ff"
+  }
+}

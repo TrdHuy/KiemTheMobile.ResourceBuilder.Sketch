@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Quang Phổ Chiếu · ra chiêu",
+  "goi": ["effect/185"],
+  "shader": "sen-toa",
+  "vat": "quan-am",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-1, -34],
+  "thong_so": {
+    "cao_vat": 170,
+    "do_ro": 0.88,
+    "ban_kinh": 54,
+    "ha_vong": 72,
+    "nghieng": 0.5,
+    "vao_ra": 1,
+    "vien": 0.2,
+    "hao_quang": 0.9,
+    "bui_sang": 1.4,
+    "mau_vong": "#e4cc40",
+    "toi": "#7c6c14",
+    "giua": "#ecd850",
+    "sang": "#fffde0"
+  }
+}

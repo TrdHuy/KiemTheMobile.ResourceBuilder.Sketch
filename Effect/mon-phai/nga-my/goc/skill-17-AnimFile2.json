@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Kiếm Ảnh Phật Quang · bay",
+  "goi": ["skill/17/AnimFile2"],
+  "shader": "doan-tuong",
+  "vat": "phat",
+  "khung": 3,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [-4, -12],
+  "thong_so": {
+    "cao_vat": 76,
+    "cach": 26,
+    "toi": "#7c1c9c",
+    "giua": "#e068ec",
+    "sang": "#ffe6ff"
+  }
+}

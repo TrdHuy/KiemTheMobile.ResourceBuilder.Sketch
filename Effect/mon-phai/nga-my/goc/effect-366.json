@@ -1,0 +1,28 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Kiếm Ảnh Phật Quang · ra chiêu",
+  "goi": ["effect/366"],
+  "shader": "vong-chong",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [6, 34],
+  "thong_so": {
+    "ban_kinh": 40,
+    "nghieng": 0.5,
+    "so_tang": 4,
+    "cao_tang": 106,
+    "no_tang": 1.45,
+    "nga_tang": 0.12,
+    "day_vong": 1.7,
+    "cot_sang": 0,
+    "canh_gio": 0,
+    "rong_song": 1.35,
+    "sao": 1.2,
+    "mau_dat": "#6a4cf4",
+    "toi": "#7c1c9c",
+    "giua": "#e068ec",
+    "sang": "#ffe6ff"
+  }
+}

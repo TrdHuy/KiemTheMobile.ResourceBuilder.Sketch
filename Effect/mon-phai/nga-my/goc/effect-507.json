@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Thanh Âm Phạn Xướng · trạng thái 2",
+  "goi": ["effect/507"],
+  "shader": "bong-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 38],
+  "thong_so": {
+    "ban_kinh": 60,
+    "nghieng": 0.74,
+    "so_bong": 8,
+    "co_bong": 0.26,
+    "dia": 1,
+    "hai_mau": 0.5,
+    "sao": 0.4,
+    "toi": "#34148c",
+    "giua": "#8a48e0",
+    "sang": "#ecd8ff"
+  }
+}
