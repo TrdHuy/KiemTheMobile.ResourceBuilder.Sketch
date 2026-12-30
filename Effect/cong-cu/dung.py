@@ -45,10 +45,10 @@ def main():
         return
     if not (a.godot and a.astcenc and a.ra):
         raise SystemExit("Cần --godot, --astcenc và --ra.")
-    loi = []
+    loi, nang = [], {}
     for h, huong in ve.ve(kho, ds, a.godot):
         try:
-            ket_qua, nang = goi.dong(h, huong, goi.texture_compress.verify(a.astcenc))
+            ket_qua, nang[h.ten] = goi.dong(h, huong, goi.texture_compress.verify(a.astcenc))
         except goi.SaiHinh as error:
             loi.append(str(error))
             continue
@@ -57,7 +57,14 @@ def main():
             (a.ra / path).write_bytes(data)
         (a.ra / f"{h.ten.replace('/', '-')}.gif").write_bytes(
             xem.gif([(None, goi.mo(x)) for x in ket_qua["png"][::4]], h.du_lieu["lap"], xem.giay(h.du_lieu)))
-        print(f"{h.ten}: {nang / 1024:.0f} KB ASTC")
+        nen = goi.muc(h.du_lieu)[0]
+        print(f"{h.ten}: {nang[h.ten] / 1024:.0f} KB ASTC" + (f", quá mức nên giữ {nen} KB" if nang[h.ten] > nen * 1024 else ""))
+    # Chỉ tính được quỹ của thư mục đã dựng trọn.
+    thieu = {t.rpartition("/")[0] for t in kho.hieu_ung.keys() - nang.keys()}
+    bang, qua = goi.tinh_quy({t: b for t, b in nang.items() if t.rpartition("/")[0] not in thieu})
+    for ten, (dung_, co) in bang.items():
+        print(f"{ten}: dùng {dung_:.0f} trong quỹ {co} KB ASTC")
+    loi += qua
     if loi:
         raise SystemExit("Hình không đạt:\n" + "\n".join(loi))
 
