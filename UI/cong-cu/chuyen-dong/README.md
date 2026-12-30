@@ -14,7 +14,7 @@ Trạng thái: đang chờ Owner chốt trên trang thử. Chưa đưa vào game
 | `hien_muc.gd` | Hiện, tan như mực cho thông báo, bảng, cửa sổ; đóng dấu | `muc-loang.gdshader` |
 | `am_giao_dien.gd` | Phát 12 tiếng theo `am.json`: 8 kênh cố định, giới hạn số bản cùng lúc và khoảng cách | không |
 
-Chép kèm `vet-muc.png`, `dau_an.png` và `chuyen-dong.json` (mọi thời gian, màu, tên tiếng). Script không tự đọc tệp: nơi gọi nạp rồi đưa vào qua `nap()`.
+Chép kèm `mon/vet_muc.png`, `mon/dau_an.png` và `chuyen-dong.json` (mọi thời gian, màu, tên tiếng). Script không tự đọc tệp: nơi gọi nạp rồi đưa vào qua `nap()`.
 
 ## Cách gắn
 
