@@ -15,6 +15,7 @@ uniform float soi_manh : hint_range(0.0, 2.0, 0.01) = 0.5; // Sợi gió mảnh
 uniform float khoi_dinh : hint_range(0.0, 2.0, 0.01) = 0.0; // Khói quanh miệng
 uniform float set_trong : hint_range(0.0, 1.5, 0.01) = 0.0; // Sét bên trong
 uniform float nhanh_set : hint_range(0.0, 10.0, 1) = 0.0; // Số nhánh sét
+uniform float day_set : hint_range(0.2, 2.0, 0.01) = 1.0; // Độ dày tia sét
 uniform float dai_nhanh : hint_range(10.0, 70.0, 1) = 42.0; // Độ dài nhánh sét
 uniform float chan_bang : hint_range(0.0, 2.0, 0.01) = 1.0; // Sương dưới chân
 uniform float rong_chan : hint_range(30.0, 130.0, 1) = 86.0; // Độ rộng chân
@@ -78,7 +79,9 @@ void fragment(){
 		for(float i=0.0;i<10.0;i+=1.0){if(i>=nhanh_set)break;vec2 z=bam(i*4.3+k*7.1+hat_giong+1.0),z2=bam(i*2.9+k*5.3+17.0);float h=0.10+0.76*(i+0.7*z.x)/nhanh_set,x=h*L,y=(gap(x/17.0+k3*3.3,k3)*1.5+gap(x/6.0,k3+7.0)*0.5)*13.0*smoothstep(0.0,0.18,h)*(1.0-0.5*smoothstep(0.8,1.0,h));
 			vec2 c=A+v*x+vec2(-v.y,v.x)*y;float ben=mod(i+k,2.0)<0.5?1.0:-1.0,gn=0.35+0.75*z.y,l=dai_nhanh*(0.60+0.55*z2.x)*(1.0-0.30*h);vec2 u=vec2(ben*cos(gn),sin(gn)),m=c+u*l*0.48,e=c+u*l;d2=min(d2,tia_set_d(p,c,e,i*2.0+k3+5.0,7.0));
 			float g2=gn+(z2.y<0.5?-0.75:0.70);d3=min(d3,tia_set_d(p,m,m+vec2(ben*cos(g2),sin(g2))*l*0.46,i*3.0+k3+9.0,4.5));}
-		vec4 s=net_sang(d,1.35,mau_set*0.35,mau_set,vec3(1.0),1.0);if(nhanh_set>0.0){s=tren(s,net_sang(d2,0.95,mau_set*0.35,mau_set,vec3(1.0),1.0));s=tren(s,net_sang(d3,0.60,mau_set*0.35,mau_set,vec3(1.0),0.90));}o=tren(s*min(set_trong,1.0),o);}
+		// lõi sáng mảnh, quầng cùng màu, không viền tối để nét nhỏ vẫn nổi
+		if(nhanh_set<0.5){d2=99.0;d3=99.0;}float a1=1.0-smoothstep(1.3*day_set-0.5,1.3*day_set+0.6,d),a2=(1.0-smoothstep(0.9*day_set-0.5,0.9*day_set+0.6,d2))*0.95,a3=(1.0-smoothstep(0.6*day_set-0.5,0.6*day_set+0.6,d3))*0.85,loi=max(a1,max(a2,a3)),qs=max(exp(-d/4.0)*0.50,max(exp(-d2/3.0)*0.40,exp(-d3/2.4)*0.28));
+		vec4 s=tren(vec4(mix(mau_set,vec3(1.0),0.30+0.45*a1)*loi,loi*0.96),vec4(mau_set*qs,qs*0.60));o=tren(s*min(set_trong,1.0),o);}
 	o=tren(truoc,o);
 	if(hat_tuyet>0.0){float s=0.0;for(float i=0.0;i<26.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong*5.0),z2=bam(i*2.3+8.0);float hi=fract(z.x+t),gg=(z.y+t)*PI2,R=rong(hi)*(1.0+0.5*z2.x);s+=dom(p-vec2(cos(gg)*R,sin(gg)*R*nghieng-hi*cao_loc),0.9+1.2*z2.y)*sin(hi*3.1416);}
 		s=min(s*hat_tuyet,1.0);o=cong(o,vec4(mix(bang_sang,vec3(1.0),0.6)*s,s*0.75));}
