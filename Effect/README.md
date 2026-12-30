@@ -176,9 +176,19 @@ CI dừng và không tạo PR khi:
 
 - file thông số, `skin.json` hoặc shader sai contract, hoặc skin đổi một hiệu ứng không có file gốc;
 - thiếu gói, thiếu hướng, có khung trống ở giữa, hoặc hình chạm mép ô vẽ;
-- hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau;
-- atlas có cạnh quá 2048, hoặc hiệu ứng một hướng quá 600 KB ASTC. Trần cho đạn 16 hướng chốt sau khi làm bộ Võ Đang và đo trên tablet;
+- hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau, cho 1% làm tròn;
+- atlas có cạnh quá 2048, hoặc hiệu ứng nặng quá trần bộ nhớ;
 - hàm nạp của ktmcli không đọc được gói.
+
+**Trần bộ nhớ** tính theo byte ASTC, ghi bằng KB trong [`quy-uoc/tran.json`](quy-uoc/tran.json):
+
+| Hiệu ứng | Trần |
+|---|---|
+| Một hướng | 600 KB |
+| Đạn 16 hướng | 1024 KB cho cả 16 hướng |
+| Hình gốc đã nặng quá 600 KB, liệt kê ở `kho_lon` | Bằng hình gốc |
+
+Hiệu ứng ghi nhiều gói thì lấy trần thấp nhất trong các gói đó.
 
 Lùi bản bằng cách revert PR ở `Client.Resources_001`.
 
