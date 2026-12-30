@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Đoạn Cân Nhẫn · bay",
+  "goi": ["skill/151/AnimFile2"],
+  "shader": "vat-xoay",
+  "vat": "phi-tieu",
+  "khung": 8,
+  "huong": 1,
+  "lap": false,
+  "o": 128,
+  "lech": [-2, -6],
+  "thong_so": {
+    "co_vat": 38,
+    "vanh_gio": 0.4,
+    "goc_quay": 480,
+    "toi": "#0a4a14",
+    "giua": "#3cc83c",
+    "sang": "#e0ffc4"
+  }
+}

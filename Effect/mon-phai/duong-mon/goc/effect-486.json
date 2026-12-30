@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Tang Hồn Đinh · trạng thái",
+  "goi": ["effect/486"],
+  "shader": "vat-dung",
+  "vat": "dau-lau",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-1, -136],
+  "thong_so": {
+    "vao_ra": 0,
+    "toon": 0,
+    "cao_vat": 36,
+    "vong_sau": 1,
+    "hao_quang": 1.2,
+    "bui_sang": 0.7,
+    "toi": "#2c28b0",
+    "giua": "#4c9cfa",
+    "sang": "#dcf4ff"
+  }
+}

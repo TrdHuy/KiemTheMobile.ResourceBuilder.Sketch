@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Ảnh Tung Trận · bay 2",
+  "goi": ["skill/575/AnimFile2"],
+  "shader": "bay-doc",
+  "vat": "bay-ham",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [8, 26],
+  "thong_so": {
+    "cao_vat": 84,
+    "nang_vat": 34,
+    "ban_kinh": 88,
+    "nghieng": 0.62,
+    "so_re": 17,
+    "day_re": 3.6,
+    "mach_sang": 1.2,
+    "toi": "#1c4c08",
+    "giua": "#5cc42c",
+    "sang": "#ecffa0"
+  }
+}

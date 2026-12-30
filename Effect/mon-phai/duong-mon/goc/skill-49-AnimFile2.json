@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Loạn Hoàn Kích · bay",
+  "goi": ["skill/49/AnimFile2"],
+  "shader": "vung-doc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [0, 34],
+  "thong_so": {
+    "ban_kinh": 66,
+    "nghieng": 0.7,
+    "mat_vung": 0.8,
+    "toi": "#0c1c48",
+    "giua": "#1c7c54",
+    "sang": "#c4f4ff",
+    "mau_hai": "#3438a8"
+  }
+}

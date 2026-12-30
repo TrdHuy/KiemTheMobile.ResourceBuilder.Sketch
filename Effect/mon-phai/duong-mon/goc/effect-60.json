@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Hấp Tinh Trận · trạng thái",
+  "goi": ["effect/60"],
+  "shader": "linh-cau",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -122],
+  "thong_so": {
+    "ban_kinh": 8,
+    "vanh_lan": 0,
+    "toon": 0,
+    "toi": "#0a4a14",
+    "giua": "#3cc83c",
+    "sang": "#e0ffc4"
+  }
+}

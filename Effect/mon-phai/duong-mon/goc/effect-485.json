@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Ảnh Tung Trận · trạng thái",
+  "goi": ["effect/485"],
+  "shader": "tran-do",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 32],
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 66,
+    "nghieng": 0.78,
+    "buoc_quay": 1,
+    "nen_sang": 0.6,
+    "cau_sang": 1.2,
+    "bui_sang": 1.2,
+    "toon": 0.1,
+    "toi": "#0c4c1c",
+    "giua": "#34c844",
+    "sang": "#dcffb4"
+  }
+}

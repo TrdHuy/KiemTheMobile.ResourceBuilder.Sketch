@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Loạn Hoàn Kích · bay 2",
+  "goi": ["skill/322/AnimFile2"],
+  "shader": "tu-no",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -20],
+  "hat_giong": 2,
+  "thong_so": {
+    "ban_kinh": 112,
+    "tu_vao": 0,
+    "so_manh": 13,
+    "co_manh": 6.5,
+    "toi": "#0c5c1c",
+    "giua": "#4cd45c",
+    "sang": "#f0ffe4",
+    "mau_cuoi": "#4454b8"
+  }
+}

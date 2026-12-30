@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Bạo Vũ Lê Hoa · ra chiêu",
+  "goi": ["effect/165"],
+  "shader": "vat-dung",
+  "vat": "hoa-sen",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [6, -22],
+  "thong_so": {
+    "cao_vat": 92,
+    "bay_len": 96,
+    "moc_len": 1,
+    "toon": 0.1,
+    "hao_quang": 1.5,
+    "tia_dung": 1.6,
+    "bui_sang": 1.6,
+    "toi": "#0c6a5c",
+    "giua": "#3cdcc0",
+    "sang": "#e8fffa"
+  }
+}

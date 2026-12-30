@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Độc Thích Cốt · nổ",
+  "goi": ["skill/45/AnimFile4"],
+  "shader": "gai-moc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [-1, 26],
+  "thong_so": {
+    "so_gai": 12,
+    "ban_kinh": 26,
+    "dai_gai": 62,
+    "day_gai": 5,
+    "toi": "#1c5408",
+    "giua": "#a4d820",
+    "sang": "#fcffa8",
+    "mau_goc": "#e87418"
+  }
+}
