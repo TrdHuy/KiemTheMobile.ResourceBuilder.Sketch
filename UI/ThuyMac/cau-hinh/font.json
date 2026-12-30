@@ -1,13 +1,21 @@
 {
  "Title": {},
  "Text": {
-  "muot": 9,
-  "nguong": 116,
-  "bo_hat": 700,
-  "lap_lo": 500,
-  "gop_diem": 2,
-  "khe": 74,
-  "cach": 250
+  "tu": "font/AlegreyaSans-Italic-VF.ttf",
+  "ten_goc": "Alegreya Sans Italic",
+  "giay_phep": ["This Font Software is licensed under the SIL Open Font License, Version 1.1.", "https://openfontlicense.org"],
+  "truc": {"wght": 580},
+  "phong": 1.07,
+  "nghieng": 5,
+  "bot_khe": 27,
+  "them_khe": {"«»‹›": 60, "()": 40},
+  "ke_sat": 90,
+  "cach": 225,
+  "duoi_so": ".tf",
+  "phong_so": 1.06,
+  "rong_so": 500,
+  "dong": [1170, -292],
+  "khe_dau": 26
  },
  "NhanVat": {
   "net_goc": "net-goc-nhan-ten",

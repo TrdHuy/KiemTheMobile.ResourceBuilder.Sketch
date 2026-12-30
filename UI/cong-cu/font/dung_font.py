@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dung_font.py UI/<Style> [<kiểu font> ...]: dựng font vào asset/font từ bốn tấm nét gốc hoa, thuong, so, dau. Tên font ở mục font của bo.json, tham số từng font ở cau-hinh/font.json. Cần: pillow numpy scipy fonttools, lệnh potrace.
+"""dung_font.py UI/<Style> [<kiểu font> ...]: dựng font vào asset/font từ bốn tấm nét gốc hoa, thuong, so, dau. Tên font ở mục font của bo.json, tham số từng font ở cau-hinh/font.json. Font có khóa `tu` thì dựng từ font có sẵn bằng doi_font.py. Cần: pillow numpy scipy fonttools, lệnh potrace.
 Mỗi chữ được đặt lên khung 1 px = 1 đơn vị font (1000/em), rồi potrace chuyển thành đường nét. Một lần chạy dựng một font, nhiều font thì mỗi font một tiến trình."""
 import subprocess,sys,tempfile,unicodedata as U
 from pathlib import Path
@@ -17,6 +17,7 @@ BO=Bo(sys.argv[1]); CAP=680; TREN,DUOI=1150,-350; H=TREN-DUOI; LE=300
 KIEU=sys.argv[2:] or list(BO.doc('font.json'))
 if __name__=='__main__' and len(KIEU)>1:
     with ThreadPoolExecutor(2) as e: sys.exit(max(e.map(lambda b:subprocess.run([sys.executable,__file__,sys.argv[1],b]).returncode,KIEU)))
+if 'tu' in BO.doc('font.json')[KIEU[0]]: import doi_font; doi_font.dung(BO,KIEU[0]); sys.exit()
 # Tham số mặc định, cau-hinh/font.json ghi đè từng khóa. Đơn vị font trừ khi ghi khác.
 C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
    'nghieng':.32,'goc':17,       # tan(góc nghiêng) lúc xếp chữ, góc ghi trong font

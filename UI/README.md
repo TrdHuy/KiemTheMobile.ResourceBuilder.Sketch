@@ -78,7 +78,7 @@ Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `ca
 | File | Khóa |
 |---|---|
 | `bo.json` | `ten`, `schema`, `nhom` (các nhóm style có), `font` (kiểu font và tên file, `ho` là họ font, `so_khong_deu` là các font có chữ số không cùng bề rộng), `mau_chu`; `ve` (ảnh mẫu và câu tả phong cách) chỉ cần khi dùng `gen.py`; `icon` chỉ cần khi có nhóm `icon` |
-| `font.json` | Chỉ cần khi dựng font bằng `dung_font.py`: tham số của từng font, khóa và giá trị mặc định ghi ở đầu script. `theo`: lấy tham số của font khác rồi ghi đè |
+| `font.json` | Chỉ cần khi dựng font bằng `dung_font.py`: tham số của từng font, khóa và giá trị mặc định ghi ở đầu script. `theo`: lấy tham số của font khác rồi ghi đè. Font có khóa `tu` thì không dựng từ nét gốc mà từ font có sẵn trong `nguon/`, xem [Dựng từ font có sẵn](#dựng-từ-font-có-sẵn) |
 | `lap.json` | `co`: cạnh dài nhất khi xuất, dòng sau đè dòng trước. `lat`: lề 9-slice theo tỉ lệ cạnh trái, trên, phải, dưới. `quang`: món có quầng sáng ngoài thân. `khung`: món phải đúng cỡ rộng, cao cho trước; `cat.py` giữ cả phần mép mờ và đặt món giữa khung. `nhan`: nhóm hình nhãn dán, gồm độ dày viền theo tỉ lệ cạnh và màu viền; `cat.py` đặt hình vào khung vuông rồi thêm viền |
 | `tam/<nhóm>.json` | Từng tấm: `kho` khổ ảnh, `luoi` cột và hàng, `ghi` câu thêm cho cả tấm (`@tên` lấy từ `ghi_chung`), `mon` tên và mô tả món theo thứ tự đọc. Tấm sau đè hình cùng tên của tấm trước. Khóa `ve` ở đầu file thay `ve` của `bo.json` cho riêng nhóm |
 | `chu.json` | Chỉ cần khi có món mang chữ. `kieu`: màu chữ, màu viền, độ dày viền. `tam`: mỗi dòng gồm chữ, tâm x, tâm y, cao, rộng tối đa (tỉ lệ theo khung bao của món) và kiểu. Nền trống ở `nguon/tam-trong/` |
@@ -103,6 +103,20 @@ python cong-cu/am/dung_am.py ThuyMac                    # dựng lại âm giao 
 python cong-cu/am/kiem_am.py ThuyMac                    # kiểm âm như CI
 python cong-cu/bang_man.py                              # ghi lại BANG-MAN.md sau khi sửa quy-uoc/
 ```
+
+### Dựng từ font có sẵn
+
+`dung_font.py` gọi `doi_font.py` cho font có khóa `tu`. Font nguồn phải có trục độ đậm, giấy phép cho sửa và phát hành lại, để cùng file giấy phép trong `<Style>/nguon/`. Dựng lại ra đúng từng byte. Các khóa, đơn vị font 1000/em:
+
+| Khóa | Ý nghĩa |
+|---|---|
+| `tu`, `ten_goc`, `giay_phep` | File nguồn trong `nguon/`, tên font nguồn, câu và địa chỉ giấy phép ghi vào font |
+| `truc` | Độ đậm lấy từ trục của font nguồn |
+| `phong`, `nghieng` | Tỉ lệ phóng, độ nghiêng sau khi dựng |
+| `bot_khe`, `them_khe`, `ke_sat`, `cach` | Bớt khe của mỗi chữ cái, khe cộng thêm cho vài dấu câu, mức kéo gần nhiều nhất của một cặp chữ, bề rộng dấu cách |
+| `duoi_so`, `phong_so`, `rong_so` | Bộ số lấy trong font nguồn, tỉ lệ phóng thêm, bề rộng chung của mọi chữ số |
+| `dong` | Phần trên và dưới chân chữ của một dòng |
+| `khe_dau` | Khe nhỏ nhất giữa dấu và chữ đứng trước. Cặp nào chạm (`Kì`, `Vì`, `Yờ`...) thì tự giãn vừa đủ |
 
 - Đổi tên hoặc thêm món trong `quy-uoc/` là đổi cho mọi style và cho client.
 - Phiên bản Pillow khác có thể làm vài món lệch rất nhỏ khi cắt lại. Chỉ commit nhóm định sửa.

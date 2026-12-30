@@ -44,6 +44,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Tên nhân vật, NPC, quái, danh hiệu trên đầu | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
 | Bang hội, chức vụ, nhãn phụ trên đầu | `ChiTangBong-BangHoi` | 23 |
 
+`Title`, `NhanVat` và `BangHoi` dựng từ nét gốc. `Text` dựng từ [Alegreya Sans Italic](https://github.com/huertatipografica/Alegreya-Sans) của Huerta Tipografica (KiemTheMobile#431): độ đậm 580, nghiêng 5°, số cao gần bằng chữ hoa và cùng bề rộng. Font nguồn và bản dựng đều theo giấy phép SIL Open Font License 1.1, nguyên văn ở `nguon/font/OFL.txt`. `nguon/font/AlegreyaSans-Italic-VF.ttf` là bản có trục độ đậm chỉ gồm các chữ bộ font cần, cách tạo lại ghi ở đầu `nguon/font/gon_nguon.py`.
+
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
 
 ## Icon ứng dụng

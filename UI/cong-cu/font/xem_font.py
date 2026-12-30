@@ -13,7 +13,7 @@ def ve(ten,cao,ds):
     for b,z,t in ds:
         f=F(b,z); d.text((20,y),t,font=f,fill='#1c2126'); a,e=f.getmetrics(); y+=a+e+(4 if z>30 else 8)
     W.crop((0,0,1500,min(cao,y))).save(BO.xem/ten); print(ten,y)
-ve('font.png',1480,[('Title',52,t) for t in CHU]+[('Title',60,'Hành Trang  Đồng Ý  Xác Nhận  Nhiệm Vụ  Kỹ Năng'),('Text',60,'Hành Trang  Đồng Ý  Xác Nhận  Nhiệm Vụ  Kỹ Năng'),
+ve('font.png',2000,[(b,z,t) for b,z in (('Title',52),('Text',44)) for t in CHU]+[('Title',60,'Hành Trang  Đồng Ý  Xác Nhận  Nhiệm Vụ  Kỹ Năng'),('Text',60,'Hành Trang  Đồng Ý  Xác Nhận  Nhiệm Vụ  Kỹ Năng'),
  ('Text',40,'“Kiếm ẩn long vân, khí thông thiên địa, nhất chiêu động sơn hà.”'),('Text',32,'Khi tấn công có 10% kích hoạt Long Vân, tăng 20% sát thương trong 6 giây. (Hồi chiêu: 30 giây)'),
  ('Text',24,'Bạn có chắc muốn vứt bỏ vật phẩm “Phục Linh Đan” không? (Vật phẩm sẽ biến mất vĩnh viễn)  128.460 / 128.460   62,5%'),
  ('Text',18,'Công ngoại: +1.286  Chính xác: +368  Bạo kích: +6,5%  Tăng sát thương võ công: +12%  Cấp yêu cầu: 80  Phái: Toàn Môn Phái'),('Title',90,'Chí Tang Bồng  Tuyệt Phẩm')])
