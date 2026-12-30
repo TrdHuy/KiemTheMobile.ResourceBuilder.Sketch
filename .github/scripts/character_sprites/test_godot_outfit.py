@@ -1,6 +1,8 @@
 """Bộ áo mặc định đi cùng PR đổi gói nguồn. Chạy script thật của ktmcli ở commit đã ghim, trên repo Resources giả."""
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,7 +14,7 @@ from zipfile import ZipFile
 import godot_migrate as migrate
 import godot_outfit as outfit
 from test_godot_delivery import picture
-from test_godot_export import old_pack
+from test_godot_export import ASTCENC, old_pack
 from test_godot_migrate import MigrateTests as Migrate
 
 BASE = {"base/actors.zip", "base/catalog.json"}
@@ -92,6 +94,40 @@ class OutfitTests(Migrate):
         self.merge()
         self.valid()
         self.assertNotEqual(self.read("base/actors.zip"), actors)
+
+    def test_astc_outfit_follows_the_png_one(self):
+        """Bản ASTC được làm lại cùng bản PNG, giữ mục của gói khác, và client không phải lùi về PNG."""
+        table, path = outfit.ASTC_TABLE, outfit.ASTC[0]
+        other = {"source": "cũ", "item": "astc4x4/base/outfit.zip"}
+        self.commit({table: json.dumps({"actors": {"source": "cũ", "item": path}, "outfit": other}), path: b"cu", other["item"]: b"giu"})
+        with mock.patch.dict(os.environ, ASTCENC=str(ASTCENC)):
+            self.migrate("Male/Armor", "--sets", "armor00")
+            self.assertLessEqual({table, path}, self.changed("godot", "migrate/atlas-1"))
+            self.merge()
+            self.migrate("Male/Armor", "--sets", "armor00")
+            self.assertEqual(self.pulls, [])
+            # Bản ASTC trên nhánh đích bị lệch: chạy lại thì sửa, dù không gói lớp nào đổi.
+            good = self.read(path)
+            stale = json.loads(self.read(table))
+            stale["actors"]["source"] = "lệch"
+            self.commit({table: json.dumps(stale), path: b"cu"})
+            self.migrate("Male/Armor", "--sets", "armor00")
+            self.assertEqual({table, path}, self.changed("godot", self.pulls[0]["head"]["ref"]))
+            self.merge()
+            self.assertEqual(self.read(path), good)
+        raw = self.read("base/actors.zip")
+        self.assertEqual(json.loads(self.read(table)),
+                         {"actors": {"source": hashlib.sha256(raw).hexdigest(), "item": path}, "outfit": other})
+        with ZipFile(io.BytesIO(raw)) as old, ZipFile(io.BytesIO(self.read(path))) as new:
+            before, after, info = json.loads(old.read("index.json")), json.loads(new.read("index.json")), json.loads(new.read("texture.json"))
+            self.assertEqual(set(new.namelist()), {"index.json", "texture.json", *(name + ".astc" for name in before)})
+            for name, clip in before.items():
+                shape = lambda c: [[row[2:] for row in pose] for pose in c["poses"]]
+                self.assertEqual(shape(clip), shape(after[name]))
+                width, height = info[name]["width"], info[name]["height"]
+                self.assertEqual(len(new.read(name + ".astc")), 16 + (width + 3) // 4 * ((height + 3) // 4) * 16)
+                self.assertTrue(all(x >= 0 and y >= 0 and x + w <= width and y + h <= height
+                                    for pose in after[name]["poses"] for x, y, w, h, *_ in pose))
 
     def test_other_clothes_leave_the_outfit_alone(self):
         self.migrate("Male/Armor", "--sets", "armor09")
