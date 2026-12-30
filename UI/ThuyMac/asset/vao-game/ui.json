@@ -79,6 +79,41 @@
    "rong": 180,
    "cao": 140
   },
+  "dn_google": {
+   "tam": "nut_vao",
+   "rong": 176,
+   "cao": 176
+  },
+  "dn_apple": {
+   "tam": "nut_vao",
+   "rong": 176,
+   "cao": 176
+  },
+  "dn_facebook": {
+   "tam": "nut_vao",
+   "rong": 176,
+   "cao": 176
+  },
+  "dn_tay_cam": {
+   "tam": "nut_vao",
+   "rong": 176,
+   "cao": 176
+  },
+  "thoi_thong_bao": {
+   "tam": "nut_vao",
+   "rong": 280,
+   "cao": 300
+  },
+  "thoi_ho_tro": {
+   "tam": "nut_vao",
+   "rong": 280,
+   "cao": 300
+  },
+  "thoi_cai_dat": {
+   "tam": "nut_vao",
+   "rong": 280,
+   "cao": 300
+  },
   "the_nv": {
    "tam": "the",
    "rong": 800,
@@ -154,12 +189,14 @@
    "chung/o_nhap_toi",
    "chung/o_tick*",
    "chung/tab_doc*",
+   "vao-game/dn_*",
    "vao-game/logo",
    "vao-game/mat_an",
    "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/thoi_*"
   ],
   "5": [
    "chung/cuon_*",
@@ -168,13 +205,15 @@
    "chung/o_nhap_toi",
    "chung/tab_doc*",
    "vao-game/dien_thoai",
+   "vao-game/dn_*",
    "vao-game/email",
    "vao-game/logo",
    "vao-game/mat_an",
    "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/thoi_*"
   ],
   "6": [
    "chung/cuon_*",
@@ -183,26 +222,30 @@
    "chung/o_nhap_toi",
    "chung/tab_doc*",
    "vao-game/dien_thoai",
+   "vao-game/dn_*",
    "vao-game/email",
    "vao-game/logo",
    "vao-game/mat_an",
    "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/thoi_*"
   ],
   "7": [
    "chung/khung_hop_thoai",
    "chung/nut_chinh",
    "chung/o_nhap_toi",
    "chung/tab_doc*",
+   "vao-game/dn_*",
    "vao-game/email",
    "vao-game/logo",
    "vao-game/mat_an",
    "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/thoi_*"
   ],
   "8": [
    "chung/bien_tieu_de",
