@@ -18,25 +18,26 @@ uniform vec3 giua : source_color = vec3(0.20, 0.66, 0.16); // Màu chính
 uniform vec3 sang : source_color = vec3(0.78, 1.0, 0.52); // Màu sáng
 group_uniforms;
 
-float khoi(vec2 p,vec2 d){return texture(nhieu,p*0.0078+d).r*0.62+texture(nhieu,p*0.0156+d*2.0+0.3).r*0.38;}
+// khói mềm: nhiều cụm tròn chồng lên nhau, mép tan dần vào nền; không viền, không chia dải
 void fragment(){
-	vec2 p=diem(UV);float R=ban_kinh;vec4 o=vec4(0.0);
-	vec2 u=vec2(cos(huong),sin(huong)),q=vec2(dot(p,u),dot(p,vec2(-u.y,u.x)));
-	if(dan_bay>0.5){
-		// nhiễu trôi trọn một vòng ảnh nên nối liền khi lặp
-		float a=khoi(q,vec2(t,0.1)),b=khoi(q+31.0,vec2(t,0.6));vec2 k=q+vec2(a-0.5,b-0.5)*cuon*2.0;
-		float x=k.x/R,be=mix(0.16,0.52,smoothstep(-1.5,0.35,x))*sqrt(max(0.0,1.0-pow(max(x-0.25,0.0)/0.62,2.0))),e=(1.0-smoothstep(be*0.25,max(be,0.02),abs(k.y)/R))*smoothstep(-1.55,-0.5,x)*step(x,0.88);
-		o=lop(clamp(e*(0.42+0.95*a),0.0,1.0)*khoi_day*0.95,toi,giua,sang,0.78);
-		float l=exp(-dot(k-vec2(R*0.30,0.0),k-vec2(R*0.30,0.0))/(R*R*0.075))*loi_sang;o=tren(vec4(mix(giua,sang,0.85)*l,l*0.72)*min(1.0,0.7+0.3*b),o);
-	}else{
-		float no=ra(t/0.5),a=khoi(p,vec2(hat_giong,t*0.35)),b=khoi(p+47.0,vec2(0.2,t*0.30));vec2 k=p+vec2(a-0.5,b-0.5)*cuon*3.0*(0.5+t);float r=length(k),Rn=R*(0.30+0.66*no);
-		float e=(1.0-smoothstep(Rn*0.45,Rn,r))*(0.50+0.85*a),ho=smoothstep(muot(0.35,1.0,t)*1.05-0.22,muot(0.35,1.0,t)*1.05,b+0.10);
-		float nong=1.0-muot(0.15,0.65,t);o=lop(clamp(e*(0.62+0.45*nong)*khoi_day,0.0,1.0),toi,giua,sang,0.86)*ho;
-		float l=exp(-r*r/(Rn*Rn*0.30))*nong*loi_sang;l=min(l,1.0);o=tren(vec4(mix(giua,sang,0.8)*l,l*0.75),o);
-		if(giot>0.0){float s=0.0;for(float i=0.0;i<24.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong*5.0),z2=bam(i*2.3+9.0);float gg=z.x*PI2;s+=1.0-smoothstep(0.8,1.6,length(p-vec2(cos(gg),sin(gg))*R*(0.45+0.52*z.y)*no)/(1.0+1.4*z2.x));}
-			s=min(s*giot,1.0)*muot(0.08,0.2,t)*(1.0-muot(0.45,0.85,t));o=tren(vec4(mix(giua,sang,0.6)*s,s*0.9),o);}
-		vec2 e2=abs(p);float ch=(exp(-dot(e2,e2)/(R*R*0.018))+exp(-e2.x*0.55-e2.y*0.09)+exp(-e2.y*0.55-e2.x*0.09))*chop*(1.0-muot(0.08,0.32,t));ch=min(ch,1.0);o=tren(vec4(mix(sang,vec3(1.0),0.8)*ch,ch*0.92),o);
-		o*=1.0-muot(0.84,1.0,t);
+	vec2 p=diem(UV);float R=ban_kinh;vec4 o=vec4(0.0);bool bay=dan_bay>0.5;
+	vec2 u=vec2(cos(huong),sin(huong)),q=bay?vec2(dot(p,u),dot(p,vec2(-u.y,u.x))):p,tr=bay?vong(0.05):vec2(hat_giong,-t*0.10);
+	vec2 nh=vec2(texture(nhieu,q*0.0068+tr).r,texture(nhieu,q*0.0068+vec2(0.43,0.17)-tr).r)-0.5;
+	float n2=texture(nhieu,xoay(0.7)*q*0.0083+tr+0.6).r*0.62+texture(nhieu,xoay(2.1)*q*0.0231-tr+0.2).r*0.38;n2=clamp((n2-0.5)*1.35+0.5,0.0,1.0);
+	float no=bay?1.0:0.42+0.58*ra(t/0.55),am=0.0,sg=0.0;
+	for(float i=0.0;i<14.0;i+=1.0){
+		vec2 z=bam(i*7.3+hat_giong),z2=bam(i*3.9+4.0),c;float co_;
+		if(bay){float s=fract((i+z.x*0.6)/14.0+t);co_=R*mix(0.44,0.30,s)*(0.8+0.4*z.y);c=vec2(R*mix(0.55,-1.35,s),(z2.x-0.5)*R*mix(0.35,0.85,s));float hi=smoothstep(0.0,0.12,s)*(1.0-smoothstep(0.50,1.0,s));vec2 d=(q-c+nh*cuon*1.6)/co_;float e=exp(-dot(d,d)*1.7)*hi;am+=e*(0.5+0.4*z2.y);sg+=e*mix(0.85,0.30,s);}
+		else{float g=i*2.39996+hat_giong,xa=sqrt((i+0.5)/14.0)*R*0.68*no;co_=R*0.46*(0.65+0.6*z.x)*no;c=vec2(cos(g),sin(g)*0.85)*xa-vec2(0.0,R*0.12*t*z2.x);vec2 d=(q-c+nh*cuon*2.2)/co_;float e=exp(-dot(d,d)*1.9);am+=e*(0.55+0.5*z2.x);sg+=e*clamp(0.5+dot(d,normalize(vec2(0.45,-0.62)))*0.55,0.0,1.0)*0.75;}
+	}
+	float mat=1.0-exp(-am*1.15*(0.35+1.15*n2)),tan_=bay?0.0:muot(0.45,1.0,t);mat*=mix(1.0,smoothstep(tan_*0.8-0.30,tan_*0.8+0.20,n2),step(0.001,tan_));
+	float s0=clamp(sg/max(am,0.25)*0.95+(n2-0.5)*0.45,0.0,1.0);vec3 c=mix(mix(toi,giua,smoothstep(0.10,0.55,s0)),sang,smoothstep(0.55,1.0,s0)*0.7);float a=min(mat*khoi_day*0.74,0.86);o=vec4(c*a,a*0.92);
+	vec2 w=q-(bay?vec2(R*0.30,0.0):vec2(0.0));float l=min(exp(-dot(w,w)/(R*R*(bay?0.07:0.12)))*loi_sang*(0.45+0.8*n2)*(bay?0.9:1.0-muot(0.12,0.55,t)),1.0);o=tren(vec4(mix(giua,sang,0.75)*l,l*0.62),o);
+	if(!bay){
+		if(giot>0.0){float s=0.0;for(float i=0.0;i<34.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong*5.0),z2=bam(i*2.3+9.0);float g=z.x*PI2;s+=dom(p-vec2(cos(g),sin(g))*R*(0.30+0.75*z.y)*ra(t/0.45),1.2+1.6*z2.x)*(0.4+0.6*z2.y);}
+			s=min(s*giot,1.0)*muot(0.04,0.14,t)*(1.0-muot(0.45,0.85,t));o=cong(o,vec4(mix(giua,sang,0.7)*s,s*0.7));}
+		vec2 e2=abs(p);float ch=min((exp(-dot(e2,e2)/(R*R*0.020))+exp(-e2.x*0.60-e2.y*0.085)+exp(-e2.y*0.60-e2.x*0.085))*chop*(1.0-muot(0.10,0.36,t)),1.0);o=tren(vec4(mix(sang,vec3(1.0),0.8)*ch,ch*0.85),o);
+		o*=muot(-0.06,0.05,t)*(1.0-muot(0.80,1.0,t));
 	}
 	COLOR=cuoi(o)*COLOR.a;
 }
