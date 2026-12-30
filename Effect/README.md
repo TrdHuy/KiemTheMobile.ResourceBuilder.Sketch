@@ -155,7 +155,7 @@ Vật thể vẽ thang xám theo đúng dáng hình gốc, nhiều vật một t
 - `poses.json`: mỗi khung là `[x, y, rộng, cao, dx, dy]`, `dx, dy` tính từ điểm đặt hiệu ứng.
 - `clip.astc` và `texture.json` theo [định dạng version 1](../tools/godot_atlas/README.md#định-dạng-version-1). Dùng chung bộ xếp atlas và bộ nén ở `tools/godot_atlas`.
 - `texture.json` của gói hiệu ứng có thêm khóa `nguon`: mã băm SHA-256 của mọi thứ quyết định hình (thông số đã ghép với file gốc, shader, khuôn, ảnh nhiễu và phiên bản công cụ). Client bỏ qua khóa này.
-- Client trộn hình kiểu thường, nên công cụ đổi màu đã nhân alpha sang alpha thường với `a' = max(a, r, g, b)`. Quầng sáng vì vậy dịu hơn shader một chút.
+- Client trộn hình kiểu thường, nên công cụ đổi màu đã nhân alpha sang alpha thường với `a' = max(a, r, g, b)`. Quầng sáng vì vậy dịu hơn shader một chút. `a'` dưới 24/255 tắt dần, từ 8/255 trở xuống là trong suốt.
 - Bảng trên là skin `goc`. Skin khác giữ chỗ ở `skin/<phái>/<skin>/` và `astc4x4/skin/<phái>/<skin>/`, bên trong cùng đường dẫn gói như trên, chỉ gồm gói có đổi, và có chỉ mục riêng để client chỉ tải khi cần. Định dạng chỉ mục chốt ở ticket chọn skin.
 - Trong chỉ mục chỉ đổi các mục của gói có hình mới.
 - Gói trên nhánh đích có `nguon` trùng thì CI không vẽ lại, giữ nguyên byte.
