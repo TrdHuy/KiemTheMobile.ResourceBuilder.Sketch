@@ -176,7 +176,7 @@ CI dừng và không tạo PR khi:
 
 - file thông số, `skin.json` hoặc shader sai contract, hoặc skin đổi một hiệu ứng không có file gốc;
 - thiếu gói, thiếu hướng, có khung trống ở giữa, hoặc hình chạm mép ô vẽ;
-- hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau, cho 1% làm tròn;
+- hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau quá 15%;
 - atlas có cạnh quá 2048, hoặc hiệu ứng nặng quá trần bộ nhớ;
 - hàm nạp của ktmcli không đọc được gói.
 
