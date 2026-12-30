@@ -185,6 +185,22 @@ class ExportDeliveryTests(Resources):
         self.export(FreeRun="navy", FreeWalk="olive")
         self.assertEqual(self.pulls, [])
 
+    def test_description_shows_the_whole_branch(self):
+        """Mô tả nêu mọi thư mục của cả nhánh, kể cả phần do lượt trước đưa vào."""
+        self.export(FreeRun="navy")
+        self.assertIn(f"├─ astc4x4/character/{ARMOR}/  8 file", self.texts[0])
+        self.assertIn(f"/tree/sketch/male-armor00-1/character/{ARMOR}) | 8 sửa | Thân, tay, chân: 1 động tác × 8 hướng, bản PNG |", self.texts[0])
+        self.assertIn(f"[`astc4x4/character/{ARMOR}`]", self.texts[0])
+        self.assertIn("| 8 thêm | Thân, tay, chân: 1 động tác × 8 hướng, bản ASTC 4x4 |", self.texts[0])
+        self.assertIn(f"ví dụ `character/{ARMOR}/FreeRun_0.zip`", self.texts[0])
+        self.texts.clear()
+        self.export(FreeWalk="olive")
+        whole, note = self.texts
+        count = len(self.changed("godot", "sketch/male-armor00-1"))
+        self.assertIn(f"## Cấu trúc thay đổi: {count} file", whole)
+        self.assertIn("| 16 sửa | Thân, tay, chân: 2 động tác × 8 hướng, bản PNG |", whole)
+        self.assertNotIn("Cấu trúc thay đổi", note)
+
     def test_unchanged_pack_is_not_encoded_again(self):
         self.export(FreeRun="navy")
         self.merge()

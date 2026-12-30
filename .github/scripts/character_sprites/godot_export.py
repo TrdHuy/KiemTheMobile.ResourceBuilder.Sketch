@@ -7,7 +7,8 @@
 Chỉ đưa các layer thuộc thư mục chứa model.yml và các thư mục có asset.yml trỏ về nó.
 Các layer khác trong ZIP không được ghi sang.
 
-Khi PR đổi lớp của bộ áo mặc định thì base/actors.zip được ghép lại trong cùng commit, xem godot_outfit.py.
+Khi PR đổi lớp của bộ áo mặc định thì base/actors.zip và bản ASTC của nó được làm lại trong cùng commit, xem
+godot_outfit.py và godot_base.py.
 
 Mỗi gói có hai bản do tools/godot_atlas tạo: PNG ở character/ và ASTC 4x4 ở astc4x4/character/, mỗi bản một chỉ mục
 theo action. Khóa "textures" trong index/layers.json quyết định client có dùng ASTC hay không. Script không đụng tới khóa đó.
@@ -26,6 +27,7 @@ import sys
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 import godot_outfit
+import godot_report
 from legacy_profile import character
 from select_actions import select, pilot
 from variants import ADAPTER_REVISION, variant, adapter_files, config_key
@@ -358,7 +360,7 @@ class Target:
         before = self.listing(root)
         self.carry = {p: ours.get(p) for p in sorted(before.keys() | ours.keys()) if ours.get(p) != before.get(p)}
         if godot_outfit.ACTORS in self.carry:  # deliver ghép lại từ nhánh gốc mới, không gộp hai bản
-            for path in godot_outfit.BUILT:
+            for path in (*godot_outfit.BUILT, *godot_outfit.ASTC):
                 self.carry.pop(path, None)
         self.parents = [tip, self.parent]
         both = [p for p in self.carry if self.tree.get(p) not in (before.get(p), self.carry[p])]
@@ -525,7 +527,7 @@ def blob_id(data):
 
 
 OUTFIT = ("Bộ áo mặc định trong `base/actors.zip` dùng các gói vừa đổi nên đã được ghép lại trong PR này, "
-          f"bằng `content_tree.py outfit` của ktmcli `{godot_outfit.COMMIT[:12]}`.")
+          f"bằng `content_tree.py outfit` của ktmcli `{godot_outfit.COMMIT[:12]}`. Bản ASTC của gói này được làm lại cùng lúc.")
 
 
 def body(places, names, warnings, origin, skipped, outfit=False):
@@ -594,25 +596,26 @@ def export(args):
             data = json.loads(z.read("manifest.json"))
             kinds.setdefault(data["provenance"].get("variant", "a3"), []).append(data["client_action"])
     text += "\n\n" + "\n".join(f"- ZIP `{kind}` · {', '.join(actions)}" for kind, actions in kinds.items())
+    # Mô tả PR luôn nói về cả nhánh, còn text chỉ nói về lượt này.
+    whole = godot_report.structure(target, commit, branch, repo) + "\n\n## Lượt xuất mới nhất\n\n" + text
     if opened:
         # Tiêu đề cũ chỉ nêu action của lượt đầu.
         pull = json.loads(gh(f"repos/{repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={
-            "title": opened[0]["title"].split(": ")[0] + ": nhiều action"}))
+            "title": opened[0]["title"].split(": ")[0] + ": nhiều action", "body": whole}))
     else:
         pull = json.loads(gh(f"repos/{repo}/pulls", "-X", "POST", body={
             "title": f"[sketch] Cập nhật {short}: {', '.join(names) if len(names) < 4 else f'{len(names)} action'}",
-            "head": branch, "base": args.base, "body": text}))
+            "head": branch, "base": args.base, "body": whole}))
     print(pull["html_url"])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
-            stream.write(f"## PR: {pull['html_url']}\n\n{text}\n")
-    # PR đã mở sẵn giữ mô tả cũ, mỗi lượt cập nhật có comment riêng.
-    parts = [text] if opened else []
+            stream.write(f"## PR: {pull['html_url']}\n\n{whole}\n")
+    # Mô tả bị lượt sau ghi đè nên mỗi lượt có comment riêng.
+    parts = [text]
     if not args.no_preview:
         os.environ["REPOSITORY_ID"] = str(pull["base"]["repo"]["id"])
         parts += [f"**{name}**\n\n![{name}]({attachment(name + '.gif', images[name])})" for name in names]
-    if parts:
-        gh(f"repos/{repo}/issues/{pull['number']}/comments", "-X", "POST", body={"body": "\n\n".join(parts)})
+    gh(f"repos/{repo}/issues/{pull['number']}/comments", "-X", "POST", body={"body": "\n\n".join(parts)})
 
 
 def main():

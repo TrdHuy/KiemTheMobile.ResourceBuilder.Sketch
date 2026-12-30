@@ -63,7 +63,10 @@ void fragment(){
 	// lá bùa đứng quanh vòng, sáu lá, xoay một phần sáu vòng thì trùng
 	if(la_bua>0.0){vec4 sau=vec4(0.0),tr=vec4(0.0);for(float i=0.0;i<6.0;i+=1.0){float g=(i+t+0.25)*PI2/6.0;vec2 c=vec2(cos(g),sin(g)*nghieng)*R*0.90-vec2(0.0,cao_bua*0.35),v=vec2(-sin(g),cos(g)*nghieng);float ng=max(abs(v.x),0.10)*sign(v.x+0.0001),x=(p.x-c.x)/ng,y=p.y-c.y-v.y/v.x*(p.x-c.x)*step(0.10,abs(v.x)),w=cao_bua*0.36;
 			vec2 e=vec2(x,y);float d=hop(e,vec2(w,cao_bua*0.5)),b=1.0-smoothstep(-0.6,0.6,d*max(abs(ng),0.35)),vi=(1.0-smoothstep(0.7,1.7,abs(d+2.2)*max(abs(ng),0.45)));
-			float ch=net_bua(e,w,cao_bua);
+			// nét chữ bùa: vài nét ngang, một nét dọc và vòng tròn
+			float yb=e.y/cao_bua,ch=abs(hop(e+vec2(0.0,cao_bua*0.17),vec2(w*0.50,cao_bua*0.10)));   // ấn vuông
+			ch=min(ch,min(hop(e+vec2(0.0,cao_bua*0.17),vec2(w*0.16,cao_bua*0.02)),hop(e+vec2(0.0,cao_bua*0.36),vec2(w*0.62,0.3))));
+			ch=min(ch,max(abs(e.x-w*0.42*(abs(fract(yb*5.0)*2.0-1.0)*2.0-1.0))*0.62,max(-0.02-yb,yb-0.40)*cao_bua));   // nét gấp khúc chạy xuống
 			float net_=1.0-smoothstep(0.5,1.5,ch*max(abs(ng),0.5)),soi=0.55+0.45*sin(g);vec4 la=vec4(tong(0.30+0.28*soi,toi,giua,sang)*b,b)*0.66;la=tren(vec4(mix(sang,vec3(1.0),0.4)*max(vi,net_)*b,max(vi,net_)*b)*0.95,la)*(0.60+0.40*soi);
 			float qb=exp(-max(d,0.0)/4.5)*0.25;la=tren(la,vec4(giua*qb,qb*0.4));if(sin(g)>0.0)tr=tren(la,tr);else sau=tren(la,sau);}
 		float hb=mix(1.0,bien(0.22,0.70),vao_ra);o=tren(sau*hb*min(la_bua,1.0),o);o=tren(tr*hb*min(la_bua,1.0),o);}
