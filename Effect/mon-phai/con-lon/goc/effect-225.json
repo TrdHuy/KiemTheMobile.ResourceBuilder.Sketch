@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Đạo Cốt Tiên Phong · ra chiêu",
+  "goi": ["effect/225"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 40],
+  "thong_so": {
+    "ban_kinh": 28,
+    "no_vong": 1.9,
+    "cao_cot": 136,
+    "dai_luon": 1,
+    "tu_khi": 0,
+    "mau_khi": "#ff9430",
+    "toi": "#a83c08",
+    "giua": "#ff9430",
+    "sang": "#fff0c8"
+  }
+}

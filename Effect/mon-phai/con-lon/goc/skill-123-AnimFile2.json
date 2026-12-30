@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Cuồng Lôi Chấn Địa · bay",
+  "goi": ["skill/123/AnimFile2"],
+  "shader": "sam-set",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 1024,
+  "lech": [6, 20],
+  "thong_so": {
+    "cao_set": 490,
+    "ban_kinh": 44,
+    "gay_khuc": 62,
+    "toi": "#8c6a08",
+    "giua": "#f6d650",
+    "sang": "#fffbe0"
+  }
+}

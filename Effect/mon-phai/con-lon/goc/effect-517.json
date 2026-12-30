@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Vô Nhân Vô Ngã · trạng thái 2",
+  "goi": ["effect/517"],
+  "shader": "linh-cau",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -136],
+  "thong_so": {
+    "ban_kinh": 9,
+    "vong_dia": 1.2,
+    "vanh_lan": 0,
+    "toi": "#1c30b4",
+    "giua": "#4c90ff",
+    "sang": "#e4f2ff"
+  }
+}

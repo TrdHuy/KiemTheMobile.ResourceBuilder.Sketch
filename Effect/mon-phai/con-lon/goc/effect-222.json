@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Ngạo Tuyết Tiếu Phong · ra chiêu",
+  "goi": ["effect/222"],
+  "shader": "loc-xoay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 66],
+  "thong_so": {
+    "vao_ra": 1,
+    "ban_kinh_day": 34,
+    "ban_kinh_mieng": 96,
+    "cao_loc": 200,
+    "so_vong": 7,
+    "day_vong": 5,
+    "mau_chan": "#5cc8dc",
+    "toi": "#5a5a8c",
+    "giua": "#c8c0e4",
+    "sang": "#ffffff"
+  }
+}

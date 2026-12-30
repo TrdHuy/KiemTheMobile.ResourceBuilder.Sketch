@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Lôi Đình Quyết · trạng thái",
+  "goi": ["effect/391"],
+  "shader": "tran-do",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 31],
+  "thong_so": {
+    "vao_ra": 0,
+    "ban_kinh": 52,
+    "buoc_quay": 1,
+    "nen_sang": 1.6,
+    "sao": 0.7,
+    "bui_sang": 0.8,
+    "toi": "#1e48c0",
+    "giua": "#4ca4fa",
+    "sang": "#e0f2ff"
+  }
+}

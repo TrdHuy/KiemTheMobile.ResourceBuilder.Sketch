@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Đạo Cốt Tiên Phong · nổ",
+  "goi": ["skill/125/AnimFile4"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 40],
+  "thong_so": {
+    "ban_kinh": 34,
+    "no_vong": 1.5,
+    "cao_cot": 160,
+    "cau_vong": 1,
+    "tu_khi": 0,
+    "dai_luon": 0.8,
+    "toi": "#a83c08",
+    "giua": "#ff9430",
+    "sang": "#fff0c8"
+  }
+}

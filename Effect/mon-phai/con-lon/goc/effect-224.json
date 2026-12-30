@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Thiên Tế Tấn Lôi · ra chiêu",
+  "goi": ["effect/224"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 42],
+  "thong_so": {
+    "ban_kinh": 52,
+    "no_vong": 1.4,
+    "cao_cot": 118,
+    "nghieng": 0.5,
+    "bat_giac_": 1,
+    "tu_khi": 0,
+    "than_cot": 0.7,
+    "mau_khi": "#ffc83c",
+    "toi": "#a85a08",
+    "giua": "#ffc83c",
+    "sang": "#fffbd0"
+  }
+}

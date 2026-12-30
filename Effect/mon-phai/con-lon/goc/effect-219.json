@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Thanh Phong Phù · ra chiêu",
+  "goi": ["effect/219"],
+  "shader": "bua-bay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, 28],
+  "thong_so": {
+    "toi": "#5c6c7c",
+    "giua": "#c4d2dc",
+    "sang": "#ffffff"
+  }
+}

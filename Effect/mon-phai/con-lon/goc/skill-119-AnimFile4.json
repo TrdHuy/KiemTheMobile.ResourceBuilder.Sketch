@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Cuồng Phong Sậu Điện · nổ",
+  "goi": ["skill/119/AnimFile4"],
+  "shader": "no-tia",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 9],
+  "thong_so": {
+    "ban_kinh": 88,
+    "nghieng": 0.8,
+    "so_tia": 16,
+    "toi": "#a83c08",
+    "giua": "#ff9430",
+    "sang": "#fff0c8"
+  }
+}

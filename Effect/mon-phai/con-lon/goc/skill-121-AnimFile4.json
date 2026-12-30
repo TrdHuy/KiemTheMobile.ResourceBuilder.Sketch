@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Ngạo Tuyết Tiếu Phong · nổ",
+  "goi": ["skill/121/AnimFile4"],
+  "shader": "khoi-doc",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-6, -8],
+  "thong_so": {
+    "ban_kinh": 50,
+    "toi": "#8a7418",
+    "giua": "#ecdc5c",
+    "sang": "#fffde0"
+  }
+}

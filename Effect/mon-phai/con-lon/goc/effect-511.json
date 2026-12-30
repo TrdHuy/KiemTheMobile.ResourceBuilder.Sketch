@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Thanh Phong Phù · trạng thái 2",
+  "goi": ["effect/511"],
+  "shader": "linh-cau",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 512,
+  "lech": [0, -146],
+  "thong_so": {
+    "ban_kinh": 13,
+    "sao_roi": 1
+  }
+}

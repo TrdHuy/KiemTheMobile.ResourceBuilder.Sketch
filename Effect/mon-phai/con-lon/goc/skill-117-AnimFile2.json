@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Hô Phong Pháp · bay",
+  "goi": ["skill/117/AnimFile2"],
+  "shader": "loc-xoay",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, 54],
+  "thong_so": {
+    "ban_kinh_day": 26,
+    "ban_kinh_mieng": 84,
+    "cao_loc": 180,
+    "day_vong": 5,
+    "set_trong": 0.8
+  }
+}

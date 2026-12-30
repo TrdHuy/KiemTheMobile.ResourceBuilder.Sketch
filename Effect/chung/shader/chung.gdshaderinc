@@ -99,3 +99,9 @@ vec4 dia_thai_cuc(vec2 p,float R,float w,vec3 toi,vec3 giua,vec3 sang){
 	vec3 trang=mix(mix(giua,sang,0.55),vec3(1.0),dai(0.20,0.80,0.42,khoi)*0.85),den=mix(toi*0.30,toi*0.62,dai(0.3,1.0,0.7,khoi));
 	return vec4(mix(den,trang,s)*tron,tron*0.96);
 }
+// nét chữ trên lá bùa cao `cao_`, nửa rộng w: ấn vuông ở trên, nét gấp khúc chạy xuống
+float net_bua(vec2 e,float w,float cao_){
+	float yb=e.y/cao_,ch=abs(hop(e+vec2(0.0,cao_*0.17),vec2(w*0.50,cao_*0.10)));
+	ch=min(ch,min(hop(e+vec2(0.0,cao_*0.17),vec2(w*0.16,cao_*0.02)),hop(e+vec2(0.0,cao_*0.36),vec2(w*0.62,0.3))));
+	return min(ch,max(abs(e.x-w*0.42*(abs(fract(yb*5.0)*2.0-1.0)*2.0-1.0))*0.62,max(-0.02-yb,yb-0.40)*cao_));
+}

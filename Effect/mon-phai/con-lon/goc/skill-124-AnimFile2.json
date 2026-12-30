@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Thiên Tế Tấn Lôi · bay",
+  "goi": ["skill/124/AnimFile2"],
+  "shader": "sam-set",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, 40],
+  "thong_so": {
+    "cao_set": 144,
+    "so_tia": 3,
+    "xoe": 56,
+    "day_set": 1.8,
+    "gay_khuc": 22,
+    "ban_kinh": 38,
+    "toi": "#a85a08",
+    "giua": "#ffc83c",
+    "sang": "#fffbd0"
+  }
+}

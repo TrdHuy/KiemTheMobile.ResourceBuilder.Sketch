@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Cuồng Phong Sậu Điện · bay",
+  "goi": ["skill/119/AnimFile2"],
+  "shader": "loc-xoay",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, 52],
+  "thong_so": {
+    "ban_kinh_day": 32,
+    "ban_kinh_mieng": 76,
+    "cao_loc": 190,
+    "so_vong": 7,
+    "day_vong": 4,
+    "set_trong": 1,
+    "manh_vun": 1.2,
+    "mau_chan": "#8cb4f0",
+    "toi": "#7a5a14",
+    "giua": "#e6cf78",
+    "sang": "#fffbe0"
+  }
+}

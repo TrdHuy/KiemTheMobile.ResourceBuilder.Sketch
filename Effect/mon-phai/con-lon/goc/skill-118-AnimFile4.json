@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Thanh Phong Phù · nổ",
+  "goi": ["skill/118/AnimFile4"],
+  "shader": "bua-bay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, 16],
+  "thong_so": {
+    "ha_xuong": 1,
+    "toi": "#5c6c7c",
+    "giua": "#c4d2dc",
+    "sang": "#ffffff"
+  }
+}

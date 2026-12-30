@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Côn Lôn · Vô Nhân Vô Ngã · nổ",
+  "goi": ["skill/335/AnimFile4"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 34],
+  "thong_so": {
+    "ban_kinh": 80,
+    "nghieng": 0.58,
+    "so_dai": 5,
+    "lech_mat": 0.07,
+    "be_rong": 0.1,
+    "vong_nen": 1.2,
+    "bui_sang": 1.3,
+    "toi": "#5a7a1c",
+    "giua": "#c4d85c",
+    "sang": "#fbffd8"
+  }
+}
