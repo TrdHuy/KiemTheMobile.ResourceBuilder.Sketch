@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Mục Dã Lưu Tinh · bay",
+  "goi": ["skill/86/AnimFile2"],
+  "shader": "mui-bang",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -15],
+  "thong_so": {
+    "dai_mui": 140,
+    "day_mui": 4.5,
+    "duoi_khi": 0.5,
+    "vach_ngang": 1.2,
+    "cao_vach": 17,
+    "hao_quang": 0.7,
+    "toi": "#3c249c",
+    "giua": "#9478f4",
+    "sang": "#f4ecff"
+  }
+}

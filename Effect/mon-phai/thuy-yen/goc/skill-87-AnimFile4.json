@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Băng Tung Vô Ảnh · nổ",
+  "goi": ["skill/87/AnimFile4"],
+  "shader": "hoa-tuyet",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -24],
+  "thong_so": {
+    "ban_kinh": 92,
+    "so_hoa": 13,
+    "co_hoa": 15,
+    "roi": 16,
+    "suong": 0.9,
+    "gai_bang": 1,
+    "so_gai": 20,
+    "chop": 1,
+    "toi": "#2028b8",
+    "giua": "#5a86fa",
+    "sang": "#e8f2ff"
+  }
+}

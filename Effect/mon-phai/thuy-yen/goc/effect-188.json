@@ -1,0 +1,28 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Tuyết Ảnh · ra chiêu",
+  "goi": ["effect/188"],
+  "shader": "hoa-tuyet",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-3, -30],
+  "thong_so": {
+    "ban_kinh": 66,
+    "det": 1,
+    "so_hoa": 12,
+    "co_hoa": 8,
+    "toe": 0,
+    "roi": 90,
+    "suong": 1.2,
+    "xo_tia": 0,
+    "chop": 0,
+    "vong_dat": 0.9,
+    "ha_vong": 62,
+    "hat_tuyet": 1.8,
+    "toi": "#3c249c",
+    "giua": "#8474f0",
+    "sang": "#d4c8ff"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Băng Tâm Ngọc Lăng · trạng thái",
+  "goi": ["effect/492"],
+  "shader": "vanh-gai",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [7, -6],
+  "thong_so": {
+    "ban_kinh": 52,
+    "dai_gai": 38,
+    "may": 0.9,
+    "do_ruc": 1.25
+  }
+}

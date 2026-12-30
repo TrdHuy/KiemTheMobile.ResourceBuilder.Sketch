@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Băng Tung Vô Ảnh · ra chiêu",
+  "goi": ["effect/193"],
+  "shader": "dai-xoay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, -16],
+  "thong_so": {
+    "ban_kinh": 72,
+    "nghieng": 0.78,
+    "so_dai": 6,
+    "lech_mat": 1.05,
+    "be_rong": 0.045,
+    "duoi": 0.85,
+    "vong_nen": 0.75,
+    "bui_sang": 1.4,
+    "toon": 0.2,
+    "vien": 0.2,
+    "toi": "#1c2ca8",
+    "giua": "#4c8cf0",
+    "sang": "#eaf4ff"
+  }
+}

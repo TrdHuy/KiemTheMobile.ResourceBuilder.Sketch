@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Bích Hải Triều Sinh · bay",
+  "goi": ["skill/81/AnimFile2"],
+  "shader": "luoi-khi",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [16, -12],
+  "thong_so": {
+    "nua_cao": 48,
+    "day_luoi": 16,
+    "do_cong": 0.8,
+    "so_luoi": 2,
+    "cach": 26,
+    "dai_duoi": 44,
+    "duoi_khi": 0.8,
+    "tan_lua": 2,
+    "toon": 0.3,
+    "vien": 0.2,
+    "toi": "#1450b4",
+    "giua": "#4cc4f4",
+    "sang": "#eafcff"
+  }
+}

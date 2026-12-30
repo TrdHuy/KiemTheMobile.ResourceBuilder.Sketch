@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Phong Quyển Tàn Tuyết · bay",
+  "goi": ["skill/80/AnimFile2"],
+  "shader": "mui-bang",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -8],
+  "thong_so": {
+    "dai_mui": 124,
+    "day_mui": 6,
+    "vong_quan": 1,
+    "ban_kinh_vong": 15,
+    "toi": "#1450b4",
+    "giua": "#4cc4f4",
+    "sang": "#eafcff"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Phong Hoa Tuyết Nguyệt · bay",
+  "goi": ["skill/85/AnimFile2"],
+  "shader": "song-lo-xo",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [-10, -6],
+  "thong_so": {
+    "dai_song": 112,
+    "bien_do": 32,
+    "so_vong": 5
+  }
+}

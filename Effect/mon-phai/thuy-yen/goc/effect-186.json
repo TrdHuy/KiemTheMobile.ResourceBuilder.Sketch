@@ -1,0 +1,29 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Phong Quyển Tàn Tuyết · ra chiêu",
+  "goi": ["effect/186"],
+  "shader": "vong-chong",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [7, 44],
+  "hat_giong": 2,
+  "thong_so": {
+    "ban_kinh": 50,
+    "nghieng": 0.5,
+    "so_tang": 5,
+    "cao_tang": 108,
+    "nga_tang": 0.35,
+    "day_vong": 0.8,
+    "cot_sang": 1.5,
+    "song_dat": 0.6,
+    "rong_song": 1.3,
+    "sao": 1.2,
+    "toon": 0.3,
+    "mau_dat": "#4cc4f4",
+    "toi": "#2028b8",
+    "giua": "#5a86fa",
+    "sang": "#e8f2ff"
+  }
+}

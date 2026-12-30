@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Mục Dã Lưu Tinh · nổ",
+  "goi": ["skill/86/AnimFile4"],
+  "shader": "vong-set",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -10],
+  "thong_so": {
+    "ban_kinh": 40,
+    "rong_ngang": 1.22,
+    "ruot": 1.2,
+    "vong_ngoai": 0.5,
+    "tia_set": 0.3,
+    "chop": 1.8,
+    "khi_cuon": 0.8,
+    "vun": 2,
+    "toon": 0.2,
+    "toi": "#3c249c",
+    "giua": "#9478f4",
+    "sang": "#f4ecff"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Phong Quyển Tàn Tuyết · nổ",
+  "goi": ["skill/80/AnimFile4"],
+  "shader": "bong-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, 4],
+  "thong_so": {
+    "ban_kinh": 64,
+    "so_bong": 8,
+    "co_bong": 0.36,
+    "chop_sao": 0.9,
+    "sao": 1.8,
+    "vao_ra": 1,
+    "toon": 0.25,
+    "mau_hai": "#a878f8",
+    "toi": "#1450b4",
+    "giua": "#4cc4f4",
+    "sang": "#eafcff"
+  }
+}

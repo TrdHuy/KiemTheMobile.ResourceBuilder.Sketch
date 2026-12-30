@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Tương Tư · trạng thái",
+  "goi": ["effect/493"],
+  "shader": "loc-xoay",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 512,
+  "lech": [3, 54],
+  "thong_so": {
+    "ban_kinh_day": 52,
+    "ban_kinh_mieng": 42,
+    "cao_loc": 165,
+    "so_vong": 6,
+    "day_vong": 3.5,
+    "than_loc": 1,
+    "bui_day": 1.4,
+    "manh_vun": 1.8,
+    "toon": 0.15,
+    "vien": 0.2,
+    "mau_chan": "#2c78ff",
+    "toi": "#1438c0",
+    "giua": "#2c98fc",
+    "sang": "#a0dcff"
+  }
+}

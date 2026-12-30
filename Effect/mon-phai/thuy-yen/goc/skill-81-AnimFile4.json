@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Bích Hải Triều Sinh · nổ",
+  "goi": ["skill/81/AnimFile4"],
+  "shader": "hoa-tuyet",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -10],
+  "thong_so": {
+    "ban_kinh": 74,
+    "det": 0.84,
+    "so_hoa": 0,
+    "roi": 6,
+    "suong": 0.7,
+    "xo_tia": 0.7,
+    "gai_bang": 1,
+    "so_gai": 28,
+    "chop": 1.1,
+    "hat_tuyet": 2,
+    "toi": "#0c7c98",
+    "giua": "#48dce8",
+    "sang": "#ecffff"
+  }
+}
