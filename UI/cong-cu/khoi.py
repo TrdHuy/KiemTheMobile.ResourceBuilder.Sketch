@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Thêm khối nổi vào món đã cắt: viền vát, ánh kim, bóng đổ, nướng sẵn trong hình nên client không cần shader (KiemTheMobile#300).
 
-    khoi.py UI/<Style> --muc vua --ra <thư mục>     ghi asset/<nhóm> đã thêm khối ra ngoài repo để xem thử
+    khoi.py UI/<Style> --muc vua --ra <thư mục>     ghi asset/<nhóm> đã thêm khối ra ngoài repo để xem thử, bỏ --muc thì lấy mức đang dùng
 
-Tham số ở cau-hinh/khoi.json. Bản chính thức do cat.py áp khi khóa `dung` ghi tên mức. Cần pillow numpy scipy."""
+Hình trong asset/ luôn là bản phẳng. Khối chỉ được thêm lúc CI đóng gói sang Godot (ui_godot_export.py), theo mức ghi ở khóa `dung`
+của cau-hinh/khoi.json. Cần pillow numpy scipy."""
 import argparse, json, shutil
 from fnmatch import fnmatch
 from pathlib import Path
@@ -118,17 +119,20 @@ def noi_le(m, hinh, le):
             m['lat'] = [u + v for u, v in zip(m['lat'], le)]
 
 
+def ap(b, ra, muc=None):
+    """Ghi các nhóm có món được thêm khối vào ra/<nhóm>. Trả {nhóm: số byte RGBA trước và sau}, trống khi không có mức nào."""
+    khoi = Khoi(b, muc)
+    if khoi.muc and khoi.muc not in khoi.d['muc']:
+        raise SystemExit(f"khoi.json không có mức {khoi.muc}, chỉ có: {', '.join(khoi.d['muc'])}")
+    co = {x.split('/')[0] for ds in khoi.d['mon'].values() for x in ds} if khoi.muc else ()
+    return {g: nhom(b, khoi, g, Path(ra) / g) for g in b.nhom if g in co}
+
+
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('style')
-    a.add_argument('--muc', required=True)
+    a.add_argument('--muc')
     a.add_argument('--ra', type=Path, required=True)
     a = a.parse_args()
-    b = Bo(a.style)
-    khoi = Khoi(b, a.muc)
-    if khoi.d['dung']:
-        raise SystemExit('asset/ đã có khối, áp nữa sẽ chồng hai lần. Đổi mức: sửa `dung` trong khoi.json rồi chạy cat.py')
-    for g in b.nhom:
-        if any(x.startswith(g + '/') for ds in khoi.d['mon'].values() for x in ds):
-            truoc, sau = nhom(b, khoi, g, a.ra / g)
-            print(f'{g}: RGBA {truoc / 1e6:.2f} -> {sau / 1e6:.2f} MB ({(sau - truoc) / 1e6:+.3f})')
+    for g, (truoc, sau) in ap(Bo(a.style), a.ra, a.muc).items():
+        print(f'{g}: RGBA {truoc / 1e6:.2f} -> {sau / 1e6:.2f} MB ({(sau - truoc) / 1e6:+.3f})')

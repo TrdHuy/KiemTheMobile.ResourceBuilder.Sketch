@@ -6,19 +6,13 @@
  "mon": {
   "khung": {
    "tam": "khung",
-   "rong": 1227,
-   "cao": 1210,
+   "rong": 1195,
+   "cao": 1176,
    "lat": [
-    207,
-    196,
-    207,
-    214
-   ],
-   "quang": [
-    16,
-    8,
-    16,
-    26
+    191,
+    188,
+    191,
+    188
    ]
   },
   "nen": {
@@ -28,87 +22,57 @@
   },
   "bien_tieu_de": {
    "tam": "nut",
-   "rong": 1010,
-   "cao": 184,
+   "rong": 992,
+   "cao": 164,
    "lat": [
-    207,
-    87,
-    207,
-    97
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    198,
+    82,
+    198,
+    82
    ]
   },
   "nut_chinh": {
    "tam": "nut",
-   "rong": 917,
-   "cao": 199,
+   "rong": 899,
+   "cao": 179,
    "lat": [
-    135,
-    95,
-    135,
-    105
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    126,
+    90,
+    126,
+    90
    ]
   },
   "nut_phu": {
    "tam": "nut",
-   "rong": 917,
-   "cao": 198,
+   "rong": 899,
+   "cao": 178,
    "lat": [
-    135,
-    94,
-    135,
-    104
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    126,
+    89,
+    126,
+    89
    ]
   },
   "nut_nguy_hiem": {
    "tam": "nut",
-   "rong": 917,
-   "cao": 200,
+   "rong": 899,
+   "cao": 180,
    "lat": [
-    135,
-    95,
-    135,
-    105
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    126,
+    90,
+    126,
+    90
    ]
   },
   "nut_khoa": {
    "tam": "nut",
-   "rong": 915,
-   "cao": 200,
+   "rong": 897,
+   "cao": 180,
    "lat": [
-    135,
-    95,
-    135,
-    105
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    126,
+    90,
+    126,
+    90
    ]
   },
   "o_thuong": {
@@ -209,36 +173,24 @@
   },
   "tab_ngang_chon": {
    "tam": "the",
-   "rong": 666,
-   "cao": 175,
+   "rong": 648,
+   "cao": 155,
    "lat": [
-    171,
-    67,
-    236,
-    77
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    162,
+    62,
+    227,
+    62
    ]
   },
   "tab_ngang": {
    "tam": "the",
-   "rong": 666,
-   "cao": 174,
+   "rong": 648,
+   "cao": 154,
    "lat": [
-    171,
-    67,
-    236,
-    77
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    162,
+    62,
+    227,
+    62
    ]
   },
   "tab_doc_chon": {
@@ -260,19 +212,13 @@
   },
   "tab_doc": {
    "tam": "the",
-   "rong": 639,
-   "cao": 203,
+   "rong": 621,
+   "cao": 183,
    "lat": [
-    133,
-    97,
-    257,
-    107
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    124,
+    92,
+    248,
+    92
    ]
   },
   "dong_ds": {
@@ -305,36 +251,24 @@
   },
   "nut_nho": {
    "tam": "the",
-   "rong": 212,
-   "cao": 210,
+   "rong": 194,
+   "cao": 190,
    "lat": [
-    57,
-    53,
-    57,
-    63
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    48,
+    48,
+    48,
+    48
    ]
   },
   "nhan_nho": {
    "tam": "the",
-   "rong": 418,
-   "cao": 128,
+   "rong": 400,
+   "cao": 108,
    "lat": [
-    109,
-    59,
-    109,
-    69
-   ],
-   "quang": [
-    9,
-    5,
-    9,
-    15
+    100,
+    54,
+    100,
+    54
    ]
   },
   "o_nhap": {
@@ -671,19 +605,13 @@
   },
   "khung_hop_thoai": {
    "tam": "khung_phu",
-   "rong": 467,
-   "cao": 401,
+   "rong": 435,
+   "cao": 367,
    "lat": [
-    120,
-    96,
-    120,
-    114
-   ],
-   "quang": [
-    16,
-    8,
-    16,
-    26
+    104,
+    88,
+    104,
+    88
    ]
   },
   "khung_noi_dung": {
@@ -814,17 +742,10 @@
    "chung/nut_cong",
    "chung/o_thuong",
    "hud/auto_*",
-   "hud/bang_chat",
    "hud/bang_muc",
    "hud/bang_muc_chat",
-   "hud/bang_nhiem_vu",
    "hud/bien_ban_do",
    "hud/bien_ten",
-   "hud/bt_auto_*",
-   "hud/bt_mau",
-   "hud/bt_noi",
-   "hud/bt_quai",
-   "hud/bt_the",
    "hud/can_*",
    "hud/cn_*",
    "hud/huy_hieu_*",
@@ -832,14 +753,10 @@
    "hud/khung_chan_dung",
    "hud/lop_hoi",
    "hud/nen_ky_nang_trong",
-   "hud/nen_ten_ban_do",
-   "hud/nen_vai",
    "hud/nut_auto",
-   "hud/nut_bang_hoi",
    "hud/nut_chat",
    "hud/nut_doi_*",
    "hud/nut_gan",
-   "hud/nut_hao_huu",
    "hud/nut_khinh_cong",
    "hud/nut_khoa_di_chuyen",
    "hud/nut_len_ngua",
@@ -859,7 +776,6 @@
   "15": [
    "chung/dau_check",
    "hud/bang_muc",
-   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -869,7 +785,6 @@
   "16": [
    "chung/dau_check",
    "hud/bang_muc",
-   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -880,8 +795,6 @@
    "chung/nut_cong",
    "chung/o_thuong",
    "hud/auto_*",
-   "hud/bt_auto_*",
-   "hud/bt_quai",
    "hud/can_*",
    "hud/lop_hoi",
    "hud/nen_ky_nang_trong",
@@ -902,7 +815,6 @@
   "23": [
    "chung/dau_check",
    "hud/bang_muc",
-   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",

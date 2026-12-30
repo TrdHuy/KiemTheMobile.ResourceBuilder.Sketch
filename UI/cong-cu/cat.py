@@ -6,7 +6,6 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 from bo import Bo
-from khoi import Khoi,noi_le
 def gan_o(a,c,r,n):
     """Gán từng mảng liền vào ô lưới gần nhất theo hàng rồi cột; tránh phụ thuộc vào lưới đều tuyệt đối."""
     H,W=a.shape
@@ -44,7 +43,7 @@ def khung(A,q,w,h):
     if (c:=(max(1,round(i.width*s)),max(1,round(i.height*s))))!=i.size: i=i.resize(c,Image.LANCZOS)
     v=Image.new('RGBA',(w,h)); v.paste(i,((w-i.width)//2,(h-i.height)//2)); return v
 def nhom(b,ten):
-    kho={}; K=Khoi(b); O=b.asset/ten/'mon'; O.mkdir(parents=True,exist_ok=True); CO,LAT=b.co,b.lat; tam={k:t for k,t in b.tam.items() if k.split('/')[0]==ten}
+    kho={}; O=b.asset/ten/'mon'; O.mkdir(parents=True,exist_ok=True); CO,LAT=b.co,b.lat; tam={k:t for k,t in b.tam.items() if k.split('/')[0]==ten}
     if tam: [p.unlink() for p in O.glob('*.png')]
     else: tam={'':None}
     for k,t in tam.items():
@@ -72,7 +71,6 @@ def nhom(b,ten):
             if n in LAT:   # quầng sáng mờ quanh thân: khi ghép phải nới ra ngoài đúng chừng này
                 m=np.asarray(i.convert('RGBA'))[...,3]>225; y,x=np.flatnonzero(m.mean(1)>.3),np.flatnonzero(m.mean(0)>.3); q=[int(x[0]),int(y[0]),int(i.width-1-x[-1]),int(i.height-1-y[-1])] if len(x) and len(y) else [0]*4
                 if n in b.quang: d['quang']=q
-            if t and (k:=K.kieu(ten,n)): i,le=K.dung(i,k); i.save(O/f'{n}.png',optimize=True); noi_le(d,i,le)   # khối nổi, xem khoi.json
             kho[n]=d
     json.dump({'schema':b.schema,'nhom':ten,'lat':'trái, trên, phải, dưới theo px của ảnh trong mon/','quang':'phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô','mon':kho,'man':{m:v for m,v in b.quy_uoc.man.items() if any(x.split('/')[0]==ten for x in v)}},open(b.asset/ten/'ui.json','w'),ensure_ascii=False,indent=1); print(ten,len(kho),'món')
 if __name__=='__main__':

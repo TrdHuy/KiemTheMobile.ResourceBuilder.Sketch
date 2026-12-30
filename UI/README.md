@@ -78,7 +78,7 @@ Muốn vẽ bằng `gen.py` thì thêm `cau-hinh/tam/<nhóm>.json`. Khi đó `ca
 | File | Khóa |
 |---|---|
 | `bo.json` | `ten`, `schema`, `nhom` (các nhóm style có), `font` (kiểu font và tên file, `ho` là họ font, `so_khong_deu` là các font có chữ số không cùng bề rộng), `mau_chu`; `ve` (ảnh mẫu và câu tả phong cách) chỉ cần khi dùng `gen.py`; `icon` chỉ cần khi có nhóm `icon` |
-| `khoi.json` | Chỉ cần khi muốn nướng khối nổi vào món: viền vát, ánh kim, bóng đổ. `loai` là tham số theo nhóm, `mon` ghi món nào thuộc nhóm nào, `muc` là các độ đậm. `cat.py` áp mức ghi ở `dung` lên hình cắt từ tấm gốc, trống thì giữ nguyên nét vẽ. Đổi mức: sửa `dung` rồi chạy `cat.py`, `xem.py`, `kiem.py` |
+| `khoi.json` | Chỉ cần khi muốn client nhận món có khối nổi: viền vát, ánh kim, bóng đổ. `loai` là tham số theo nhóm, `mon` ghi món nào thuộc nhóm nào, `muc` là các độ đậm. Hình trong `asset/` luôn là bản phẳng; CI đóng gói sang Godot mới thêm khối, theo mức ghi ở `dung`, trống thì để phẳng. Đổi mức chỉ cần sửa `dung` |
 | `font.json` | Chỉ cần khi dựng font bằng `dung_font.py`: tham số của từng font, khóa và giá trị mặc định ghi ở đầu script. `theo`: lấy tham số của font khác rồi ghi đè |
 | `lap.json` | `co`: cạnh dài nhất khi xuất, dòng sau đè dòng trước. `lat`: lề 9-slice theo tỉ lệ cạnh trái, trên, phải, dưới. `quang`: món có quầng sáng ngoài thân. `khung`: món phải đúng cỡ rộng, cao cho trước; `cat.py` giữ cả phần mép mờ và đặt món giữa khung. `nhan`: nhóm hình nhãn dán, gồm độ dày viền theo tỉ lệ cạnh và màu viền; `cat.py` đặt hình vào khung vuông rồi thêm viền |
 | `tam/<nhóm>.json` | Từng tấm: `kho` khổ ảnh, `luoi` cột và hàng, `ghi` câu thêm cho cả tấm (`@tên` lấy từ `ghi_chung`), `mon` tên và mô tả món theo thứ tự đọc. Tấm sau đè hình cùng tên của tấm trước. Khóa `ve` ở đầu file thay `ve` của `bo.json` cho riêng nhóm |
@@ -94,7 +94,7 @@ python cong-cu/gen.py ThuyMac hud/nen_man_chinh --lai --kem phac-thao.png   # g�
 python cong-cu/ghep_chu.py ThuyMac                      # ghép chữ, số lên tấm nền trống theo chu.json, chạy trước cat.py
 python cong-cu/cat.py ThuyMac nhan-vat                  # cắt tấm thành món và ghi ui.json
 python cong-cu/xem.py ThuyMac nhan-vat                  # vẽ bảng xem
-python cong-cu/khoi.py ThuyMac --muc vua --ra <thư mục> # xem thử khối nổi khi `dung` còn trống, ghi ra ngoài repo
+python cong-cu/khoi.py ThuyMac --muc vua --ra <thư mục> # xem thử một mức khối nổi, ghi ra ngoài repo
 python cong-cu/icon.py ThuyMac                          # ghép icon ứng dụng đủ cỡ
 python cong-cu/kiem.py ThuyMac                          # kiểm món như CI
 python cong-cu/font/dung_font.py ThuyMac NhanVat        # dựng một font từ nét gốc, bỏ tên thì dựng tất cả
