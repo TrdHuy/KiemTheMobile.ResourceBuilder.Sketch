@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thánh Hỏa Liêu Nguyên · ra chiêu",
+  "goi": ["effect/276"],
+  "shader": "khi-bung",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [4, 34],
+  "hat_giong": 3,
+  "thong_so": {
+    "ban_kinh": 88,
+    "gai": 0,
+    "xoan": 1,
+    "cao_len": 150,
+    "dam_khi": 1.1,
+    "vong_dat": 0.3,
+    "sao": 1,
+    "toi": "#10604c",
+    "giua": "#5ce0a0",
+    "sang": "#f6ffd8"
+  }
+}

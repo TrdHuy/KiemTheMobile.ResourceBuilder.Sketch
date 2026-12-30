@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Càn Khôn Đại Na Di · ra chiêu",
+  "goi": ["effect/275"],
+  "shader": "dai-xoay",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, 2],
+  "thong_so": {
+    "ban_kinh": 86,
+    "nghieng": 0.78,
+    "so_dai": 6,
+    "lech_mat": 0.05,
+    "cao_dai": 16,
+    "be_rong": 0.05,
+    "duoi": 0.8,
+    "vong_nen": 0.8,
+    "bui_sang": 2,
+    "toon": 0.2,
+    "vien": 0.1,
+    "toi": "#2c5c04",
+    "giua": "#a4e020",
+    "sang": "#fbffc8"
+  }
+}

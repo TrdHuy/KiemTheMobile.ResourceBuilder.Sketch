@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Long Thôn Thức · ra chiêu",
+  "goi": ["effect/270"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [4, 10],
+  "thong_so": {
+    "ban_kinh": 84,
+    "nghieng": 0.5,
+    "so_dai": 6,
+    "lech_mat": 0.12,
+    "cao_dai": 70,
+    "be_rong": 0.05,
+    "duoi": 0.8,
+    "vong_nen": 1,
+    "hat_cau": 1.2,
+    "co_hat": 5,
+    "bui_sang": 1.6,
+    "toi": "#2c5c04",
+    "giua": "#a4e020",
+    "sang": "#fbffc8"
+  }
+}

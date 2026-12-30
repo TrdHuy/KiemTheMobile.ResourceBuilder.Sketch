@@ -23,7 +23,7 @@ group_uniforms;
 
 vec3 sac(float x){vec3 c=0.5+0.5*cos(PI2*(x+vec3(0.02,0.36,0.68)));return mix(vec3(dot(c,vec3(0.333))),c,1.05);}
 void fragment(){
-	vec2 p=diem(UV);float A=ban_kinh*(0.70+0.30*ra(t/0.45)),B=ban_kinh*ti_le,env=muot(0.0,0.08,t)*(1.0-muot(0.86,1.0,t)),y=p.y/B;vec4 o=vec4(0.0);
+	vec2 p=diem(UV);float A=ban_kinh*(0.70+0.30*ra(t/0.45)),B=ban_kinh*ti_le,env=muot(0.0,0.08,t)*(1.0-muot(0.86,1.0,t)),y=p.y/B/mix(1.0+0.13*so_lop,1.0,xep_doc);vec4 o=vec4(0.0);
 	// cổng mọc từ dưới lên rồi rút dần về đỉnh
 	float hien=smoothstep(-0.10,0.10,y+1.1-2.4*(1.0-muot(0.02,0.34,t)))*(1.0-smoothstep(-0.18,0.10,y-1.15+2.2*muot(0.58,0.96,t)));
 	if(khi_dat>0.0){vec2 q=(p-vec2(0.0,B*0.80))/vec2(1.0,0.42);float r=length(q),n=texture(nhieu,q*0.0075+vec2(hat_giong,t*0.3)).r,Rk=ban_kinh*2.0*(0.45+0.55*ra(t/0.55));o=quang((1.0-smoothstep(Rk*0.25,Rk,r+(n-0.5)*Rk*0.6))*(0.4+0.8*n)*khi_dat*muot(0.12,0.38,t)*(1.0-muot(0.60,0.95,t)),toi,giua,sang,0.62);}

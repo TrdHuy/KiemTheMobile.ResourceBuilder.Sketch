@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Kim Qua Thiết Mã · trạng thái",
+  "goi": ["effect/43"],
+  "shader": "an-dia",
+  "vat": "an-rong",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 30],
+  "thong_so": {
+    "ban_kinh": 66,
+    "nghieng": 0.72,
+    "do_ro": 0.55,
+    "toi": "#045c40",
+    "giua": "#1cd49c",
+    "sang": "#d8fff0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Di Khí Phiêu Tung · ra chiêu",
+  "goi": ["effect/272"],
+  "shader": "cong-vong",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-8, -18],
+  "thong_so": {
+    "ban_kinh": 50,
+    "ti_le": 1.45,
+    "so_lop": 4,
+    "xep_doc": 0,
+    "cau_vong": 0.85,
+    "ruot": 1,
+    "tia_phun": 0,
+    "khi_dat": 1,
+    "sao": 1.6,
+    "vong_quay": 1,
+    "toi": "#0c5c24",
+    "giua": "#40d468",
+    "sang": "#eaffe0"
+  }
+}

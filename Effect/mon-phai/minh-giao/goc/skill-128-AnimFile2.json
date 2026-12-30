@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Phách Địa Thế · bay",
+  "goi": ["skill/128/AnimFile2"],
+  "shader": "vat-quay",
+  "vat": "chuy",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [-2, -8],
+  "thong_so": {
+    "dai_vat": 44,
+    "toi": "#2c5c04",
+    "giua": "#a4e020",
+    "sang": "#fbffc8"
+  }
+}

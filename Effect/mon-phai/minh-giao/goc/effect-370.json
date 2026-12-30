@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thánh Hỏa Lệnh Pháp · ra chiêu",
+  "goi": ["effect/370"],
+  "shader": "thanh-hoa-lenh",
+  "khung": 17,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -4],
+  "thong_so": {}
+}

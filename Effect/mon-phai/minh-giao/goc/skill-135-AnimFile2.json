@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thánh Hỏa Liêu Nguyên · bay",
+  "goi": ["skill/135/AnimFile2"],
+  "shader": "sao-lua",
+  "khung": 6,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-1, 24],
+  "thong_so": {
+    "ban_kinh": 16,
+    "dai_duoi": 170,
+    "vo_da": 0.3,
+    "toi": "#0c5c10",
+    "giua": "#30e03c",
+    "sang": "#e4ffc8"
+  }
+}
