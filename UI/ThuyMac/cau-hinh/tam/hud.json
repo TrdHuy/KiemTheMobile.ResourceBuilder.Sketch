@@ -76,6 +76,21 @@
    "pk_bang_hoi": "war banner, amber disc",
    "pk_thien_ac": "yin-yang symbol, slate disc",
    "pk_server": "two facing city gates, purple disc",
-   "pk_do_sat": "bloody crossed blades, crimson disc"}}
+   "pk_do_sat": "bloody crossed blades, crimson disc"}},
+  {"ten": "nen_man_chinh", "kho": "1024x1536", "luoi": [1, 4], "ghi": "Every object is EMPTY: no icons, no bars, no portrait, no tabs, no hanging tassel, no title plaque, no text. Dry matte rice paper, warm off-white #e8e2d6, never yellow. Objects 1 and 4 have no outline at all: their paper fades out to full transparency through soft torn brush texture.", "mon": {
+   "nen_vai": "wide soft patch of cream rice paper, 950 x 380 px, no border, all four edges dissolving smoothly into transparency, one faint grey ink bamboo sprig near the top right corner, the left half completely plain",
+   "bang_nhiem_vu": "quest panel, 740 x 518 px: slim black lacquered wood frame with a fine gold line inside and small gold scroll caps at the four corners, straight plain sides, opaque cream rice paper inside; grey ink bamboo leaves tucked in the top left, top right and bottom left inner corners, faint blue-grey ink mountains in the bottom right inner corner; all decoration stays within the outer quarter near each corner, the middle and the middle of all four sides are plain",
+   "bang_chat": "long low chat panel, 950 x 190 px: blue-black ink lacquer, one fine gold line along the top and one along the bottom, left end rough dry-brush, the left and middle completely plain; at the right third the ink breaks in dry-brush strokes into pale rice paper with an ink pavilion on a rocky mountain with a pine tree, its right edge fading to transparent; one small cream-gold cloud at the bottom left corner and one at the bottom right corner",
+   "nen_ten_ban_do": "soft patch of cream rice paper, 620 x 230 px, no border, all edges dissolving smoothly into transparency, dark ink bamboo leaves at the left edge, blue-grey ink mountains low in the bottom left and bottom right corners, the centre plain"}},
+  {"ten": "bieu_tuong_man_chinh", "kho": "1536x1024", "luoi": [3, 3], "ghi": "Objects 1, 2, 3 are the same round disc: identical 270 px diameter, identical dark-edged thin gold ring, only the colour and the symbol change; symbols are big and bold, readable at 30 px. Objects 4 and 5 use exactly the diamond button of the attached finished set: blue-black lacquer, thin gold border, small gold scroll cap on each of the four points, flat cream silhouette with a little jade shading, each 280 px. Objects 7 and 8 have no frame and no backing.", "mon": {
+   "bt_mau": "round disc, dark maroon red, one salmon pink heart",
+   "bt_noi": "round disc, deep blue, one white and pale blue curling wave swirl",
+   "bt_the": "round disc, dark moss green, one cream running man silhouette in side view with clear head, arms and legs",
+   "nut_hao_huu": "diamond button, two male friends standing shoulder to shoulder seen from the front, cream busts from the chest up, one with a topknot and one with a headband, no women, no flower",
+   "nut_bang_hoi": "diamond button, two hands in a firm horizontal handshake with wide robe cuffs left and right, cream",
+   "vong_phu": "very thin perfectly round ring, bronze gold with dark outer and inner line, 300 px diameter, the ring only 16 px thick, one small bead at the very top and one at the very bottom, no clouds, the centre is a fully transparent hole",
+   "bt_auto_pk": "two crossed straight chinese swords, points up, bold flat cream with thin dark ink outline, no tassels",
+   "bt_auto_train": "one straight chinese sword pointing to the upper right with one bold curved slash arc sweeping around it, flat cream with thin dark ink outline",
+   "bt_quai": "round disc of blue-black ink with a thin gold ring, one fierce cream dragon head in profile facing left with flowing mane, same dragon as on the diamond button of the attached finished set"}}
  ]
 }

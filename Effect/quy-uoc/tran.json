@@ -1,6 +1,11 @@
 {
-  "mot_huong": 600,
-  "muoi_sau_huong": 1024,
+  "trung_binh": 600,
+  "it_nhat": 10,
+  "canh_bao": {
+    "mot_huong": 600,
+    "muoi_sau_huong": 1024
+  },
+  "chan": 1536,
   "kho_lon": {
     "effect/157": 1360,
     "effect/160": 657,
