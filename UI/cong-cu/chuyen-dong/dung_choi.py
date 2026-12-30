@@ -18,7 +18,7 @@ def ghi_hinh(nguon, ten, ra, canh=0):
     im = Image.open(nguon).convert('RGBA' if ten != 'nen' else 'RGB')
     if canh and max(im.size) > canh:
         im.thumbnail((canh, canh), Image.LANCZOS)
-    im.save(ra / f"{ten.replace('/', '__')}.bin", 'WEBP', quality=90, lossless=ten == 'vet-muc', exact=True)
+    im.save(ra / f"{ten.replace('/', '__')}.bin", 'WEBP', quality=90, lossless=ten == 'vet_muc', exact=True)
 
 
 def main():
@@ -55,8 +55,8 @@ def main():
     trong = d / 'trong.bin'
     Image.new('RGBA', (4, 4)).save(trong, 'WEBP', lossless=True)
     ghi_hinh(a.nguoi or trong, 'nguoi', d)
-    for t in ('vet-muc', 'dau_an'):
-        ghi_hinh(asset / f'chuyen-dong/{t}.png', t, d)
+    for t in ('vet_muc', 'dau_an'):
+        ghi_hinh(asset / f'chuyen-dong/mon/{t}.png', t, d)
     font = json.loads((a.style / 'cau-hinh/bo.json').read_text())['font']
     for t in ('Title', 'Text'):
         shutil.copy(asset / f'font/{font[t]}.ttf', d / f'{t}.bin')
