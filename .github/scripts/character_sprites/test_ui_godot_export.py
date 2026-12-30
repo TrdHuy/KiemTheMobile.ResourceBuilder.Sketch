@@ -171,6 +171,29 @@ class UiExportTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "b.webp"):
             self.export(run="4")
 
+    def test_raised(self):
+        """Khối nổi chỉ có trong gói, theo mức ở khoi.json. Hình trong asset/ không đổi."""
+        flat = ui.build(self.style)
+        files = {p: p.read_bytes() for p in self.source.rglob("*") if p.is_file()}
+        config = json.loads((REAL / "ThuyMac/cau-hinh/khoi.json").read_bytes())
+        config["mon"] = {"nut": ["chung/nut"]}
+
+        def pack(level):
+            (self.style / "cau-hinh/khoi.json").write_text(json.dumps({**config, "dung": level}))
+            return ui.build(ui.raised(self.style, self.root / f"khoi-{level}"))
+        self.assertEqual(pack(""), flat)
+        strong = pack("dam")
+        self.assertEqual({g for g in flat if strong[g] != flat[g]}, {"chung"})
+        self.assertNotEqual(strong, pack("nhe"))
+        left, top, right, bottom = config["loai"]["nut"]["le"]
+        with ZipFile(io.BytesIO(strong["chung"])) as package:
+            self.assertEqual(json.loads(package.read("ui.json"))["mon"]["nut"],
+                             {"rong": 20 + left + right, "cao": 16 + top + bottom, "lat": [4 + left, 4 + top, 4 + right, 4 + bottom],
+                              "quang": [1 + left, 1 + top, 1 + right, 1 + bottom]})
+        with self.assertRaisesRegex(SystemExit, "không có mức"):
+            pack("sai")
+        self.assertEqual({p: p.read_bytes() for p in self.source.rglob("*") if p.is_file()}, files)
+
     def test_sounds(self):
         """Âm vào gói riêng nguyên từng byte, kèm bảng cho client. File hỏng thì dừng."""
         shutil.copytree(REAL / "ThuyMac/asset/am", self.source / "am")
