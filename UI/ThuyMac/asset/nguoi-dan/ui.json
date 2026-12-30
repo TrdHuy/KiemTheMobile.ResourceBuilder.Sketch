@@ -1,0 +1,39 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "nguoi-dan",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "hd_bach_thu_lam_1": {
+   "tam": "nhiem-vu",
+   "rong": 320,
+   "cao": 320
+  },
+  "hd_bach_thu_lam_2": {
+   "tam": "nhiem-vu",
+   "rong": 320,
+   "cao": 320
+  },
+  "hd_bach_thu_lam_3": {
+   "tam": "nhiem-vu",
+   "rong": 320,
+   "cao": 320
+  },
+  "hd_long_ngu": {
+   "tam": "nhiem-vu",
+   "rong": 320,
+   "cao": 320
+  },
+  "hd_tho_san": {
+   "tam": "nhiem-vu",
+   "rong": 320,
+   "cao": 320
+  },
+  "hd_dieu_tu": {
+   "tam": "nhiem-vu",
+   "rong": 320,
+   "cao": 320
+  }
+ },
+ "man": {}
+}

@@ -27,7 +27,9 @@
   [112, ["nv_nhan", "nv_tra", "co_bang", "tinh_anh", "boss"]],
   [170, ["o_cap"]],
   [300, ["thanh_doi", "thanh_don", "thanh_boss"]],
-  [96, ["bieu-cam/*"]]
+  [96, ["bieu-cam/*"]],
+  [220, ["huong-dan/*"]],
+  [320, ["nguoi-dan/*"]]
  ],
  "nhan": {"bieu-cam": [0.032, "#fff6e2"]},
  "khung": {

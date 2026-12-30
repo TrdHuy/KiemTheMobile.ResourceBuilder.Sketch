@@ -1,0 +1,24 @@
+{
+ "ghi_chung": {
+  "nguoi": "Each object is one perfectly round opaque painted disc about 430 px across, all exactly the same size, painted right to its clean circular edge, NO frame, NO ring, NO border. Inside: head and shoulders bust of one adult character, face large and centred, eyes at the same height in every disc, head fully inside the disc, behind it a very pale misty ink mountain on rice paper. Hand-painted ink outline with soft muted watercolour, modest layered wuxia clothing."
+ },
+ "tam": [
+  {
+   "ten": "nhiem-vu",
+   "kho": "1536x1024",
+   "luoi": [
+    3,
+    2
+   ],
+   "ghi": "@nguoi",
+   "mon": {
+    "hd_bach_thu_lam_1": "kind wise woman in her thirties, leader of a rebel village, long black hair half up with a plain silver hairpin, pale violet and white layered robe, gentle smile",
+    "hd_bach_thu_lam_2": "composed heroic woman in her thirties, black hair in a high knot with a violet ribbon, white robe with a violet collar, calm determined eyes",
+    "hd_bach_thu_lam_3": "warm motherly woman in her early forties, black hair in a low bun with a small violet flower, violet robe with white inner collar, reassuring look",
+    "hd_long_ngu": "dignified old village elder with long white beard and white hair in a topknot, pale grey-blue robe",
+    "hd_tho_san": "weathered hunter in his forties, fur collar, short beard, brown headband",
+    "hd_dieu_tu": "young swordsman in a straw rain hat, indigo robe, friendly look"
+   }
+  }
+ ]
+}
