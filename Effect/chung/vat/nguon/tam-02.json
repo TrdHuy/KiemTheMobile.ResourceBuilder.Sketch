@@ -31,31 +31,56 @@
     },
     {
       "ten": "quan-am",
-      "mo_ta": "a standing goddess Guanyin in flowing robes and hood, hands together, on a small lotus base, front view"
+      "mo_ta": "a standing goddess Guanyin in flowing robes and hood, hands together, on a small lotus base, front view",
+      "cat": [1270, 20, 1420, 335],
+      "khung": [192, 320],
+      "cao": 288
     },
     {
       "ten": "tien-nu-kiem",
-      "mo_ta": "a graceful flying swordswoman in long flowing robes and ribbons, body horizontal, thrusting a thin sword to the LEFT"
+      "mo_ta": "a graceful flying swordswoman in long flowing robes and ribbons, body horizontal, thrusting a thin sword to the LEFT",
+      "cat": [15, 410, 385, 590],
+      "khung": [384, 208],
+      "cao": 180
     },
     {
       "ten": "gai-bay",
-      "mo_ta": "a trap of seven curved metal spikes bursting upward and outward from a small round base"
+      "mo_ta": "a trap of seven curved metal spikes bursting upward and outward from a small round base",
+      "cat": [405, 365, 745, 615],
+      "khung": [320, 256],
+      "cao": 220,
+      "giu_lo": true,
+      "ca_manh": true
     },
     {
       "ten": "day-gai",
-      "mo_ta": "a clump of thick thorny vines twisting upward, sharp thorns, a few leaves at the base"
+      "mo_ta": "a clump of thick thorny vines twisting upward, sharp thorns, a few leaves at the base",
+      "cat": [815, 345, 1100, 640],
+      "khung": [288, 288],
+      "cao": 256,
+      "giu_lo": true
     },
     {
       "ten": "chuy",
-      "mo_ta": "a heavy ornate melon-headed war mace lying horizontal, big ribbed round head at the LEFT, long handle to the right"
+      "mo_ta": "a heavy ornate melon-headed war mace lying horizontal, big ribbed round head at the LEFT, long handle to the right",
+      "cat": [1170, 415, 1520, 565],
+      "khung": [352, 176],
+      "cao": 140
     },
     {
       "ten": "mui-ten",
-      "mo_ta": "a sharp barbed arrow lying horizontal, large arrowhead at the LEFT, short shaft, fletching at the right"
+      "mo_ta": "a sharp barbed arrow lying horizontal, large arrowhead at the LEFT, short shaft, fletching at the right",
+      "cat": [25, 760, 360, 875],
+      "khung": [352, 144],
+      "cao": 110
     },
     {
       "ten": "bay-ham",
-      "mo_ta": "a spiked iron jaw trap half open, two toothed semicircular jaws, front three-quarter view"
+      "mo_ta": "a spiked iron jaw trap half open, two toothed semicircular jaws, front three-quarter view",
+      "cat": [440, 695, 725, 935],
+      "khung": [288, 256],
+      "cao": 220,
+      "giu_lo": true
     },
     {
       "ten": "an-rong",
@@ -66,7 +91,10 @@
     },
     {
       "ten": "tinh-the-bang",
-      "mo_ta": "a large six-pointed ice crystal star, faceted, sharp, seen exactly from the front"
+      "mo_ta": "a large six-pointed ice crystal star, faceted, sharp, seen exactly from the front",
+      "cat": [1200, 660, 1490, 975],
+      "khung": [256, 288],
+      "cao": 256
     }
   ]
 }

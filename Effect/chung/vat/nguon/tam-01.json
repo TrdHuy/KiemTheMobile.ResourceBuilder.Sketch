@@ -1,9 +1,6 @@
 {
   "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
-  "kich_thuoc": [
-    1536,
-    1024
-  ],
+  "kich_thuoc": [1536, 1024],
   "loi_nhac": [
     "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 3 rows, 12 separate objects, one per cell, each centered and filling about 78 percent of its cell, never touching another cell. NO grid lines, NO text, NO numbers, NO watermark.",
     "Purpose: grayscale relief masks for a wuxia game's spell effects; a shader will colorize them later. Style: clean semi-toon 3D render look, crisp confident silhouette, sculpted volume in three readable tones (mid gray shadow, light gray body, near white highlight), key light from the upper right, only a few large well-designed details, smooth surfaces, no noise.",
@@ -14,78 +11,89 @@
     {
       "ten": "ban-tay",
       "mo_ta": "an open right-hand palm strike seen from the front: five straight, natural, well separated fingers pointing up, thumb out to the right side, strong martial artist hand, correct anatomy, clear palm creases and finger joints, cut cleanly at the wrist",
-      "cat": [
-        70,
-        5,
-        350,
-        330
-      ],
-      "khung": [
-        256,
-        288
-      ],
+      "cat": [70, 5, 350, 330],
+      "khung": [256, 288],
       "cao": 232,
-      "bo_goc": [
-        258,
-        109,
-        64,
-        50
-      ]
+      "bo_goc": [258, 109, 64, 50]
     },
     {
       "ten": "an-hoa-lan",
-      "mo_ta": "an elegant Buddhist goddess hand in a graceful orchid mudra, long slender fingers, a little of the wrist"
+      "mo_ta": "an elegant Buddhist goddess hand in a graceful orchid mudra, long slender fingers, a little of the wrist",
+      "cat": [470, 5, 675, 330],
+      "khung": [256, 288],
+      "cao": 248
     },
     {
       "ten": "hoa-sen",
-      "mo_ta": "an open lotus flower, front three-quarter view, layered pointed petals"
+      "mo_ta": "an open lotus flower, front three-quarter view, layered pointed petals",
+      "cat": [790, 35, 1125, 310],
+      "khung": [288, 256],
+      "cao": 232
     },
     {
       "ten": "phat",
-      "mo_ta": "a serene seated meditating Buddha on a small lotus base, front view"
+      "mo_ta": "a serene seated meditating Buddha on a small lotus base, front view",
+      "cat": [1215, 10, 1475, 325],
+      "khung": [256, 288],
+      "cao": 256
     },
     {
       "ten": "chuong",
-      "mo_ta": "a large ancient Chinese temple bell with raised bands and studs, front view"
+      "mo_ta": "a large ancient Chinese temple bell with raised bands and studs, front view",
+      "cat": [70, 350, 315, 645],
+      "khung": [256, 288],
+      "cao": 248
     },
     {
       "ten": "dau-lau",
-      "mo_ta": "a menacing human skull, front view, empty eye sockets, jaw closed"
+      "mo_ta": "a menacing human skull, front view, empty eye sockets, jaw closed",
+      "cat": [470, 370, 675, 640],
+      "khung": [256, 288],
+      "cao": 248
     },
     {
       "ten": "mong-vuot",
-      "mo_ta": "a demonic clawed hand reaching horizontally to the LEFT, long sharp talons, sinewy fingers"
+      "mo_ta": "a demonic clawed hand reaching horizontally to the LEFT, long sharp talons, sinewy fingers",
+      "cat": [785, 430, 1130, 590],
+      "khung": [352, 192],
+      "cao": 150
     },
     {
       "ten": "rong-cuon",
-      "mo_ta": "a coiled Chinese dragon forming a ring, head on top with horns and whiskers, scales visible"
+      "mo_ta": "a coiled Chinese dragon forming a ring, head on top with horns and whiskers, scales visible",
+      "cat": [1190, 350, 1505, 650],
+      "khung": [288, 288],
+      "cao": 248,
+      "giu_lo": true
     },
     {
       "ten": "kiem",
       "mo_ta": "a straight Chinese jian sword lying horizontally, tip pointing LEFT, guard and tassel-free hilt at the right",
-      "cat": [
-        15,
-        770,
-        380,
-        880
-      ],
-      "khung": [
-        352,
-        112
-      ],
+      "cat": [15, 770, 380, 880],
+      "khung": [352, 112],
       "cao": 88
     },
     {
       "ten": "thai-cuc",
-      "mo_ta": "a round taiji yin-yang disc with a bagua trigram ring around it, flat front view"
+      "mo_ta": "a round taiji yin-yang disc with a bagua trigram ring around it, flat front view",
+      "cat": [445, 695, 705, 955],
+      "khung": [256, 256],
+      "cao": 240
     },
     {
       "ten": "buom",
-      "mo_ta": "a butterfly with wide open ornate wings, seen from above"
+      "mo_ta": "a butterfly with wide open ornate wings, seen from above",
+      "cat": [790, 720, 1130, 955],
+      "khung": [288, 224],
+      "cao": 190
     },
     {
       "ten": "phi-tieu",
-      "mo_ta": "a three-bladed throwing star with curved sharp blades, top view"
+      "mo_ta": "a three-bladed throwing star with curved sharp blades, top view",
+      "cat": [1240, 700, 1495, 960],
+      "khung": [256, 256],
+      "cao": 220,
+      "giu_lo": true
     }
   ]
 }
