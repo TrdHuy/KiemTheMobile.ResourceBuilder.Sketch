@@ -138,11 +138,19 @@ class Hinh(unittest.TestCase):
         with self.assertRaisesRegex(goi.SaiHinh, "chỗ nối"):
             self.kiem(ds, True)
 
-    def test_memory_ceiling(self):
-        lon = next(iter(goi.TRAN["kho_lon"]))
-        for huong, ds, tran in ((1, ["effect/0"], 600), (16, ["skill/0/AnimFile2"], 1024), (1, [lon], goi.TRAN["kho_lon"][lon]),
-                                (1, [lon, "effect/0"], 600)):
-            self.assertEqual(goi.tran({"huong": huong, "goi": ds}), tran)
+    def test_memory_levels(self):
+        lon, kb = max(goi.TRAN["kho_lon"].items(), key=lambda x: x[1])
+        for huong, ds, muc in ((1, ["effect/0"], (600, 1536)), (16, ["skill/0/AnimFile2"], (1024, 1536)), (1, [lon], (kb, kb)),
+                               (1, [lon, "effect/0"], (600, 1536))):
+            self.assertEqual(goi.muc({"huong": huong, "goi": ds}), muc)
+
+    def test_budget_is_shared_by_the_whole_folder(self):
+        nang = {f"a/goc/{i}": 500 * 1024 for i in range(20)}
+        bang, loi = goi.tinh_quy({**nang, "a/goc/0": 1500 * 1024, "b/goc/0": 1500 * 1024})
+        self.assertEqual((bang, loi), ({"a/goc": (11000, 12000), "b/goc": (1500, 6000)}, []))
+        bang, loi = goi.tinh_quy({**nang, **{f"a/goc/{i}": 1100 * 1024 for i in range(4)}})
+        self.assertEqual(len(loi), 1)
+        self.assertRegex(loi[0], r"^a/goc: cả phái nặng 12400 KB ASTC, quỹ 12000 KB\. Nặng nhất: 0 1100 KB")
 
     def test_directions_match_client_table(self):
         import math
@@ -180,19 +188,20 @@ class Xuat(unittest.TestCase):
                      ["config", "uploadpack.allowAnySHA1InWant", "true"]):
             subprocess.run(["git", "-C", self.repo, *lenh], check=True)
 
-    def chay(self):
+    def chay(self, *lenh):
         def ve_gia(kho, ds, godot):
-            self.ve = [h.ten for h in ds]
+            self.ve = [*self.ve, *(h.ten for h in ds)]
             for h in ds:
                 n = h.du_lieu["khung"]
                 ds = khung(n)
                 yield h, [[ds[min(i, n - i)] for i in range(n)] if h.du_lieu["lap"] else ds] * h.du_lieu["huong"]  # lặp thì đi tới rồi lui
         self.lan += 1
+        self.ve = []
         out = self.root / f"out{self.lan}"
         out.mkdir()
         with mock.patch.object(ve, "ve", ve_gia), mock.patch.object(goi.texture_compress, "verify", lambda x: x), \
                 mock.patch.object(goi.texture_compress, "compress", nen_gia), contextlib.redirect_stdout(io.StringIO()):
-            effect.main(["xuat", "--source", str(GOC), "--url", str(self.repo), "--work", str(self.root / f"w{self.lan}.git"), "--godot", "g",
+            effect.main([*(lenh or ["xuat"]), "--source", str(GOC), "--url", str(self.repo), "--work", str(self.root / f"w{self.lan}.git"), "--godot", "g",
                          "--astcenc", "a", "--sha", "a" * 40, "--origin", "o", "--run", "1", "--out", str(out)])
         return out
 
@@ -211,6 +220,20 @@ class Xuat(unittest.TestCase):
         self.dich(bo=(GOI,))
         with self.assertRaisesRegex(SystemExit, "không có gói " + GOI):
             self.chay()
+
+    def test_preview_measures_the_rest_of_the_folder_and_stops_over_budget(self):
+        self.dich()
+        truoc = self.root / "truoc"
+        shutil.copytree(GOC, truoc)
+        goc = [h for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc"]
+        doi = truoc / f"mon-phai/{goc[0].phai}/goc/{goc[0].file}.json"
+        doi.write_text(json.dumps({**json.loads(doi.read_text()), "hat_giong": 77}))
+        cung = sorted(h.ten for h in goc if h.phai == goc[0].phai)
+        lenh = ("xem", "--truoc", str(truoc))
+        self.assertRegex((self.chay(*lenh) / "mo-ta.md").read_text(), rf"## 1 hiệu ứng.*\n(.*\n)*Bộ nhớ: `{goc[0].phai}/goc` dùng")
+        self.assertEqual(sorted(self.ve), cung)  # nhánh đích chưa có gói nên vẽ cả phái để đo
+        with mock.patch.dict(goi.TRAN, {"trung_binh": 0}), self.assertRaisesRegex(SystemExit, f"Vượt quỹ bộ nhớ.*\n{goc[0].phai}/goc: cả phái nặng"):
+            self.chay(*lenh)
 
 
 if __name__ == "__main__":
