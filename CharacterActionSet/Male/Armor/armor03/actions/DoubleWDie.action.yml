@@ -1,0 +1,5 @@
+schema_version: 2
+client_action: DoubleWDie
+model_ref: ../model.yml
+animation_ref:
+  source: ../../armor00/actions/DoubleWDie.action.yml

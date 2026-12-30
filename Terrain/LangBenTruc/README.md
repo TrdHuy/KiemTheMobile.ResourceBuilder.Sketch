@@ -20,6 +20,7 @@ Tranh gốc 9440×6560 được thu **một lần** với tỉ lệ `ty_le` 0,56
 - Thu theo map: hình, vật lay và chỗ chân, nước, khói, đèn, bán kính hoa rơi, NPC, cổng, lề camera (`le_camera`), khoảng cách của điểm boss.
 - Giữ nguyên: nhân vật 99 px, ô va chạm 20 px, vùng hút của cổng 100 px.
 - `Obs.txt`, `Blur.txt` dựng lại từ khối 3D và các đa giác `va_cham` theo ô 20 px của cỡ mới, không phóng từ lưới cũ.
+- Nhân vật luôn vẽ đè lên tranh, nên ô có lan can, mái, thành, đá phải chặn từ mép trên của vật. Cầu đá: mỗi cột đúng 3 ô, chặn từ tay vịn trước trở xuống ([#401](https://github.com/TrdHuy/KiemTheMobile/issues/401)).
 - `nguoi_px` là cỡ người lúc dựng khối 3D, đổi số này thì khối 3D lệch khỏi tranh. Muốn đổi cỡ map thì chỉ đổi `ty_le`, `xuat`, `le_camera` rồi dựng lại.
 
 ## Hai hệ tọa độ
