@@ -11,13 +11,13 @@
   "thong_so": {
     "mui": 20,
     "nang": 6,
-    "nua_cao": 40,
+    "nua_cao": 34,
     "cong_": 0.62,
     "so_lop": 2,
     "cach": 34,
-    "loi_chop": 0.45,
+    "loi_chop": 0.7,
     "vet_gio": 1.6,
-    "quang_ngoai": 0.55,
+    "quang_ngoai": 0.35,
     "toi": "#03540a",
     "giua": "#22c832",
     "sang": "#d8ffd0"

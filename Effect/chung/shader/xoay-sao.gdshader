@@ -18,8 +18,8 @@ group_uniforms;
 
 void fragment(){
 	vec2 p=diem(UV);float r=length(p)/ban_kinh,a=atan(p.y,p.x),hien=smoothstep(0.0,0.16,t),tat=1.0-smoothstep(0.74,1.0,t);vec4 o=vec4(0.0);
-	float x=a+r*1.4-t*1.2,so=texture(nhieu,vec2(x*1.11408,r*0.22)).r*0.55+texture(nhieu,vec2(x*1.75070,r*0.30+0.4)).r*0.45,n1=texture(nhieu,p*0.013+t*0.12).r;
-	float m=(1.0-smoothstep(0.15,1.0,r+(0.5-so)*0.55+(0.5-n1)*0.35)),k=m*(0.30+0.95*smoothstep(0.30,0.72,so))*hien*tat*may_to;o=vec4(mix(giua,toi,clamp(1.0-r*1.5+t*0.8-0.3,0.0,1.0)),0.70)*min(k*0.72,1.0);
+	float x=a+r*0.5-t*0.6,so=texture(nhieu,vec2(x*1.11408,r*0.22)).r*0.55+texture(nhieu,vec2(x*1.75070,r*0.30+0.4)).r*0.45,n1=texture(nhieu,p*0.013+t*0.12).r;
+	float m=(1.0-smoothstep(0.15,1.0,r+(0.5-so)*0.40+(0.5-n1)*0.60)),k=m*(0.30+0.95*smoothstep(0.18,0.85,so*0.6+n1*0.4))*hien*tat*may_to;o=vec4(mix(giua,toi,clamp(1.0-r*1.5+t*0.8-0.3,0.0,1.0)),0.70)*min(k*0.72,1.0);
 	o=cong(o,vec4(toi*1.2,0.55)*exp(-r*r*7.0)*0.55*smoothstep(0.2,0.5,t)*tat*may_to);
 	// nhánh hạt: hiện từ ngoài vào, co dần và xoay
 	float h=0.0,q=0.0,thu=1.0-0.50*smoothstep(0.40,0.86,t);
