@@ -216,9 +216,8 @@ def lenh_xuat(args):
     duong = {h.ten: list(dung.tep(h, {ban: [b""] * h.du_lieu["huong"] for ban in ("png", "astc4x4")})) for h in ds}
 
     def files(opened):
-        if args.draft and opened and not opened[0]["draft"]:
-            print(f"::notice::{opened[0]['html_url']} lấy từ master và đang chờ duyệt, lượt thử không ghi đè.")
-            raise SystemExit(0)
+        if opened and opened[0]["draft"]:
+            raise SystemExit(f"{opened[0]['html_url']} là PR nháp, có thể chứa hình chưa merge. Đóng PR đó rồi chạy lại.")
         kiem_chi_muc(target, ds)
         target.load([p for paths in duong.values() for p in paths])
         can = [h for h in ds if any(goi.dau_nguon(target.read(p)) != h.nguon for p in duong[h.ten])]
@@ -254,8 +253,6 @@ def lenh_xuat(args):
     def mo_ta(image):
         lines = [f"Hiệu ứng kỹ năng A3 từ Sketch, commit nguồn [`{args.sha[:12]}`](https://github.com/{SKETCH}/commit/{args.sha}), "
                  f"do [CI]({args.origin}) tạo. Chỉ thay hình trong gói PNG và ASTC 4x4, không đổi chỉ mục.", ""]
-        if args.draft:
-            lines += ["Đây là bản thử từ PR chưa merge. Merge xong CI sẽ cập nhật từ `master` và chuyển sang sẵn sàng duyệt.", ""]
         return "\n".join([*lines, *bang(target, doi, packs, image), "", "Lùi bản: revert PR này.", "",
                           "Refs TrdHuy/KiemTheMobile#410"])
 
@@ -268,13 +265,9 @@ def lenh_xuat(args):
     text = mo_ta(attachment)
     if opened:
         pull = json.loads(gh(f"repos/{args.repo}/pulls/{opened[0]['number']}", "-X", "PATCH", body={"body": text}))
-        if pull["draft"] and not args.draft:
-            gh("graphql", body={"query": "mutation($id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: $id}) "
-                                         "{ clientMutationId } }", "variables": {"id": pull["node_id"]}})
     else:
         pull = json.loads(gh(f"repos/{args.repo}/pulls", "-X", "POST", body={
-            "title": "[sketch] Hiệu ứng kỹ năng A3 cho client Godot", "head": branch, "base": args.base, "body": text,
-            "draft": args.draft}))
+            "title": "[sketch] Hiệu ứng kỹ năng A3 cho client Godot", "head": branch, "base": args.base, "body": text}))
     print(pull["html_url"])
 
 
@@ -294,7 +287,6 @@ def main(argv=None):
     parser.add_argument("--sha", required=True)
     parser.add_argument("--origin", required=True, help="link lượt CI")
     parser.add_argument("--run", required=True)
-    parser.add_argument("--draft", action="store_true", help="bản thử từ PR chưa merge")
     parser.add_argument("--out", type=Path, help="chỉ ghi kết quả ra thư mục này, không gọi GitHub")
     args = parser.parse_args(argv)
     {"xem": lenh_xem, "xuat": lenh_xuat}[args.lenh](args)
