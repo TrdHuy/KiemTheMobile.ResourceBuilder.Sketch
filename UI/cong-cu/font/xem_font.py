@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""xem_font.py UI/<Style>: vẽ xem/font.png và xem/font-nhan-ten.png để so với thiết kế."""
+"""xem_font.py UI/<Style>: vẽ xem/font.png, và font-nhan-ten.png, font-the.png, font-nhan.png nếu style có các font đó, để so với thiết kế."""
 import sys
 from PIL import Image,ImageDraw,ImageFont,features
 from pathlib import Path
@@ -22,3 +22,5 @@ if 'NhanVat' in BO.font:
      for x in [(b,60,t) for t in CHU]+[(b,56,t) for t in m]+[(b,24,'   '.join(m[:2])),(b,24,'ế ộ ữ ỡ ẵ Ấ Ổ Đ ị ỷ   I l 1  O 0  rn m  Il1 O0 rnm')]])
 if 'The' in BO.font:
     ve('font-the.png',3600,[x for b in ('The','TheMuc','TheDam') if b in BO.font for x in [(b,60,t) for t in CHU]+[(b,56,'Yêu cầu cấp độ: 110  Ngũ hành trang bị: Thổ  +250 điểm'),(b,33,'(+4) Mỗi 5 giây hồi phục nội lực: +17 điểm  Kinh nghiệm trong thương tổn thất: +25%  100/100')]])
+if 'Nhan' in BO.font:
+    ve('font-nhan.png',1500,[('Nhan',60,t) for t in CHU]+[('Nhan',56,'Hạng Liên  Đã khóa  Có thể bán  Không thể phân giải'),('Nhan',56,'Vũ Khí  Bội  Mật Tịch  Không khóa  Hộ Phù  Thú Cưỡi  +16'),('Nhan',30,'Hạng Liên   Đã khóa   Có thể bán   Không thể phân giải   Vũ Khí   Bội   Mật Tịch   Không khóa'),('Nhan',24,'Đồ phổ  Quyển trục kỹ năng  Nguyễn Hữu Trường  ẩn ổn ẫm ắt ễnh ị ỵ  Thời hạn: 12/08/2026')])
