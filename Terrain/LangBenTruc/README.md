@@ -9,7 +9,8 @@ Ticket: [#362](https://github.com/TrdHuy/KiemTheMobile/issues/362). Quy trình d
 | `nguon/lang.blend`, `bo_cuc.py`, `khoi.png` | Khối 3D, bố cục và khung dùng để vẽ |
 | `nguon/tranh/<cột>-<hàng>.webp` | Tranh gốc 9440×6560, không mất dữ liệu, cắt ô 2048 từ góc trên bên trái |
 | `lay/nen-tach.webp` | Phần nền thay vào chỗ đã bỏ cây, cờ, lau. Chỗ trong suốt là giữ tranh gốc |
-| `lay/<tên>.webp`, `lay/lay.json` | 87 vật lay nền trong suốt và vị trí |
+| `lay/<tên>.webp`, `lay/lay.json` | 92 vật nền trong suốt và vị trí: 87 vật lay, 5 mảnh lan can cầu |
+| `nguon/lan_can.py` | Cắt lan can trước của cầu từ nền ra `lay/lan-can-*.webp` và ghi vào `lay.json` |
 | `hieu-ung/` | `mask.webp`, `huong.bin`, `effects.json` |
 | `server/` | `Obs.txt`, `Blur.txt`, `Obs.xml`, `npcs.xml`, `teleports.xml` cho `Config/MapConfig/jiangjincun`, và `diem-vao.json` |
 
@@ -20,7 +21,7 @@ Tranh gốc 9440×6560 được thu **một lần** với tỉ lệ `ty_le` 0,56
 - Thu theo map: hình, vật lay và chỗ chân, nước, khói, đèn, bán kính hoa rơi, NPC, cổng, lề camera (`le_camera`), khoảng cách của điểm boss.
 - Giữ nguyên: nhân vật 99 px, ô va chạm 20 px, vùng hút của cổng 100 px.
 - `Obs.txt`, `Blur.txt` dựng lại từ khối 3D và các đa giác `va_cham` theo ô 20 px của cỡ mới, không phóng từ lưới cũ.
-- Nhân vật luôn vẽ đè lên tranh, nên ô có lan can, mái, thành, đá phải chặn từ mép trên của vật. Cầu đá: mỗi cột đúng 3 ô, chặn từ tay vịn trước trở xuống ([#401](https://github.com/TrdHuy/KiemTheMobile/issues/401)).
+- Nhân vật luôn vẽ đè lên tranh nền, nên ô có lan can, mái, thành, đá phải chặn từ mép trên của vật. Cầu đá: mỗi cột đúng 3 ô, chặn từ tay vịn trước trở xuống ([#401](https://github.com/TrdHuy/KiemTheMobile/issues/401)).
 - `nguoi_px` là cỡ người lúc dựng khối 3D, đổi số này thì khối 3D lệch khỏi tranh. Muốn đổi cỡ map thì chỉ đổi `ty_le`, `xuat`, `le_camera` rồi dựng lại.
 
 ## Hai hệ tọa độ
@@ -36,7 +37,7 @@ Tranh gốc 9440×6560 được thu **một lần** với tỉ lệ `ty_le` 0,56
 
 | Khóa | Nghĩa |
 |---|---|
-| `lay` | Vật lay: `f` tên hình, `x y w h` khung hình, `cx cy` chỗ chân, `loai` là `cay`, `tre`, `lau`, `co`; `hoa` là cây hoa, `dinh` là hàng ảnh nối với cán cờ, từ đó xuống mới bay |
+| `lay` | Vật lay: `f` tên hình, `x y w h` khung hình, `cx cy` chỗ chân, `loai` là `cay`, `tre`, `lau`, `co`, `lan-can`; `hoa` là cây hoa, `dinh` là hàng ảnh nối với cán cờ, từ đó xuống mới bay |
 | `ti_le` | `mask.webp` nhỏ hơn map bao nhiêu lần. Kênh R là độ phủ của nước, 0 là không có. Kênh G là tốc độ chảy, dưới 8 (0,03) là mặt ao đứng yên chỉ gợn nhẹ. Chỗ R bằng 0 thì G là biên độ lay lá của cách cũ, bỏ qua khi đã vẽ vật lay |
 | `huong` | `[rộng, cao, cỡ ô]` của `huong.bin`: mỗi ô hai số int16, cos và sin của hướng chảy nhân 32767 |
 | `khoi`, `den` | Chỗ nhả khói `[x, y]` và chỗ đèn `[x, y]` |
@@ -45,6 +46,16 @@ Tranh gốc 9440×6560 được thu **một lần** với tỉ lệ `ty_le` 0,56
 
 - Vật lay xếp trước sau với nhân vật theo `cy`. Gốc đứng yên, chỉ phần trên 24% chiều cao đung đưa.
 - Bản mẫu chạy được: `hieu-ung.js` trong skill `kiemthe-map-2d`.
+
+## Lan can cầu
+
+Lan can trước của cầu đá là 5 vật loại `lan-can`, mỗi nhịp một mảnh, để che chân người đứng sát lan can ([#401](https://github.com/TrdHuy/KiemTheMobile/issues/401)). Client không biết loại này nên vẽ đứng yên, không lay, không mờ và ghi log `SCENERY_KIND` một lần.
+
+- Hình là đúng điểm ảnh của nền đã bỏ cây, khe giữa các thanh trong suốt. Nền **vẫn giữ** lan can, khác với cây.
+- `cy` của từng mảnh nằm giữa ô đi được trên cầu và ô đi được phía trước cầu: người trên cầu bị che, người đứng ngoài phía trước thì che lan can. Đổi lưới quanh cầu thì xem lại `PIECES`.
+- Tranh, `nen-tach.webp` hoặc `ty_le` đổi thì chạy lại `python Terrain/LangBenTruc/nguon/lan_can.py`. Tọa độ trong file đo trên cỡ 5300×3680, đổi `ty_le` thì phải đo lại.
+- Lan can sau không tách: người trên cầu luôn đứng trước nó, còn ô đi được phía sau chỉ chạm tới quả cầu đá trên trụ đầu cầu. Lưới có vài ô lấn lên chân trụ, tách ra thì chân người đứng ở đó bị che nhầm.
+- Người chơi tắt "Chất lượng hiệu ứng" (0) thì client không vẽ lớp vật, chân lại đè lên tay vịn như trước.
 
 ## `server/diem-vao.json`
 
