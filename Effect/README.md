@@ -121,7 +121,13 @@ uniform vec3 giua : source_color = vec3(0.24, 0.56, 0.95); // Màu chính
 | `nhieu` | Ảnh nhiễu, lặp hai chiều |
 | `vat` | Khuôn vật thể, chỉ khai ở shader cần tới |
 
-Thông số chung khai trong `chung.gdshaderinc`, shader nào cũng có: `toon` gom màu thành ba dải, `vien` là nét viền theo màu đậm của chiêu, `do_duc` độ đục, `do_sang` độ sáng, `do_ruc` độ rực màu, `mep_mem` độ mềm của mép.
+Thông số chung khai trong `chung.gdshaderinc`, shader nào cũng có: `toon` gom màu thành ba dải, `vien` là nét viền theo màu đậm của chiêu, `do_duc` độ đục, `do_sang` độ sáng, `do_ruc` độ rực màu, `mep_mem` độ mềm của mép, `do_nghieng` ngả cả hình xuống mặt đất.
+
+**Độ nghiêng**
+
+- `do_nghieng` nén chiều dọc của cả hình quanh gốc `diem`. `1` giữ nguyên, nhỏ hơn thì hình nằm xuống, lớn hơn thì hình dựng lên. Hàm `diem(UV)` đã tính sẵn, shader không phải làm gì thêm.
+- Shader có cả phần nằm đất lẫn phần đứng thì khai thêm `nghieng` riêng cho phần nằm đất, để phần đứng không bị bẹt theo. Hai số nhân với nhau.
+- Vòng, xoáy, trận đồ nằm trên đất nên có độ dẹt chung cuộc khoảng 0,60, không quá 0,70.
 
 **Quy tắc viết**
 
