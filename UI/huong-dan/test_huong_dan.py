@@ -11,7 +11,7 @@ sys.path.insert(0, str(D.parent / 'cong-cu'))
 from huong_dan import kiem
 
 KB, Q = (json.loads(p.read_bytes()) for p in (D.parent / 'ThuyMac/asset/huong-dan/tutorial.json', D / 'quy-uoc.json'))
-HINH = {'hd_bach_thu_lam_1', 'hd_tho_san'}
+HINH = {'hd_bach_thu_lam_2', 'hd_tho_san'}
 
 
 def dung(x, s):
@@ -124,10 +124,17 @@ class ChuoiTanThu(unittest.TestCase):
             c.buoc(**s, pathing=1)
         self.assertEqual(c.buoc(**s), 'di-tiep')
 
+    def test_cau_do_mo_ngay_trong_bang(self):
+        # Nhận nhiệm vụ xong thì câu đố hiện luôn trong bảng đang mở: bước trả lời phải lên thay bước đang hiện.
+        c = Chay()
+        self.assertEqual(c.buoc(nv=(103, 'offered'), bang='dialogue'), 'bam-nhiem-vu-trong-bang')
+        self.assertEqual(c.buoc(nv=(103, 'taken'), loai=8, bang='dialogue'), 'tra-loi')
+
     def test_dung_yen_nhac_mai(self):
         c = Chay()
         s = dict(nv=(101, 'ready'))
-        for _ in range(5):
+        luot = next(b['times'] for g in KB['guides'] for b in g['steps'] if b['id'] == 'di-tiep')
+        for _ in range(luot):
             self.assertEqual(c.buoc(**s), 'di-tiep')
             c.buoc(**s, pathing=1)
         self.assertIsNone(c.buoc(**s))
