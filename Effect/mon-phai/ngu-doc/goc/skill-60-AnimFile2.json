@@ -2,22 +2,22 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Độc Sa Chưởng · bay",
   "goi": ["skill/60/AnimFile2"],
-  "shader": "vuot-giang",
-  "vat": "mong-vuot",
+  "shader": "tay-xuong-giang",
+  "vat": "xuong-tay-xuong",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [0, 44],
+  "lech": [0, -15],
   "thong_so": {
-    "dai_vat": 92,
-    "cao_roi": 110,
+    "cao_tay": 62,
     "ban_kinh": 94,
-    "khi_doc": 1.5,
-    "hat_doc": 1.8,
-    "con_lai": 0.3,
-    "toi": "#083c14",
-    "giua": "#30b840",
-    "sang": "#d0ffb8"
+    "cham_dat": 44,
+    "roi_tu": 100,
+    "do_sang_tay": 0.85,
+    "vet_doc": 0.4,
+    "khoi_den": 0,
+    "nut_dat": 1,
+    "no_bui": 1
   }
 }

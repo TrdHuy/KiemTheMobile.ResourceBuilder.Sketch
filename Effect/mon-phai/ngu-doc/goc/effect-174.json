@@ -2,23 +2,12 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Huyền Âm Trảm · ra chiêu",
   "goi": ["effect/174"],
-  "shader": "am-khi",
+  "shader": "xuong-troi-khoi-den",
+  "vat": "bo-xuong",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [2, 16],
-  "thong_so": {
-    "ban_kinh": 112,
-    "nghieng": 0.6,
-    "vet_nut": 0,
-    "khoi": 0.9,
-    "cao_khoi": 90,
-    "rong_khoi": 66,
-    "net_chem": 1.4,
-    "mau_dat": "#144c28",
-    "toi": "#041810",
-    "giua": "#186c3c",
-    "sang": "#84e49c"
-  }
+  "lech": [2, -9],
+  "thong_so": {}
 }

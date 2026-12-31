@@ -2,23 +2,12 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Âm Phong Thực Cốt · bay 2",
   "goi": ["skill/66/AnimFile2"],
-  "shader": "vuot-giang",
-  "vat": "ban-tay",
+  "shader": "tay-xuong-troi-len",
+  "vat": "xuong-tay-len",
   "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [0, 34],
-  "thong_so": {
-    "troi_len": 1,
-    "goc_vat": 0,
-    "dai_vat": 78,
-    "ban_kinh": 86,
-    "khi_doc": 1.2,
-    "hat_doc": 2,
-    "con_lai": 0.1,
-    "toi": "#083c14",
-    "giua": "#30b840",
-    "sang": "#d0ffb8"
-  }
+  "o": 512,
+  "lech": [0, -11],
+  "thong_so": {}
 }

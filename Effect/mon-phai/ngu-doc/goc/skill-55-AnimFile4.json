@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Vô Hình Cổ · nổ",
   "goi": ["skill/55/AnimFile4"],
-  "shader": "canh-xoay",
+  "shader": "gai-doc-nhu-tuyet",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 384,
   "lech": [-2, -41],
-  "thong_so": {
-    "ban_kinh": 86,
-    "so_canh": 12,
-    "canh_ho": 1,
-    "day_canh": 0.7,
-    "mang": 0.25,
-    "so_buoc": 2,
-    "loi_chop": 1.2,
-    "manh_vo": 1.4,
-    "toi": "#0c5c3c",
-    "giua": "#34d894",
-    "sang": "#ecfff0",
-    "mau_hai": "#2c9cc8"
-  }
+  "thong_so": {}
 }

@@ -2,26 +2,12 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Âm Phong Thực Cốt · ra chiêu",
   "goi": ["effect/179"],
-  "shader": "linh-cot",
-  "vat": "dau-lau",
+  "shader": "so-den-mat-do",
+  "vat": "so-gao",
   "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [-4, -26],
-  "thong_so": {
-    "ban_kinh": 64,
-    "cao_vat": 112,
-    "do_ro": 0.95,
-    "vo_cau": 0,
-    "so_vong": 0,
-    "khoi": 1.2,
-    "khoi_boc": 80,
-    "chop_dau": 0,
-    "mat_do": 0.65,
-    "dia_dat": 1.1,
-    "toi": "#062c18",
-    "giua": "#1c9c50",
-    "sang": "#a0f4b0"
-  }
+  "o": 512,
+  "lech": [-4, -46],
+  "thong_so": {}
 }

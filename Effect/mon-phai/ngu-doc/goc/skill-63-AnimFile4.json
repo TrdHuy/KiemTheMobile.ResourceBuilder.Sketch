@@ -2,25 +2,11 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Thiên Canh Địa Sát · nổ",
   "goi": ["skill/63/AnimFile4"],
-  "shader": "linh-cot",
-  "vat": "dau-lau",
+  "shader": "cau-khi-sat-luc",
   "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [0, 16],
-  "thong_so": {
-    "cao_vat": 0,
-    "ban_kinh": 62,
-    "so_vong": 3,
-    "khoi": 0.9,
-    "tia_set": 1.2,
-    "chop_dau": 0.6,
-    "bui_sang": 1.4,
-    "doi_mau": 1,
-    "mau_cuoi": "#2c6cc8",
-    "toi": "#083c14",
-    "giua": "#30b840",
-    "sang": "#d0ffb8"
-  }
+  "o": 512,
+  "lech": [0, -7],
+  "thong_so": {}
 }

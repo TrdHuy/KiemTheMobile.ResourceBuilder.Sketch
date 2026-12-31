@@ -2,25 +2,11 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Bách Độc Xuyên Tâm · bay",
   "goi": ["skill/56/AnimFile2"],
-  "shader": "tia-bay",
+  "shader": "xoan-doc-sao",
   "khung": 4,
   "huong": 16,
   "lap": true,
   "o": 384,
-  "lech": [0, -13],
-  "thong_so": {
-    "dai_tia": 150,
-    "day_tia": 4,
-    "dinh": 0.55,
-    "lui": -6,
-    "duoi_xe": 1.2,
-    "xoan": 15,
-    "so_song": 3,
-    "bui_sang": 1.6,
-    "hao_quang": 1.4,
-    "toi": "#083c14",
-    "giua": "#30b840",
-    "sang": "#d0ffb8",
-    "mau_xoan": "#c8ffd0"
-  }
+  "lech": [5, -13],
+  "thong_so": {}
 }

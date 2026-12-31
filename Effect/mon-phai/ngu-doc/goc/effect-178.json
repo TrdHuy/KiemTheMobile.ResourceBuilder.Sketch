@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Xuyên Tâm Độc Thích · ra chiêu",
   "goi": ["effect/178"],
-  "shader": "linh-cot",
-  "vat": "dau-lau",
+  "shader": "chu-bua-sao-gai",
   "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [0, 2],
-  "thong_so": {
-    "cao_vat": 0,
-    "ban_kinh": 72,
-    "so_vong": 2,
-    "khoi": 1.3,
-    "khoi_boc": 30,
-    "chop_dau": 0,
-    "bui_sang": 2,
-    "toi": "#062410",
-    "giua": "#207c34",
-    "sang": "#c4f8c0"
-  }
+  "o": 512,
+  "lech": [-1, 1],
+  "thong_so": {}
 }

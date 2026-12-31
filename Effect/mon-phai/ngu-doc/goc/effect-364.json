@@ -2,18 +2,11 @@
   "phien_ban": 1,
   "ten": "Ngũ Độc · Hóa Cốt Miên Chưởng · ra chiêu",
   "goi": ["effect/364"],
-  "shader": "den-ma",
+  "shader": "nen-ma-san-tim",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-8, 29],
-  "thong_so": {
-    "rong_suong": 114,
-    "noi_den": 0.35,
-    "mau_suong": "#40248c",
-    "toi": "#0a5438",
-    "giua": "#30d08c",
-    "sang": "#d8ffe4"
-  }
+  "lech": [-8, 24],
+  "thong_so": {}
 }
