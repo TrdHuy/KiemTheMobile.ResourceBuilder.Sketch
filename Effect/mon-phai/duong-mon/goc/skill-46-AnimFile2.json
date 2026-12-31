@@ -2,25 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Câu Hồn Tĩnh · bay",
   "goi": ["skill/46/AnimFile2"],
-  "shader": "khoi-mem",
+  "shader": "suong-lam-sao-tam",
   "khung": 10,
   "huong": 1,
   "lap": false,
   "o": 512,
   "lech": [0, 35],
-  "thong_so": {
-    "ban_kinh": 66,
-    "det": 0.6,
-    "vao_ra": 0,
-    "khoi": 0.85,
-    "so_cum": 14,
-    "co_cum": 0.72,
-    "loi_sang": 1.7,
-    "tia_cheo": 0.8,
-    "boc_len": 6,
-    "sao_lap_lanh": 0.7,
-    "toi": "#1430a8",
-    "giua": "#3c84fa",
-    "sang": "#d8f0ff"
-  }
+  "thong_so": {}
 }

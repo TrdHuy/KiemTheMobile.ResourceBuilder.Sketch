@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Hấp Tinh Trận · bay",
   "goi": ["skill/149/AnimFile2"],
-  "shader": "dong-xoay",
+  "shader": "tinh-van-tam-vang",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 256,
   "lech": [0, 38],
-  "thong_so": {
-    "ban_kinh": 68,
-    "nghieng": 0.74,
-    "do_xoan": 2.6,
-    "dong_nuoc": 0.75,
-    "toon": 0,
-    "do_duc": 0.75,
-    "bot": 0.3,
-    "mat_nuoc": 1.4,
-    "loi_sang": 1.6,
-    "toi": "#0c5c2c",
-    "giua": "#3cd048",
-    "sang": "#f4ff70"
-  }
+  "thong_so": {}
 }

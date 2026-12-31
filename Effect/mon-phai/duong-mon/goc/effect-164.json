@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Mê Ảnh Tung · ra chiêu",
   "goi": ["effect/164"],
-  "shader": "khoi-mem",
+  "shader": "khoi-no-dom-vang",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [4, 8],
-  "thong_so": {
-    "ban_kinh": 84,
-    "det": 0.9,
-    "so_cum": 15,
-    "co_cum": 0.44,
-    "no_ra": 0.55,
-    "boc_len": 16,
-    "loi_sang": 0.7,
-    "sao_lap_lanh": 1.6,
-    "toi": "#2c5c14",
-    "giua": "#8cc84c",
-    "sang": "#fcf8a0"
-  }
+  "lech": [4, 3],
+  "thong_so": {}
 }

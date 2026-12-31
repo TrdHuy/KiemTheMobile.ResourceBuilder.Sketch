@@ -2,21 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Câu Hồn Tĩnh · nổ",
   "goi": ["skill/46/AnimFile4"],
-  "shader": "khoi-mem",
-  "khung": 9,
+  "shader": "cau-may-vo",
+  "khung": 10,
   "huong": 1,
   "lap": false,
   "o": 512,
   "lech": [-4, -24],
-  "thong_so": {
-    "ban_kinh": 112,
-    "det": 0.7,
-    "so_cum": 16,
-    "no_ra": 0.75,
-    "co_cum": 0.4,
-    "sao_lap_lanh": 1.4,
-    "toi": "#24508c",
-    "giua": "#84b8ec",
-    "sang": "#f4fcff"
-  }
+  "thong_so": {}
 }

@@ -2,25 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Truy Tâm Tiễn · ra chiêu",
   "goi": ["effect/162"],
-  "shader": "cau-khi",
+  "shader": "mat-vong-ngoc",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [2, -12],
-  "thong_so": {
-    "ban_kinh": 66,
-    "than_cau": 0.25,
-    "vo_cau": 0.5,
-    "loi_chop": 0,
-    "toon": 0.05,
-    "so_dai": 4,
-    "nga_dai": 0.55,
-    "may": 0.4,
-    "manh_vang": 1.2,
-    "mau_dai": "#6ce05c",
-    "toi": "#0a4a14",
-    "giua": "#3cc83c",
-    "sang": "#b8f4a0"
-  }
+  "lech": [1, -12],
+  "thong_so": {}
 }

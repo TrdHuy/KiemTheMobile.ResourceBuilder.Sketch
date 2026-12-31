@@ -2,17 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Hấp Tinh Trận · bay 2",
   "goi": ["skill/150/AnimFile2"],
-  "shader": "tran-hut",
+  "shader": "tru-to-xoay-khoi",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-1, 18],
-  "thong_so": {
-    "ban_kinh": 100,
-    "may": 1.2,
-    "toi": "#28540c",
-    "giua": "#6cb834",
-    "sang": "#e8ffc8"
-  }
+  "lech": [-1, 9],
+  "thong_so": {}
 }

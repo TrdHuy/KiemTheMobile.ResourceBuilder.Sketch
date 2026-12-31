@@ -2,22 +2,12 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Ảnh Tung Trận · bay",
   "goi": ["skill/62/AnimFile2"],
-  "shader": "vuot-giang",
-  "vat": "mong-vuot",
-  "khung": 11,
+  "shader": "xuong-tay-nut-dat",
+  "vat": "xuong-tay-xuong",
+  "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [-50, 4],
-  "thong_so": {
-    "dai_vat": 92,
-    "khi_doc": 1.5,
-    "hat_doc": 1.8,
-    "cao_roi": 110,
-    "ban_kinh": 94,
-    "con_lai": 0.3,
-    "toi": "#0a4a14",
-    "giua": "#3cc83c",
-    "sang": "#e0ffc4"
-  }
+  "lech": [-50, -55],
+  "thong_so": {}
 }
