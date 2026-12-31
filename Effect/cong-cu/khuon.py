@@ -4,6 +4,7 @@
 
 Mục trong `vat` có `cat` [trái, trên, phải, dưới] thì cắt được. `khung` là cỡ khuôn, `cao` là chiều cao vật trong khuôn,
 `bo_goc` [y, tâm x, bán kính x, bán kính y] bo tròn phần dưới y thay cho vết cắt ngang.
+`ca_manh` giữ mọi mảnh rời thay vì mảnh lớn nhất, `giu_lo` giữ lỗ thủng trong hình.
 """
 import json
 from pathlib import Path
@@ -16,10 +17,13 @@ from scipy.ndimage import binary_fill_holes, distance_transform_edt, label
 NEN = 22  # tối hơn mức này là nền
 
 
-def khuon(tam, cat, khung=(256, 256), cao=232, bo_goc=None):
+def khuon(tam, cat, khung=(256, 256), cao=232, bo_goc=None, ca_manh=False, giu_lo=False):
     a = np.array(tam.convert("L").crop(cat)).astype(float)
     nhan, _ = label(a > NEN)
-    hinh = binary_fill_holes(nhan == np.argmax(np.bincount(nhan.ravel())[1:]) + 1)
+    co = np.bincount(nhan.ravel())[1:]
+    hinh = np.isin(nhan, np.flatnonzero(co > 60) + 1) if ca_manh else nhan == np.argmax(co) + 1
+    if not giu_lo:
+        hinh = binary_fill_holes(hinh)
     if bo_goc:
         y0, cx, rx, ry = bo_goc
         y, x = np.mgrid[:hinh.shape[0], :hinh.shape[1]]
@@ -48,5 +52,5 @@ if __name__ == "__main__":
     tam = Image.open(nguon.with_suffix(".png"))
     for v in json.loads(nguon.read_bytes())["vat"]:
         if "cat" in v and (len(sys.argv) == 2 or v["ten"] in sys.argv[2:]):
-            khuon(tam, **{k: v[k] for k in ("cat", "khung", "cao", "bo_goc") if k in v}).save(nguon.parents[1] / f"{v['ten']}.png")
+            khuon(tam, **{k: v[k] for k in ("cat", "khung", "cao", "bo_goc", "ca_manh", "giu_lo") if k in v}).save(nguon.parents[1] / f"{v['ten']}.png")
             print(v["ten"])

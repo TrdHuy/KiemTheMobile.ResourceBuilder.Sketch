@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Hàng Long Hữu Hối · bay",
+  "goi": ["skill/90/AnimFile2"],
+  "shader": "dau-rong-lua",
+  "vat": "dau-rong",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, 0],
+  "hat_giong": 48,
+  "thong_so": {
+    "co_dau": 1.55,
+    "mui": 58,
+    "dai_lua": 176
+  }
+}

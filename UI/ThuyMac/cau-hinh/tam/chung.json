@@ -87,6 +87,33 @@
    "khung_sang": "plain parchment inner panel, thin ink border, small ornate corners",
    "khung_hop_thoai": "small dialog frame filled with parchment, dark wooden border, cloth wraps at the corners",
    "khung_noi_dung": "inner content well: slightly darker parchment, soft inner shadow, no ornaments",
-   "khung_menu": "small popup menu panel: dark indigo ink fill, gold hairline border, notched corners"}}
+   "khung_menu": "small popup menu panel: dark indigo ink fill, gold hairline border, notched corners"}},
+  {"ten": "the_vat_pham", "kho": "4848x1944", "luoi": [4, 3], "ghi": "Dựng bằng nguon/the/dung_tam.py từ hình gốc trong nguon/the/, không gọi gen.py cho tấm này.", "mon": {
+   "the_khung": "thẻ vật phẩm: viền vàng hai đường, bốn góc nút thắt, ruột giấy trơn",
+   "the_vien": "chỉ phần viền của the_khung, ruột trong suốt, vẽ đè lên nền mực đầu thẻ",
+   "the_dau": "nền mực xanh đầu thẻ, núi tuyết góc phải dưới, vạch vàng mép dưới",
+   "the_nui": "dãy núi xám mờ in trên giấy",
+   "the_hien_tai": "dải vải chéo 45 độ góc trái trên, để trống chữ",
+   "the_nhan": "viên nhãn thường, viền mảnh",
+   "the_nhan_loai": "viên nhãn loại trang bị, nền lục",
+   "the_dai_muc": "dải nền mờ sau tiêu đề mục, tan sang phải",
+   "the_so_sanh": "nền xanh nhạt của mục so sánh",
+   "the_gia": "ô giá bán, bốn góc khuyết lượn"}},
+  {"ten": "muc_the", "kho": "1536x1024", "luoi": [5, 3], "ghi": "Dựng bằng nguon/the/dung_tam.py từ hình gốc trong nguon/the/, không gọi gen.py cho tấm này.", "mon": {
+   "muc_tai_phu": "hoa sen: tài phú",
+   "muc_yeu_cau": "giáp có khóa: yêu cầu trang bị",
+   "muc_dung_cho": "kiếm và cuộn giấy trong bát giác: dùng cho",
+   "muc_co_ban": "mặt nạ lặng: thông tin cơ bản",
+   "muc_thuoc_tinh": "người ngồi thiền: thuộc tính",
+   "muc_an": "năm điểm nối ngũ giác: kích hoạt ngũ hành",
+   "muc_bo": "mũ và cổ áo: bộ trang bị",
+   "muc_so_sanh": "cái cân: so sánh",
+   "muc_cuong_hoa": "búa và đe: cường hóa",
+   "muc_ky_nang": "kiếm và khí: kỹ năng",
+   "muc_mo_ta": "cuộn giấy mở: mô tả",
+   "muc_phan_giai": "viên ngọc tách đôi: phân giải",
+   "muc_khac": "đồng hồ cát: thời hạn, mục khác",
+   "muc_kham": "ngọc trong ổ bốn chấu: khảm",
+   "muc_gia": "đồng tiền lỗ vuông: giá, tiền"}}
  ]
 }

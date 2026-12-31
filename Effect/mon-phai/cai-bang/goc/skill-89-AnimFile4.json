@@ -2,15 +2,23 @@
   "phien_ban": 1,
   "ten": "Cái Bang · Kiến Nhân Thân Thủ · nổ",
   "goi": ["skill/89/AnimFile4"],
-  "shader": "vat-lua",
-  "vat": "ban-tay",
+  "shader": "ban-tay-lua-no",
+  "vat": "tay-lua",
   "khung": 15,
   "huong": 1,
   "lap": false,
   "o": 256,
-  "lech": [-1, -30],
+  "lech": [-1, -20],
+  "co": 0.81,
   "thong_so": {
-    "toon": 0.5,
-    "vien": 0.6
+    "tay_dac": 0.64,
+    "lua_boc": 1.41,
+    "chop_no": 1.16,
+    "toon": 0.74,
+    "vien": 0.37,
+    "do_duc": 0.69,
+    "do_sang": 1.68,
+    "do_ruc": 0.87,
+    "mep_mem": 1.29
   }
 }

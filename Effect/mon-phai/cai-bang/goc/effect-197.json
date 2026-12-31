@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Phi Long Tại Thiên · ra chiêu",
+  "goi": ["effect/197"],
+  "shader": "rong-luon",
+  "vat": "rong-bay",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 26],
+  "thong_so": {
+    "so_rong": 1,
+    "ban_kinh": 78,
+    "nghieng": 0.55,
+    "cung": 0.5,
+    "nga": 0.12,
+    "bay_len": 22,
+    "so_vong": 1,
+    "dia_sang": 1.4,
+    "chop_giua": 1,
+    "bui_sang": 1.4,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}

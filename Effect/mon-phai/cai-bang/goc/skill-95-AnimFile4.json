@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Thiên Hạ Vô Cẩu · nổ",
+  "goi": ["skill/95/AnimFile4"],
+  "shader": "gay-dap",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, -18],
+  "thong_so": {
+    "so_gay": 7
+  }
+}

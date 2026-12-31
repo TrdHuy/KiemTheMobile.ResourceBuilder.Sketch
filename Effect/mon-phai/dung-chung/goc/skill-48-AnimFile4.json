@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Truy Tinh Trục Nguyệt, Triền Thân Thích · nổ",
+  "goi": ["skill/48/AnimFile4"],
+  "shader": "vat-dung",
+  "vat": "day-gai",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-6, -16],
+  "thong_so": {
+    "cao_vat": 128,
+    "moc_len": 1,
+    "vong_dat": 0.7,
+    "toi": "#0a5a14",
+    "giua": "#38d048",
+    "sang": "#e0ffd0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Đả Cẩu Trận Pháp · nổ",
+  "goi": ["skill/20/AnimFile4"],
+  "shader": "gay-dap",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 2],
+  "thong_so": {}
+}

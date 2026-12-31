@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Thiên Hạ Vô Cẩu · ra chiêu",
+  "goi": ["effect/200"],
+  "shader": "quat-gay",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, -12],
+  "thong_so": {}
+}

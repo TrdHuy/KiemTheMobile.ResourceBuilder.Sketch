@@ -1,0 +1,13 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Kiến Nhân Thân Thủ · bay",
+  "goi": ["skill/89/AnimFile2"],
+  "shader": "ban-tay-lua",
+  "vat": "tay-lua",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 0],
+  "thong_so": {}
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Bổng Đả Ác Cẩu · nổ",
+  "goi": ["skill/94/AnimFile4"],
+  "shader": "gon-dat",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-3, -30],
+  "thong_so": {}
+}

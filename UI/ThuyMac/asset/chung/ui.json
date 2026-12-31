@@ -635,6 +635,179 @@
     50,
     43
    ]
+  },
+  "the_khung": {
+   "tam": "the_vat_pham",
+   "rong": 600,
+   "cao": 600,
+   "lat": [
+    80,
+    80,
+    80,
+    80
+   ]
+  },
+  "the_vien": {
+   "tam": "the_vat_pham",
+   "rong": 600,
+   "cao": 600,
+   "lat": [
+    80,
+    80,
+    80,
+    80
+   ]
+  },
+  "the_dau": {
+   "tam": "the_vat_pham",
+   "rong": 1164,
+   "cao": 330,
+   "lat": [
+    60,
+    60,
+    490,
+    165
+   ]
+  },
+  "the_nui": {
+   "tam": "the_vat_pham",
+   "rong": 450,
+   "cao": 225
+  },
+  "the_hien_tai": {
+   "tam": "the_vat_pham",
+   "rong": 225,
+   "cao": 225
+  },
+  "the_nhan": {
+   "tam": "the_vat_pham",
+   "rong": 180,
+   "cao": 66,
+   "lat": [
+    33,
+    33,
+    33,
+    33
+   ]
+  },
+  "the_nhan_loai": {
+   "tam": "the_vat_pham",
+   "rong": 180,
+   "cao": 66,
+   "lat": [
+    33,
+    33,
+    33,
+    33
+   ]
+  },
+  "the_dai_muc": {
+   "tam": "the_vat_pham",
+   "rong": 450,
+   "cao": 63,
+   "lat": [
+    32,
+    32,
+    180,
+    32
+   ]
+  },
+  "the_so_sanh": {
+   "tam": "the_vat_pham",
+   "rong": 96,
+   "cao": 96,
+   "lat": [
+    24,
+    24,
+    24,
+    24
+   ]
+  },
+  "the_gia": {
+   "tam": "the_vat_pham",
+   "rong": 300,
+   "cao": 90,
+   "lat": [
+    45,
+    45,
+    45,
+    45
+   ]
+  },
+  "muc_tai_phu": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_yeu_cau": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_dung_cho": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_co_ban": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_thuoc_tinh": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_an": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_bo": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_so_sanh": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_cuong_hoa": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_ky_nang": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_mo_ta": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_phan_giai": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_khac": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_kham": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
+  },
+  "muc_gia": {
+   "tam": "muc_the",
+   "rong": 96,
+   "cao": 96
   }
  },
  "man": {
@@ -654,10 +827,16 @@
    "chung/o_nhap_toi",
    "chung/o_tick*",
    "chung/tab_doc*",
+   "vao-game/dn_*",
+   "vao-game/khung_*",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/the_ngang*",
+   "vao-game/thoi_*"
   ],
   "5": [
    "chung/cuon_*",
@@ -666,11 +845,17 @@
    "chung/o_nhap_toi",
    "chung/tab_doc*",
    "vao-game/dien_thoai",
+   "vao-game/dn_*",
    "vao-game/email",
+   "vao-game/khung_*",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/the_ngang*",
+   "vao-game/thoi_*"
   ],
   "6": [
    "chung/cuon_*",
@@ -679,22 +864,34 @@
    "chung/o_nhap_toi",
    "chung/tab_doc*",
    "vao-game/dien_thoai",
+   "vao-game/dn_*",
    "vao-game/email",
+   "vao-game/khung_*",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/the_ngang*",
+   "vao-game/thoi_*"
   ],
   "7": [
    "chung/khung_hop_thoai",
    "chung/nut_chinh",
    "chung/o_nhap_toi",
    "chung/tab_doc*",
+   "vao-game/dn_*",
    "vao-game/email",
+   "vao-game/khung_*",
    "vao-game/logo",
+   "vao-game/mat_an",
+   "vao-game/mat_hien",
    "vao-game/mat_khau",
    "vao-game/nen_dang_nhap",
-   "vao-game/tai_khoan"
+   "vao-game/tai_khoan",
+   "vao-game/the_ngang*",
+   "vao-game/thoi_*"
   ],
   "8": [
    "chung/bien_tieu_de",
@@ -742,10 +939,17 @@
    "chung/nut_cong",
    "chung/o_thuong",
    "hud/auto_*",
+   "hud/bang_chat",
    "hud/bang_muc",
    "hud/bang_muc_chat",
+   "hud/bang_nhiem_vu",
    "hud/bien_ban_do",
    "hud/bien_ten",
+   "hud/bt_auto_*",
+   "hud/bt_mau",
+   "hud/bt_noi",
+   "hud/bt_quai",
+   "hud/bt_the",
    "hud/can_*",
    "hud/cn_*",
    "hud/huy_hieu_*",
@@ -753,10 +957,14 @@
    "hud/khung_chan_dung",
    "hud/lop_hoi",
    "hud/nen_ky_nang_trong",
+   "hud/nen_ten_ban_do",
+   "hud/nen_vai",
    "hud/nut_auto",
+   "hud/nut_bang_hoi",
    "hud/nut_chat",
    "hud/nut_doi_*",
    "hud/nut_gan",
+   "hud/nut_hao_huu",
    "hud/nut_khinh_cong",
    "hud/nut_khoa_di_chuyen",
    "hud/nut_len_ngua",
@@ -776,6 +984,7 @@
   "15": [
    "chung/dau_check",
    "hud/bang_muc",
+   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -785,6 +994,7 @@
   "16": [
    "chung/dau_check",
    "hud/bang_muc",
+   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -795,6 +1005,8 @@
    "chung/nut_cong",
    "chung/o_thuong",
    "hud/auto_*",
+   "hud/bt_auto_*",
+   "hud/bt_quai",
    "hud/can_*",
    "hud/lop_hoi",
    "hud/nen_ky_nang_trong",
@@ -815,6 +1027,7 @@
   "23": [
    "chung/dau_check",
    "hud/bang_muc",
+   "hud/bang_nhiem_vu",
    "hud/nut_thu_gon",
    "hud/ruot_mau",
    "hud/thanh_khung",
@@ -1035,6 +1248,7 @@
   "33": [
    "chung/dau_muc*",
    "chung/khung_chi_tiet",
+   "chung/muc_*",
    "chung/nut_chinh",
    "chung/nut_dong",
    "chung/nut_khoa",
@@ -1043,6 +1257,7 @@
    "chung/o_*",
    "chung/quang_ba",
    "chung/sao_*",
+   "chung/the_*",
    "trang-bi/*",
    "vat-pham/*"
   ],
@@ -1069,6 +1284,7 @@
   "35": [
    "chung/dau_muc*",
    "chung/khung_chi_tiet",
+   "chung/muc_*",
    "chung/nut_chinh",
    "chung/nut_dong",
    "chung/nut_khoa",
@@ -1077,12 +1293,14 @@
    "chung/o_*",
    "chung/quang_ba",
    "chung/sao_*",
+   "chung/the_*",
    "trang-bi/*",
    "vat-pham/*"
   ],
   "36": [
    "chung/dau_muc*",
    "chung/khung_chi_tiet",
+   "chung/muc_*",
    "chung/nut_chinh",
    "chung/nut_dong",
    "chung/nut_khoa",
@@ -1091,6 +1309,7 @@
    "chung/o_*",
    "chung/quang_ba",
    "chung/sao_*",
+   "chung/the_*",
    "trang-bi/*",
    "vat-pham/*"
   ],
@@ -1117,6 +1336,7 @@
   "38": [
    "chung/dau_muc*",
    "chung/khung_chi_tiet",
+   "chung/muc_*",
    "chung/nut_chinh",
    "chung/nut_dong",
    "chung/nut_khoa",
@@ -1125,6 +1345,7 @@
    "chung/o_*",
    "chung/quang_ba",
    "chung/sao_*",
+   "chung/the_*",
    "trang-bi/*",
    "vat-pham/*"
   ],
@@ -1169,6 +1390,7 @@
   "41": [
    "chung/dau_muc*",
    "chung/khung_chi_tiet",
+   "chung/muc_*",
    "chung/nut_chinh",
    "chung/nut_dong",
    "chung/nut_khoa",
@@ -1177,6 +1399,7 @@
    "chung/o_*",
    "chung/quang_ba",
    "chung/sao_*",
+   "chung/the_*",
    "trang-bi/*",
    "vat-pham/*"
   ],
@@ -2838,6 +3061,7 @@
    "chung/khoa",
    "chung/khung",
    "chung/khung_chi_tiet",
+   "chung/muc_*",
    "chung/nen",
    "chung/nut_chinh",
    "chung/nut_cong",
@@ -2849,6 +3073,7 @@
    "chung/o_nhap",
    "chung/quang_ba",
    "chung/sao_*",
+   "chung/the_*",
    "hoat-dong/bang_hieu",
    "trang-bi/*",
    "vat-pham/*"

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Đả Cẩu Trận Pháp · ra chiêu",
+  "goi": ["effect/394"],
+  "shader": "khi-cuon",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [5, -5],
+  "thong_so": {}
+}
