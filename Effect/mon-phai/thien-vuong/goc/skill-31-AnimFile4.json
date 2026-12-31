@@ -2,21 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Vương · Đoạn Hồn Thích · nổ",
   "goi": ["skill/31/AnimFile4"],
-  "shader": "xoe-mui",
-  "vat": "mui-ten",
-  "khung": 15,
+  "shader": "mui-ten-chum",
+  "khung": 14,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-1, 0],
-  "thong_so": {
-    "ban_kinh": 66,
-    "so_mui": 7,
-    "goc_xoe": 2.7,
-    "dai_mui": 46,
-    "nang_sao": 28,
-    "toi": "#a86a08",
-    "giua": "#ffd23c",
-    "sang": "#fffbd0"
-  }
+  "lech": [-1, -4],
+  "thong_so": {}
 }
