@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Sơ Ảnh · nổ",
   "goi": ["skill/456/AnimFile4"],
-  "shader": "khoi-mem",
-  "khung": 13,
+  "shader": "hoa-tim-cau",
+  "khung": 14,
   "huong": 1,
   "lap": false,
-  "o": 384,
+  "o": 512,
   "lech": [-6, -44],
-  "thong_so": {
-    "ban_kinh": 70,
-    "det": 1.1,
-    "so_cum": 14,
-    "boc_len": 30,
-    "loi_sang": 1.5,
-    "tia_cheo": 0.9,
-    "vong_khi": 1,
-    "sao_lap_lanh": 1.4,
-    "toi": "#74148c",
-    "giua": "#ec4ce0",
-    "sang": "#ffdcfc"
-  }
+  "thong_so": {}
 }

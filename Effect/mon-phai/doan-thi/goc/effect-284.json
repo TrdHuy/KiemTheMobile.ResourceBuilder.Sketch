@@ -2,27 +2,11 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Thiên Nam Bộ Pháp · ra chiêu",
   "goi": ["effect/284"],
-  "shader": "dai-xoay",
+  "shader": "cot-vong-ngoc",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 512,
   "lech": [2, -20],
-  "thong_so": {
-    "ban_kinh": 88,
-    "nghieng": 0.42,
-    "so_dai": 6,
-    "lech_mat": 0.12,
-    "cao_dai": 100,
-    "be_rong": 0.06,
-    "duoi": 1,
-    "vong_nen": 0.4,
-    "hat_cau": 1,
-    "co_hat": 6,
-    "bui_sang": 0.8,
-    "toon": 0.2,
-    "toi": "#0c4c8c",
-    "giua": "#2cc4e8",
-    "sang": "#d8fcff"
-  }
+  "thong_so": {}
 }
