@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Truy Phong Quyết · ra chiêu",
+  "goi": ["effect/231"],
+  "shader": "choi-khi",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, -22],
+  "thong_so": {}
+}

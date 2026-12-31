@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Đạn Chỉ Liệt Diệm · bay",
+  "goi": ["skill/101/AnimFile2"],
+  "shader": "lua-mem",
+  "khung": 8,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [-1, 13],
+  "thong_so": {}
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Bôn Lôi Toàn Long Thương · trạng thái",
+  "goi": ["effect/360"],
+  "shader": "rong-day",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -6],
+  "thong_so": {}
+}

@@ -1,0 +1,35 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Bốn kiểu hố vực vẽ theo skill/159/AnimFile2; hiện chỉ dùng ô thứ hai",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 2 columns by 2 rows, 4 separate versions of the same object, one per cell, each centered and filling about 80 percent of its cell, never touching another cell. NO grid lines, NO text, NO numbers, NO watermark.",
+    "The object: a deep chasm torn open in the ground, seen from a high three-quarter game camera about 40 degrees above the horizon, so its mouth is a wide horizontal irregular oval, wider than tall by about 1.7 to 1. We look down INTO it: the far inner wall is tall and clearly visible, built of long vertical broken rock columns and splintered shafts that plunge downward and fade into darkness; the near inner wall is hidden; the near rim is a thin broken lip of ground. The rim is made of jagged cracked slabs, slightly raised, with a few short sharp spikes pointing outward and upward.",
+    "Purpose: grayscale relief mask for a wuxia game's spell effect; a shader will colorize it (dark becomes near-black brown, middle becomes burning gold, white becomes pale cream). Style: clean semi-toon 3D render look, crisp confident shapes, strong depth, bright rim light on the top edge of the columns and on the broken lip, key light from the upper right, a few large well-designed forms that still read when the picture is shrunk to 90 pixels wide, no noise.",
+    "Strictly neutral grayscale only. Outer ring of rim slabs is at least 45 percent gray all the way round, forming one closed connected ring; only the bottom of the chasm goes very dark. Background outside the rim: perfectly flat pure black #000000, no ground plane, no glow, no smoke, no dust, no shadow, no particles.",
+    "goc.png shows the small blurry original with dust around it: keep its shape, proportions and the feeling of tall golden vertical shafts inside, ignore the dust, but draw it properly and beautifully.",
+    "Versions in reading order:",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "ho-vuc-cot",
+      "mo_ta": "natural rock chasm: massive vertical basalt columns of different heights stepping down into the dark"
+    },
+    {
+      "ten": "ho-vuc",
+      "mo_ta": "splintered chasm closest to goc.png: many tall thin sharp stone shafts of uneven height filling the far wall",
+      "cat": [768, 0, 1536, 496],
+      "khung": [256, 176],
+      "cao": 160
+    },
+    {
+      "ten": "ho-vuc-tang",
+      "mo_ta": "layered cliff chasm: ledges of broken strata going down in three clear steps, with vertical cracks"
+    },
+    {
+      "ten": "ho-vuc-gai",
+      "mo_ta": "violent chasm: the rim bursts outward with long jagged slabs and spikes, deep dark center with a few huge shafts"
+    }
+  ]
+}

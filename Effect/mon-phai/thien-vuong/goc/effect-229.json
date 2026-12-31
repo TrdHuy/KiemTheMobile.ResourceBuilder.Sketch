@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Truy Tinh Trục Nguyệt · ra chiêu",
+  "goi": ["effect/229"],
+  "shader": "sao-truc",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 34],
+  "thong_so": {
+    "ban_kinh": 50,
+    "cao_sao": 126
+  }
+}

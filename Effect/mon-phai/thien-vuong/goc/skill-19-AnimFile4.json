@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Bôn Lôi Toàn Long Thương · nổ",
+  "goi": ["skill/19/AnimFile4"],
+  "shader": "chop-kiem-no",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-2, 16],
+  "thong_so": {}
+}

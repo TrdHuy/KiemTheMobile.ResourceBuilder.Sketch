@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Kim Chung Tráo · ra chiêu",
+  "goi": ["effect/161"],
+  "shader": "chuong-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [5, -8],
+  "thong_so": {
+    "hao_quang": 0.66,
+    "vanh_quet": 1.65,
+    "chop_chan": 1.67,
+    "toi": "#a04c08",
+    "giua": "#f4a01c",
+    "sang": "#fff0a8",
+    "mau_quang": "#c0db39",
+    "vien": 0.74
+  }
+}
