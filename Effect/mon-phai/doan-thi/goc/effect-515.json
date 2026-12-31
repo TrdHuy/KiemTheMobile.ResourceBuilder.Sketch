@@ -1,0 +1,28 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Bắc Minh Thần Công · trạng thái 2",
+  "goi": ["effect/515"],
+  "shader": "gieng-khi",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 34],
+  "thong_so": {
+    "ban_kinh": 36,
+    "nghieng": 0.52,
+    "mat_guong": 1.5,
+    "vanh": 1.17,
+    "tia_khi": 1.03,
+    "tam_tia": 1.61,
+    "tuong": 32,
+    "toi": "#1238a4",
+    "giua": "#3c94fa",
+    "sang": "#d4f0ff",
+    "toon": 0.36,
+    "vien": 0.41,
+    "do_duc": 2.22,
+    "do_ruc": 0.87,
+    "mep_mem": 0.87
+  }
+}

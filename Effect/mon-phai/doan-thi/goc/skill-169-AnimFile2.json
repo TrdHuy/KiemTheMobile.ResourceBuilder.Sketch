@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Lục Mạch Thần Kiếm · bay 5",
+  "goi": ["skill/169/AnimFile2"],
+  "shader": "tia-bay",
+  "khung": 2,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -26],
+  "thong_so": {
+    "dai_tia": 210,
+    "day_tia": 2.2,
+    "dinh": 0.1,
+    "lui": 38,
+    "bui_sang": 0.4,
+    "toi": "#786410",
+    "giua": "#e8cc4c",
+    "sang": "#fffbd4"
+  }
+}

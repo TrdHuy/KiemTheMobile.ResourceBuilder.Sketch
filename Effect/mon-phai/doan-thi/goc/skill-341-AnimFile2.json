@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Kinh Thiên Nhất Kiếm · bay",
+  "goi": ["skill/341/AnimFile2"],
+  "shader": "tia-bay",
+  "khung": 2,
+  "huong": 16,
+  "lap": true,
+  "o": 512,
+  "lech": [0, -20],
+  "thong_so": {
+    "dai_tia": 230,
+    "day_tia": 4.2,
+    "dinh": 0.6,
+    "lui": -20,
+    "sao_dau": 0.6,
+    "doi_mau": 0.8,
+    "bui_sang": 0.8,
+    "mau_duoi": "#2c84ff",
+    "toi": "#4c1cb0",
+    "giua": "#a474ff",
+    "sang": "#f8eaff"
+  }
+}
