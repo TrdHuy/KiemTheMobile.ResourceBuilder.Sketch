@@ -25,7 +25,7 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 
 void fragment(){
 	vec2 p=diem(UV)-vec2(0.0,70.0);vec4 o=vec4(0.0);float e=smoothstep(-0.04,0.06,t)*(1.0-smoothstep(0.42,0.56,t)),f=0.0;
-	for(float i=0.0;i<30.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+5.0);float g=i*2.39996,x=p.x-cos(g)*ban_kinh*(0.85+0.45*z.x),s=fract(z2.x+t*1.6),y1=sin(g)*ban_kinh*0.5+30.0*(1.0-s)*z.y+6.0,L=cao*(0.12+0.55*z.y*z.y);f+=exp(-x*x*1.4)*smoothstep(y1-L,y1-L*0.2,p.y)*(1.0-smoothstep(y1-10.0,y1,p.y))*sin(s*3.1416);}o=vec4(mix(toi,giua,min(f,1.0)),0.86)*min(f,1.0)*0.98*e*soi_lam;
+	for(float i=0.0;i<44.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+5.0);float g=i*2.39996,x=p.x-cos(g)*ban_kinh*(0.85+0.45*z.x),s=fract(z2.x+t*1.6),y1=sin(g)*ban_kinh*0.5+30.0*(1.0-s)*z.y+6.0,L=cao*(0.20+0.45*z.y);f+=exp(-x*x*1.4)*smoothstep(y1-L,y1-L*0.2,p.y)*(1.0-smoothstep(y1-10.0,y1,p.y))*sin(s*3.1416);}o=vec4(mix(toi,giua,min(f,1.0)),0.86)*min(f*1.6,1.0)*e*soi_lam;
 	// vành chấm
 	vec2 d=p/vec2(1.0,0.70);float r=length(d),a=atan(d.y,d.x),R=ban_kinh*(0.36+1.05*t);vec3 c=mix(mix(vec3(0.42,0.90,0.70),vec3(1.0,0.72,0.20),smoothstep(0.08,0.18,t)),mau_hoa,smoothstep(0.22,0.32,t));float v=0.0;for(float i=0.0;i<3.0;i+=1.0){float N=28.0+4.0*i,b=(fract(a/PI2*N+0.5*i+t)-0.5)/N*PI2*r,l=r-R*(1.0+0.17*i);v+=exp(-b*b/1.5-l*l/2.6)*(i<1.0?1.0:0.55);}o=cong(o,vec4(c,0.5)*exp(-pow((r-R*1.12)/(ban_kinh*0.20),2.0))*0.42*e*vong_cham);o=cong(o,vec4(mix(c,sang,0.5),0.88)*min(v,1.0)*0.92*e*vong_cham);
 	// kim trắng cắm: hai lượt

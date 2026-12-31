@@ -23,8 +23,8 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 
 void fragment(){
 	vec2 p=diem(UV);float R=ban_kinh*(0.95+0.06*t),r=length(p),y=r/R,hien=smoothstep(0.0,0.18,t),tat=1.0-smoothstep(0.66,0.96,t),tr=1.0-smoothstep(0.985,1.005,y);vec4 o=vec4(0.0);vec2 q=p*(1.0+0.35*y*y);
-	float n=may(q/13.0+vec2(t*0.8,-t*0.6)),n2=may(q/5.5+vec2(-t,t*0.7)),h=min_hat(q/2.0),m=smoothstep(0.38,0.62,n*0.6+n2*0.4),dai=exp(-pow((p.y-4.0)/(R*0.56),2.0))*(0.35+0.65*smoothstep(0.10,0.55,length(p/vec2(1.0,0.75))/R));
-	o=vec4(toi,0.72)*tr*(0.30+0.30*y*y)*hien*tat;o=cong(o,vec4(mix(toi*1.3,giua,smoothstep(0.44,0.70,n2)),0.85)*m*dai*tr*(0.62+0.55*h)*hien*tat*tinh_van);o=cong(o,vec4(mau_hong,0.8)*smoothstep(0.60,0.74,n2)*m*dai*tr*0.75*hien*tat*tinh_van);
+	float n=may(q/13.0+vec2(t*0.8,-t*0.6)),n2=may(q/5.5+vec2(-t,t*0.7)),h=min_hat(q/2.0),m=smoothstep(0.32,0.56,n*0.6+n2*0.4),dai=exp(-pow((p.y-4.0)/(R*0.56),2.0))*(0.35+0.65*smoothstep(0.10,0.55,length(p/vec2(1.0,0.75))/R));
+	o=vec4(toi*0.8,0.60)*tr*(0.16+0.30*y*y)*hien*tat;o=cong(o,vec4(mix(toi*1.3,giua,smoothstep(0.44,0.70,n2)),0.85)*m*dai*tr*(0.62+0.55*h)*hien*tat*tinh_van);o=cong(o,vec4(mau_hong,0.8)*smoothstep(0.50,0.68,n2)*m*dai*tr*0.75*hien*tat*tinh_van);
 	float v=exp(-pow((y-0.985)*R/1.4,2.0)),vm=smoothstep(0.80,1.0,y)*tr;o=cong(o,vec4(mix(giua,sang,0.30),0.8)*(v*0.85+vm*0.30)*(0.60+0.40*h)*hien*tat*vo_cau);
 	// quầng trắng trên chỏm và hai đường vĩ tuyến
 	float ch=smoothstep(-R*0.55,-R*0.98,p.y+0.15*abs(p.x))*tr;o=cong(o,vec4(sang,0.6)*ch*0.62*(0.6+0.5*h)*smoothstep(0.18,0.36,t)*tat*vo_cau);vec2 e=vec2(p.x/R,(p.y+R*0.38)/(R*0.30));float vt=0.0;for(float i=0.0;i<2.0;i+=1.0){float l=(length(e+vec2(0.0,i*0.16))-0.92)*R*0.45/1.2;vt+=exp(-l*l)*step(e.y,0.0);}o=cong(o,vec4(mau_hong,0.75)*vt*0.62*tr*hien*tat*vo_cau);

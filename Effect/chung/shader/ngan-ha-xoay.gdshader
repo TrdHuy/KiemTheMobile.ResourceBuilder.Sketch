@@ -3,7 +3,7 @@ render_mode blend_premul_alpha, unshaded;
 #include "chung.gdshaderinc"
 // Dải ngân hà nằm trên đất: nhiều cánh tơ mảnh cong quanh lõi khí sáng, viền chấm và chữ mờ, màu ngả tím rồi lam. Lặp được.
 group_uniforms Hinh;
-uniform float ban_kinh : hint_range(20.0, 110.0, 1) = 58.0; // Bán kính
+uniform float ban_kinh : hint_range(20.0, 110.0, 1) = 49.0; // Bán kính
 uniform float so_canh : hint_range(4.0, 16.0, 1) = 9.0; // Số cánh
 uniform float nghieng : hint_range(0.3, 1.0, 0.01) = 0.68; // Độ nghiêng
 uniform float canh : hint_range(0.0, 2.0, 0.01) = 1.0; // Cánh tơ
