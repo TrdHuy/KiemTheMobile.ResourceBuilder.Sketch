@@ -2,27 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Tuyết Ảnh · trạng thái",
   "goi": ["effect/31"],
-  "shader": "dai-xoay",
+  "shader": "vong-lua-doi-mau",
   "khung": 10,
   "huong": 1,
   "lap": true,
   "o": 384,
-  "lech": [-2, -6],
-  "thong_so": {
-    "vao_ra": 0,
-    "ban_kinh": 58,
-    "nghieng": 0.62,
-    "so_dai": 5,
-    "lech_mat": 0.42,
-    "be_rong": 0.11,
-    "duoi": 0.9,
-    "vong_nen": 0.9,
-    "hat_cau": 0.7,
-    "co_hat": 2.6,
-    "bui_sang": 0.8,
-    "toon": 0.25,
-    "toi": "#2028b8",
-    "giua": "#5a86fa",
-    "sang": "#e8f2ff"
-  }
+  "lech": [-2, -10],
+  "thong_so": {}
 }

@@ -2,14 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Tuyết Ánh Hồng Trần · trạng thái 2",
   "goi": ["effect/508"],
-  "shader": "khien-kinh",
+  "shader": "vom-mui-khia",
   "khung": 10,
   "huong": 1,
   "lap": true,
   "o": 384,
   "lech": [-2, -29],
-  "thong_so": {
-    "nua_rong": 52,
-    "nua_cao": 68
-  }
+  "thong_so": {}
 }

@@ -2,20 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Băng Tung Vô Ảnh · bay",
   "goi": ["skill/87/AnimFile2"],
-  "shader": "mui-bang",
+  "shader": "mui-bang-to-bay",
   "khung": 4,
   "huong": 16,
   "lap": true,
-  "o": 384,
+  "o": 512,
   "lech": [0, -15],
-  "thong_so": {
-    "dai_mui": 134,
-    "day_mui": 8,
-    "duoi_khi": 0.6,
-    "hao_quang": 0.9,
-    "bui_sang": 1.6,
-    "toi": "#1450b4",
-    "giua": "#4cc4f4",
-    "sang": "#eafcff"
-  }
+  "thong_so": {}
 }

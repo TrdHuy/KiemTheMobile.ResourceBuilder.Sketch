@@ -2,27 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Phong Hoa Tuyết Nguyệt · ra chiêu",
   "goi": ["effect/190"],
-  "shader": "hoa-tuyet",
+  "shader": "vong-ngoc-sao-cheo",
   "khung": 11,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [-2, -8],
-  "hat_giong": 5,
-  "thong_so": {
-    "ban_kinh": 78,
-    "det": 0.9,
-    "so_hoa": 7,
-    "co_hoa": 15,
-    "roi": -10,
-    "suong": 1.2,
-    "xo_tia": 0.1,
-    "chop": 0,
-    "vong_dat": 1.1,
-    "ha_vong": 26,
-    "hat_tuyet": 2,
-    "toi": "#2824c0",
-    "giua": "#4498f4",
-    "sang": "#a8ecf0"
-  }
+  "o": 512,
+  "lech": [-2, -10],
+  "thong_so": {}
 }

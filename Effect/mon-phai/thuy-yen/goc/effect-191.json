@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Ngự Tuyết Ẩn · ra chiêu",
   "goi": ["effect/191"],
-  "shader": "khoi-mem",
+  "shader": "suong-trang-tu",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [0, 24],
-  "thong_so": {
-    "ban_kinh": 84,
-    "det": 0.9,
-    "so_cum": 17,
-    "co_cum": 0.46,
-    "boc_len": 4,
-    "no_ra": 0.35,
-    "sao_lap_lanh": 1.8,
-    "loi_sang": 1,
-    "toi": "#8494ac",
-    "giua": "#d4e0ec",
-    "sang": "#ffffff"
-  }
+  "lech": [0, 21],
+  "thong_so": {}
 }

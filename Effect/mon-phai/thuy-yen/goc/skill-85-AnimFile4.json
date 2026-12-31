@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Phong Hoa Tuyết Nguyệt · nổ",
   "goi": ["skill/85/AnimFile4"],
-  "shader": "khoi-mem",
+  "shader": "to-ruoi-tinh-the",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-2, -8],
-  "thong_so": {
-    "ban_kinh": 76,
-    "det": 0.95,
-    "so_cum": 16,
-    "co_cum": 0.45,
-    "boc_len": 4,
-    "sao_lap_lanh": 2,
-    "loi_sang": 1.5,
-    "tia_cheo": 1,
-    "toi": "#2028b8",
-    "giua": "#5a86fa",
-    "sang": "#e8f2ff"
-  }
+  "lech": [-2, -10],
+  "thong_so": {}
 }

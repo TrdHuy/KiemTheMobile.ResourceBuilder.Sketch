@@ -2,27 +2,11 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Mục Dã Lưu Tinh · ra chiêu",
   "goi": ["effect/192"],
-  "shader": "song-gon",
-  "khung": 11,
+  "shader": "tran-lam-khoi-tim",
+  "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [3, 34],
-  "thong_so": {
-    "ban_kinh": 66,
-    "nghieng": 0.62,
-    "so_vong": 4,
-    "nhan": 0.3,
-    "mat_nuoc": 1.4,
-    "cot_nuoc": 1.6,
-    "cao_nuoc": 110,
-    "so_sao": 9,
-    "vao_ra": 1,
-    "toon": 0.1,
-    "vien": 0.1,
-    "mau_hai": "#a070f8",
-    "toi": "#1c3cc0",
-    "giua": "#4ca8fa",
-    "sang": "#b8ecff"
-  }
+  "o": 512,
+  "lech": [3, -31],
+  "thong_so": {}
 }
