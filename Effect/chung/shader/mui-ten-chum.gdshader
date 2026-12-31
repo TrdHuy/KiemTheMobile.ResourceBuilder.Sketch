@@ -25,7 +25,7 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 void fragment(){
 	vec2 p=diem(UV)+vec2(0.0,24.0);float r=length(p),a=atan(p.y,p.x);vec4 o=vec4(0.0);
 	// đĩa khí nở
-	float s=clamp((t-0.24)/0.62,0.0,1.0),R=ban_kinh*(0.38+0.36*ra(s)),d=length(p/vec2(1.0,0.86));o=vec4(mix(toi,vec3(0.72,0.72,0.52),0.5),0.65)*(1.0-smoothstep(0.94,1.0,d/R))*(0.42+0.35*smoothstep(0.66,0.72,d/R))*0.62*smoothstep(0.0,0.08,s)*(1.0-smoothstep(0.55,0.95,s))*dia_khi;
+	float s=clamp((t-0.24)/0.62,0.0,1.0),R=ban_kinh*(0.38+0.36*ra(s)),d=length(p/vec2(1.0,0.86));o=vec4(mix(toi,vec3(0.72,0.72,0.52),0.5),0.65)*(1.0-smoothstep(0.94,1.0,d/R))*(0.42+0.35*smoothstep(0.66,0.72,d/R))*0.40*smoothstep(0.0,0.08,s)*(1.0-smoothstep(0.55,0.95,s))*dia_khi;
 	// mũi tên
 	float vao=ra((t-0.04)/0.22),vo=smoothstep(0.46,0.86,t),n=min_hat(p/2.6),n2=min_hat(p/4.2+60.0);
 	for(float i=0.0;i<so_mui;i+=1.0){float g=PI2*0.25+(i/(so_mui-1.0)-0.5)*xoe;vec2 u=vec2(cos(g),sin(g));float tre=smoothstep(0.02+0.03*mod(i*2.0,so_mui),0.10+0.03*mod(i*2.0,so_mui),t);vec2 q=vec2(dot(p,u),dot(p,vec2(-u.y,u.x)));float dau=ban_kinh*0.36+ban_kinh*0.40*(1.0-vao),x=(q.x-dau)/dai_mui,y=abs(q.y)/dai_mui;

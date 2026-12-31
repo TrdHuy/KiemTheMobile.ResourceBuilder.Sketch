@@ -3,7 +3,7 @@
   "ten": "Thiên Vương · Thiên Vương Chiến Ý · ra chiêu",
   "goi": ["effect/160"],
   "shader": "no-may-lua",
-  "khung": 12,
+  "khung": 10,
   "huong": 1,
   "lap": false,
   "o": 512,

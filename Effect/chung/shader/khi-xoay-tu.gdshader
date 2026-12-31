@@ -31,7 +31,7 @@ void fragment(){
 	// bụi đen sau cú bùng
 	float s2=clamp((t-0.50)/0.48,0.0,1.0),R2=ban_kinh*mix(0.62,1.08,s2),k2=canh(p,-0.9+s2*1.5,R2,R2*0.30)*smoothstep(0.0,0.16,s2)*(1.0-smoothstep(0.62,1.0,s2)),h2=smoothstep(0.62-0.40*k2,0.78-0.30*k2,n*0.7+n1*0.3);o=tren(vec4(toi*0.6,1.0)*k2*(0.30+0.70*h2)*0.66*bui_den,o);
 	// khối khí
-	float no=smoothstep(0.28,0.44,t)*(1.0-smoothstep(0.60,0.82,t)),d=length(p)/(ban_kinh*(0.36+0.26*ra((t-0.28)/0.4)))+(0.5-nx)*1.25,e=1.0-smoothstep(0.35,1.05,d);o=tren(vec4(mix(giua*0.62,mix(giua,sang,0.42*smoothstep(0.55,1.0,e)),smoothstep(0.34,0.66,nx)),0.84)*e*no*khoi_khi*0.92,o);
+	float no=smoothstep(0.28,0.44,t)*(1.0-smoothstep(0.60,0.82,t)),d=length(p)/(ban_kinh*(0.36+0.26*ra((t-0.28)/0.4)))+(0.5-nx)*1.25,e=1.0-smoothstep(0.35,1.05,d);o=tren(vec4(mix(giua*0.62,mix(giua,sang,0.16*smoothstep(0.55,1.0,e)),smoothstep(0.34,0.66,nx)),0.84)*e*no*khoi_khi*0.92,o);
 	// lưỡi bạc xoay trong khối
 	float lb=0.0;for(float i=0.0;i<3.0;i+=1.0){vec2 q=xoay(-(t*9.0+i*0.5))*p/vec2(1.0,0.62);float a=atan(q.y,q.x),u=(a+2.2)/2.9,f=(length(q)-ban_kinh*(0.22+0.07*i))/(0.6+2.4*clamp(u,0.0,1.0)*(1.0-clamp(u,0.0,1.0)));lb+=exp(-f*f)*step(0.0,u)*step(u,1.0)*sin(clamp(u,0.0,1.0)*3.1416);}
 	lb=min(lb,1.0)*smoothstep(0.32,0.42,t)*(1.0-smoothstep(0.52,0.64,t))*luoi_bac;o=cong(o,vec4(vec3(0.82,0.90,0.88),0.75)*lb*0.86);

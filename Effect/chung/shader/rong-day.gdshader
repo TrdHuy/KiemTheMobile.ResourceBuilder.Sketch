@@ -31,6 +31,6 @@ void fragment(){
 		vec2 hd=duong(g0,k),hv=normalize(duong(g0+0.05,k)-hd),hn=vec2(-hv.y,hv.x);vec2 s=vec2(dot(p-hd,hv),dot(p-hd,hn));for(float j=-1.0;j<2.0;j+=2.0){float e=doan(s,vec2(-5.0,j*2.0),vec2(-14.0,j*6.5));o=tren(vec4(mix(giua,sang,0.4),0.9)*(1.0-smoothstep(0.35,1.3,e+(-5.0-s.x)*0.045)),o);}
 		float mt=1.0-smoothstep(0.6,2.2,length((s-vec2(2.0,0.0))/vec2(2.3,1.0)));o=cong(o,vec4(sang,0.9)*mt);}
 	// sao rải dọc đường lượn, mỗi sao lóe một lần trong vòng lặp
-	float f=0.0;for(float i=0.0;i<38.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.9+3.0);float k=mod(i,max(so_rong,1.0));vec2 q=p-duong(z.x*PI2,k)-(z2-0.5)*13.0;float s=fract(t-z.x+k*0.42+z.y*0.35),b=smoothstep(0.0,0.08,s)*(1.0-smoothstep(0.34,0.62,s)),co=0.75+0.85*z2.x;f+=(dom(q,1.1*co)+0.85*exp(-abs(q.x)*1.9-abs(q.y)*0.36/co)+0.85*exp(-abs(q.y)*1.9-abs(q.x)*0.36/co))*b;}
+	float f=0.0;for(float i=0.0;i<58.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.9+3.0);float k=mod(i,max(so_rong,1.0));vec2 q=p-duong(z.x*PI2,k)-(z2-0.5)*13.0;float s=fract(t-z.x+k*0.42+z.y*0.35),b=smoothstep(0.0,0.08,s)*(1.0-smoothstep(0.34,0.62,s)),co=0.75+0.85*z2.x;f+=(dom(q,1.1*co)+0.85*exp(-abs(q.x)*1.9-abs(q.y)*0.36/co)+0.85*exp(-abs(q.y)*1.9-abs(q.x)*0.36/co))*b;}
 	f=min(f*sao,1.0);o=cong(o,vec4(mix(mau_sao,sang,f*0.6),0.85)*f);COLOR=cuoi(o)*COLOR.a;
 }
