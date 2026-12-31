@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Liệt Hỏa Tình Thiên · ra chiêu",
+  "goi": ["effect/202"],
+  "shader": "to-lua-quan-than",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-5, -17],
+  "thong_so": {}
+}

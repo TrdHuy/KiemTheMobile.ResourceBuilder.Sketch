@@ -1,0 +1,24 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo skill/105/AnimFile2: bốn dáng lăn của cùng một viên đá, xếp ngang, cắt nguyên tấm thành một khuôn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 1 row, each cell 384x1024, 4 animation poses of the same object, one per cell, centered horizontally, never touching another cell or the sheet border; leave at least 40 pixels of pure black between them. NO grid lines, NO text, NO numbers, NO watermark.",
+    "The object: a burning meteor plunging STRAIGHT DOWN at extreme speed, side view. At the bottom: a heavy angular boulder of cracked rock, about 210 pixels wide, slightly longer than wide, tilted, dark faces with glowing cracks, its lower leading face wrapped by a tight bright curved bow of compressed fire. From the sides of the boulder the fire is ripped upward by the wind into a long tapering comet tail: strong straight vertical flame streaks hugging the rock, narrowing into a few long pointed licks high above. The whole silhouette is a slender vertical teardrop, about 260 pixels wide at the rock and about 900 pixels tall, clearly heavier at the bottom, tail pointing exactly up. The feeling is weight and tremendous falling speed, not a floating ball with smoke.",
+    "The 4 poses keep the same size, same rock position (rock center about 200 pixels above the bottom of the sheet) and same style, while the rock is rotated to a different angle and the flame licks have different shapes, so that playing them in turn looks like a tumbling burning rock.",
+    "Purpose: grayscale relief mask for a wuxia game's spell effect; a shader will colorize it (dark becomes charred rock, middle becomes orange fire, white becomes pale yellow heat). Style: clean semi-toon 3D render look, crisp confident shapes, a few large well-designed forms that still read when shrunk to one fifth size, no noise, no tiny sparks.",
+    "Strictly neutral grayscale only. Rock faces are between 18 and 40 percent gray, never black; fire near the rock is light gray to white, tail tips are middle gray. Background: perfectly flat pure black #000000, no glow, no smoke, no dust, no detached particles.",
+    "goc.png shows the small blurry original in 3 frames; keep its idea (burning rock falling straight down with fire trailing above) but draw it properly and powerfully.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "thien-thach",
+      "mo_ta": "Thiên thạch cháy lao thẳng xuống, bốn dáng lăn",
+      "cat": [0, 0, 1536, 1024],
+      "khung": [768, 512],
+      "cao": 482,
+      "ca_manh": true
+    }
+  ]
+}

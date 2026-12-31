@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Tàn Dương Như Huyết · ra chiêu",
+  "goi": ["effect/201"],
+  "shader": "cot-quan",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [3, 0],
+  "thong_so": {
+    "ban_kinh": 88,
+    "so_vong": 6,
+    "toon": 0.3,
+    "vien": 0.3
+  }
+}
