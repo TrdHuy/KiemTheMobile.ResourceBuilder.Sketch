@@ -2,22 +2,15 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Nhất Chỉ Càn Khôn · nổ",
   "goi": ["skill/218/AnimFile4"],
-  "shader": "no-tia",
-  "khung": 15,
+  "shader": "no-nhanh-dom",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 256,
-  "lech": [2, -22],
-  "hat_giong": 3,
+  "lech": [0, -22],
   "thong_so": {
-    "ban_kinh": 54,
-    "so_tia": 15,
-    "khi_mau": 0.6,
-    "vong_song": 0.15,
-    "toon": 0.15,
-    "manh_vang": 1.5,
-    "toi": "#a87008",
-    "giua": "#ffcc34",
-    "sang": "#fffbd0"
+    "toi": "#5c3c08",
+    "giua": "#f0d890",
+    "sang": "#fff8dc"
   }
 }

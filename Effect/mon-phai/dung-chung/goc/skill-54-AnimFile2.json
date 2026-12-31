@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Truy Phong Quyết, Huyết Đao Độc Sát · bay",
+  "goi": ["skill/54/AnimFile2"],
+  "shader": "song-chuong",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 0],
+  "thong_so": {
+    "mui": 20,
+    "nang": 6,
+    "nua_cao": 34,
+    "cong_": 0.62,
+    "so_lop": 2,
+    "cach": 34,
+    "loi_chop": 0.7,
+    "vet_gio": 1.6,
+    "quang_ngoai": 0.35,
+    "toi": "#03540a",
+    "giua": "#22c832",
+    "sang": "#d8ffd0"
+  }
+}
