@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Dương Quan Tam Điệp, Bạo Vũ Lê Hoa · nổ",
+  "goi": ["skill/44/AnimFile4"],
+  "shader": "khoi-mem",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-8, -24],
+  "thong_so": {
+    "ban_kinh": 58,
+    "tia_cheo": 1.2,
+    "loi_sang": 1.6,
+    "sao_lap_lanh": 1.5,
+    "boc_len": 16,
+    "toi": "#5c8c94",
+    "giua": "#c8ecec",
+    "sang": "#ffffff"
+  }
+}
