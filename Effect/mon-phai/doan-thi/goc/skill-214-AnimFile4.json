@@ -2,20 +2,11 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Thần Chỉ Điểm Huyệt · nổ",
   "goi": ["skill/214/AnimFile4"],
-  "shader": "no-tia",
-  "khung": 15,
+  "shader": "no-nhanh-dom",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 256,
   "lech": [0, -22],
-  "thong_so": {
-    "ban_kinh": 52,
-    "so_tia": 17,
-    "khi_mau": 0.5,
-    "vong_song": 0,
-    "toon": 0.15,
-    "toi": "#2c6c18",
-    "giua": "#a4e070",
-    "sang": "#f6ffe0"
-  }
+  "thong_so": {}
 }

@@ -2,26 +2,11 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Nhất Dương Chỉ · ra chiêu",
   "goi": ["effect/278"],
-  "shader": "man-tia",
-  "khung": 12,
+  "shader": "khi-chi-cot",
+  "khung": 13,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [2, -28],
-  "thong_so": {
-    "nua_rong": 20,
-    "cao": 170,
-    "mo_giua": 0,
-    "so_vong": 0,
-    "ban_kinh": 36,
-    "dia_chan": 1.1,
-    "ban_kinh_dia": 74,
-    "cau_tren": 1,
-    "dai_luon": 1.1,
-    "vao_ra": 1,
-    "mau_vong": "#4a68ff",
-    "toi": "#1238a4",
-    "giua": "#3c94fa",
-    "sang": "#d4f0ff"
-  }
+  "o": 512,
+  "lech": [1, -26],
+  "thong_so": {}
 }

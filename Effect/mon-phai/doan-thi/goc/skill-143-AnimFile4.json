@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Kim Ngọc Mãn Đường · nổ",
   "goi": ["skill/143/AnimFile4"],
-  "shader": "gieng-khi",
-  "khung": 15,
+  "shader": "vong-ngoc-no",
+  "khung": 14,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [-8, -12],
-  "thong_so": {
-    "ban_kinh": 56,
-    "nghieng": 1,
-    "mat_guong": 0.45,
-    "rang": 30,
-    "tia_khi": 1.2,
-    "tam_tia": 1.75,
-    "vao_ra": 1,
-    "bui_sang": 1.2,
-    "toi": "#0c4c8c",
-    "giua": "#2cc4e8",
-    "sang": "#d8fcff"
-  }
+  "o": 512,
+  "lech": [-4, -8],
+  "thong_so": {}
 }

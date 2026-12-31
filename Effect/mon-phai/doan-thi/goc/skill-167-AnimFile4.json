@@ -2,21 +2,15 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Lục Mạch Thần Kiếm · nổ 3",
   "goi": ["skill/167/AnimFile4"],
-  "shader": "vong-no",
-  "khung": 12,
+  "shader": "vong-doi",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 128,
   "lech": [-6, -13],
   "thong_so": {
-    "so_vong": 4,
-    "ban_kinh": 26,
-    "rai": 13,
-    "so_le": 0.4,
-    "mang": 0.2,
-    "manh_vang": 0.7,
-    "toi": "#0c5c84",
-    "giua": "#2cd4e8",
-    "sang": "#dcffff"
+    "toi": "#02607a",
+    "giua": "#10c4e0",
+    "sang": "#80f4ff"
   }
 }

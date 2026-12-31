@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Đoàn Thị · Thần Chỉ Điểm Huyệt · ra chiêu",
   "goi": ["effect/277"],
-  "shader": "gieng-khi",
-  "khung": 12,
+  "shader": "vanh-bui-nuoc",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-2, 22],
-  "thong_so": {
-    "ban_kinh": 72,
-    "nghieng": 0.52,
-    "mat_guong": 0.25,
-    "rang": 0,
-    "tia_khi": 0.9,
-    "tam_tia": 1.35,
-    "tuong": 70,
-    "do_duc": 1.3,
-    "vao_ra": 1,
-    "toi": "#1238a4",
-    "giua": "#3c94fa",
-    "sang": "#d4f0ff"
-  }
+  "lech": [-2, -10],
+  "thong_so": {}
 }

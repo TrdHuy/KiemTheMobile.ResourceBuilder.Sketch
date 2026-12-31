@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Truy Phong Quyết, Huyết Đao Độc Sát · nổ",
+  "goi": ["skill/54/AnimFile4"],
+  "shader": "khi-doc-tu",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [5, -32],
+  "thong_so": {}
+}
