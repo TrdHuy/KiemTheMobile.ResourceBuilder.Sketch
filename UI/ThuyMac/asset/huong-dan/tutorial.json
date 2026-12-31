@@ -1,7 +1,7 @@
 {
  "schema": "kiemthe.tutorial.v1",
  "speakers": {
-  "thu-lam": {"name": "Bạch Thu Lâm", "portrait": "hd_bach_thu_lam_1"},
+  "thu-lam": {"name": "Bạch Thu Lâm", "portrait": "hd_bach_thu_lam_2"},
   "tuu-thuc": {"name": "Điềm Tửu Thúc", "portrait": ""},
   "bat-dong": {"name": "Bất Động Tiên Sinh", "portrait": ""},
   "tho-san": {"name": "Thẩm Thiết Thạch", "portrait": "hd_tho_san"},
@@ -14,7 +14,7 @@
    {"id": "tim-thu-lam", "when": [{"is": "quest", "id": 100, "state": "ready"}, {"is": "panel", "name": "dialogue", "not": true}, {"is": "pathing", "not": true}, {"is": "fighting", "not": true}], "done": [{"is": "pathing"}, {"is": "panel", "name": "dialogue"}], "times": 2, "speaker": "thu-lam", "text": "Bấm vào ô nhiệm vụ, thiếu hiệp sẽ tự tìm đường tới gặp ta.", "targets": ["quest.main", "quest.tab", "quest.unfold"], "gesture": "tap", "dim": true},
    {"id": "tra-loi", "when": [{"is": "quest_type", "type": 8}, {"is": "panel", "name": "dialogue"}], "done": [{"is": "quest_type", "type": 8, "not": true}], "times": 4, "speaker": "", "text": "Chọn một câu trả lời. Chọn sai thì đóng bảng, bấm lại ô nhiệm vụ để thử lần nữa.", "targets": ["dialogue.answers", "dialogue.close"], "gesture": "tap", "dim": false},
    {"id": "mua-chon-dong", "when": [{"is": "quest_type", "type": 3}, {"is": "panel", "name": "dialogue"}], "done": [{"is": "panel", "name": "shop"}], "times": 2, "speaker": "", "text": "Chọn dòng có chữ Bạc khóa.", "targets": ["dialogue.answers"], "gesture": "tap", "dim": true},
-   {"id": "mua-mon", "when": [{"is": "quest_type", "type": 3}, {"is": "panel", "name": "shop"}], "done": [{"is": "quest_type", "type": 3, "not": true}], "times": 2, "speaker": "", "text": "Mua 2 phần Thịt xào măng: bấm nút cộng rồi bấm Mua.", "targets": ["shop.more", "shop.goal"], "gesture": "tap", "dim": true},
+   {"id": "mua-mon", "when": [{"is": "quest_type", "type": 3}, {"is": "panel", "name": "shop"}], "done": [{"is": "quest_type", "type": 3, "not": true}], "times": 2, "speaker": "", "text": "Mua 2 phần Thịt xào măng: bấm nút cộng rồi bấm Mua.", "targets": ["shop.more", "shop.buy", "shop.goal"], "gesture": "tap", "dim": true},
    {"id": "dot-phao-xac-nhan", "when": [{"is": "quest", "id": 112, "state": "taken"}, {"is": "panel", "name": "dialogue"}], "done": [{"is": "quest", "id": 112, "state": "ready"}], "times": 2, "speaker": "", "text": "Chọn Đốt pháo.", "targets": ["dialogue.answers"], "gesture": "tap", "dim": true},
    {"id": "bai-su", "when": [{"is": "quest", "id": 136, "state": "taken"}, {"is": "map", "id": 1, "not": true}, {"is": "map", "id": 2, "not": true}, {"is": "map", "id": 3, "not": true}, {"is": "map", "id": 4, "not": true}, {"is": "map", "id": 5, "not": true}, {"is": "map", "id": 6, "not": true}, {"is": "map", "id": 7, "not": true}, {"is": "map", "id": 8, "not": true}, {"is": "panel", "name": "dialogue"}], "done": [{"is": "panel", "name": "dialogue", "not": true}], "times": 2, "speaker": "", "text": "Muốn vào phái này thì chọn dòng xin làm đệ tử. Chưa ưng thì cứ để sau.", "targets": ["dialogue.answers"], "gesture": "tap", "dim": false},
    {"id": "toi-phai", "when": [{"is": "quest", "id": 136, "state": "taken"}, {"is": "panel", "name": "dialogue"}], "done": [{"is": "panel", "name": "dialogue", "not": true}], "times": 2, "speaker": "", "text": "Chọn dòng Đưa ta đi để tới môn phái này.", "targets": ["dialogue.answers"], "gesture": "tap", "dim": true},
