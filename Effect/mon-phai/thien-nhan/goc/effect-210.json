@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Thiên Ngoại Lưu Tinh · ra chiêu",
+  "goi": ["effect/210"],
+  "shader": "phong-thien-thach",
+  "vat": "thien-thach",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-14, 30],
+  "thong_so": {
+    "ban_kinh": 57,
+    "lua_giua": 0.87,
+    "toi": "#a32e00",
+    "toon": 0.81,
+    "do_duc": 1.4,
+    "do_sang": 1.17,
+    "do_ruc": 1.56,
+    "mep_mem": 0.48
+  }
+}

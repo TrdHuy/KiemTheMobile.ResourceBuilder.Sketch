@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Thôi Sơn Điền Hải · bay",
+  "goi": ["skill/102/AnimFile2"],
+  "shader": "lua-mem",
+  "khung": 8,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-5, -24],
+  "thong_so": {
+    "nua_rong": 70,
+    "cao": 168,
+    "thuon": 0.55,
+    "tam_nong": 0.24,
+    "co_hat": 17,
+    "toi": "#d82c06",
+    "giua": "#ff6a0c",
+    "sang": "#fff070"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Dương Quan Tam Điệp · ra chiêu",
+  "goi": ["effect/228"],
+  "shader": "vong-roi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-2, -20],
+  "thong_so": {
+    "ban_kinh": 28
+  }
+}
