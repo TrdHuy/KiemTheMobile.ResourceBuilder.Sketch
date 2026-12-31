@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Thiên La Địa Võng, Thất Tâm Cổ · ra chiêu",
+  "goi": ["effect/163"],
+  "shader": "cot-khi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 30],
+  "thong_so": {
+    "ban_kinh": 87,
+    "no_vong": 1.2,
+    "cao_cot": 92,
+    "nghieng": 0.52,
+    "than_cot": 0.9,
+    "tam_tu": 112,
+    "dai_luon": 1.2,
+    "toi": "#4a28a8",
+    "giua": "#7cdcc0",
+    "sang": "#f0fff8",
+    "mau_khi": "#9cd8ff"
+  }
+}
