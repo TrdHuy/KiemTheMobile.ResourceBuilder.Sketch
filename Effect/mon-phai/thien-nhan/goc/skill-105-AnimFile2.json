@@ -9,5 +9,17 @@
   "lap": false,
   "o": 512,
   "lech": [-4, -60],
-  "thong_so": {}
+  "thong_so": {
+    "dau": 39,
+    "quang_roi": 90,
+    "vet_gio": 1.97,
+    "duoi_khoi": 2,
+    "tan_lua": 1.77,
+    "toon": 1,
+    "vien": 1,
+    "do_duc": 3,
+    "do_sang": 1.84,
+    "do_ruc": 1.03,
+    "mep_mem": 0.6
+  }
 }
