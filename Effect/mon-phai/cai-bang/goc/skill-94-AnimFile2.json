@@ -2,17 +2,11 @@
   "phien_ban": 1,
   "ten": "Cái Bang · Bổng Đả Ác Cẩu · bay",
   "goi": ["skill/94/AnimFile2"],
-  "shader": "vat-bay",
-  "vat": "gay",
+  "shader": "gay-sang",
   "khung": 4,
   "huong": 16,
   "lap": true,
-  "o": 256,
-  "lech": [0, -17],
-  "thong_so": {
-    "dai_vat": 116,
-    "dai_duoi": 0.7,
-    "rong_duoi": 0.1,
-    "hao_quang": 1.4
-  }
+  "o": 384,
+  "lech": [0, 0],
+  "thong_so": {}
 }
