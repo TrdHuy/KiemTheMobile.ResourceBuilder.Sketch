@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Thánh Hỏa Phần Tâm · ra chiêu",
   "goi": ["effect/271"],
-  "shader": "khi-bung",
-  "khung": 10,
+  "shader": "non-hat-vanh",
+  "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [-2, -14],
-  "thong_so": {
-    "ban_kinh": 94,
-    "nghieng": 0.85,
-    "dam_khi": 0,
-    "gai": 0,
-    "vong_dat": 0.5,
-    "vanh_tua": 1.5,
-    "vong_len": 0.9,
-    "cao_len": 60,
-    "sao": 1.4,
-    "toi": "#0c5c10",
-    "giua": "#30e03c",
-    "sang": "#e4ffc8"
-  }
+  "lech": [-2, -25],
+  "thong_so": {}
 }

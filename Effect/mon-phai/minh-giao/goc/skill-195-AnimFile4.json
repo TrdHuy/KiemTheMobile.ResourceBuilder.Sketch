@@ -2,21 +2,15 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Khai Thiên Thức · nổ",
   "goi": ["skill/195/AnimFile4"],
-  "shader": "phao-hoa",
-  "khung": 12,
+  "shader": "no-nhanh-dom",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 256,
-  "lech": [2, -24],
+  "lech": [0, -22],
   "thong_so": {
-    "ban_kinh": 50,
-    "so_chum": 1,
-    "nhieu_mau": 0,
-    "phong_len": 0,
-    "chop": 1.5,
-    "so_tia": 26,
-    "toi": "#7c5a14",
-    "giua": "#f4dc7c",
-    "sang": "#fffff0"
+    "toi": "#5c3c08",
+    "giua": "#f0d890",
+    "sang": "#fff8dc"
   }
 }

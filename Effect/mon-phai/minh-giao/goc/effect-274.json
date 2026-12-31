@@ -2,23 +2,12 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Khốn Hổ Vân Tiếu · ra chiêu",
   "goi": ["effect/274"],
-  "shader": "vat-dung",
-  "vat": "buom",
+  "shader": "canh-tien-vong",
+  "vat": "canh-tien",
   "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [-3, -66],
-  "thong_so": {
-    "cao_vat": 150,
-    "bay_len": 40,
-    "vong_dat": 1.4,
-    "so_nan": 0,
-    "vong_sau": 0.6,
-    "hao_quang": 0.8,
-    "bui_sang": 1.6,
-    "toi": "#0c5c3c",
-    "giua": "#3ce478",
-    "sang": "#f2ffc4"
-  }
+  "lech": [-3, -64],
+  "thong_so": {}
 }

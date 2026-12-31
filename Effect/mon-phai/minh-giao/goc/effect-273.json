@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Vạn Vật Câu Phần · ra chiêu",
   "goi": ["effect/273"],
-  "shader": "khi-bung",
-  "khung": 11,
+  "shader": "bui-long-vong",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [3, 26],
-  "thong_so": {
-    "ban_kinh": 98,
-    "nghieng": 0.55,
-    "dam_khi": 0.3,
-    "gai": 0,
-    "vong_dat": 0,
-    "vanh_tua": 1.6,
-    "vong_len": 1.2,
-    "cao_len": 130,
-    "sao": 0.4,
-    "toi": "#2c5c04",
-    "giua": "#a4e020",
-    "sang": "#fbffc8"
-  }
+  "lech": [5, -8],
+  "thong_so": {}
 }

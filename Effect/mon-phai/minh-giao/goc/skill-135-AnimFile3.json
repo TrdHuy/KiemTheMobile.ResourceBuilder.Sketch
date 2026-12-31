@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Thánh Hỏa Liêu Nguyên · tan",
   "goi": ["skill/135/AnimFile3"],
-  "shader": "khi-bung",
+  "shader": "nam-khoi-set",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [1, 34],
-  "thong_so": {
-    "ban_kinh": 84,
-    "dam_khi": 0,
-    "gai": 0,
-    "vanh_tua": 0.8,
-    "re_dat": 1.2,
-    "nam_khoi": 1,
-    "cao_len": 104,
-    "sao": 0.5,
-    "vong_dat": 0.4,
-    "toi": "#1c5c08",
-    "giua": "#6cc824",
-    "sang": "#ecffb8"
-  }
+  "lech": [1, -21],
+  "thong_so": {}
 }

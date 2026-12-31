@@ -2,22 +2,11 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Phách Địa Thế · ra chiêu",
   "goi": ["effect/269"],
-  "shader": "khi-bung",
+  "shader": "khoi-cum-vong",
   "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [-3, 12],
-  "thong_so": {
-    "ban_kinh": 62,
-    "gai": 0,
-    "dam_khi": 1.2,
-    "tia_troi": 1,
-    "cao_len": 92,
-    "vong_dat": 0.5,
-    "sao": 0.6,
-    "toi": "#2c5c04",
-    "giua": "#a4e020",
-    "sang": "#fbffc8"
-  }
+  "lech": [-3, -30],
+  "thong_so": {}
 }
