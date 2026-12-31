@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Truy Tinh Trục Nguyệt, Triền Thân Thích · bay",
+  "goi": ["skill/48/AnimFile2"],
+  "shader": "ho-gai",
+  "khung": 8,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [0, 30],
+  "thong_so": {}
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Diệp Để Tàng Hoa, Nhất Chỉ Càn Khôn · ra chiêu",
+  "goi": ["effect/279"],
+  "shader": "xoay-sao",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [40, 58],
+  "thong_so": {}
+}
