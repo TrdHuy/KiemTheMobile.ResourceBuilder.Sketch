@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Dùng chung · Tiểu Lý Phi Đao, Lý Đại Đào Cương · ra chiêu",
   "goi": ["effect/168"],
-  "shader": "dai-xoay",
-  "khung": 15,
+  "shader": "vong-chong",
+  "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [4, 14],
-  "thong_so": {
-    "ban_kinh": 78,
-    "nghieng": 0.56,
-    "so_dai": 6,
-    "lech_mat": 0.16,
-    "cao_dai": 96,
-    "be_rong": 0.055,
-    "duoi": 0.9,
-    "vong_nen": 1,
-    "bui_sang": 1,
-    "toi": "#0c6418",
-    "giua": "#6cdc3c",
-    "sang": "#f8ffc8"
-  }
+  "o": 512,
+  "lech": [4, -10],
+  "thong_so": {}
 }

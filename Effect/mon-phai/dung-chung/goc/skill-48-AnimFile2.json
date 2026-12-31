@@ -2,20 +2,11 @@
   "phien_ban": 1,
   "ten": "Dùng chung · Truy Tinh Trục Nguyệt, Triền Thân Thích · bay",
   "goi": ["skill/48/AnimFile2"],
-  "shader": "vat-dung",
-  "vat": "gai-bay",
+  "shader": "ho-gai",
   "khung": 8,
   "huong": 1,
   "lap": false,
   "o": 256,
-  "lech": [0, 22],
-  "thong_so": {
-    "cao_vat": 52,
-    "vao_ra": 0,
-    "vong_dat": 0.9,
-    "hao_quang": 0.6,
-    "toi": "#26480c",
-    "giua": "#8cc83c",
-    "sang": "#f4ffc0"
-  }
+  "lech": [0, 30],
+  "thong_so": {}
 }

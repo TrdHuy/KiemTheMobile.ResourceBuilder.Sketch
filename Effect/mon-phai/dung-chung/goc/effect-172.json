@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Dùng chung · Tang Hồn Đinh, Bách Độc Xuyên Tâm · ra chiêu",
   "goi": ["effect/172"],
-  "shader": "cau-khi",
-  "khung": 15,
+  "shader": "nhan-doc",
+  "khung": 14,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [2, -22],
-  "thong_so": {
-    "ban_kinh": 52,
-    "than_cau": 0.8,
-    "vo_cau": 0.3,
-    "so_dai": 3,
-    "nga_dai": 0.5,
-    "may": 1.2,
-    "so_nan": 14,
-    "loi_chop": 0.8,
-    "mau_dai": "#a884d8",
-    "toi": "#0a3014",
-    "giua": "#24b050",
-    "sang": "#d0ffc8"
-  }
+  "o": 512,
+  "lech": [2, -24],
+  "thong_so": {}
 }
