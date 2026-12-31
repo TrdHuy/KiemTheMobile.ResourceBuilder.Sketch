@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Lăng Ba Vi Bộ · trạng thái",
+  "goi": ["effect/51"],
+  "shader": "dong-xoay",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [2, 30],
+  "thong_so": {
+    "nghieng": 0.6,
+    "toi": "#1238a4",
+    "giua": "#3c94fa",
+    "sang": "#d4f0ff"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Nhất Dương Chỉ · bay",
+  "goi": ["skill/237/AnimFile2"],
+  "shader": "luoi-bau-hat",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -15],
+  "thong_so": {}
+}

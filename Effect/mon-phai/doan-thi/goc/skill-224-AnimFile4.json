@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Càn Dương Thần Chỉ · nổ",
+  "goi": ["skill/224/AnimFile4"],
+  "shader": "vong-no",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [0, -11],
+  "thong_so": {
+    "so_vong": 9,
+    "ban_kinh": 22,
+    "rai": 32,
+    "net_vong": 0,
+    "mang": 0,
+    "sao": 0.8,
+    "so_le": 0.3,
+    "chop": 1.2,
+    "toi": "#5c6c80",
+    "giua": "#c8d6e4",
+    "sang": "#ffffff"
+  }
+}

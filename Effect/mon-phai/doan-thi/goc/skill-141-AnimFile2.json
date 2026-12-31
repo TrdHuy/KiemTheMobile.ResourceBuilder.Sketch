@@ -1,0 +1,28 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Phong Vân Biến Huyễn · bay",
+  "goi": ["skill/141/AnimFile2"],
+  "shader": "tia-bay",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -16],
+  "thong_so": {
+    "dai_tia": 150,
+    "day_tia": 6,
+    "dinh": 0.8,
+    "mui_nhon": 0,
+    "lui": 12,
+    "duoi_xe": 1.2,
+    "xoan": 9,
+    "so_song": 5,
+    "doi_mau": 1,
+    "bui_sang": 1,
+    "mau_duoi": "#4a3cf4",
+    "mau_xoan": "#6cf08c",
+    "toi": "#0c4c8c",
+    "giua": "#2cc4e8",
+    "sang": "#d8fcff"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Sơ Ảnh · nổ",
+  "goi": ["skill/456/AnimFile4"],
+  "shader": "hoa-tim-cau",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-6, -44],
+  "thong_so": {}
+}

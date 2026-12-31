@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Kinh Thiên Nhất Kiếm · nổ",
+  "goi": ["skill/341/AnimFile4"],
+  "shader": "xoay-canh-vo",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-90, -106],
+  "thong_so": {}
+}

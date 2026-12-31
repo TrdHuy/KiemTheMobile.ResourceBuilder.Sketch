@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Nhất Dương Chỉ · ra chiêu",
+  "goi": ["effect/278"],
+  "shader": "khi-chi-cot",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [1, -26],
+  "thong_so": {}
+}

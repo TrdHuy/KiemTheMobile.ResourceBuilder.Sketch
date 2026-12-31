@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Lăng Ba Vi Bộ · ra chiêu",
+  "goi": ["effect/280"],
+  "shader": "hoa-canh-cot",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-5, -24],
+  "thong_so": {
+    "so_canh": 4,
+    "cot_to": 1.45,
+    "may_khi": 0.96,
+    "hoa_van": 1.15,
+    "vien": 0.57,
+    "do_duc": 1.24,
+    "do_sang": 1.21,
+    "do_ruc": 0.93,
+    "mep_mem": 0.76
+  }
+}

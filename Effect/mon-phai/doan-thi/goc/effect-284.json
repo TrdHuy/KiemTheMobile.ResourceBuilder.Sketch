@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Thiên Nam Bộ Pháp · ra chiêu",
+  "goi": ["effect/284"],
+  "shader": "cot-vong-ngoc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, -20],
+  "thong_so": {}
+}
