@@ -6,7 +6,7 @@ group_uniforms Hinh;
 uniform float ban_kinh : hint_range(30.0, 110.0, 1) = 64.0; // Bán kính bồn
 uniform float bon_khi : hint_range(0.0, 2.0, 0.01) = 1.0; // Bồn khí
 uniform float so_choi : hint_range(2.0, 9.0, 1) = 6.0; // Số chồi
-uniform float cao_choi : hint_range(30.0, 150.0, 1) = 108.0; // Chồi cao
+uniform float cao_choi : hint_range(30.0, 200.0, 1) = 160.0; // Chồi cao
 uniform float vong_dang : hint_range(0.0, 2.0, 0.01) = 1.0; // Vòng dâng
 uniform float sao : hint_range(0.0, 2.0, 0.01) = 1.0; // Sao lóe
 

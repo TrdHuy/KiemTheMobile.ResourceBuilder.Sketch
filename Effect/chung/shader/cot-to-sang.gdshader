@@ -4,7 +4,7 @@ render_mode blend_premul_alpha, unshaded;
 // Cột tơ sáng dựng quanh người, cung khí lấm tấm quét trên đất, các vòng mảnh ôm chéo, khói nhạt dưới chân.
 group_uniforms Hinh;
 uniform float nua_rong : hint_range(10.0, 60.0, 1) = 25.0; // Cột rộng
-uniform float cao : hint_range(30.0, 150.0, 1) = 92.0; // Cột cao
+uniform float cao : hint_range(30.0, 150.0, 1) = 106.0; // Cột cao
 uniform float cot : hint_range(0.0, 2.0, 0.01) = 1.0; // Cột đậm
 uniform float cung_dat : hint_range(0.0, 2.0, 0.01) = 1.0; // Cung khí đất
 uniform float vong_om : hint_range(0.0, 2.0, 0.01) = 1.0; // Vòng ôm

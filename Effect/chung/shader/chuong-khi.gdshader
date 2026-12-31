@@ -24,7 +24,7 @@ float o_bam(vec2 i){ivec2 k=ivec2(i)+8192;return float(xao(uint(k.x)*73856093u^u
 float min_hat(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);return mix(mix(o_bam(i),o_bam(i+vec2(1.0,0.0)),f.x),mix(o_bam(i+vec2(0.0,1.0)),o_bam(i+vec2(1.0,1.0)),f.x),f.y);}
 float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+5.0)*0.15;}
 
-float ben(float y){float u=clamp(y,0.0,1.0);return sqrt(max(1.0-pow(1.0-min(u/0.55,1.0),2.3),0.0))*(0.84+0.16*u);}   // nửa rộng theo độ cao, 0 ở đỉnh
+float ben(float y){float u=clamp(y,0.0,1.0);return sqrt(max(1.0-pow(1.0-min(u/0.46,1.0),2.3),0.0))*(0.84+0.16*u);}   // nửa rộng theo độ cao, 0 ở đỉnh
 void fragment(){
 	vec2 p=diem(UV);float hien=mix(1.0,bien(0.16,0.72),vao_ra),y=(p.y+cao*0.5)/cao,w=nua_rong*ben(y);vec4 o=vec4(0.0);
 	float x=p.x/max(w,0.5),cong_=sqrt(max(1.0-x*x,0.0)),yc=y-0.075*cong_,ang=asin(clamp(x,-1.0,1.0)),trong=(1.0-smoothstep(0.97,1.02,abs(x)))*step(0.0,y)*(1.0-smoothstep(0.985,1.0,yc)),mep=pow(clamp(abs(x),0.0,1.0),7.0),xo=ang+t*PI2*0.125*(1.0-vao_ra);

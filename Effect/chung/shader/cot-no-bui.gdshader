@@ -23,7 +23,7 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 
 void fragment(){
 	vec2 p=diem(UV)-vec2(0.0,38.0),d=p/vec2(1.0,0.66);float r=length(d),a=atan(d.y,d.x);vec4 o=vec4(0.0);
-	float n=min_hat(p/1.5),n2=texture(nhieu,p*0.019+vec2(0.0,-t*0.4)).r,cot=smoothstep(0.06,0.13,t)*(1.0-smoothstep(0.34,0.48,t));
+	float n=min_hat(p/1.1),n2=texture(nhieu,p*0.019+vec2(0.0,-t*0.4)).r,cot=smoothstep(0.06,0.13,t)*(1.0-smoothstep(0.34,0.48,t));
 	// vòng gợn và quầng đất
 	float g=0.0;for(float i=0.0;i<3.0;i+=1.0){float R=ban_kinh*(0.42+0.26*i)*(0.55+0.45*ra(t/0.24)),e=(r-R)/(2.2+0.8*i);g+=exp(-e*e)*(1.0-0.22*i);}
 	o=vec4(mix(toi,giua,0.6),0.6)*(1.0-smoothstep(0.55,1.06,r/ban_kinh))*0.46*cot;o=cong(o,vec4(giua,0.7)*min(g*0.72*gon,1.0)*cot);
@@ -35,6 +35,6 @@ void fragment(){
 	vec2 h=(p+vec2(0.0,18.0+58.0*ra((t-0.22)/0.24)))/vec2(1.0,0.62);float vh=(1.0-smoothstep(0.86,1.02,length(h)/(ban_kinh*0.60)))*(0.45+0.55*smoothstep(0.55,0.95,length(h)/(ban_kinh*0.60)))*smoothstep(0.22,0.29,t)*(1.0-smoothstep(0.36,0.50,t));o=cong(o,vec4(giua,0.65)*vh*0.62);
 	// vòng bụi hạt: dày ở vành, dâng lên thành hai mảng rồi loang
 	float s=clamp((t-0.38)/0.58,0.0,1.0);if(t>0.36){float Rb=ban_kinh*(0.40+0.42*ra(s)),e=(r-Rb)/(ban_kinh*(0.20+0.24*s)),v=exp(-e*e*(e<0.0?2.6:1.0));vec2 u=vec2(abs(p.x)-ban_kinh*(0.30+0.26*s),(p.y+ban_kinh*(0.36+0.26*s))*0.62);float m=exp(-dot(u,u)/pow(ban_kinh*(0.38+0.16*s),2.0))*smoothstep(0.52,0.80,r/Rb),k=max(v*0.80,m*1.05)*smoothstep(0.0,0.10,s)*(1.0-smoothstep(0.62,1.0,s))*bui;
-		float hat=smoothstep(0.40-0.26*k,0.62-0.20*k,n*0.75+n2*0.25);o=cong(o,vec4(mix(mix(toi,giua,0.75),sang,smoothstep(0.62,0.95,k)*(1.0-s)*0.9),0.72)*k*hat*0.92);}
+		float hat=smoothstep(0.40-0.26*k,0.62-0.20*k,n*0.75+n2*0.25);o=cong(o,vec4(mix(mix(toi,giua,0.75),sang,smoothstep(0.62,0.95,k)*(1.0-s)*0.9),0.72)*k*(0.38+0.62*hat)*0.80);}
 	vec2 c=(p-vec2(0.0,-2.0))/vec2(1.0,0.72);float dau=exp(-pow((length(c)-9.0)/3.4,2.0))*(0.6+0.4*smoothstep(-4.0,6.0,c.y))*(1.0-smoothstep(0.06,0.14,t))*smoothstep(0.0,0.03,t);o=cong(o,vec4(sang,0.85)*dau);COLOR=cuoi(o)*COLOR.a;
 }
