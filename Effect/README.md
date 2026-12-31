@@ -174,10 +174,16 @@ Workflow `export-effect-godot.yml` theo cách chạy của [UI](../README.md#đ�
 
 | Cách chạy | Kết quả |
 |---|---|
-| PR đang mở có đổi `Effect/` | Vẽ và kiểm các hiệu ứng bị ảnh hưởng, đăng GIF hình cũ và mới lên PR |
+| PR đang mở có đổi `Effect/` | Vẽ và kiểm các hiệu ứng bị ảnh hưởng, đăng GIF so hình lên PR |
 | Merge vào `master`, hoặc **Run workflow** trên `master` | PR sang nhánh `godot` của `Client.Resources_001`, sẵn sàng duyệt |
 
 Chỉ lượt chạy từ `master` được ghi sang `Client.Resources_001`, nên PR ở đó chỉ gồm hiệu ứng đã merge. Tiêu đề PR không ảnh hưởng tới cách CI chạy.
+
+GIF so hình ở PR Sketch và PR sang `Client.Resources_001` có ba cột, từ trái sang:
+
+1. **Hình gốc**: gói ở commit `e279dbecdaf84c152a2eee479fa9ded500ae3eee` của `Client.Resources_001`, trước hiệu ứng A3 đầu tiên. Commit này cố định, sửa bao nhiêu lần vẫn so với cùng một hình.
+2. **Hình đang dùng**: gói đang có trên nhánh `godot`. Bỏ cột này khi nhánh `godot` vẫn là hình gốc.
+3. **Hình mới**: vẽ từ PR hoặc từ `master`.
 
 Sửa một shader, khuôn hay ảnh nhiễu là vẽ lại mọi hiệu ứng dùng nó, ở mọi skin. Sửa file gốc là vẽ lại cả các skin kế thừa file đó.
 
