@@ -29,7 +29,6 @@ C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
    'phong_dau':1,                # cỡ các ký hiệu dựng từ tấm dau: ~ ` | ‹ › « » 《 》
    'tam':{},                     # {tấm: [phóng ngang, phóng dọc, gọt nét mỗi bên theo px của tấm, kéo nghiêng thêm (âm là bớt)]}, cân cỡ, độ đậm và góc giữa các tấm vẽ riêng
    'nang_ve':False,              # dấu nặng lấy hình vẽ riêng ở tấm dau; không thì dùng lại dấu chấm câu
-   'i_nang_co_cham':False,       # chữ ị giữ cả chấm trên lẫn dấu nặng, đúng chính tả
    'dong':None,                 # [trên, dưới] chiều cao dòng; None là vừa khít chữ cao nhất
    'chinh':{},                   # {các chữ: [tỉ lệ phóng thêm, dịch dọc, gọt nét mỗi bên, phóng riêng bề ngang (bỏ trống là 1)]}
    'can_hang':None,              # {vuot, len, t, xuong}: co dọc từng chữ cho chân, đỉnh chạm đúng đường kẻ; chữ tròn vượt ra `vuot`, len là đỉnh b d h k l, t là đỉnh chữ t, xuong là đáy g p q y. None là giữ như tấm
@@ -227,7 +226,7 @@ def dung(ban):
         d=U.normalize('NFD',c); goc=d[0]; ds=[TOM[t] for t in d[1:] if t in TOM]
         if '\u031b' in d: goc=U.normalize('NFC',goc+'\u031b')
         if not ds: continue
-        nen='ı' if goc=='i' and not (C['i_nang_co_cham'] and ds==['nang']) else goc; hoa_=goc.isupper(); body={'ơ':'o','ư':'u','Ơ':'O','Ư':'U'}.get(goc,goc); body='ı' if body=='i' else body; bx=box[body]; dl=dx[nen]-dx[body]
+        nen='ı' if goc=='i' and ds!=['nang'] else goc; hoa_=goc.isupper(); body={'ơ':'o','ư':'u','Ơ':'O','Ư':'U'}.get(goc,goc); body='ı' if body=='i' else body; bx=box[body]; dl=dx[nen]-dx[body]
         day=(CAP+Q['hoa'] if hoa_ else XH+Q['thuong']); giua=(bx[0]+bx[2])/2+dl+(day+60-(bx[1]+bx[3])/2)*NGH*Q['theo_nghieng']-(10 if goc!='y' else 0)
         if '\u031b' in d: giua+=Q['moc'][0]; day+=Q['moc'][1]
         if goc=='y': giua=box['u'][0]*.5+box['u'][2]*.5+dl+45+ (day-XH/2)*NGH*.4
