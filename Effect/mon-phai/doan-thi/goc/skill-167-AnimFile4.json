@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Lục Mạch Thần Kiếm · nổ 3",
+  "goi": ["skill/167/AnimFile4"],
+  "shader": "vong-doi",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 128,
+  "lech": [-6, -13],
+  "thong_so": {
+    "toi": "#02607a",
+    "giua": "#10c4e0",
+    "sang": "#80f4ff"
+  }
+}

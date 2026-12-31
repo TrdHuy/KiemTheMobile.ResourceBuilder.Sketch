@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Nhất Chỉ Càn Khôn · nổ",
+  "goi": ["skill/218/AnimFile4"],
+  "shader": "no-nhanh-dom",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [0, -22],
+  "thong_so": {
+    "toi": "#5c3c08",
+    "giua": "#f0d890",
+    "sang": "#fff8dc"
+  }
+}

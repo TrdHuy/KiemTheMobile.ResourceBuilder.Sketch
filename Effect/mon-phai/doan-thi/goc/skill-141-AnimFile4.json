@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Phong Vân Biến Huyễn · nổ",
+  "goi": ["skill/141/AnimFile4"],
+  "shader": "vong-no",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-5, -24],
+  "thong_so": {
+    "so_vong": 6,
+    "ban_kinh": 36,
+    "rai": 46,
+    "vong_doi": 0,
+    "mang": 0.8,
+    "sao": 0.9,
+    "so_le": 0.6,
+    "hai_mau": 1,
+    "manh_vang": 1.2,
+    "mau_hai": "#d45cf0",
+    "toi": "#1238a4",
+    "giua": "#3c94fa",
+    "sang": "#d4f0ff"
+  }
+}

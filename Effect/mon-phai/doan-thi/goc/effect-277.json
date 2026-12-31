@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Thần Chỉ Điểm Huyệt · ra chiêu",
+  "goi": ["effect/277"],
+  "shader": "vanh-bui-nuoc",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, -10],
+  "thong_so": {}
+}
