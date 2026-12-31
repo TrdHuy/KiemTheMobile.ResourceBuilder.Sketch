@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Bổng Đả Ác Cẩu · bay",
+  "goi": ["skill/94/AnimFile2"],
+  "shader": "gay-sang",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, 0],
+  "thong_so": {}
+}

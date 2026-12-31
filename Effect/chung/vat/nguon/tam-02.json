@@ -1,0 +1,100 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 3 rows, 12 separate objects, one per cell, each centered and filling about 78 percent of its cell, never touching another cell. NO grid lines, NO text, NO numbers, NO watermark.",
+    "Purpose: grayscale relief masks for a wuxia game's spell effects; a shader will colorize them later. Style: clean semi-toon 3D render look, crisp confident silhouette, sculpted volume in three readable tones (mid gray shadow, light gray body, near white highlight), key light from the upper right, only a few large well-designed details, smooth surfaces, no noise.",
+    "Strictly neutral grayscale only. Every part of an object is at least 35 percent gray, so the whole silhouette stands out; the only black is the background and real holes in the shape. Background: perfectly flat pure black #000000, no glow, no shadow, no particles, no flames.",
+    "The attached image shows the small, blurry original of each object in the same order; keep its subject, pose and direction, but draw it properly and beautifully. Objects in reading order:"
+  ],
+  "vat": [
+    {
+      "ten": "rong-bay",
+      "mo_ta": "a long Chinese dragon in flight, side view, body stretched HORIZONTALLY with two gentle waves, head at the far LEFT with open jaws, horns, whiskers and mane, small clawed legs, tail tapering at the right",
+      "cat": [20, 110, 385, 240],
+      "khung": [384, 144],
+      "cao": 120
+    },
+    {
+      "ten": "vo-su-con",
+      "mo_ta": "a muscular beggar-sect martial artist in ragged tunic and bandana, full body side view lunging to the LEFT, sweeping a long staff forward with both hands",
+      "cat": [405, 85, 750, 285],
+      "khung": [384, 240],
+      "cao": 210
+    },
+    {
+      "ten": "gay",
+      "mo_ta": "a straight bamboo-jointed fighting staff lying perfectly horizontal, metal caps on both ends, thin and long",
+      "cat": [785, 155, 1135, 190],
+      "khung": [352, 72],
+      "cao": 40
+    },
+    {
+      "ten": "quan-am",
+      "mo_ta": "a standing goddess Guanyin in flowing robes and hood, hands together, on a small lotus base, front view",
+      "cat": [1270, 20, 1420, 335],
+      "khung": [192, 320],
+      "cao": 288
+    },
+    {
+      "ten": "tien-nu-kiem",
+      "mo_ta": "a graceful flying swordswoman in long flowing robes and ribbons, body horizontal, thrusting a thin sword to the LEFT",
+      "cat": [15, 410, 385, 590],
+      "khung": [384, 208],
+      "cao": 180
+    },
+    {
+      "ten": "gai-bay",
+      "mo_ta": "a trap of seven curved metal spikes bursting upward and outward from a small round base",
+      "cat": [405, 365, 745, 615],
+      "khung": [320, 256],
+      "cao": 220,
+      "giu_lo": true,
+      "ca_manh": true
+    },
+    {
+      "ten": "day-gai",
+      "mo_ta": "a clump of thick thorny vines twisting upward, sharp thorns, a few leaves at the base",
+      "cat": [815, 345, 1100, 640],
+      "khung": [288, 288],
+      "cao": 256,
+      "giu_lo": true
+    },
+    {
+      "ten": "chuy",
+      "mo_ta": "a heavy ornate melon-headed war mace lying horizontal, big ribbed round head at the LEFT, long handle to the right",
+      "cat": [1170, 415, 1520, 565],
+      "khung": [352, 176],
+      "cao": 140
+    },
+    {
+      "ten": "mui-ten",
+      "mo_ta": "a sharp barbed arrow lying horizontal, large arrowhead at the LEFT, short shaft, fletching at the right",
+      "cat": [25, 760, 360, 875],
+      "khung": [352, 144],
+      "cao": 110
+    },
+    {
+      "ten": "bay-ham",
+      "mo_ta": "a spiked iron jaw trap half open, two toothed semicircular jaws, front three-quarter view",
+      "cat": [440, 695, 725, 935],
+      "khung": [288, 256],
+      "cao": 220,
+      "giu_lo": true
+    },
+    {
+      "ten": "an-rong",
+      "mo_ta": "a round flat medallion seen exactly from the front: a Chinese dragon coiled in the center circle, lotus-petal lace border, everything carved in relief",
+      "cat": [800, 665, 1120, 970],
+      "khung": [288, 288],
+      "cao": 256
+    },
+    {
+      "ten": "tinh-the-bang",
+      "mo_ta": "a large six-pointed ice crystal star, faceted, sharp, seen exactly from the front",
+      "cat": [1200, 660, 1490, 975],
+      "khung": [256, 288],
+      "cao": 256
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Duyên Môn Thác Bát · bay",
+  "goi": ["skill/93/AnimFile2"],
+  "shader": "song-chuong",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, 0],
+  "thong_so": {}
+}

@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Kiến Nhân Thân Thủ · ra chiêu",
+  "goi": ["effect/194"],
+  "shader": "cot-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, 30],
+  "thong_so": {
+    "ban_kinh": 54,
+    "no_vong": 1.4,
+    "cao_cot": 110,
+    "nghieng": 0.5,
+    "bat_giac_": 1.3,
+    "tu_khi": 0,
+    "than_cot": 0.9,
+    "mau_khi": "#f0622a",
+    "toi": "#8c1a08",
+    "giua": "#f4561c",
+    "sang": "#ffc878"
+  }
+}

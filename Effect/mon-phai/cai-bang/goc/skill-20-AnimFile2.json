@@ -1,0 +1,29 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Đả Cẩu Trận Pháp · bay",
+  "goi": ["skill/20/AnimFile2"],
+  "shader": "ao-anh-gay",
+  "vat": "mua-gay",
+  "khung": 5,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "co": 1.01,
+  "lech": [3, 0],
+  "thong_so": {
+    "co_nguoi": 0.86,
+    "lao": 40,
+    "than_trong": 0.94,
+    "lua_xe": 0.74,
+    "gay_sang": 2,
+    "bong_gay": 0.93,
+    "vet_lao": 1.5,
+    "sao": 2,
+    "toon": 1,
+    "vien": 0.2,
+    "do_duc": 0.2,
+    "do_sang": 1.89,
+    "do_ruc": 1.64,
+    "mep_mem": 0.39
+  }
+}

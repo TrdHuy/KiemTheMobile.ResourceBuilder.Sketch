@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Bổng Đả Ác Cẩu · ra chiêu",
+  "goi": ["effect/199"],
+  "shader": "quet-gay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 1024,
+  "lech": [0, -20],
+  "thong_so": {
+    "dai_khi": 0.8
+  }
+}

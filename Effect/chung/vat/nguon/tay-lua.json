@@ -1,0 +1,90 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 2 rows of equal 384x512 cells. Every cell holds the SAME giant open palm-strike hand, standing upright (fingers always pointing UP), turned around its vertical axis like a turntable, 45 degrees per cell.",
+    "poses.png shows the small blurry original in exactly the same cells. Copy the view, outline, finger positions, thumb side and tilt of each cell faithfully. The fire crumbs behind the hand and the glow are effects: do NOT draw them.",
+    "It is one and the same LEFT/RIGHT hand in all cells, exactly as in poses.png: a strong adult martial artist hand, four fingers close together and slightly bent back, thumb spread, thick palm heel, ends cleanly in a rounded heel just below the palm: no wrist, no arm, no sleeve. Same size in every cell, about 330 pixels tall, centered in the cell.",
+    "Rendering: clean semi-toon 3D look, crisp silhouette, strong sculpted volume, dark gray shadow, light gray, near white highlight, key light from the upper right. Everything strictly NEUTRAL GRAYSCALE, every part at least 35 percent gray. Background perfectly flat pure black #000000: no ground, no shadow, no glow, no particles, no fire, no smoke. Nothing may touch or cross a cell border. NO grid lines, NO text, NO watermark.",
+    "Cells in reading order:",
+    "1. palm seen straight from the front, five fingers visible, thumb spread to the RIGHT, palm lines and finger pads visible",
+    "2. hand turned toward the lower left: palm in three-quarter view, narrower, thumb still on the right side, partly in front of the palm",
+    "3. hand seen exactly from its thin EDGE, palm facing LEFT: narrow upright shape, fingers in one line, slightly curved",
+    "4. hand turned to the upper left: BACK of the hand in three-quarter view, thumb on the LEFT",
+    "5. BACK of the hand seen straight, knuckles and fingernails visible, thumb spread to the LEFT",
+    "6. hand turned to the upper right: BACK of the hand in three-quarter view, thumb on the left, partly hidden",
+    "7. hand seen exactly from its thin EDGE, palm facing RIGHT: narrow upright shape",
+    "8. hand turned toward the lower right: palm in three-quarter view, thumb on the RIGHT",
+    "poses.png là 8 hướng chẵn của skill/89/AnimFile2 phóng lớn."
+  ],
+  "o": [216, 216],
+  "dang": 1,
+  "o_tam": [384, 512, 4],
+  "noi_gay": false,
+  "hang": [
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 0,
+      "dat": [
+        [26, -2, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 1,
+      "dat": [
+        [30, -6, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 2,
+      "dat": [
+        [35, -15, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 3,
+      "dat": [
+        [25, -22, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 4,
+      "dat": [
+        [26, -17, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 5,
+      "dat": [
+        [34, -14, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 6,
+      "dat": [
+        [27, -7, 160]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "tay-lua.png",
+      "o_dau": 7,
+      "dat": [
+        [37, 4, 160]
+      ],
+      "bat_dau": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Hoạt Bất Lưu Thủ · ra chiêu",
+  "goi": ["effect/196"],
+  "shader": "phan-than",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [5, -20],
+  "thong_so": {}
+}

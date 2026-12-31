@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Hoạt Bất Lưu Thủ · trạng thái",
+  "goi": ["effect/34"],
+  "shader": "dai-xoay",
+  "khung": 15,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [6, -8],
+  "thong_so": {
+    "ban_kinh": 66,
+    "nghieng": 0.8,
+    "lech_mat": 0.8,
+    "be_rong": 0.05,
+    "duoi": 0.5,
+    "vao_ra": 0,
+    "vong_nen": 0,
+    "bui_sang": 1,
+    "toi": "#a85a08",
+    "giua": "#ffc23c",
+    "sang": "#fffbd0"
+  }
+}

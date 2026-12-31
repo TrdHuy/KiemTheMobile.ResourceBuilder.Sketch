@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Cái Bang · Thời Thừa Lục Long · ra chiêu",
+  "goi": ["effect/289"],
+  "shader": "rong-luon",
+  "vat": "rong-bay",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 24],
+  "thong_so": {
+    "ban_kinh": 72,
+    "nghieng": 0.55,
+    "cung": 0.46,
+    "nga": 0.4,
+    "bay_len": 62,
+    "dia_sang": 0.7,
+    "toi": "#b43c04",
+    "giua": "#ffa028",
+    "sang": "#fff2c0"
+  }
+}
