@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Vương · Dương Quan Tam Điệp · ra chiêu",
   "goi": ["effect/228"],
-  "shader": "vong-chong",
+  "shader": "vong-roi",
   "khung": 15,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [-4, 28],
-  "thong_so": {
-    "ban_kinh": 38,
-    "so_tang": 5,
-    "cao_tang": 110,
-    "no_tang": 0.7,
-    "roi_xuong": 1,
-    "canh_gio": 1,
-    "day_vong": 1.6,
-    "rong_song": 1.7,
-    "cot_sang": 0.8,
-    "toi": "#a86a08",
-    "giua": "#ffd23c",
-    "sang": "#fffbd0"
-  }
+  "o": 512,
+  "lech": [-2, -20],
+  "thong_so": {}
 }

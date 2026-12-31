@@ -2,22 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Vương · Bôn Lôi Toàn Long Thương · nổ",
   "goi": ["skill/19/AnimFile4"],
-  "shader": "no-tia",
-  "khung": 15,
+  "shader": "chop-kiem-no",
+  "khung": 14,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [-5, 18],
-  "thong_so": {
-    "ban_kinh": 74,
-    "nghieng": 0.72,
-    "so_tia": 11,
-    "khi_mau": 1.5,
-    "manh_vang": 1.8,
-    "vong_song": 0.2,
-    "toon": 0.15,
-    "toi": "#b43c04",
-    "giua": "#ffa028",
-    "sang": "#fff2c0"
-  }
+  "o": 512,
+  "lech": [-2, 16],
+  "thong_so": {}
 }
