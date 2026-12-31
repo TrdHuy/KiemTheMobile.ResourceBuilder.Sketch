@@ -11,7 +11,8 @@ Lượt sau hoàn tác theo sổ đó rồi mới đổi lại từ đầu, nên
 
 Terrain/sua-diem.json sửa mã cổng cho map không dựng từ Sketch, sổ là thay-<id>.json cạnh lưới của map đó, hoàn tác cùng cách.
 
-Terrain/doi-ten.json đổi tên nhân vật trong câu chữ của base/world.zip. Đổi thẳng, không ghi sổ: bỏ khai báo thì tên mới vẫn còn,
+Terrain/doi-ten.json đổi tên nhân vật trong câu chữ của base/world.zip. Danh sách NPC trong lưới của
+mọi map cũng đổi theo (map dựng từ Sketch thì sửa server/npcs.xml). Đổi thẳng, không ghi sổ: bỏ khai báo thì tên mới vẫn còn,
 muốn đổi lần nữa thì thêm luật từ tên đang có:
   file  các file trong world.zip được đổi     luat  [[biểu thức chính quy, tên mới], ...], áp dụng theo thứ tự
 """
@@ -268,6 +269,20 @@ def rename(docs, names, past):
     return total
 
 
+def rename_points(docs, names, grids):
+    """Đổi tên trong danh sách NPC của bảng Bản Đồ, nằm ở points.json của từng lưới. Trả về số tên vừa đổi."""
+    total = 0
+    for grid in sorted(set(grids)):
+        for i, npc in enumerate(docs.open(grid, "points.json")["npc"]):
+            new = npc[1]
+            for rule, name in names["luat"]:
+                new = re.sub(rule, name, new)
+            if new != npc[1]:
+                docs.put(grid, "points.json", ["npc", i, 1], new, [npc[1]], log=False)
+                total += 1
+    return total
+
+
 def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
     """({file cần đổi so với nhánh đích: byte, None là xóa}, {mã map: các chỗ đã đổi}).
 
@@ -290,7 +305,8 @@ def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
             docs.put(path, entry, keys, old, [new, old], log=False)
     grids = {key: docs.open(f"index/map/{key}.json")["grid"] for key in areas}
     load(grids.values())  # hoàn tác xong mới biết lưới của map cũ
-    books, done = dict.fromkeys(ledgers), {"doi-ten": renamed} if renamed else {}
+    labels = rename_points(docs, names, set(grids.values()) - packs.keys()) if names else 0
+    books, done = dict.fromkeys(ledgers), {"doi-ten": (renamed, labels)} if renamed or labels else {}
 
     def book(key, path):
         lines = ",\n".join(json.dumps(edit, ensure_ascii=False) for edit in done[key])
