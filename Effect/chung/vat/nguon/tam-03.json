@@ -1,5 +1,6 @@
 {
   "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Ba ô tay-an-chi, nu-hiep-kiem và bo-tat-nghieng đã lật ngang sau khi vẽ để vật quay sang trái",
   "kich_thuoc": [1536, 1024],
   "loi_nhac": [
     "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 3 rows, 12 separate objects, one per cell, each centered and filling about 78 percent of its cell, never touching another cell. NO grid lines, NO text, NO numbers, NO watermark.",
@@ -34,8 +35,8 @@
     },
     {
       "ten": "tay-an-chi",
-      "mo_ta": "an elegant feminine Buddhist hand mudra seen from the side: palm turned right, index finger straight up, the other long slender fingers bent and fanning gently to the right, short forearm with a cloth cuff at the bottom left",
-      "cat": [1200, 0, 1479, 330],
+      "mo_ta": "an elegant feminine Buddhist hand mudra seen from the side: palm turned left, index finger straight up, the other long slender fingers bent and fanning gently to the left, short forearm with a cloth cuff at the bottom right",
+      "cat": [1208, 0, 1488, 330],
       "khung": [272, 304],
       "cao": 272
     },
@@ -88,16 +89,16 @@
     },
     {
       "ten": "nu-hiep-kiem",
-      "mo_ta": "a graceful wuxia swordswoman flying to the RIGHT, upright body leaning slightly forward, right arm fully extended thrusting a long thin straight sword horizontally to the right, hair in a high bun, robe and sleeves billowing to the left, one leg trailing behind",
-      "cat": [756, 686, 1159, 987],
+      "mo_ta": "a graceful wuxia swordswoman flying to the LEFT, upright body leaning slightly forward, arm fully extended thrusting a long thin straight sword horizontally to the left, hair in a high bun, robe and sleeves billowing to the right, one leg trailing behind",
+      "cat": [763, 686, 1153, 987],
       "khung": [384, 304],
       "cao": 264,
       "giu_lo": true
     },
     {
       "ten": "bo-tat-nghieng",
-      "mo_ta": "a seated bodhisattva in side view facing RIGHT, hands together at the chest, robe folds, high crown, a thin circular halo ring behind the head and back",
-      "cat": [1213, 661, 1480, 997],
+      "mo_ta": "a seated bodhisattva in side view facing LEFT, hands together at the chest, robe folds, high crown, a thin circular halo ring behind the head and back",
+      "cat": [1207, 664, 1475, 997],
       "khung": [272, 320],
       "cao": 288,
       "giu_lo": true
