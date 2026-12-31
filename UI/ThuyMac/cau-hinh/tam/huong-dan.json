@@ -1,0 +1,25 @@
+{
+ "ghi_chung": {
+  "tay": "Every hand is the same elegant young swordsman's right hand with a short indigo-black sleeve cuff trimmed in aged gold, hand-painted ink outline, warm natural skin, a thin cream outer rim so it reads on dark and light scenes, five fingers with correct anatomy. Clear readable silhouette at 90 px."
+ },
+ "tam": [
+  {
+   "ten": "chi-dan",
+   "kho": "1536x1024",
+   "luoi": [
+    4,
+    2
+   ],
+   "ghi": "@tay",
+   "mon": {
+    "hd_tay": "hand pointing with the index finger extended to the UPPER LEFT, other fingers curled, back of the hand visible, sleeve cuff at the lower right",
+    "hd_tay_nhan": "the same hand in the same direction, index finger slightly bent as if pressing down on glass, a small ink ripple ring at the fingertip",
+    "hd_tay_keo": "the same hand with the thumb and index finger pinching together as if dragging something, pointing to the upper left",
+    "hd_tay_mo": "the same hand open and relaxed, palm down, index finger slightly forward",
+    "hd_mui_ten": "a downward pointing arrow shaped like a bold calligraphy brush stroke with aged gold rim and crimson core",
+    "hd_vong": "a circular ring made of one ink brush stroke with aged gold flecks, completely empty transparent centre",
+    "hd_khung_sang": "a rounded square frame made of a thin aged gold line with small ink cloud corners, completely empty transparent centre"
+   }
+  }
+ ]
+}

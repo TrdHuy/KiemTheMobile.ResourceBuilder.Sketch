@@ -8,6 +8,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `nhan-vat-dong/` | Nhân vật nam, nữ chuyển động cho màn chọn và tạo nhân vật, xem [README](../cong-cu/nhan-vat-dong/README.md) |
 | `chan-dung/` | 11 chân dung người chơi, tên trùng `SpriteName` của client (`Male_1`, `Female_1`...) |
+| `huong-dan/` | Bàn tay, mũi tên, vòng và khung sáng cho hướng dẫn người mới (KiemTheMobile#437) |
+| `nguoi-dan/` | Chân dung tròn của người dẫn chuyện, tên dùng trong [tutorial.json](../huong-dan/README.md) |
 | `ky-nang/` | Icon kỹ năng, tên là mã icon của client (`708-1`...). Đủ 269 icon của 12 phái |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
