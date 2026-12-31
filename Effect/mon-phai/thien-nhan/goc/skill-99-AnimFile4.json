@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Ma Âm Phệ Phách · nổ",
+  "goi": ["skill/99/AnimFile4"],
+  "shader": "vong-kinh",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-97, -116],
+  "thong_so": {
+    "ban_kinh": 44,
+    "so_chu": 10,
+    "so_tang": 2,
+    "cach_tang": 34,
+    "di_xuong": 36,
+    "sao_chop": 1,
+    "lech_vong": 0,
+    "bui_theo": 1.4,
+    "sao": 0.8
+  }
+}

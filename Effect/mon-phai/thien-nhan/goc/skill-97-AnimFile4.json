@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Liệt Hỏa Tình Thiên · nổ",
+  "goi": ["skill/97/AnimFile4"],
+  "shader": "lua-nut-dat",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [3, -25],
+  "thong_so": {}
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Thiên Ngoại Lưu Tinh · nổ",
+  "goi": ["skill/105/AnimFile4"],
+  "shader": "cau-vo-manh",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -15],
+  "thong_so": {}
+}

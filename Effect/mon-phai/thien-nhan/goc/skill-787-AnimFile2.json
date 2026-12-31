@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Huyễn Ảnh Truy Hồn Thương · bay",
+  "goi": ["skill/787/AnimFile2"],
+  "shader": "luoi-cheo",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 14],
+  "thong_so": {}
+}
