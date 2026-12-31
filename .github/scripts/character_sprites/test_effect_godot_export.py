@@ -5,10 +5,12 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import types
 import unittest
 from unittest import mock
 
 import numpy as np
+from PIL import Image
 
 import effect_godot_export as effect
 import goi
@@ -197,12 +199,13 @@ class Xuat(unittest.TestCase):
                 yield h, [[ds[min(i, n - i)] for i in range(n)] if h.du_lieu["lap"] else ds] * h.du_lieu["huong"]  # lặp thì đi tới rồi lui
         self.lan += 1
         self.ve = []
+        self.goc = subprocess.run(["git", "-C", self.repo, "rev-list", "--max-parents=0", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
         out = self.root / f"out{self.lan}"
         out.mkdir()
         with mock.patch.object(ve, "ve", ve_gia), mock.patch.object(goi.texture_compress, "verify", lambda x: x), \
                 mock.patch.object(goi.texture_compress, "compress", nen_gia), contextlib.redirect_stdout(io.StringIO()):
             effect.main([*(lenh or ["xuat"]), "--source", str(GOC), "--url", str(self.repo), "--work", str(self.root / f"w{self.lan}.git"), "--godot", "g",
-                         "--astcenc", "a", "--sha", "a" * 40, "--origin", "o", "--run", "1", "--out", str(out)])
+                         "--astcenc", "a", "--sha", "a" * 40, "--origin", "o", "--run", "1", "--goc", self.goc, "--out", str(out)])
         return out
 
     def test_second_run_keeps_packs_and_missing_index_stops(self):
@@ -220,6 +223,23 @@ class Xuat(unittest.TestCase):
         self.dich(bo=(GOI,))
         with self.assertRaisesRegex(SystemExit, "không có gói " + GOI):
             self.chay()
+
+    def test_gif_shows_original_current_and_new(self):
+        h = next(h for h in nguon.Kho(GOC).hieu_ung.values() if h.skin == "goc" and h.du_lieu["huong"] == 1)
+        p = effect.dung.duong_dan(h, h.du_lieu["goi"][0], 0)
+        kho = types.SimpleNamespace(goc={p: "1"}, tree={p: "2"}, known={"1": "gốc", "2": "đang dùng"})
+        with mock.patch.object(goi, "mo", lambda x: x), mock.patch.object(effect.xem, "gif", lambda cap, *_: cap):
+            self.assertEqual(effect.hinh(kho, h, {"png": ["mới"]}), [["gốc", "đang dùng", "mới"]])
+            kho.tree = dict(kho.goc)
+            self.assertEqual(effect.hinh(kho, h, {"png": ["mới"]}), [["gốc", "mới"]])
+        with Image.open(io.BytesIO(effect.xem.gif([[None] * 3] * 2, False, 0.1))) as anh:
+            self.assertEqual(anh.size, (256 * 3 + 12, 256 * 2 + 6))
+
+    def test_draft_on_the_target_stops_the_export(self):
+        with mock.patch.object(effect, "deliver", lambda target, repo, prefix, run, build, message: build([{"draft": True, "html_url": "PR-1"}])), \
+                self.assertRaisesRegex(SystemExit, "PR-1 là PR nháp"):
+            effect.main(["xuat", "--source", str(GOC), "--url", str(self.repo), "--work", str(self.root / "w.git"), "--godot", "g",
+                         "--astcenc", "a", "--sha", "a" * 40, "--origin", "o", "--run", "1"])
 
     def test_preview_measures_the_rest_of_the_folder_and_stops_over_budget(self):
         self.dich()
