@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Hồi Phong Lạc Nhạn, Truy Tâm Tiễn · nổ",
+  "goi": ["skill/39/AnimFile4"],
+  "shader": "vanh-mem",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [3, -22],
+  "thong_so": {}
+}

@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Hàng Long Hữu Hối, Ma Đao Thôn Thần · ra chiêu",
+  "goi": ["effect/195"],
+  "shader": "dia-nang",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, 22],
+  "thong_so": {
+    "ban_kinh": 78
+  }
+}

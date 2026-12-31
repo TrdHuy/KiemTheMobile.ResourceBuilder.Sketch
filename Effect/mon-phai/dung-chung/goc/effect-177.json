@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Ảnh Tung Trận, Thiên Canh Địa Sát · ra chiêu",
+  "goi": ["effect/177"],
+  "shader": "dat-doc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, 6],
+  "thong_so": {}
+}
