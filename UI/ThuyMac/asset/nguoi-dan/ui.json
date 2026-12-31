@@ -4,17 +4,7 @@
  "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
  "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
  "mon": {
-  "hd_bach_thu_lam_1": {
-   "tam": "nhiem-vu",
-   "rong": 320,
-   "cao": 320
-  },
-  "hd_bach_thu_lam_2": {
-   "tam": "nhiem-vu",
-   "rong": 320,
-   "cao": 320
-  },
-  "hd_bach_thu_lam_3": {
+  "hd_hoai_suong": {
    "tam": "nhiem-vu",
    "rong": 320,
    "cao": 320

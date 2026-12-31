@@ -11,7 +11,7 @@ sys.path.insert(0, str(D.parent / 'cong-cu'))
 from huong_dan import kiem
 
 KB, Q = (json.loads(p.read_bytes()) for p in (D.parent / 'ThuyMac/asset/huong-dan/tutorial.json', D / 'quy-uoc.json'))
-HINH = {'hd_bach_thu_lam_2', 'hd_tho_san'}
+HINH = {'hd_hoai_suong', 'hd_tho_san'}
 
 
 def dung(x, s):
@@ -80,7 +80,7 @@ class ChuoiTanThu(unittest.TestCase):
         nhat_ky = [
             ('chao', dict(nv=(100, 'ready'))),
             ('di-chuyen', dict(nv=(100, 'ready'), read=1)),
-            ('tim-thu-lam', dict(nv=(100, 'ready'), moved=6)),
+            ('tim-thu-linh', dict(nv=(100, 'ready'), moved=6)),
             (None, dict(nv=(100, 'ready'), pathing=1)),
             ('bam-nhiem-vu-trong-bang', dict(nv=(100, 'ready'), bang='dialogue')),
             ('di-tiep', dict(nv=(101, 'ready'))),
@@ -93,7 +93,7 @@ class ChuoiTanThu(unittest.TestCase):
             ('dot-phao-xac-nhan', dict(nv=(112, 'taken'), loai=4, bang='dialogue')),
             ('mua-chon-dong', dict(nv=(114, 'taken'), loai=3, bang='dialogue')),
             ('mua-mon', dict(nv=(114, 'taken'), loai=3, bang='shop')),
-            ('gap-hua-si-vi', dict(nv=(117, 'offered'))),
+            ('gap-vinh-son', dict(nv=(117, 'offered'))),
             ('san-thu', dict(nv=(117, 'taken'), loai=2, xong={116})),
             ('san-thu-auto', dict(nv=(117, 'taken'), loai=2, auto=1)),
             ('san-du', dict(nv=(117, 'ready'), auto=1, read=1)),
