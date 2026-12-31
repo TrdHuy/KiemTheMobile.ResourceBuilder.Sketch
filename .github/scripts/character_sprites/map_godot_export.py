@@ -217,8 +217,8 @@ def body(target, packs, index, views, done, args, image):
     if args.draft:
         lines += ["Đây là bản thử từ PR chưa merge. Merge xong CI sẽ cập nhật từ `master` và chuyển sang sẵn sàng duyệt.", ""]
     if "doi-ten" in done:
-        lines += [f"**Đổi tên nhân vật trong câu chữ** theo `Terrain/doi-ten.json`, {len(done['doi-ten'])} câu trong `base/world.zip`. "
-                  "Đưa lên CDN cùng lúc với bản GameServer mang tên mới. Bỏ khai báo thì CI trả lại tên cũ.", ""]
+        lines += [f"**Đổi tên nhân vật trong câu chữ** theo `Terrain/doi-ten.json`, {done['doi-ten']} câu trong `base/world.zip`. "
+                  "Đưa lên CDN cùng lúc với bản GameServer mang tên mới.", ""]
     for key in sorted(done.keys() - index.keys() - {"doi-ten"}):
         edits = done[key]
         lines += [f"**Sửa mã cổng ở map {key}** theo `Terrain/sua-diem.json`, {len(edits)} giá trị trong `{edits[0][0]}`. "

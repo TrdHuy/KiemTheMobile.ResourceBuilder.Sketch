@@ -11,7 +11,8 @@ Lượt sau hoàn tác theo sổ đó rồi mới đổi lại từ đầu, nên
 
 Terrain/sua-diem.json sửa mã cổng cho map không dựng từ Sketch, sổ là thay-<id>.json cạnh lưới của map đó, hoàn tác cùng cách.
 
-Terrain/doi-ten.json đổi tên nhân vật trong câu chữ của base/world.zip, sổ là map/doi-ten/thay.json, hoàn tác cùng cách:
+Terrain/doi-ten.json đổi tên nhân vật trong câu chữ của base/world.zip. Đổi thẳng, không ghi sổ: bỏ khai báo thì tên mới vẫn còn,
+muốn đổi lần nữa thì thêm luật từ tên đang có:
   file  các file trong world.zip được đổi     luat  [[biểu thức chính quy, tên mới], ...], áp dụng theo thứ tự
 """
 from collections import Counter
@@ -24,7 +25,6 @@ from pathlib import PurePosixPath
 from zipfile import ZIP_DEFLATED, ZipFile
 
 WORLD, CATALOG, PREVIEWS = "base/world.zip", "base/catalog.json", "index/previews.json"
-NAMES = "map/doi-ten/thay.json"
 CELL = 20
 # Các kiểu ghi JSON đang có trên nhánh đích. Ghi lại đúng kiểu cũ thì phần không đổi giữ nguyên từng byte.
 STYLES = [(kind, end) for end in ("", "\n") for ascii in (False, True) for kind in (
@@ -239,20 +239,33 @@ def fix_gate(docs, grid, fix):
         docs.put(grid, "points.json", ["portal", found[0], at], codes[1], codes)
 
 
-def rename(docs, names):
-    """Đổi tên nhân vật trong câu chữ. Luật không khớp chỗ nào là khai sai hoặc nguồn đã đổi, dừng để người khai xem lại."""
-    used = Counter()
+def rename(docs, names, past):
+    """Đổi tên nhân vật trong câu chữ, và trong sổ đổi map để hoàn tác vẫn khớp. Tên đã đổi từ trước thì bỏ qua. Trả về số câu vừa đổi.
+
+    Luật không khớp câu nào mà tên mới cũng chưa có là khai sai, dừng để người khai xem lại.
+    """
+    used, texts, total = Counter(), [], 0
+
+    def fresh(text):
+        for rule, name in names["luat"]:
+            text, count = re.subn(rule, name, text)
+            used[rule] += count
+        return text
+
     for entry in names["file"]:
         for trail, text in list(strings(docs.open(WORLD, entry))):
-            new = text
-            for rule, name in names["luat"]:
-                new, count = re.subn(rule, name, new)
-                used[rule] += count
+            new = fresh(text)
+            texts.append(new)
             if new != text:
-                docs.put(WORLD, entry, trail, new, [text])
-    idle = [rule for rule, _ in names["luat"] if not used[rule]]
+                docs.put(WORLD, entry, trail, new, [text], log=False)
+                total += 1
+    idle = [rule for rule, name in names["luat"] if not used[rule] and not any(name in text for text in texts)]
     if idle:
         fail(f"doi-ten.json: không có câu nào khớp {idle}")
+    for edit in (edit for book in past for edit in book["edits"]):
+        if edit[0] == WORLD and edit[1] in names["file"]:
+            edit[3:] = [fresh(value) if isinstance(value, str) else value for value in edit[3:]]
+    return total
 
 
 def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
@@ -261,8 +274,7 @@ def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
     maps là {mã map: (map.json, diem-vao.json)}, fixes là các dòng "cong" trong sua-diem.json,
     names là doi-ten.json.
     """
-    # Tên đổi sau cùng nên hoàn tác trước tiên.
-    ledgers = sorted((p for p in tree if PurePosixPath(p).match("map/*/thay*.json")), key=lambda p: p != NAMES)
+    ledgers = [p for p in tree if PurePosixPath(p).match("map/*/thay*.json")]
     wanted = {key: value for key, value in maps.items() if "thay" in value[0]}
     if not ledgers and not wanted and not fixes and not names:
         return {}, {}
@@ -271,17 +283,18 @@ def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
     past = [json.loads(read(path)) for path in ledgers]
     load({area["grid"] for area in areas.values()} | {edit[0] for book in past for edit in book["edits"]})
     docs = Docs(read)
+    renamed = rename(docs, names, past) if names else 0
     for book in past:
         for path, entry, keys, old, new in reversed(book["edits"]):
             # Gói vừa được xuất lại từ nguồn thì đã mang giá trị cũ sẵn.
             docs.put(path, entry, keys, old, [new, old], log=False)
     grids = {key: docs.open(f"index/map/{key}.json")["grid"] for key in areas}
     load(grids.values())  # hoàn tác xong mới biết lưới của map cũ
-    books, done = dict.fromkeys(ledgers), {}
+    books, done = dict.fromkeys(ledgers), {"doi-ten": renamed} if renamed else {}
 
     def book(key, path):
         lines = ",\n".join(json.dumps(edit, ensure_ascii=False) for edit in done[key])
-        books[path] = f'{{"schema":1,"map":{json.dumps(key) if key == "doi-ten" else key},"edits":[\n{lines}\n]}}\n'.encode()
+        books[path] = f'{{"schema":1,"map":{key},"edits":[\n{lines}\n]}}\n'.encode()
 
     for key, (info, spots) in wanted.items():
         if key not in areas:
@@ -299,10 +312,6 @@ def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
         if edits:
             done[key] = edits
             book(key, str(PurePosixPath(grids[key]).with_name(f"thay-{key}.json")))
-    if names:
-        docs.edits = done["doi-ten"] = []
-        rename(docs, names)
-        book("doi-ten", NAMES)
     for key in areas:
         grid = docs.open(f"index/map/{key}.json")["grid"]
         gates = json.loads(members(packs[grid])["points.json"]) if grid in packs else docs.open(grid, "points.json")
