@@ -2,26 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Vương · Bôn Lôi Toàn Long Thương · trạng thái",
   "goi": ["effect/360"],
-  "shader": "rong-luon",
-  "vat": "rong-bay",
+  "shader": "rong-day",
   "khung": 12,
   "huong": 1,
   "lap": true,
   "o": 384,
-  "lech": [0, -4],
-  "thong_so": {
-    "vao_ra": 0,
-    "so_rong": 2,
-    "ban_kinh": 58,
-    "nghieng": 0.72,
-    "cung": 0.8,
-    "nga": 0.75,
-    "bay_len": 0,
-    "dia_sang": 0,
-    "bui_sang": 1.6,
-    "day_than": 0.62,
-    "toi": "#b43c04",
-    "giua": "#ffa028",
-    "sang": "#fff2c0"
-  }
+  "lech": [0, -6],
+  "thong_so": {}
 }
