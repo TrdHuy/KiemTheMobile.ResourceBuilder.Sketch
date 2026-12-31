@@ -2,20 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Ma Kha Vô Lượng · nổ",
   "goi": ["skill/4/AnimFile4"],
-  "shader": "khoi-mem",
+  "shader": "khoi-sang-dom",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 256,
-  "lech": [-2, 0],
-  "thong_so": {
-    "ban_kinh": 36,
-    "det": 0.95,
-    "loi_sang": 2,
-    "sao_lap_lanh": 1.6,
-    "boc_len": 3,
-    "toi": "#6c6c4c",
-    "giua": "#d4d0a4",
-    "sang": "#fffff0"
-  }
+  "lech": [-2, -2],
+  "thong_so": {}
 }

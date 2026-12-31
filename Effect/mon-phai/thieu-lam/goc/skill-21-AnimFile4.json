@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Phục Ma Đao Pháp · nổ",
   "goi": ["skill/21/AnimFile4"],
-  "shader": "dia-no",
+  "shader": "vom-nua-set",
   "khung": 11,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [0, 24],
-  "thong_so": {
-    "ban_kinh": 90,
-    "nghieng": 0.62,
-    "vanh_day": 0,
-    "vanh_manh": 0,
-    "nen_trong": 0,
-    "nut_dat": 1,
-    "bui_dat": 1,
-    "vom_sang": 1,
-    "loi_sang": 0.6,
-    "toi": "#8a5204",
-    "giua": "#ffc42c",
-    "sang": "#fffbd0"
-  }
+  "o": 512,
+  "lech": [0, 10],
+  "thong_so": {}
 }

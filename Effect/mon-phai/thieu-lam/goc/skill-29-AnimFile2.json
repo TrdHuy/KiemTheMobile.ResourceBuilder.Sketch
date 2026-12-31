@@ -2,25 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Thất Tinh La Sát Côn · bay",
   "goi": ["skill/29/AnimFile2"],
-  "shader": "dia-no",
+  "shader": "vanh-bui-tia-lua",
   "khung": 6,
   "huong": 1,
   "lap": false,
   "o": 1024,
-  "lech": [-6, -18],
-  "thong_so": {
-    "ban_kinh": 162,
-    "nghieng": 0.74,
-    "vanh_day": 0,
-    "vanh_manh": 0.6,
-    "nen_trong": 0,
-    "loi_sang": 0,
-    "tia_dai": 1.2,
-    "bui_dat": 0.8,
-    "da_vang": 1,
-    "sao": 0.6,
-    "toi": "#7c6414",
-    "giua": "#ecd860",
-    "sang": "#ffffe4"
-  }
+  "lech": [-8, -18],
+  "thong_so": {}
 }

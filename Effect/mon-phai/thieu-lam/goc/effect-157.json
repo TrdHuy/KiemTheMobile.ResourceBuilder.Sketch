@@ -11,6 +11,12 @@
   "lech": [4, 44],
   "thong_so": {
     "cao_vat": 150,
-    "tam_song": 236
+    "tam_song": 236,
+    "so_nan": 0,
+    "giua": "#f4d020",
+    "toi": "#8a6a04",
+    "sang": "#fffcc0",
+    "phat_quang": 1.3,
+    "do_ro": 0.8
   }
 }

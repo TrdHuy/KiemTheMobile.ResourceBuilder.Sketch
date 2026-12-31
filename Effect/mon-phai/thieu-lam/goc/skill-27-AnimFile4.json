@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Phục Ma Côn Pháp · nổ",
   "goi": ["skill/27/AnimFile4"],
-  "shader": "cau-khi",
+  "shader": "cau-vanh-sao-tho",
   "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-3, -20],
-  "thong_so": {
-    "ban_kinh": 54,
-    "than_cau": 0.8,
-    "so_dai": 2,
-    "nga_dai": 0.3,
-    "so_nan": 12,
-    "may": 0.8,
-    "manh_vang": 1.2,
-    "mau_dai": "#ffd860",
-    "toi": "#8a5204",
-    "giua": "#ffc42c",
-    "sang": "#fffbd0"
-  }
+  "lech": [-3, -18],
+  "thong_so": {}
 }

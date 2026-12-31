@@ -10,8 +10,11 @@
   "lech": [-1, 25],
   "thong_so": {
     "ban_kinh": 63,
-    "toi": "#8a5204",
-    "giua": "#ffc42c",
-    "sang": "#fffbd0"
+    "nen_vanh": 0.32,
+    "do_duc": 0.85,
+    "do_sang": 0.88,
+    "toi": "#5c4c04",
+    "giua": "#e6cc1e",
+    "sang": "#fffbb8"
   }
 }

@@ -2,22 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Bồ Đề Tâm Pháp · ra chiêu",
   "goi": ["effect/153"],
-  "shader": "dia-no",
+  "shader": "cau-sao-vanh-doi",
   "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [0, -26],
-  "thong_so": {
-    "ban_kinh": 70,
-    "nghieng": 1,
-    "vanh_day": 0.8,
-    "vanh_manh": 0.5,
-    "nen_trong": 0.9,
-    "loi_sang": 0.6,
-    "sao": 2,
-    "toi": "#6c5a08",
-    "giua": "#dcd43c",
-    "sang": "#ffffd4"
-  }
+  "lech": [0, -36],
+  "thong_so": {}
 }

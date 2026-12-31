@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Phục Ma Đao Pháp · ra chiêu",
   "goi": ["effect/151"],
-  "shader": "dai-xoay",
+  "shader": "dai-lua-long-nhau",
   "khung": 13,
   "huong": 1,
   "lap": false,
-  "o": 384,
+  "o": 512,
   "lech": [3, 0],
-  "thong_so": {
-    "ban_kinh": 88,
-    "nghieng": 0.62,
-    "so_dai": 6,
-    "lech_mat": 0.34,
-    "be_rong": 0.12,
-    "duoi": 0.9,
-    "vong_nen": 0.4,
-    "toon": 0.2,
-    "vien": 0.15,
-    "toi": "#8a5204",
-    "giua": "#ffc42c",
-    "sang": "#fffbd0"
-  }
+  "thong_so": {}
 }

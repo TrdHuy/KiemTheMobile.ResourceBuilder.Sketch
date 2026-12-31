@@ -2,16 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Túy Bát Tiên Côn · ra chiêu",
   "goi": ["effect/362"],
-  "shader": "hoa-no",
+  "shader": "to-lua-no-vang",
   "khung": 14,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [0, 27],
-  "thong_so": {
-    "tia_ria": 0.6,
-    "toi": "#94540c",
-    "giua": "#ffc050",
-    "sang": "#fff4c4"
-  }
+  "lech": [0, 3],
+  "thong_so": {}
 }

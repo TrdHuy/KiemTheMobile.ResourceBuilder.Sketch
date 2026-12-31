@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Sư Tử Hống · nổ",
   "goi": ["skill/32/AnimFile4"],
-  "shader": "dia-no",
+  "shader": "ba-lao-no-vang",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [5, -12],
-  "thong_so": {
-    "ban_kinh": 80,
-    "nghieng": 1,
-    "vanh_day": 0.5,
-    "vanh_manh": 0.6,
-    "nen_trong": 1.2,
-    "loi_sang": 1.6,
-    "tia_sao": 1,
-    "sao": 1.8,
-    "toi": "#7c6414",
-    "giua": "#ecd860",
-    "sang": "#ffffe4"
-  }
+  "lech": [5, -15],
+  "thong_so": {}
 }

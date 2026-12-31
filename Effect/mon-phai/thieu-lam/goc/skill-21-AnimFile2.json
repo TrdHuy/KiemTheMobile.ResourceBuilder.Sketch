@@ -2,21 +2,17 @@
   "phien_ban": 1,
   "ten": "Thiếu Lâm · Phục Ma Đao Pháp · bay",
   "goi": ["skill/21/AnimFile2"],
-  "shader": "luoi-khi",
+  "shader": "luoi-cheo",
   "khung": 4,
   "huong": 16,
   "lap": true,
   "o": 256,
   "lech": [0, 14],
   "thong_so": {
-    "nua_cao": 44,
-    "day_luoi": 30,
-    "do_cong": 0.9,
-    "dai_duoi": 70,
-    "duoi_khi": 0.8,
-    "tan_lua": 1.4,
-    "toi": "#a05004",
-    "giua": "#ffb41c",
+    "mui": 50,
+    "than_loang": 1.7,
+    "toi": "#7a5a00",
+    "giua": "#f2c818",
     "sang": "#fff8c8"
   }
 }
