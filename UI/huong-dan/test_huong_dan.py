@@ -109,7 +109,10 @@ class ChuoiTanThu(unittest.TestCase):
             ('bai-su', dict(nv=(136, 'taken'), loai=9, map=17, bang='dialogue')),
             ('bat-chuyen', dict(nv=(136, 'taken'), loai=9, map=17, idle=60)),
             ('nhan-qua', dict(nv=(136, 'ready'), joined=1)),
-            ('cong-ky-nang', dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1)),
+            ('mo-ky-nang', dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1)),
+            ('cong-ky-nang', dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1, bang='skills')),
+            # Dư điểm chưa đủ cấp để học: đóng bảng rồi thì thôi, không mời mở lại.
+            (None, dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1)),
             (None, dict(nv=(137, 'offered'), xong={136}, joined=1, idle=60)),
         ]
         for i, (cho, s) in enumerate(nhat_ky):
