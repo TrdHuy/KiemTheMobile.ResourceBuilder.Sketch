@@ -2,20 +2,11 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Khốn Hổ Vân Tiếu · nổ",
   "goi": ["skill/200/AnimFile4"],
-  "shader": "vong-set",
-  "khung": 15,
+  "shader": "vong-set-dut",
+  "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 256,
   "lech": [5, -24],
-  "thong_so": {
-    "ban_kinh": 44,
-    "so_tia": 9,
-    "vun": 1.4,
-    "khi_cuon": 0.8,
-    "vong_ngoai": 0.3,
-    "toi": "#5c6878",
-    "giua": "#c8d4e0",
-    "sang": "#ffffff"
-  }
+  "thong_so": {}
 }

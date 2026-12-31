@@ -1,0 +1,106 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 4 columns by 3 rows, 12 separate objects, one per cell, each centered and filling about 78 percent of its cell, never touching another cell. NO grid lines, NO text, NO numbers, NO watermark.",
+    "Purpose: grayscale relief masks for a wuxia game's spell effects; a shader will colorize them later. Style: clean semi-toon 3D render look, crisp confident silhouette, sculpted volume in three readable tones (mid gray shadow, light gray body, near white highlight), key light from the upper right, only a few large well-designed details, smooth surfaces, no noise.",
+    "Strictly neutral grayscale only. Every part of an object is at least 35 percent gray, so the whole silhouette stands out; the only black is the background and real holes in the shape. Each object is one connected shape. Background: perfectly flat pure black #000000, no glow, no shadow, no particles, no flames, no ground.",
+    "goc.png shows the small, blurry original of each object in the same order, mixed with colored effects; take only the subject and its pose from it and ignore smoke, rings, cracks and sparkles around it. Draw it properly and beautifully. Objects in reading order:"
+  ],
+  "vat": [
+    {
+      "ten": "canh-tien",
+      "mo_ta": "a symmetrical pair of large magical feathered wings seen from the front, spread wide and slightly raised, long layered feathers fanning outward with ragged pointed tips, narrow empty gap between them joined only by a small glowing core at the center, no body",
+      "cat": [20, 59, 382, 289],
+      "khung": [384, 240],
+      "cao": 208,
+      "giu_lo": true
+    },
+    {
+      "ten": "lenh-lua",
+      "mo_ta": "a sacred fire token: a thick upright egg-shaped metal ring frame with a crown of curling flame tongues along its outer edge, standing on a low flat pedestal, and one bold upright sword-like cross glyph floating in the middle joined to the frame by thin struts; front view, perfectly upright, not tilted",
+      "cat": [435, 0, 705, 330],
+      "khung": [256, 304],
+      "cao": 272,
+      "giu_lo": true
+    },
+    {
+      "ten": "doi-ngua",
+      "mo_ta": "two rearing horses back to back, mirror symmetrical, facing outward left and right, manes flowing, front hooves raised, their hind legs touching at the center bottom, heraldic emblem style, no ring around them",
+      "cat": [785, 48, 1132, 316],
+      "khung": [304, 240],
+      "cao": 200,
+      "giu_lo": true
+    },
+    {
+      "ten": "tay-an-chi",
+      "mo_ta": "an elegant feminine Buddhist hand mudra seen from the side: palm turned right, index finger straight up, the other long slender fingers bent and fanning gently to the right, short forearm with a cloth cuff at the bottom left",
+      "cat": [1200, 0, 1479, 330],
+      "khung": [272, 304],
+      "cao": 272
+    },
+    {
+      "ten": "xuc-tu",
+      "mo_ta": "a cluster of long tapering plant tentacles growing from the ground, thick at the bottom and curling to thin whip tips at the top, crossing one another like a cage, several short stubby sucker-covered arms spread on the ground around the base",
+      "cat": [53, 342, 350, 642],
+      "khung": [288, 288],
+      "cao": 256,
+      "giu_lo": true
+    },
+    {
+      "ten": "xuong-tay-xuong",
+      "mo_ta": "a skeletal bony hand hanging straight DOWN, back of the hand toward the viewer, wrist at the top, five long bony fingers pointing down, slightly spread",
+      "cat": [472, 346, 673, 643],
+      "khung": [224, 304],
+      "cao": 272,
+      "giu_lo": true
+    },
+    {
+      "ten": "xuong-tay-len",
+      "mo_ta": "a skeletal arm rising straight UP: two forearm bones at the bottom, bony hand at the top with five long fingers spread open and slightly bent",
+      "cat": [886, 341, 1049, 643],
+      "khung": [192, 320],
+      "cao": 288,
+      "giu_lo": true
+    },
+    {
+      "ten": "so-gao",
+      "mo_ta": "a tall narrow elongated screaming skull, front view, high cranium, large empty round eye sockets, triangular nose hole, jaw dropped very wide open",
+      "cat": [1266, 347, 1420, 629],
+      "khung": [192, 320],
+      "cao": 288,
+      "giu_lo": true
+    },
+    {
+      "ten": "bo-xuong",
+      "mo_ta": "a full standing human skeleton, front view, arms hanging slightly away from the body, whole figure from skull to feet visible",
+      "cat": [122, 661, 269, 1000],
+      "khung": [176, 352],
+      "cao": 320,
+      "giu_lo": true
+    },
+    {
+      "ten": "coc",
+      "mo_ta": "a fat warty toad crouching low, three-quarter view from slightly above, head toward the lower right, bulging eyes, thick folded legs",
+      "cat": [393, 712, 712, 952],
+      "khung": [320, 256],
+      "cao": 220
+    },
+    {
+      "ten": "nu-hiep-kiem",
+      "mo_ta": "a graceful wuxia swordswoman flying to the RIGHT, upright body leaning slightly forward, right arm fully extended thrusting a long thin straight sword horizontally to the right, hair in a high bun, robe and sleeves billowing to the left, one leg trailing behind",
+      "cat": [756, 686, 1159, 987],
+      "khung": [384, 304],
+      "cao": 264,
+      "giu_lo": true
+    },
+    {
+      "ten": "bo-tat-nghieng",
+      "mo_ta": "a seated bodhisattva in side view facing RIGHT, hands together at the chest, robe folds, high crown, a thin circular halo ring behind the head and back",
+      "cat": [1213, 661, 1480, 997],
+      "khung": [272, 320],
+      "cao": 288,
+      "giu_lo": true
+    }
+  ]
+}
