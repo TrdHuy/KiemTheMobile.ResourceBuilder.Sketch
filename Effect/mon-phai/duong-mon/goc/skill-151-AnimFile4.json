@@ -2,20 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Đoạn Cân Nhẫn · nổ",
   "goi": ["skill/151/AnimFile4"],
-  "shader": "no-tia",
-  "khung": 15,
+  "shader": "no-bong-tia-roi",
+  "khung": 14,
   "huong": 1,
   "lap": false,
   "o": 256,
   "lech": [-1, -16],
-  "thong_so": {
-    "ban_kinh": 60,
-    "so_tia": 20,
-    "vong_song": 0.7,
-    "khi_mau": 1,
-    "toon": 0,
-    "toi": "#1c6408",
-    "giua": "#5cd42c",
-    "sang": "#e4ffa8"
-  }
+  "thong_so": {}
 }

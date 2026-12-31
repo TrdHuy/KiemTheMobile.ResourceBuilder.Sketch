@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Tôi Độc Thuật · trạng thái 2",
   "goi": ["effect/503"],
-  "shader": "gieng-khi",
+  "shader": "vanh-day-gon-nuoc",
   "khung": 10,
   "huong": 1,
   "lap": true,
   "o": 256,
   "lech": [0, 30],
-  "thong_so": {
-    "ban_kinh": 52,
-    "nghieng": 0.74,
-    "mat_guong": 1,
-    "toon": 0,
-    "rang": 0,
-    "tia_khi": 0.5,
-    "tam_tia": 1.2,
-    "bui_sang": 1.2,
-    "toi": "#0a4a14",
-    "giua": "#3cc83c",
-    "sang": "#e0ffc4"
-  }
+  "thong_so": {}
 }

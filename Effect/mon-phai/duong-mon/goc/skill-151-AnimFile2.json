@@ -10,11 +10,14 @@
   "o": 128,
   "lech": [-2, -6],
   "thong_so": {
-    "co_vat": 38,
-    "vanh_gio": 0.4,
+    "co_vat": 34,
+    "vanh_gio": 0,
+    "bong_mo": 0.15,
+    "bui_sang": 0,
+    "hao_quang": 0.75,
     "goc_quay": 480,
     "toi": "#0a4a14",
-    "giua": "#3cc83c",
-    "sang": "#e0ffc4"
+    "giua": "#249a2a",
+    "sang": "#f4fff0"
   }
 }

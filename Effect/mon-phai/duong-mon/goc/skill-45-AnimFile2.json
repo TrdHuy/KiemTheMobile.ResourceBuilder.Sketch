@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Độc Thích Cốt · bay",
   "goi": ["skill/45/AnimFile2"],
-  "shader": "bay-doc",
-  "vat": "gai-bay",
+  "shader": "dem-re-gai-toi",
   "khung": 6,
   "huong": 1,
   "lap": false,
   "o": 256,
-  "lech": [0, 24],
-  "thong_so": {
-    "cao_vat": 22,
-    "nang_vat": 4,
-    "ban_kinh": 40,
-    "nghieng": 0.76,
-    "so_re": 18,
-    "day_re": 2,
-    "bui_sang": 0.3,
-    "toi": "#0a3410",
-    "giua": "#2ca038",
-    "sang": "#b4f88c"
-  }
+  "lech": [0, 21],
+  "thong_so": {}
 }

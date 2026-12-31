@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Thiên La Địa Võng · nổ 2",
   "goi": ["skill/42/AnimFile4"],
-  "shader": "canh-xoay",
+  "shader": "chop-vang-luoi-khi",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-2, -10],
-  "thong_so": {
-    "ban_kinh": 84,
-    "so_canh": 5,
-    "canh_ho": 1,
-    "day_canh": 3,
-    "mang": 0.7,
-    "so_buoc": 1,
-    "loi_chop": 2,
-    "manh_vo": 1.4,
-    "mau_hai": "#a8dc5c",
-    "toi": "#8a6a04",
-    "giua": "#f4dc38",
-    "sang": "#fffde0"
-  }
+  "lech": [-3, -11],
+  "thong_so": {}
 }
