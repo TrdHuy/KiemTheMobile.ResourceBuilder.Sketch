@@ -2,15 +2,21 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Thôi Sơn Điền Hải · tan",
   "goi": ["skill/102/AnimFile3"],
-  "shader": "dam-lua",
-  "khung": 12,
+  "shader": "lua-mem",
+  "khung": 10,
   "huong": 1,
   "lap": false,
-  "o": 384,
-  "lech": [-5, 50],
+  "o": 512,
+  "lech": [-5, -27],
   "thong_so": {
-    "nua_rong": 54,
-    "cao": 156,
+    "nua_rong": 58,
+    "cao": 180,
+    "thuon": 0.45,
+    "tam_nong": 0.24,
+    "co_hat": 17,
+    "toi": "#e03a08",
+    "giua": "#ff8412",
+    "sang": "#fff070",
     "lui_dan": 1
   }
 }
