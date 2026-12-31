@@ -9,5 +9,16 @@
   "lap": false,
   "o": 256,
   "lech": [-1, -20],
-  "thong_so": {}
+  "co": 0.81,
+  "thong_so": {
+    "tay_dac": 0.64,
+    "lua_boc": 1.41,
+    "chop_no": 1.16,
+    "toon": 0.74,
+    "vien": 0.37,
+    "do_duc": 0.69,
+    "do_sang": 1.68,
+    "do_ruc": 0.87,
+    "mep_mem": 1.29
+  }
 }
