@@ -3,7 +3,7 @@ render_mode blend_premul_alpha, unshaded;
 #include "chung.gdshaderinc"
 // Hố sập: lòng hố sẫm chứa hàng cọc gỗ dựng, miệng hố nứt tua tủa, khói bụi nhạt trườn quanh. Lặp được.
 group_uniforms Hinh;
-uniform float ban_kinh : hint_range(20.0, 90.0, 1) = 45.0; // Miệng hố rộng
+uniform float ban_kinh : hint_range(20.0, 90.0, 1) = 43.0; // Miệng hố rộng
 uniform float det : hint_range(0.3, 1.0, 0.01) = 0.6; // Độ dẹt
 uniform float coc : hint_range(0.0, 2.0, 0.01) = 1.0; // Cọc gỗ
 uniform float vet_nut : hint_range(0.0, 2.0, 0.01) = 1.0; // Vết nứt
@@ -33,6 +33,6 @@ void fragment(){
 	float m=1.0-smoothstep(-0.8,0.8,r-R+(n2-0.5)*7.0);o=tren(vec4(toi,1.0)*m*0.94,o);
 	float x=p.x/4.1,ic=floor(x),fx=x-ic-0.5,b=o_bam(vec2(ic+50.0,2.0)),b2=o_bam(vec2(ic+50.0,9.0)),bao=sqrt(max(1.0-pow(p.x/(R*0.94),2.0),0.0))*R*det,dinh=-bao*(0.62+0.50*b),day_=bao*(0.60+0.36*b2),w=0.30+0.18*b2;
 	float c=(1.0-smoothstep(w-0.08,w+0.08,abs(fx+(b-0.5)*0.2)))*smoothstep(dinh-1.0,dinh+3.0,p.y-abs(fx)*5.0)*(1.0-smoothstep(day_-8.0,day_+2.0,p.y))*step(abs(p.x),R*0.94),so=0.45+0.55*o_bam(vec2(floor(p.x*1.6)+90.0,floor(p.y/9.0)+20.0));
-	float s2=smoothstep(0.25,-0.32,fx)*(0.45+0.75*b)*so*smoothstep(day_,dinh,p.y+4.0);o=tren(vec4(mix(giua*0.38,mix(giua,sang,s2*0.95),smoothstep(0.08,0.60,s2)),1.0)*c*0.95*coc,o);
+	float s2=smoothstep(0.25,-0.32,fx)*(0.70+0.75*b)*so*smoothstep(day_,dinh,p.y+4.0);o=tren(vec4(mix(giua*0.50,mix(giua,sang,s2*0.95),smoothstep(0.02,0.42,s2)),1.0)*c*0.95*coc,o);
 	COLOR=cuoi(o)*COLOR.a;
 }

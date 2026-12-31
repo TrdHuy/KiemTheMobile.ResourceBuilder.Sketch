@@ -6,7 +6,7 @@ group_uniforms Hinh;
 uniform float ban_kinh : hint_range(20.0, 90.0, 1) = 50.0; // Bán kính vành
 uniform float det : hint_range(0.35, 1.0, 0.01) = 0.74; // Độ dẹt
 uniform float lua_quat : hint_range(0.0, 2.0, 0.01) = 1.0; // Lửa quất lên
-uniform float cao_lua : hint_range(20.0, 120.0, 1) = 72.0; // Lửa cao
+uniform float cao_lua : hint_range(20.0, 120.0, 1) = 60.0; // Lửa cao
 uniform float tua_rua : hint_range(0.0, 2.0, 0.01) = 1.0; // Mép tua rua
 uniform float vong_lan : hint_range(0.0, 2.0, 0.01) = 1.0; // Vòng gợn lan
 
@@ -27,7 +27,7 @@ void fragment(){
 	// vòng gợn lan ra ngoài rồi tan
 	float Rl=ban_kinh*(1.0+0.62*t),e=(r-Rl)/(7.0+5.0*t);o=vec4(mix(toi,giua,0.75),0.6)*exp(-e*e)*(0.45+0.8*n2)*sin(t*3.1416)*mo*0.72*vong_lan;
 	// mép tua rua
-	float x=(r-ban_kinh)/(ban_kinh*0.52),tu=smoothstep(0.0,0.12,x)*(1.0-smoothstep(0.25,1.0,x+(0.5-n)*0.9)),mg=1.0-smoothstep(0.03,0.13,abs(n2-0.5));o=cong(o,vec4(mix(giua,sang,0.25),0.72)*tu*mg*mo*0.95*tua_rua);
+	float x=(r-ban_kinh)/(ban_kinh*0.62),tu=smoothstep(0.0,0.12,x)*(1.0-smoothstep(0.25,1.0,x+(0.5-n)*0.9)),mg=1.0-smoothstep(0.05,0.17,abs(n2-0.5));o=cong(o,vec4(mix(giua,sang,0.25),0.72)*tu*mg*mo*0.95*tua_rua);
 	// lửa quất lên ở hai bên
 	float ax=abs(p.x)/ban_kinh,yy=(-p.y+ban_kinh*det*sqrt(max(1.0-ax*ax*0.72,0.0))*-0.35)/cao_lua,nx=p.x-sign(p.x)*yy*16.0,s=mix(may(vec2(nx/4.2,p.y/30.0+t*4.0)),may(vec2(nx/4.2,p.y/30.0+(t-1.0)*4.0)),t),fl=smoothstep(0.28,0.55,ax)*(1.0-smoothstep(1.05,1.36,ax-yy*0.30))*smoothstep(-0.45,0.05,yy)*(1.0-smoothstep(0.35,1.0,yy+(0.5-s)*1.1))*smoothstep(0.36,0.62,s);
 	o=tren(vec4(mix(toi,mix(giua,sang,0.3),smoothstep(0.42,0.66,s)),0.80)*fl*0.88*lua_quat,o);

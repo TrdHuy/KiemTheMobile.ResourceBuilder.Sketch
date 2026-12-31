@@ -6,7 +6,7 @@ group_uniforms Hinh;
 uniform float nua_rong : hint_range(6.0, 50.0, 1) = 18.0; // Cột rộng
 uniform float cao : hint_range(50.0, 220.0, 1) = 176.0; // Cột cao
 uniform float khoi_lua : hint_range(0.0, 2.0, 0.01) = 1.0; // Khói lửa
-uniform float rong_khoi : hint_range(20.0, 110.0, 1) = 62.0; // Khói rộng
+uniform float rong_khoi : hint_range(20.0, 110.0, 1) = 76.0; // Khói rộng
 uniform float nen_sang : hint_range(0.0, 2.0, 0.01) = 1.0; // Nền sáng
 uniform float vong_manh : hint_range(0.0, 2.0, 0.01) = 1.0; // Vòng mảnh
 
@@ -23,7 +23,7 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 
 void fragment(){
 	vec2 p=diem(UV)-vec2(0.0,72.0);float g=ra((t-0.04)/0.34),n=may(p/14.0+vec2(0.0,t*3.0)),n2=may(p/6.0+vec2(4.0,t*4.0));vec4 o=vec4(0.0);
-	float tk=smoothstep(0.10,0.36,t)*(1.0-smoothstep(0.52,0.90,t));vec2 q=(p+vec2(0.0,cao*0.30*g))/vec2(1.0,1.12);float x=length(q)/(rong_khoi*(0.55+0.50*g))+(0.5-n)*0.85,k=1.0-smoothstep(0.35,1.0,x);o=vec4(mix(toi,mix(giua,sang,0.25*(1.0-t)),smoothstep(0.85,0.25,x+t*0.35)),0.72)*k*tk*(0.55+0.6*n2)*0.92*khoi_lua;
+	float tk=smoothstep(0.08,0.32,t)*(1.0-smoothstep(0.58,0.95,t));vec2 q=(p+vec2(0.0,cao*0.30*g))/vec2(1.0,1.12);float x=length(q)/(rong_khoi*(0.55+0.50*g))+(0.5-n)*0.70,k=1.0-smoothstep(0.35,1.0,x);o=vec4(mix(toi,mix(giua,sang,0.25*(1.0-t)),smoothstep(0.85,0.25,x+t*0.35)),0.72)*k*tk*(0.75+0.6*n2)*khoi_lua;
 	vec2 d=p/vec2(1.0,0.46);float r=length(d),y=r/(rong_khoi*(0.45+0.55*g))+(0.5-n2)*0.55,m=(1.0-smoothstep(0.30,1.0,y))*smoothstep(0.03,0.16,t)*(1.0-smoothstep(0.60,0.92,t));o=cong(o,vec4(mix(giua,sang,smoothstep(0.7,0.1,y)),0.75)*m*(0.5+0.7*n2)*0.92*nen_sang);
 	// cột: các lưỡi dọc cao thấp khác nhau
 	float a=0.0,l=0.0,H=cao*g;for(float i=0.0;i<7.0;i+=1.0){vec2 z=bam(i*3.3+hat_giong);float cx=(i-3.0)/3.0*nua_rong*0.80+sin(t*9.0+i*2.0)*0.8,h=H*(0.72+0.28*z.y)*(1.0-0.22*abs(i-3.0)/3.0),yy=clamp(-p.y/max(h,1.0),0.0,1.0),w=nua_rong*0.34*(1.0-pow(yy,3.0))+0.2,e=abs(p.x-cx)/w;float b=(1.0-smoothstep(0.55,1.15,e))*step(-h,p.y)*smoothstep(5.0,-4.0,p.y);a=max(a,b*(1.0-0.55*yy*yy));l+=b*exp(-e*e*2.0)*z.x*1.1;}

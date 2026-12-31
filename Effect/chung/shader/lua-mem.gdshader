@@ -5,7 +5,7 @@ render_mode blend_premul_alpha, unshaded;
 group_uniforms Hinh;
 uniform float nua_rong : hint_range(8.0, 90.0, 1) = 22.0; // Nửa bề rộng
 uniform float cao : hint_range(30.0, 220.0, 1) = 88.0; // Chiều cao
-uniform float thuon : hint_range(0.1, 1.3, 0.01) = 0.8; // Bề rộng ngọn
+uniform float thuon : hint_range(0.1, 1.6, 0.01) = 1.15; // Bề rộng ngọn
 uniform float tam_nong : hint_range(0.0, 0.6, 0.01) = 0.1; // Tâm nóng ở độ cao
 uniform float co_hat : hint_range(3.0, 30.0, 0.5) = 9.0; // Cỡ lưỡi lửa
 uniform float lui_dan : hint_range(0.0, 1.0, 1) = 0.0; // Lụi dần

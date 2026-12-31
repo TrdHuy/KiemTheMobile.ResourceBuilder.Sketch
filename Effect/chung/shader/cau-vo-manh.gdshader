@@ -22,9 +22,9 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 
 void fragment(){
 	vec2 p=diem(UV);float s=ra((t-0.16)/0.62),n=may(p/12.0+vec2(t*2.0,0.0)),n2=min_hat(p/2.4+9.0);vec4 o=vec4(0.0);
-	float x=length(p)/(ban_kinh*(0.45+0.58*s))+(0.5-n)*0.95,b=(1.0-smoothstep(0.45,1.0,x))*smoothstep(0.10,0.28,t)*(1.0-smoothstep(0.50,0.88,t));o=vec4(mix(mau_bui,toi*1.25,smoothstep(0.32,0.72,t)),0.66)*b*(0.42+0.55*n)*bui_mu;
+	float x=length(p)/(ban_kinh*(0.45+0.58*s))+(0.5-n)*0.95,b=(1.0-smoothstep(0.45,1.0,x))*smoothstep(0.10,0.28,t)*(1.0-smoothstep(0.50,0.88,t));o=vec4(mix(mau_bui,toi*1.25,smoothstep(0.32,0.72,t)),0.66)*b*(0.18+0.55*n)*bui_mu;
 	float r=length(p)/dau+(0.5-n2)*0.30,m=(1.0-smoothstep(0.90,1.04,r))*(1.0-smoothstep(0.17,0.26,t))*smoothstep(-0.03,0.03,t),h=smoothstep(0.15,0.85,n2*0.55-(p.y+p.x*0.3)/dau*0.45+0.35);o=tren(vec4(mix(mix(toi*0.6,giua,smoothstep(0.0,0.6,h)),sang,smoothstep(0.65,1.0,h)),1.0)*m*0.96,o);
-	float no=exp(-dot(p,p)/(130.0+900.0*s))*smoothstep(0.15,0.24,t)*(1.0-smoothstep(0.30,0.50,t));o=cong(o,vec4(mix(giua,sang,0.7),0.8)*no*0.85);
-	for(float i=0.0;i<54.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong),z2=bam(i*5.7+2.0);float g=z.x*PI2,k=ban_kinh*(0.18+0.90*sqrt(z.y))*s;vec2 q=xoay(z2.y*6.0+t*3.0)*(p-vec2(cos(g),sin(g)*0.92)*k-vec2(0.0,14.0*s*t));float co=(0.9+3.0*z2.x*z2.x)*mix(1.25,0.55,t),e=abs(q.x)/co+abs(q.y)/(co*0.62);float a=(1.0-smoothstep(0.72,1.25,e))*smoothstep(0.17,0.25,t)*(1.0-smoothstep(0.60+0.30*z2.y,0.72+0.28*z2.y,t))*manh;o=tren(vec4(z2.y<0.28?toi*0.75:mix(giua,sang,z2.y*(1.0-0.5*t)),1.0)*a*0.95,o);}
+	float no=exp(-dot(p,p)/(130.0+900.0*s))*smoothstep(0.15,0.24,t)*(1.0-smoothstep(0.30,0.50,t));o=cong(o,vec4(mix(giua,sang,0.7),0.8)*no*0.55);
+	for(float i=0.0;i<76.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong),z2=bam(i*5.7+2.0);float g=z.x*PI2,k=ban_kinh*(0.18+0.90*sqrt(z.y))*s;vec2 q=xoay(z2.y*6.0+t*3.0)*(p-vec2(cos(g),sin(g)*0.92)*k-vec2(0.0,14.0*s*t));float co=(1.2+3.6*z2.x*z2.x)*mix(1.25,0.55,t),e=abs(q.x)/co+abs(q.y)/(co*0.62);float a=(1.0-smoothstep(0.72,1.25,e))*smoothstep(0.17,0.25,t)*(1.0-smoothstep(0.60+0.30*z2.y,0.72+0.28*z2.y,t))*manh;o=tren(vec4(z2.y<0.28?toi*0.75:mix(giua,sang,z2.y*(1.0-0.5*t)),1.0)*a*0.95,o);}
 	COLOR=cuoi(o)*COLOR.a;
 }

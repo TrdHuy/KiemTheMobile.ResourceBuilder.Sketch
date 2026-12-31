@@ -27,6 +27,6 @@ void fragment(){
 	float ha=min_hat(vec2(s+t*22.0,w)/1.2),e=smoothstep(-1.4,0.6,x)*trong*(1.0-smoothstep(1.35,2.05,g)),l=e*(1.0-smoothstep(day*0.4,day*1.5,x)),th=e*exp(-max(x,0.0)/(cao_luoi*0.42))*(1.0-smoothstep(0.55,1.0,x/cao_luoi));
 	o=vec4(mix(toi,giua,th),0.75)*th*(0.62+0.38*smoothstep(0.30,0.62,ha+th*0.4))*0.92*than_loang;o=tren(vec4(mix(giua,mix(sang,vec3(1.0),0.5),l*(1.0-smoothstep(0.2,1.5,g)*0.75)),0.94)*l,o);
 	o=cong(o,vec4(giua,0.45)*exp(-max(-x,0.0)/3.0)*step(x,0.0)*trong*(1.0-smoothstep(1.0,1.9,g))*0.45);
-	float f=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong);float nn=(z.x-0.42)*0.30,ks=-s,y=w+0.0-nn*ks,L=dai_luoi*(0.7+0.75*z.y),u=fract(ks/13.0-t+z.y);f+=exp(-y*y*1.7)*smoothstep(4.0,16.0,ks)*(1.0-smoothstep(L*0.7,L,ks))*smoothstep(0.0,0.12,u)*(1.0-smoothstep(0.42,0.60,u));}
+	float f=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong);float nn=(z.x-0.42)*0.42,ks=-s,y=w+0.0-nn*ks,L=dai_luoi*(0.7+0.75*z.y),u=fract(ks/17.0-t+z.y*3.0);f+=exp(-y*y*3.6)*smoothstep(4.0,16.0,ks)*(1.0-smoothstep(L*0.7,L,ks))*smoothstep(0.0,0.12,u)*(1.0-smoothstep(0.42,0.60,u));}
 	f=min(f,1.0)*vet_duoi;o=cong(o,vec4(mix(giua,sang,0.2),0.8)*f*0.90);COLOR=cuoi(o)*COLOR.a;
 }
