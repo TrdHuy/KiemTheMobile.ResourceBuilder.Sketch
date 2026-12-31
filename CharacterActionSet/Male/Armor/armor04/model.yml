@@ -2,17 +2,17 @@ schema_version: 1
 asset_id: armor04
 assets:
   source_glb:
-    file: Armor04-Rodin-Raw-700f113-r01.glb
-    sha256: 1d4830eafa883f45912991d1df275e85868c4a21f205cfc273bb34c785385bfe
+    file: Armor04-Rodin-Raw-82fa21b-r02.glb
+    sha256: 068b95dd61d3b632d12e440c9259098a91ba07a6daef19dea56e116bd8d8d53e
   rigged_glb:
     file: rigged.glb
-    sha256: ce2eb82204ded0b88a62d90115c9e6295eb7603e68038cf5e65747ebd65236d8
+    sha256: 54169679e6c7ad7c931ec8ea938fc5df0f30e283685dca515cd8f81c74a8eb8d
   release_repo: TrdHuy/KiemTheMobile.ResourceBuilder.Sketch
   release_tag: models-3d
 rebuild:
   template: kiemthe-character-v1
   blender_version: 5.3.0
-  tools_commit: d6191e4d9dd503d545d9957a55b3d18b2b9f406c
+  tools_commit: efce238fbd0b0f535eb53c9b8b6215b1aacd72d4
 character:
   root: CharacterRoot
   rig: Armor00_Rig
@@ -280,7 +280,7 @@ scene_overrides:
   - 1.0
 concept:
   repo: TrdHuy/KiemTheMobile.ResourceBuilder.Sketch
-  commit: 700f11300160cba0e206fd1215d62b8fb4a5b6cc
+  commit: 82fa21b60bae9e2dc2bc161791278d58fb6f1b7f
   path: CharacterActionSet/Male/Armor/armor04/concept
 client_path: CharacterActionSet/Male/Armor/armor04
 corrections:
@@ -289,42 +289,22 @@ corrections:
   steps:
   - region: global
     pivot: [0, 0, 0]
-    translation: [0, -0.03, 0]
-  - region: arm.L
-    bounds: [[0.68, -0.25, 0.36], [1.0, 0.25, 0.72]]
-    falloff: 0.42
-    pivot: [0.715, 0, 0.54]
-    translation: [0, 0.045, 0]
-  - region: arm.R
-    bounds: [[-1.0, -0.25, 0.36], [-0.68, 0.25, 0.72]]
-    falloff: 0.42
-    pivot: [-0.715, 0, 0.54]
-    translation: [0, 0.019, 0]
+    scale: [1, 1, 1]
+    rotation_deg: [0, 0, 0]
+    translation: [0, -0.028, 0]
   - region: hand.L
-    bounds: [[0.8, -0.25, 0.4], [1.0, 0.25, 0.68]]
-    falloff: 0.08
-    pivot: [0.8, 0.039, 0.54]
-    scale: [1, 1.15, 1]
-    translation: [0, 0.0215, 0]
+    bounds:
+    - [0.68, -0.3, 0.32]
+    - [1, 0.3, 0.72]
+    falloff: 0.34
+    pivot: [0.715, 0.008, 0.538]
+    scale: [1, 1.05, 1]
+    rotation_deg: [0, 0, 2.5]
+    translation: [0, 0.046, 0]
   - region: hand.R
-    bounds: [[-1.0, -0.25, 0.4], [-0.8, 0.25, 0.68]]
-    falloff: 0.08
-    pivot: [-0.8, 0.0125, 0.54]
-    scale: [1, 1.15, 1]
-    translation: [0, -0.0005, 0]
-  - region: face.nose
-    bounds: [[-0.01, -0.17, 0.716], [0.01, -0.112, 0.732]]
-    falloff: 0.022
-    pivot: [0, -0.112, 0.718]
-    translation: [0, 0, 0.006]
-    rotation_deg: [5, 0, 0]
-  - region: thumb.L
-    bounds: [[0.79, -0.05, 0.48], [0.86, -0.002, 0.58]]
-    falloff: 0.018
-    pivot: [0.79, 0, 0.53]
-    scale: [1.28, 1, 1]
-  - region: pinky.L
-    bounds: [[0.825, 0.122, 0.48], [0.88, 0.17, 0.58]]
-    falloff: 0.012
-    pivot: [0.825, 0.13, 0.53]
-    scale: [0.78, 1, 1]
+    bounds:
+    - [-1, -0.3, 0.32]
+    - [-0.68, 0.3, 0.72]
+    falloff: 0.34
+    pivot: [-0.715, 0.007, 0.538]
+    translation: [0, 0.01, 0]

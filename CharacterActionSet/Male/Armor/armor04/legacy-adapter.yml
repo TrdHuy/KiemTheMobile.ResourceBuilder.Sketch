@@ -1,0 +1,15 @@
+version: 3
+# Dùng lại toàn bộ hình thể, khung và tệp căn dáng của armor00. Dưới đây chỉ ghi phần khác.
+base: armor00
+neck:
+  # Dưới 0,705 da cổ dính vào cổ lông nên không có vòng kín, phải nâng mặt cắt lên 0,707.
+  cut_offset_bu: 0.040
+  # Điểm lấy màu da cổ trên texture của armor04.
+  skin_uv: [0.6454, 0.81785]
+  # Mặt cắt đã cao hơn nên phần bo chỉ nhô nhẹ, đỉnh cổ ngang armor00.
+  fit:
+    offset_bu: [0.001, 0.005, 0.001]
+    tilt_bu: [0, 0.009]
+    width_factor: 0.95
+    blend_bu: 0.08
+    rise_bu: 0.01
