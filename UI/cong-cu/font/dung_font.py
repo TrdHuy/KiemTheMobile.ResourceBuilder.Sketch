@@ -25,11 +25,12 @@ C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
    'cao_thuong':None,'cao_so':.97,   # cao chữ thường, chữ số so với chữ hoa; None là lấy theo tấm
    'co_chu_dau':1,               # chữ ơ ư Ơ Ư của tấm dau vẽ to hơn chữ gốc thì ghi tỉ lệ thu lại [thường, hoa]
    'phan':{},                   # ghi đè phần móc hoặc gạch lấy từ tấm dau, xem PHAN; null là không lấy, đ Đ thành chữ gốc thêm gạch
-   'gach':[490,1],              # chỗ đặt gạch của đ, độ dày các dấu gạch
+   'gach':[490,1,300,330],      # chỗ đặt gạch của đ, độ dày các dấu gạch, bề dài gạch của đ và Đ (bỏ trống là 300, 330)
    'phong_dau':1,                # cỡ các ký hiệu dựng từ tấm dau: ~ ` | ‹ › « » 《 》
    'tam':{},                     # {tấm: [phóng ngang, phóng dọc, gọt nét mỗi bên theo px của tấm, kéo nghiêng thêm (âm là bớt)]}, cân cỡ, độ đậm và góc giữa các tấm vẽ riêng
    'nang_ve':False,              # dấu nặng lấy hình vẽ riêng ở tấm dau; không thì dùng lại dấu chấm câu
    'dong':None,                 # [trên, dưới] chiều cao dòng; None là vừa khít chữ cao nhất
+   'ti_le':1,                   # cỡ hiện so với cỡ chữ: 0.88 là nét và bề ngang nhỏ còn 0,88, chiều cao dòng giữ nguyên. Ghi vào unitsPerEm, không đụng đường nét
    'chinh':{},                   # {các chữ: [tỉ lệ phóng thêm, dịch dọc, gọt nét mỗi bên, phóng riêng bề ngang (bỏ trống là 1)]}
    'can_hang':None,              # {vuot, len, t, xuong}: co dọc từng chữ cho chân, đỉnh chạm đúng đường kẻ; chữ tròn vượt ra `vuot`, len là đỉnh b d h k l, t là đỉnh chữ t, xuong là đáy g p q y. None là giữ như tấm
    'net':None,                   # độ đậm nét cần đạt {hoa, thuong, so, dau}; dau là phần gọt mỗi bên. None là giữ nét của tấm
@@ -39,7 +40,7 @@ C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
    'keo_so':15,                 # font có chữ số không đều thì cặp có chữ số chỉ kéo gần nhiều nhất từng này
    'khe':62,'cach':235,'khe_dau':[45,85],   # khe giữa hai chữ, dấu cách, khe tối thiểu giữa dấu và chữ thường, chữ hoa đứng trước
    'co_dau':{'sac':.42,'huyen':.42,'hoi':.40,'nga':.46,'trang':.50,'mu':.47,'nang':.95},   # cỡ dấu so với tấm dau, riêng nang so với dấu chấm
-   'cho_dau':{'thuong':58,'hoa':45,'theo_nghieng':.75,'co_hoa':.94,'mu_lui':-12,'nang':[-55,-190],'don':{'sac':18,'huyen':-12,'hoi':8,'nga':0},'chong':{'sac':118,'huyen':92,'hoi':112,'nga':22},'chong_cao':{'mu':.72,'trang':.92},'chong_len':{'hoi':4},'moc':[0,0]},   # chỗ đặt dấu: khe trên chữ, độ lệch ngang; chong_len là phần nâng thêm khi chồng trên mũ; moc là phần dời thêm trên ơ ư
+   'cho_dau':{'thuong':58,'hoa':45,'theo_nghieng':.75,'co_hoa':.94,'mu_lui':-12,'nang':[-55,-190],'nang_y':-45,'don':{'sac':18,'huyen':-12,'hoi':8,'nga':0},'chong':{'sac':118,'huyen':92,'hoi':112,'nga':22},'chong_cao':{'mu':.72,'trang':.92},'chong_len':{'hoi':4},'moc':[0,0]},   # chỗ đặt dấu: khe trên chữ, độ lệch ngang; chong_len là phần nâng thêm khi chồng trên mũ; moc là phần dời thêm trên ơ ư; nang_y là chỗ dấu nặng của ỵ so với mép phải chữ y
    }
 TS=BO.doc('font.json'); RIENG=TS[KIEU[0]]; RIENG={**TS.get(RIENG.get('theo'),{}),**RIENG}   # theo: chép tham số của font khác rồi mới ghi đè
 C.update({k:{**C[k],**v} if isinstance(v,dict) and C[k] else v for k,v in RIENG.items() if k!='theo'}); NGH=C['nghieng']
@@ -132,8 +133,9 @@ for c,goc in zip('ơưƠƯ','ouOU'):   # móc lấy từ tấm dấu, thân dùn
 def gop(*l): r=l[0].copy(); [np.maximum(r,q,out=r) for q in l[1:]]; return r
 def dich(c,dx,dy=0): return np.roll(np.roll(c,round(dx),1),-round(dy),0)
 gach=lambda w,y,h=1.: dat(D('gach'),0.40*kT*h*C['gach'][1],y,rong=w/(D('gach').shape[1]-8))
-if 'đ' not in g: g['đ']=gop(g['d'],dich(gach(300,C['gach'][0],.8),khit(g['d'])[1]-LE-262))
-if 'Đ' not in g: x=khit(g['D']); g['Đ']=gop(g['D'],dich(gach(330,300),x[0]-LE-55))
+GD,GH=C['gach'][2:] or (300,330)
+if 'đ' not in g: g['đ']=gop(g['d'],dich(gach(GD,C['gach'][0],.8),khit(g['d'])[1]-LE+38-GD))
+if 'Đ' not in g: x=khit(g['D']); g['Đ']=gop(g['D'],dich(gach(GH,300),x[0]-LE-55))
 g['-']=gach(230,230); g['−']=gach(360,280); g['–']=gach(420,230); g['—']=gach(720,230); g['_']=gach(480,-110)
 cham=cat_o(g['.']); MAU_TAM=Kho(); [MAU_TAM.__setitem__(c,g[c]) for c in CO_SAN]; ck=khit(g['.']); g['·']=dich(g['.'],0,250); g['…']=gop(*[dich(g['.'],i*165) for i in range(3)]); g['•']=dat(cham,1.75,190)
 PD=C['phong_dau']; nhon=lambda k,y,q,r=None: dat(np.pad(D('mu'),6),k*PD,y+(1-PD)*150,xoay=q,rong=r and r*PD)
@@ -233,10 +235,10 @@ def dung(ban):
         p=TTGlyphPen(glyf); p.addComponent(ten(nen),(1,0,0,1,0,0)); mu=next((t for t in ds if t in('mu','trang')),None); thanh=next((t for t in ds if t not in('mu','trang')),None); k2=Q['co_hoa'] if hoa_ else 1.
         def them(t,x,y): z=box['_'+t]; p.addComponent(ten('_'+t),(k2,0,0,k2,round(x-k2*(z[0]+z[2])/2),round(y-k2*z[1])))
         if mu: them(mu,giua+(Q['mu_lui'] if thanh and thanh!='nang' else 0),day)
-        if thanh=='nang': them('nang',(bx[0]+bx[2])/2+dl+Q['nang'][0] if goc!='y' else box['y'][2]-45,Q['nang'][1])
+        if thanh=='nang': them('nang',(bx[0]+bx[2])/2+dl+Q['nang'][0] if goc!='y' else box['y'][2]+Q['nang_y'],Q['nang'][1])
         elif thanh and mu:
             z=box['_'+mu]; hm_=(z[3]-z[1])*k2
-            if thanh=='nga': them('nga',giua+Q['chong']['nga'],day+hm_+22)
+            if thanh=='nga': them('nga',giua+Q['chong']['nga'],day+hm_+22+Q['chong_len'].get('nga',0))
             else: them(thanh,giua+Q['chong'][thanh],day+hm_*Q['chong_cao'][mu]+Q['chong_len'].get(thanh,0))
         elif thanh: them(thanh,giua+Q['don'][thanh],day)
         n=ten(c); glyf[n]=p.glyph(); hm[n]=(adv[nen],0); order.append(n); cm[ord(c)]=n; nhom.setdefault(goc,[goc]).append(c)
@@ -266,7 +268,10 @@ def dung(ban):
             if abs(v)>=8: q=lambda c:'['+' '.join(ten(t) for t in nhom.get(c,[c]))+']'; fea.append(f' enum pos {q(a)} {q(b)} {round(v)};' if 0 else f' pos {q(a)} {q(b)} {round(v)};'); nk+=1
     fea.append('} kern;'); o=BO.tep_font(ban); o.parent.mkdir(parents=True,exist_ok=True); fb.save(o)
     rieng=ke_dau(o,nhom,adv,KE); fea[3:3]=[f' pos {ten(a)} {ten(b)} {v};' for (a,b),v in rieng.items()]   # cặp riêng phải đứng trước nhóm
-    addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea)); fb.save(o); print(ban,len(rieng),'cặp giãn vì dấu, nhiều nhất',max((v-KE.get((G0(a),G0(b)),0) for (a,b),v in rieng.items()),default=0))
+    addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea))
+    if C['ti_le']!=1:   # tăng số đơn vị mỗi cỡ, bù lại chân và đỉnh dòng
+        q=lambda v:round(v/C['ti_le']); h2,o2=fb.font['hhea'],fb.font['OS/2']; fb.font['head'].unitsPerEm=q(1000); h2.ascent,h2.descent=o2.sTypoAscender,o2.sTypoDescender=q(asc),q(des); o2.usWinAscent,o2.usWinDescent=q(asc),q(-des)
+    fb.save(o); print(ban,len(rieng),'cặp giãn vì dấu, nhiều nhất',max((v-KE.get((G0(a),G0(b)),0) for (a,b),v in rieng.items()),default=0))
     print(ban,'ky tu',len(cm),'asc',asc,'des',des,'cap kern',nk,'net hoa/thuong/so %.0f %.0f %.0f'%tuple(np.median([R[c][2] for c in s]) for s in DO.values()),'KB',o.stat().st_size//1024,flush=True)
 if __name__=='__main__':
     print(KIEU[0],'xheight',XH,'k',round(kH,2),round(kT,2),round(kS,2)); dung(KIEU[0])
