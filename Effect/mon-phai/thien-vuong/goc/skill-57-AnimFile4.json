@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thừa Long Quyết · nổ",
+  "goi": ["skill/57/AnimFile4"],
+  "shader": "khi-xoay-tu",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-7, -6],
+  "thong_so": {}
+}
