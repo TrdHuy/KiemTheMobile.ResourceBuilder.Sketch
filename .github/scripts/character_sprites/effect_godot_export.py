@@ -26,6 +26,7 @@ import xem  # noqa: E402
 
 SKETCH = "TrdHuy/KiemTheMobile.ResourceBuilder.Sketch"
 DAU = "<!-- effect-xem -->"
+HINH_GOC = "e279dbecdaf84c152a2eee479fa9ded500ae3eee"  # Client.Resources_001, trước hiệu ứng A3 đầu tiên
 CHI_MUC = {"skill": "index/spells.json", "effect": "index/auras.json"}
 PHA = {"AnimFile2": "Fly", "AnimFile3": "FadeOut", "AnimFile4": "Explode"}
 MAX_GIF = 100  # hơn số này thì mô tả PR quá dài, phần còn lại chỉ liệt kê
@@ -129,13 +130,12 @@ def kiem_chi_muc(target, ds):
 
 
 def hinh(kho_dich, h, packs):
-    """GIF hình cũ và mới. Đạn 16 hướng xem bốn hướng: phải, lên, trái, xuống."""
+    """GIF hình gốc, hình đang dùng nếu đã khác gốc, và hình mới. Đạn 16 hướng xem bốn hướng: phải, lên, trái, xuống."""
     chon = (12, 8, 4, 0) if h.du_lieu["huong"] == 16 else (0,)
-    cap = []
-    for i in chon:
-        cu = kho_dich.read(dung.duong_dan(h._replace(skin="goc"), h.du_lieu["goi"][0], i))
-        cap.append((goi.mo(cu) if cu else None, goi.mo(packs["png"][i])))
-    return xem.gif(cap, h.du_lieu["lap"], xem.giay(h.du_lieu))
+    duong = [dung.duong_dan(h._replace(skin="goc"), h.du_lieu["goi"][0], i) for i in chon]
+    cay = [kho_dich.goc] + ([kho_dich.tree] if any(kho_dich.tree.get(p) != kho_dich.goc.get(p) for p in duong) else [])
+    return xem.gif([[*(goi.mo(kho_dich.known[c[p]]) if p in c else None for c in cay), goi.mo(packs["png"][i])]
+                    for p, i in zip(duong, chon)], h.du_lieu["lap"], xem.giay(h.du_lieu))
 
 
 def bang(target, ds, packs, image):
@@ -147,7 +147,7 @@ def bang(target, ds, packs, image):
                      f"| {d['huong']} | {d['khung']} | {nang / 1024:.0f} KB{' ⚠' if nang > goi.muc(d)[0] * 1024 else ''} |")
     if any(x.endswith("⚠ |") for x in lines):
         lines += ["", "⚠ là nặng quá mức nên giữ, vẫn đạt vì cả phái còn trong quỹ."]
-    lines += ["", "Trái là hình đang có trong game, phải là hình mới. Mỗi GIF phát đúng tốc độ rồi chậm bốn lần."]
+    lines += ["", "Từ trái sang: hình gốc, hình đang dùng trên nhánh `godot`, hình mới. Chỉ có hai cột khi hình đang dùng vẫn là hình gốc. Mỗi GIF phát đúng tốc độ rồi chậm bốn lần."]
     for h in ds[:MAX_GIF]:
         lines += ["", f"**{h.du_lieu['ten']}**{'' if h.skin == 'goc' else f' · skin `{h.skin}`'}", "",
                   f"![{h.file}]({image(h.ten.replace('/', '-') + '.gif', hinh(target, h, packs[h.ten]))})"]
@@ -156,8 +156,12 @@ def bang(target, ds, packs, image):
     return lines
 
 
-def nap_hinh_cu(target, ds):
-    target.load([dung.duong_dan(h._replace(skin="goc"), h.du_lieu["goi"][0], i) for h in ds for i in range(h.du_lieu["huong"])])
+def nap_hinh_cu(target, ds, commit):
+    """Nạp hình đang dùng và hình gốc. Hình gốc ở commit cố định nên không đổi sau mỗi lần merge."""
+    duong = [dung.duong_dan(h._replace(skin="goc"), h.du_lieu["goi"][0], i) for h in ds for i in range(h.du_lieu["huong"])]
+    target.goc = target.listing(commit)
+    target.load(duong)
+    target.load(duong, target.goc)
 
 
 def ghi_ra(out, files):
@@ -183,7 +187,7 @@ def lenh_xem(args):
     bo = sorted(truoc.keys() - kho.hieu_ung.keys())
     if not ds and not bo:
         print("Không hiệu ứng nào đổi hình.")
-    nap_hinh_cu(target, ds)
+    nap_hinh_cu(target, ds, args.goc)
     lines = [DAU, f"## {len(ds)} hiệu ứng đổi hình", "", f"Dựng từ `{args.sha[:12]}`, [lượt CI]({args.origin}). "
              "Đạt kiểm hình, client nạp được mọi gói."]
     if quy:
@@ -245,6 +249,7 @@ def lenh_xuat(args):
     target.fetch(args.base)
     target.load([p for paths in duong.values() for p in paths])
     doi = [h for h in ds if any(target.read(p) != moi[p] for p in duong[h.ten])]
+    nap_hinh_cu(target, doi, args.goc)
     packs = {}
     for h in doi:
         ten = lambda dau: [moi[dau + dung.duong_dan(h, h.du_lieu["goi"][0], i)] for i in range(h.du_lieu["huong"])]
@@ -280,6 +285,7 @@ def main(argv=None):
     parser.add_argument("--repo", default="TrdHuy/KiemTheMobile.Client.Resources_001")
     parser.add_argument("--url")
     parser.add_argument("--base", default="godot")
+    parser.add_argument("--goc", default=HINH_GOC, help="commit của repo đích còn hình gốc")
     parser.add_argument("--work", type=Path, required=True, help="repo git tạm")
     parser.add_argument("--godot", required=True)
     parser.add_argument("--astcenc", required=True)
