@@ -21,7 +21,7 @@ float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+
 
 void fragment(){
 	vec2 p=diem(UV)-vec2(0.0,6.0);float r=length(p),hien=smoothstep(0.03,0.20,t),tat=1.0-smoothstep(0.84,1.0,t),n=min_hat(p/19.0+vec2(t*2.0,-t*3.0));vec4 o=vec4(0.0);
-	float R=ban_kinh*mix(0.95,0.70,t),v=exp(-pow((r-R+(n-0.5)*16.0)/(ban_kinh*0.33),2.0)),ngoai=exp(-pow(r/(ban_kinh*1.45),2.0)*1.3)*(0.25+0.75*n),so=0.92+0.08*sin(r*0.42+n*3.0),kh=exp(-pow(p.x/(ban_kinh*0.42),2.0))*smoothstep(-ban_kinh*2.1,-ban_kinh*1.1,p.y)*step(p.y,0.0)*n;
+	float R=ban_kinh*mix(0.95,0.70,t),v=exp(-pow((r-R+(n-0.5)*16.0)/(ban_kinh*0.33),2.0)),ngoai=exp(-pow(r/(ban_kinh*1.45),2.0)*1.3)*(0.25+0.75*n),so=0.92+0.08*sin(r*0.42+n*3.0),kh=exp(-pow(p.x/(ban_kinh*0.42),2.0))*smoothstep(-ban_kinh*2.1,-ban_kinh*1.1,p.y)*smoothstep(4.0,-26.0,p.y)*n;
 	o=vec4(giua,0.62)*clamp(v*0.86*so+ngoai*0.30*smoothstep(ban_kinh*0.25,ban_kinh*0.7,r)+kh*0.35,0.0,1.0)*0.86*hien*tat*vang_khoi;
 	// dải quét: cung elip dẹt mở khép theo thời gian, gồm nhiều sợi
 	float mo=cos(t*3.4+0.45);for(float j=0.0;j<2.0;j+=1.0){float k=0.0,l=0.0;for(float i=0.0;i<5.0;i+=1.0){vec2 z=bam(i*2.7+j*11.0+hat_giong);float B=ban_kinh*(j==0.0?0.62*mo:-0.55*mo)+(z.x-0.5)*20.0,A=sai_dai*(0.90+0.16*z.y),lx=(p.x-(j==0.0?-4.0:4.0)*mo)/A,yv=B*sqrt(max(1.0-lx*lx,0.0))+(j==0.0?3.0:-6.0)*(1.0-abs(mo)),e=(p.y-yv-4.0)/(0.8+2.6*(1.0-lx*lx)*z.y);float a=exp(-e*e)*step(abs(lx),1.0)*(1.0-0.4*lx*lx);k+=a;l+=exp(-abs(p.y-yv-4.0)/6.0)*step(abs(lx),1.0)*0.3;}

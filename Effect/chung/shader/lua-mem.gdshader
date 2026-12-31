@@ -12,7 +12,7 @@ uniform float lui_dan : hint_range(0.0, 1.0, 1) = 0.0; // Lụi dần
 
 group_uniforms Mau;
 uniform vec3 toi : source_color = vec3(0.86, 0.14, 0.02); // Màu ngọn
-uniform vec3 giua : source_color = vec3(1.0, 0.42, 0.05); // Màu thân
+uniform vec3 giua : source_color = vec3(1.0, 0.30, 0.04); // Màu thân
 uniform vec3 sang : source_color = vec3(1.0, 0.93, 0.46); // Màu ruột
 group_uniforms;
 
@@ -29,6 +29,6 @@ float ngon(vec2 p,float w,float c,float th,float y0,float s){   // độ nóng c
 
 void fragment(){
 	vec2 p=diem(UV)-vec2(0.0,cao*0.5);float s=mix(1.0,1.0-0.62*t,lui_dan),h=ngon(p,nua_rong*mix(1.0,s,0.5),cao*s,thuon,tam_nong,co_hat)-lui_dan*0.45*t*t;
-	float a=smoothstep(0.04,0.62,h)*(1.0-smoothstep(0.90,1.12,-p.y/cao))*(1.0-smoothstep(nua_rong*1.2,nua_rong*1.7,abs(p.x)));vec4 o=vec4(mix(mix(toi,giua,smoothstep(0.28,0.78,h)),sang,smoothstep(0.76,1.30,h)),0.86)*a*0.92;
+	float a=smoothstep(0.04,0.62,h)*(1.0-smoothstep(0.90,1.12,-p.y/cao))*(1.0-smoothstep(nua_rong*1.2,nua_rong*1.7,abs(p.x)));vec4 o=vec4(mix(mix(toi,giua,smoothstep(0.28,0.78,h)),sang,smoothstep(0.88,1.42,h)),0.86)*a*0.92;
 	COLOR=cuoi(o*mix(1.0,1.0-smoothstep(0.72,1.0,t),lui_dan))*COLOR.a;
 }
