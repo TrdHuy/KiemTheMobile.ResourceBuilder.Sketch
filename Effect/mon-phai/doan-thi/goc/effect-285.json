@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Lục Mạch Thần Kiếm · ra chiêu",
+  "goi": ["effect/285"],
+  "shader": "vong-no",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -6],
+  "thong_so": {
+    "so_vong": 8,
+    "ban_kinh": 24,
+    "rai": 56,
+    "nghieng": 0.8,
+    "mang": 0.4,
+    "so_le": 0.4,
+    "nen_khi": 1,
+    "rong_nen": 96,
+    "net_luon": 1.1,
+    "hai_mau": 0.8,
+    "mau_hai": "#f4a4e4",
+    "toi": "#2030b0",
+    "giua": "#4cacff",
+    "sang": "#e0f6ff"
+  }
+}

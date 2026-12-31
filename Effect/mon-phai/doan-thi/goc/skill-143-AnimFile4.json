@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Kim Ngọc Mãn Đường · nổ",
+  "goi": ["skill/143/AnimFile4"],
+  "shader": "vong-ngoc-no",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-4, -8],
+  "thong_so": {}
+}
