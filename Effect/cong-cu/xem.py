@@ -1,4 +1,4 @@
-"""GIF hình cũ và hình mới cạnh nhau, trên nền map và nhân vật, đúng nhịp client phát rồi chậm bốn lần."""
+"""GIF hình gốc, hình đang dùng và hình mới cạnh nhau, trên nền map và nhân vật, đúng nhịp client phát rồi chậm bốn lần."""
 import functools
 import io
 from pathlib import Path
@@ -31,7 +31,7 @@ def canh_xem(cap):
 
 
 def o_xem(khung, t, lap, giay, canh=CANH):
-    """Một ô tại giây t. khung là danh sách của goi.mo, None khi chưa có hình cũ."""
+    """Một ô tại giây t. khung là danh sách của goi.mo, None khi không có hình."""
     anh = nen(canh).copy()
     if not khung or t >= giay and not lap:
         return anh
@@ -43,14 +43,14 @@ def o_xem(khung, t, lap, giay, canh=CANH):
 
 
 def gif(cap, lap, giay):
-    """cap là [(khung cũ, khung mới)] cho từng hướng cần xem, xếp thành hàng. Trái là cũ, phải là mới."""
+    """cap là [(khung cột 1, khung cột 2, …)] cho từng hướng cần xem, mỗi hướng một hàng, mọi hàng cùng số cột."""
     canh, le, rong = CANH, 6, canh_xem(cap)
     ds = []
     for cham in (1, 4):
         n = round(giay * cham * 1000 / BUOC)
         for i in range(n + (0 if lap else 5)):
             t = i * BUOC / 1000 / cham
-            tam = Image.new("RGB", (canh * 2 + le, (canh + le) * len(cap) - le), (24, 26, 25))
+            tam = Image.new("RGB", ((canh + le) * len(cap[0]) - le, (canh + le) * len(cap) - le), (24, 26, 25))
             for hang, doi in enumerate(cap):
                 for cot, khung in enumerate(doi):
                     o = o_xem(khung, t, lap, giay, rong).convert("RGB")
