@@ -37,6 +37,8 @@ const float CAO_KHUON = 256.0;
 const float CAO_CHU = 90.8;
 // điểm trên sống cánh: k 0 ở gốc, 1 ở đầu; g0 g1 là góc ngẩng ở gốc và đầu. Trả về khoảng cách ra ngoài và độ cao
 vec2 song(float k,float L,float g0,float g1){float g=g0+(g1-g0)*k,d=g1-g0;return vec2(L*0.10+L*(sin(g)-sin(g0))/d,L*(cos(g0)-cos(g))/d);}
+// chuyển mềm hoặc gom thành dải màu gọn theo nét toon. Không dùng fwidth vì nằm trong vòng lặp
+float bac(float a,float b,float g,float e){return mix(smoothstep(a,b,e),smoothstep(g-0.025,g+0.025,e),toon);}
 // sao bốn cánh: lõi tròn và hai vệt chéo nhau
 float sao4(vec2 e,float co){e=abs(e)/co;return exp(-dot(e,e)*0.55)+0.85*exp(-e.x*1.5-e.y*0.20)+0.85*exp(-e.y*1.5-e.x*0.20);}
 // một cánh ở góc g quanh tâm. Giải k sao cho điểm ảnh nằm trên đường ngang của cánh
@@ -47,11 +49,11 @@ vec4 canh(vec2 p,float g,float L,float g0,float g1,float ro){
 		if(f0*f1<=0.0&&abs(f0-f1)>0.00001){float k=(i-1.0+f0/(f0-f1))/SO_BUOC;h=song(k,L,g0,g1);vec2 C=vec2(h.x*c,h.x*s*nghieng-h.y*cao);float v=dot(p-C,T)/tt/(L*RONG*be_canh);
 			if(abs(v)<0.56){vec2 w=CANH.xy+vec2(v,0.5-k)*CANH.zw;vec4 m=texture(vat,w);
 				// khoảng cách mép theo điểm ảnh, cánh nhìn nghiêng thì mép hẹp lại
-				float d=(m.g-0.5)*48.0*L/CAO_KHUON*mix(0.45,1.0,sqrt(tt)),a=smoothstep(-0.5,0.7,d),ria=(1.0-smoothstep(0.3,1.5,d))*a;
-				float mat=0.5+0.5*dot(vec2(c,s),normalize(DEN_CHINH.xy)),e=m.r*0.50+0.66*(1.0-k*k*k*0.6-k*0.4)+0.14*mat-0.06;
-				vec3 mau=mix(mix(toi,giua,smoothstep(0.12,0.52,e)),sang,smoothstep(0.55,1.0,e));
+				float d=(m.g-0.5)*48.0*L/CAO_KHUON*mix(0.45,1.0,sqrt(tt)),f=mep_mem/0.72,a=smoothstep(-0.5*f,0.7*f,d),day_=0.9+0.9*toon,ria=(1.0-smoothstep(day_-0.6,day_+0.6*(1.0-0.6*toon),d))*a;
+				float mat=0.5+0.5*dot(vec2(c,s),normalize(DEN_CHINH.xy)),e=mix(m.r,0.55,toon*0.9)*0.50+0.66*(1.0-k*k*k*0.6-k*0.4)+0.14*mat-0.06;
+				vec3 mau=mix(mix(toi,giua,bac(0.12,0.52,0.42,e)),sang,bac(0.55,1.0,0.74,e));
 				float duc=mix(0.74,0.58,smoothstep(0.1,0.8,k))*ro*do_ro;vec4 b=vec4(mau,1.0)*a*min(duc,0.96);
-				b=tren(vec4(mix(mau_vien,vec3(1.0),0.12+0.45*mat*(1.0-k)),1.0)*ria*min(vien_vang*0.95,1.0)*mix(ro,1.0,0.5),b);o=tren(b,o);}}
+				b=tren(vec4(mix(mau_vien,vec3(1.0),0.12+0.45*mat*(1.0-k)),1.0)*ria*min(vien_vang*0.95,1.0)*mix(ro,1.0,0.5),b);float bo=smoothstep(-2.4,-0.9,d)*dam()*0.85*ro;b=tren(b,vec4(muc(toi)*bo,bo));o=tren(b,o);}}
 		f0=f1;}
 	return o;
 }

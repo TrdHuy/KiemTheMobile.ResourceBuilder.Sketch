@@ -1,0 +1,44 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "huong-dan",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "hd_tay": {
+   "tam": "chi-dan",
+   "rong": 204,
+   "cao": 220
+  },
+  "hd_tay_nhan": {
+   "tam": "chi-dan",
+   "rong": 220,
+   "cao": 214
+  },
+  "hd_tay_keo": {
+   "tam": "chi-dan",
+   "rong": 209,
+   "cao": 220
+  },
+  "hd_tay_mo": {
+   "tam": "chi-dan",
+   "rong": 220,
+   "cao": 207
+  },
+  "hd_mui_ten": {
+   "tam": "chi-dan",
+   "rong": 137,
+   "cao": 220
+  },
+  "hd_vong": {
+   "tam": "chi-dan",
+   "rong": 219,
+   "cao": 220
+  },
+  "hd_khung_sang": {
+   "tam": "chi-dan",
+   "rong": 220,
+   "cao": 210
+  }
+ },
+ "man": {}
+}

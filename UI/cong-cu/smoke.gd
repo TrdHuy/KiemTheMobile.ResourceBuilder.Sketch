@@ -103,7 +103,7 @@ func man_hud():
 	for i in 7:
 		var p := Vector2(1560+i%4*128,14+floori(i/4.0)*138); dat("cn_"+cn[i][0],p.x,p.y,104); chu(cn[i][1],p.x+52,p.y+112,22,KEM,1,"Title",0,7)
 	dat("cham_do",1650,16,26)
-	dat("bang_muc",-40,350,520,270,.45,.86); chu("[Chính] Sồ Phượng Thanh Minh",22,404,25,Color("ffd35a"),0,"Title"); dat("dau_check",372,378,44); chu("Tìm gặp Bạch Thu Lâm ở Tân Thủ Thôn.",30,450,23,Color("f2ead6"),0,"Text",370); chu("Tiến độ: 1/1",380,540,24,Color("8fd6ff"),2)
+	dat("bang_muc",-40,350,520,270,.45,.86); chu("[Chính] Sồ Phượng Thanh Minh",22,404,25,Color("ffd35a"),0,"Title"); dat("dau_check",372,378,44); chu("Tìm gặp Lê Hoài Sương ở Tân Thủ Thôn.",30,450,23,Color("f2ead6"),0,"Text",370); chu("Tiến độ: 1/1",380,540,24,Color("8fd6ff"),2)
 	dat("the_muc_chon",444,384,56,104); chu("NV",472,436,25,MUC,1,"Title"); dat("the_muc",444,494,56,104); chu("Đội",472,546,25,KEM,1,"Title"); dat("nut_thu_gon",444,322,56)
 	dat("can_nen",120,770,250,250,0,.75); dat("can_num",198,848,94)
 	dat("nut_ngoi",30,985,88); dat("nut_gan",400,985,88); dat("nut_khinh_cong",620,900,88); dat("nut_chat",620,985,88); dat("bang_muc_chat",716,960,700,112,0,.8); chu("[Hệ thống] Chiến trường Tống Kim đã chính thức bắt đầu",790,1016,22,Color("ffd35a")); dat("nut_len_ngua",1440,900,88); dat("nut_auto",1440,985,88)
