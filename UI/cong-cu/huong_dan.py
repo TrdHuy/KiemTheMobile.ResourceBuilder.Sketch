@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm kịch bản hướng dẫn: huong_dan.py [tutorial.json]. Tên điều kiện, chỗ chỉ và bảng phải có trong UI/huong-dan/quy-uoc.json, chép từ contract của ktmcli."""
+"""Kiểm kịch bản hướng dẫn: huong_dan.py [tutorial.json …], không ghi file thì kiểm mọi style. Tên điều kiện, chỗ chỉ và bảng phải có trong UI/huong-dan/quy-uoc.json, chép từ contract của ktmcli."""
 import json
 import sys
 from pathlib import Path
@@ -73,10 +73,13 @@ def kiem(d, q, hinh):
 
 
 if __name__ == '__main__':
-    tep = Path(sys.argv[1]) if len(sys.argv) > 1 else UI / 'ThuyMac/asset/huong-dan/tutorial.json'
     q = json.loads((UI / 'huong-dan/quy-uoc.json').read_bytes())
     hinh = set(json.loads((UI / 'quy-uoc/mon.json').read_bytes())['nhom']['nguoi-dan'])
-    d = json.loads(tep.read_bytes())
-    loi = kiem(d, q, hinh)
-    print('\n'.join('LỖI ' + x for x in loi) or f'ĐẠT | {sum(len(g["steps"]) for g in d["guides"])} bước, {len(d["speakers"])} người dẫn')
-    sys.exit(bool(loi))
+    hong = False
+    for tep in [Path(a) for a in sys.argv[1:]] or sorted(UI.glob('*/asset/huong-dan/tutorial.json')):
+        d = json.loads(tep.read_bytes())
+        loi = kiem(d, q, hinh)
+        hong |= bool(loi)
+        print(tep)
+        print('\n'.join('LỖI ' + x for x in loi) or f'ĐẠT | {sum(len(g["steps"]) for g in d["guides"])} bước, {len(d["speakers"])} người dẫn')
+    sys.exit(hong)
