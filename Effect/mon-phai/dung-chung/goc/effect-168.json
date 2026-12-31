@@ -2,7 +2,7 @@
   "phien_ban": 1,
   "ten": "Dùng chung · Tiểu Lý Phi Đao, Lý Đại Đào Cương · ra chiêu",
   "goi": ["effect/168"],
-  "shader": "vong-chong",
+  "shader": "cot-vong",
   "khung": 12,
   "huong": 1,
   "lap": false,
