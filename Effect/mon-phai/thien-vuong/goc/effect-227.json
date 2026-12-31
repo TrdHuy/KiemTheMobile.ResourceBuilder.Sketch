@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Hồi Phong Lạc Nhạn · ra chiêu",
+  "goi": ["effect/227"],
+  "shader": "vanh-gai-vut",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, -12],
+  "thong_so": {}
+}
