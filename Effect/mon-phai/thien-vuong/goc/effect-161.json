@@ -7,17 +7,6 @@
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [0, -14],
-  "thong_so": {
-    "nua_rong": 62,
-    "cao": 164,
-    "vao_ra": 1,
-    "than": 1.2,
-    "hoa_van": 1.6,
-    "vong_mo": 0.3,
-    "hao_quang": 0.9,
-    "toi": "#a04c08",
-    "giua": "#f4a01c",
-    "sang": "#fff0a8"
-  }
+  "lech": [5, -8],
+  "thong_so": {}
 }
