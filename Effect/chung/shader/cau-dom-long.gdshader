@@ -26,8 +26,8 @@ void fragment(){
 	// mây lỗ chỗ: ô nhiễu, chỗ gần tâm ô thì thủng
 	vec2 q=p*(1.0+0.22*y*y)+vec2(9.0*t,-7.0*t);float n=may(q/9.0),d1=9.0;vec2 g=q/co_lo+(n-0.5)*0.55,f=floor(g);for(float i=-1.0;i<2.0;i+=1.0)for(float j=-1.0;j<2.0;j+=1.0){vec2 c=f+vec2(i,j),z=vec2(o_bam(c+20.0),o_bam(c+61.0));d1=min(d1,length(g-c-0.15-0.7*z)/(0.65+0.7*o_bam(c+90.0)));}
 	float mep=0.94+0.30*(may(vec2(a*2.6+20.0,3.0+t*2.0))-0.5)+0.14*(1.0-cau),m=smoothstep(0.22,0.50,d1+0.25*(n-0.5))*(1.0-smoothstep(mep-0.22,mep,y)),mt=min_hat(p/2.6+5.0);
-	o=tren(vec4(mix(mix(toi,vec3(0.40,0.50,0.02),0.6),sang,smoothstep(0.40,0.85,d1)*(0.55+0.65*mt)),0.90)*m*may_ruot*hien*mix(tat,tat*tat,0.6),o);
-	o=cong(o,vec4(giua,0.8)*exp(-pow((y-0.95)/0.05,2.0))*0.62*cau);
+	o=tren(vec4(mix(mix(toi,vec3(0.40,0.50,0.02),0.6),sang,smoothstep(0.30,0.75,d1)*(0.55+0.65*mt)),0.90)*m*may_ruot*hien*mix(tat,tat*tat,0.6),o);
+	o=cong(o,vec4(giua,0.8)*exp(-pow((y-0.95)/0.05,2.0))*0.44*cau);
 	// tia xuyên tâm
 	float k=0.0;for(float i=0.0;i<14.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong);float ag=i<4.0?i*PI2*0.25-1.05-t*0.9:(i+z.x)/10.0*PI2-t*0.6,L=R*(i<4.0?1.62:1.15+0.85*z.y),u=dot(p,vec2(cos(ag),sin(ag))),w=abs(dot(p,vec2(-sin(ag),cos(ag)))),m2=clamp(u/L,0.0,1.0);k=max(k,(1.0-smoothstep(0.0,(i<4.0?2.4:1.2)*(1.0-m2)+0.2,w))*step(0.0,u)*step(u,L)*(1.0-0.75*m2)*(i<4.0?1.0:0.5*step(R*0.8,u)));}
 	o=cong(o,vec4(mix(giua,vec3(0.72,1.0,0.90),0.7),0.8)*k*0.80*tia_xuyen*hien*(1.0-smoothstep(0.42,0.78,t)));

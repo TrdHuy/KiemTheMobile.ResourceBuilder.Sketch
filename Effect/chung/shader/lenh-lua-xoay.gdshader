@@ -32,8 +32,8 @@ vec4 ve_vat(vec2 q,vec2 co_){
 void fragment(){
 	vec2 p=diem(UV);vec4 o=vec4(0.0);float x=t/luc_no,g=min(x,1.0)*6.2832*0.5+0.42*(1.0-min(x,1.0)),c=cos(g+0.35*(1.0-smoothstep(0.7,1.0,x))),k=clamp((t-luc_no)/(1.0-luc_no),0.0,1.0);c=(c<0.0?-1.0:1.0)*max(abs(c),0.09);
 	vec2 ts=vec2(textureSize(vat,0)),co_=vec2(cao_lenh*ts.x/ts.y,cao_lenh),q=vec2(p.x/c,p.y-p.x*0.28*sin(g)*sign(c)*abs(c));float r=length(p);
-	o=vec4(giua,0.5)*exp(-pow(length(p/vec2(0.8,1.0))/(cao_lenh*0.44),2.0))*0.42*hao_quang*(1.0-smoothstep(0.55,1.0,k));
-	vec4 v=ve_vat(q,co_);vec2 w=q/co_+0.5;float d=0.0;if(w.x>0.0&&w.x<1.0&&w.y>0.0&&w.y<1.0)d=(texture(vat,w).g-0.5)*48.0*cao_lenh/ts.y;else d=-24.0;o=cong(o,vec4(giua,0.7)*exp(-max(-d,0.0)/4.0)*(1.0-v.a)*0.62*(1.0-smoothstep(0.10,0.55,k)));
+	o=vec4(giua,0.5)*exp(-pow(length(p/vec2(0.8,1.0))/(cao_lenh*0.44),2.0))*0.20*hao_quang*(1.0-smoothstep(0.55,1.0,k));
+	vec4 v=ve_vat(q,co_);vec2 w=q/co_+0.5;float d=0.0;if(w.x>0.0&&w.x<1.0&&w.y>0.0&&w.y<1.0)d=(texture(vat,w).g-0.5)*48.0*cao_lenh/ts.y;else d=-24.0;o=cong(o,vec4(giua,0.7)*exp(-max(-d,0.0)/2.6)*smoothstep(-8.6,-5.0,d)*(1.0-v.a)*0.62*(1.0-smoothstep(0.10,0.55,k)));
 	// thân lệnh tan theo nhiễu khi bốc lửa
 	float n=may(p/7.0),con=1.0-smoothstep(n-0.10,n+0.06,k*1.5)*step(0.001,k);o=tren(v*mix(1.0,0.0,1.0-con)*0.97,o);o=cong(o,vec4(toi,0.55)*(1.0-smoothstep(0.80,0.96,length(p/vec2(0.29,0.38)+vec2(0.0,3.0))/cao_lenh))*0.35*con*(1.0-v.a));
 	// lửa bốc: các mảng xé rách bay lên

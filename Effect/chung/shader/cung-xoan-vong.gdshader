@@ -4,7 +4,7 @@ render_mode blend_premul_alpha, unshaded;
 // Bốn chùm cung bạc cuộn tròn quanh bóng người, đĩa cam xoay dưới chân nở ra, cuối chiêu viền nước loang mép.
 group_uniforms Hinh;
 uniform float ban_kinh : hint_range(20.0, 95.0, 1) = 62.0; // Vành rộng
-uniform float co_cuon : hint_range(12.0, 55.0, 1) = 34.0; // Cỡ cuộn
+uniform float co_cuon : hint_range(12.0, 55.0, 1) = 45.0; // Cỡ cuộn
 uniform float cung : hint_range(0.0, 2.0, 0.01) = 1.0; // Cung bạc
 uniform float dia_cam : hint_range(0.0, 2.0, 0.01) = 1.0; // Đĩa cam
 uniform float bong_nguoi : hint_range(0.0, 2.0, 0.01) = 1.0; // Bóng người
@@ -28,7 +28,7 @@ void fragment(){
 	// viền nước loang
 	float n=min_hat(p/3.0),n2=may(p/7.0),tn=smoothstep(0.62,0.88,t);o=vec4(mix(mau_nuoc,vec3(0.60,0.96,0.74),smoothstep(0.58,0.80,n)),0.80)*smoothstep(R*0.84,R*0.96,r)*(1.0-smoothstep(R*1.10,R*1.42,r+(0.5-n2)*24.0+(0.5-n)*16.0))*0.76*tn*vien_nuoc;
 	// đĩa cam rỗng giữa
-	float m=smoothstep(R*0.62,R*0.70,r)*(1.0-smoothstep(R*0.98,R*1.02,r)),k=0.45+0.55*smoothstep(-0.4,0.8,sin(a+t*5.0+0.8));o=tren(vec4(mix(mau_dia*0.45,mau_dia,k),0.80)*m*0.82*(0.55+0.45*k)*hien*dia_cam,o);o=cong(o,vec4(mix(mau_dia,vec3(1.0,0.82,0.30),0.65),0.85)*(exp(-pow((r-R)/1.1,2.0))*k+0.8*exp(-pow((r-R*0.66)/1.2,2.0))*(1.0-0.6*k))*0.90*hien*dia_cam);
+	float m=smoothstep(R*0.62,R*0.70,r)*(1.0-smoothstep(R*0.98,R*1.02,r)),k=0.45+0.55*smoothstep(-0.4,0.8,sin(a+t*5.0+0.8));o=tren(vec4(mix(mau_dia*0.45,mau_dia,k),0.80)*m*0.58*(0.55+0.45*k)*hien*dia_cam,o);o=cong(o,vec4(mix(mau_dia,vec3(1.0,0.82,0.30),0.65),0.85)*(exp(-pow((r-R)/1.1,2.0))*k+0.8*exp(-pow((r-R*0.66)/1.2,2.0))*(1.0-0.6*k))*0.90*hien*dia_cam);
 	// bóng người: hình khối đơn giản, nhòe thành dải ngang rồi tan
 	float nh=smoothstep(0.26,0.42,t);vec2 q=p-vec2(0.0,-14.0);q.x/=1.0+2.8*nh;float ng=min(length(q-vec2(0.0,-25.0))-5.5,min(doan(vec2(abs(q.x),q.y),vec2(0.0,-15.0),vec2(4.5,4.0))-6.5,min(doan(vec2(abs(q.x),q.y),vec2(9.0,-14.0),vec2(13.0,5.0))-3.2,doan(vec2(abs(q.x),q.y),vec2(4.5,6.0),vec2(6.0,27.0))-4.2)));
 	float an=(1.0-smoothstep(-1.5,1.5+5.0*nh,ng))*smoothstep(0.04,0.14,t)*(1.0-smoothstep(0.50,0.66,t))*bong_nguoi;o=tren(vec4(mix(giua,sang,0.35+0.35*smoothstep(-20.0,26.0,q.y))*(0.82+0.18*sin(p.y*0.7)),0.86)*an*mix(0.95,0.60,nh),o);

@@ -5,9 +5,9 @@ render_mode blend_premul_alpha, unshaded;
 uniform sampler2D vat : filter_linear, repeat_disable;
 
 group_uniforms Hinh;
-uniform float ban_kinh : hint_range(20.0, 120.0, 1) = 72.0; // Bán kính vành
+uniform float ban_kinh : hint_range(20.0, 120.0, 1) = 66.0; // Bán kính vành
 uniform float nghieng : hint_range(0.3, 1.0, 0.01) = 0.72; // Độ nghiêng
-uniform float cao_ngua : hint_range(10.0, 80.0, 1) = 34.0; // Ngựa cao
+uniform float cao_ngua : hint_range(10.0, 80.0, 1) = 46.0; // Ngựa cao
 uniform float chu_khac : hint_range(0.0, 2.0, 0.01) = 1.0; // Chữ khắc
 uniform float vet_sang : hint_range(0.0, 2.0, 0.01) = 1.0; // Vệt sáng
 uniform float ho_tren : hint_range(0.0, 2.0, 0.01) = 1.0; // Hở phía trên
@@ -31,7 +31,7 @@ vec4 ve_vat(vec2 q,vec2 co_){
 }
 
 void fragment(){
-	vec2 p=diem(UV),d=p/vec2(1.0,nghieng);float r=length(d),a=atan(d.y,d.x),R=ban_kinh,y=r/R;vec4 o=vec4(0.0);float ho=mix(1.0,smoothstep(0.16,0.42,abs(mod(a+1.5708+3.1416,PI2)-3.1416)),ho_tren);
+	vec2 p=diem(UV),d=p/vec2(1.0,nghieng);float r=length(d),a=atan(d.y,d.x),R=ban_kinh,y=r/R;vec4 o=vec4(0.0);float ho=mix(1.0,smoothstep(0.34,0.86,abs(mod(a+1.5708+3.1416,PI2)-3.1416)),ho_tren);
 	o=vec4(mix(toi,giua,0.35),0.66)*smoothstep(0.50,0.60,y)*(1.0-smoothstep(0.96,1.02,y))*0.72*ho;o=cong(o,vec4(giua,0.4)*exp(-pow((y-0.78)/0.24,2.0))*0.30*ho);
 	// ba dải chữ khắc: nét gãy trong từng ô, quay đúng một số nguyên ô để nối vòng
 	float f=0.0;for(float i=0.0;i<3.0;i+=1.0){float N=34.0-7.0*i,rr=0.91-0.135*i,h=0.052,u=(a/PI2+0.5)*N+(i==1.0?-1.0:1.0)*t*2.0,o_=mod(floor(u),N);vec2 c=vec2(fract(u)*2.0-1.0,(y-rr)/h);float in_=step(abs(c.y),1.0)*step(abs(c.x),0.92);vec2 s=vec2(floor((c.x+1.0)*2.5),floor((c.y+1.0)*2.5));float b=o_bam(vec2(o_*7.0+s.x+10.0+i*300.0,s.y+3.0)),b2=o_bam(vec2(o_*7.0+s.x+400.0+i*300.0,s.y+9.0));vec2 l=fract((c+1.0)*2.5)-0.5;f+=in_*max(step(0.42,b)*(1.0-smoothstep(0.16,0.34,abs(l.y))),step(0.50,b2)*(1.0-smoothstep(0.14,0.32,abs(l.x))));}
