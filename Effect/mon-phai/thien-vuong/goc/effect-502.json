@@ -2,15 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Vương · Kim Chung Tráo · trạng thái 2",
   "goi": ["effect/502"],
-  "shader": "chuong-khi",
+  "shader": "vom-vong-khi",
   "khung": 10,
   "huong": 1,
   "lap": true,
   "o": 384,
-  "lech": [-2, -8],
-  "thong_so": {
-    "than": 0.6,
-    "hoa_van": 0.45,
-    "vong_mo": 1.7
-  }
+  "lech": [0, -12],
+  "thong_so": {}
 }
