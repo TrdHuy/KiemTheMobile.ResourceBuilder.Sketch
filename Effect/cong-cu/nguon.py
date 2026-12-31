@@ -55,6 +55,20 @@ def thong_so(text, cho):
     return rows, loi
 
 
+def chua_nhan(text, chung):
+    """Thông số chung mà shader khai có nhưng kéo không đổi hình, dò từ thân shader qua các hàm chung nó gọi."""
+    sach = [re.sub(r"(?m)//.*|^\s*uniform.*$", "", x) for x in (text, chung)]
+    than = {}
+    for ham in re.finditer(r"(?m)^\w+ (\w+)\([^)]*\)\s*\{(.*?)(?=^\w+ \w+\(|^const|\Z)", sach[1], re.S):
+        than[ham[1]] = than.get(ham[1], "") + ham[2]
+    co, cho = set(), re.findall(r"[A-Za-z_]\w*", sach[0])
+    while cho:
+        if (ten := cho.pop()) not in co:
+            co.add(ten)
+            cho += re.findall(r"[A-Za-z_]\w*", than.get(ten, ""))
+    return [k for k in thong_so(chung, CONG_CU)[0] if k not in co]
+
+
 class Kho:
     """Mọi nguồn trong một thư mục Effect."""
 
@@ -86,6 +100,8 @@ class Kho:
             if [x for x in re.findall(r"#include\s+(.*)", text)] != [f'"{CHUNG}"']:
                 loi.append(f'phải có đúng một dòng #include "{CHUNG}"')
             loi += [f"không được dùng {m[0]}" for m in CAM.finditer(text)]
+            if thieu := chua_nhan(text, chung):
+                loi.append(f"chưa nhận thông số chung {', '.join(thieu)}: đưa hình qua net_chung trong cuoi()")
             self.loi += [f"{path.name}: {x}" for x in loi]
             ket_qua[path.stem] = {**rong, **rieng}, VAT in text.splitlines(), text
         return ket_qua

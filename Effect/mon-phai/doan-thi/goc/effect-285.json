@@ -22,6 +22,8 @@
     "mau_hai": "#f4a4e4",
     "toi": "#2030b0",
     "giua": "#4cacff",
-    "sang": "#e0f6ff"
+    "sang": "#e0f6ff",
+    "toon": 0,
+    "vien": 0
   }
 }

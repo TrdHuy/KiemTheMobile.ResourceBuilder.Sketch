@@ -30,5 +30,5 @@ void fragment(){
 	// vòng khí dâng quanh người
 	float w=0.0;for(float i=0.0;i<4.0;i+=1.0){float s=clamp((t-0.22-i*0.07)/0.55,0.0,1.0),Rv=22.0-i*2.0;vec2 q=(p+vec2(0.0,(10.0+i*17.0)*ra(s)))/vec2(1.0,0.86);float f=(length(q)-Rv)/1.7;w+=exp(-f*f)*smoothstep(0.0,0.15,s)*(1.0-smoothstep(0.70,1.0,s))*0.8;}
 	w=min(w*vong_dang,1.0);o=cong(o,vec4(mix(toi,giua,0.75),0.75)*w*0.85);
-	vec2 h=(p+vec2(0.0,26.0*ra(t/0.4)-8.0))/vec2(1.0,0.42);float cu=exp(-pow((length(h)-32.0)/1.5,2.0))*smoothstep(0.1,-0.5,h.y/32.0)*smoothstep(0.10,0.18,t)*(1.0-smoothstep(0.36,0.52,t));o=cong(o,vec4(sang,0.9)*cu);COLOR=cuoi(o)*COLOR.a;
+	vec2 h=(p+vec2(0.0,26.0*ra(t/0.4)-8.0))/vec2(1.0,0.42);float cu=exp(-pow((length(h)-32.0)/1.5,2.0))*smoothstep(0.1,-0.5,h.y/32.0)*smoothstep(0.10,0.18,t)*(1.0-smoothstep(0.36,0.52,t));o=cong(o,vec4(sang,0.9)*cu);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

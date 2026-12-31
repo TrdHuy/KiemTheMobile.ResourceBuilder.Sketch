@@ -36,5 +36,5 @@ void fragment(){
 	// vòng bụi hạt: dày ở vành, dâng lên thành hai mảng rồi loang
 	float s=clamp((t-0.38)/0.58,0.0,1.0);if(t>0.36){float Rb=ban_kinh*(0.40+0.42*ra(s)),e=(r-Rb)/(ban_kinh*(0.20+0.24*s)),v=exp(-e*e*(e<0.0?2.6:1.0));vec2 u=vec2(abs(p.x)-ban_kinh*(0.30+0.26*s),(p.y+ban_kinh*(0.36+0.26*s))*0.62);float m=exp(-dot(u,u)/pow(ban_kinh*(0.38+0.16*s),2.0))*smoothstep(0.52,0.80,r/Rb),k=max(v*0.80,m*1.05)*smoothstep(0.0,0.10,s)*(1.0-smoothstep(0.62,1.0,s))*bui;
 		float hat=smoothstep(0.40-0.26*k,0.62-0.20*k,n*0.75+n2*0.25);o=cong(o,vec4(mix(mix(toi,giua,0.75),sang,smoothstep(0.62,0.95,k)*(1.0-s)*0.9),0.72)*k*(0.38+0.62*hat)*0.80);}
-	vec2 c=(p-vec2(0.0,-2.0))/vec2(1.0,0.72);float dau=exp(-pow((length(c)-9.0)/3.4,2.0))*(0.6+0.4*smoothstep(-4.0,6.0,c.y))*(1.0-smoothstep(0.06,0.14,t))*smoothstep(0.0,0.03,t);o=cong(o,vec4(sang,0.85)*dau);COLOR=cuoi(o)*COLOR.a;
+	vec2 c=(p-vec2(0.0,-2.0))/vec2(1.0,0.72);float dau=exp(-pow((length(c)-9.0)/3.4,2.0))*(0.6+0.4*smoothstep(-4.0,6.0,c.y))*(1.0-smoothstep(0.06,0.14,t))*smoothstep(0.0,0.03,t);o=cong(o,vec4(sang,0.85)*dau);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

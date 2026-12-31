@@ -10,6 +10,8 @@
   "lech": [-2, -14],
   "thong_so": {
     "ban_kinh": 44,
-    "dan_bay": 1
+    "dan_bay": 1,
+    "toon": 0,
+    "vien": 0
   }
 }

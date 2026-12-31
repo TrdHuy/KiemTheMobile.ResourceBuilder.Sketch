@@ -35,5 +35,5 @@ void fragment(){
 	o=cong(o,vec4(mix(giua,sang,0.75),0.8)*min(bt,1.0)*0.86*bot_nuoc);o=cong(o,vec4(vec3(0.95,1.0,1.0),0.9)*min(bs,1.0)*bot_nuoc);
 	// sao lóe nhiều cánh
 	vec2 h=p-vec2(2.0,-20.0);float sl=smoothstep(0.50,0.60,t)*(1.0-smoothstep(0.74,0.88,t)),k=0.0;for(float i=0.0;i<12.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong+9.0);float ag=(i+z.x*0.8)/12.0*PI2,La=ban_kinh*(0.18+0.55*z.y*z.y)*(0.6+0.6*sl),u=dot(h,vec2(cos(ag),sin(ag))),ww=abs(dot(h,vec2(-sin(ag),cos(ag))));k=max(k,(1.0-smoothstep(0.0,1.5*(1.0-u/La)+0.2,ww))*step(0.0,u)*step(u,La)*(1.0-0.6*u/La));}
-	k=min(k+exp(-dot(h,h)/16.0),1.0)*sl*sao_loe;o=cong(o,vec4(mix(vec3(0.78,0.52,1.0),vec3(1.0),0.55),0.9)*k);COLOR=cuoi(o)*COLOR.a;
+	k=min(k+exp(-dot(h,h)/16.0),1.0)*sl*sao_loe;o=cong(o,vec4(mix(vec3(0.78,0.52,1.0),vec3(1.0),0.55),0.9)*k);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

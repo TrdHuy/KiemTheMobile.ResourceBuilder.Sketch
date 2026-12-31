@@ -30,5 +30,5 @@ void fragment(){
 	// lõi trắng và hạt
 	vec2 c=p-vec2(-2.0,-14.0);float l=exp(-dot(c,c)/90.0)*1.3+exp(-dot(c,c)/420.0)*0.35;l*=hien*(1.0-smoothstep(0.42,0.70,t))*loi;o=cong(o,vec4(mix(mau_hat,vec3(1.0),smoothstep(0.25,0.8,l)),0.9)*min(l,1.0));
 	float f=0.0;for(float i=0.0;i<34.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.9+3.0);vec2 h=p-vec2((z.x-0.5)*ban_kinh*(1.6+0.9*t),ban_kinh*(0.55-1.75*z.y)-t*22.0*z2.x);f+=(dom(h,1.1+1.1*z2.y)+0.30*exp(-abs(h.x)*1.8-abs(h.y)*0.5)+0.30*exp(-abs(h.y)*1.8-abs(h.x)*0.5))*step(0.25,fract(z2.x*9.0+t*2.0));}
-	f=min(f*hat,1.0)*hien*tat;o=cong(o,vec4(mix(mau_hat,vec3(1.0),0.35*f),0.8)*f);COLOR=cuoi(o)*COLOR.a;
+	f=min(f*hat,1.0)*hien*tat;o=cong(o,vec4(mix(mau_hat,vec3(1.0),0.35*f),0.8)*f);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -40,5 +40,5 @@ void fragment(){
 	// sét vụn: vài nét cong ngắn lúc mới nổ
 	if(set_vun>0.0){float d=99.0,pha=floor(t*12.0);for(float i=0.0;i<7.0;i+=1.0){vec2 z=bam(i*3.9+pha*2.3+hat_giong),z2=bam(i*2.1+pha*5.1+7.0);float gg=z.x*PI2;vec2 c=vec2(cos(gg)*0.9+0.1,sin(gg)*0.62)*R*(0.35+0.55*z.y),v=vec2(cos(gg+1.2+z2.x),sin(gg+1.2+z2.x))*(9.0+13.0*z2.y);d=min(d,tia_set_d(p,c,c+v,i+pha*3.0,6.0));}
 		float e=((1.0-smoothstep(0.3,1.2,d))+0.25*exp(-d*0.35))*min(set_vun,1.0)*(1.0-muot(0.30,0.62,t));o=tren(vec4(mix(giua,sang,0.6)*e,e*0.85),o);}
-	COLOR=cuoi(o*muot(-0.05,0.05,t)*(1.0-muot(0.88,1.0,t)))*COLOR.a;
+	COLOR=cuoi(net_chung(o*muot(-0.05,0.05,t)*(1.0-muot(0.88,1.0,t)),1.0,1.0,0.0))*COLOR.a;
 }

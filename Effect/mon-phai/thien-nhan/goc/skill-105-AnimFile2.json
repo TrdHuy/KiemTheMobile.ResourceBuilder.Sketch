@@ -15,11 +15,10 @@
     "vet_gio": 1.97,
     "duoi_khoi": 2,
     "tan_lua": 1.77,
-    "toon": 1,
-    "vien": 1,
+    "toon": 0,
+    "vien": 0,
     "do_duc": 3,
     "do_sang": 1.84,
-    "do_ruc": 1.03,
-    "mep_mem": 0.6
+    "do_ruc": 1.03
   }
 }

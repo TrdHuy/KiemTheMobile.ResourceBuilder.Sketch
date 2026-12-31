@@ -34,5 +34,5 @@ void fragment(){
 	float ch=smoothstep(0.44,0.55,nx),h=min(cham(q,6.2,2.3/bung,11.0,0.55),1.0)*ch*(1.0-smoothstep(0.62,1.05,r))*(1.0-smoothstep(0.28,0.72,t))*hat_sang;o=cong(o,vec4(mix(vec3(1.0,1.0,0.92),mix(giua,sang,0.4),smoothstep(0.1,0.5,t))*h,h*0.9));
 	// lõi chớp
 	float l=exp(-dot(p,p)/(220.0*(0.5+t*2.0)))*(1.0-smoothstep(0.08,0.26,t));o=cong(o,vec4(vec3(1.0,0.98,0.86),0.9)*min(l*1.4,1.0));
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }
