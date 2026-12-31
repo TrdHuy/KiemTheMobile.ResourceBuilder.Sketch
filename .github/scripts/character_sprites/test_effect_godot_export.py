@@ -221,6 +221,12 @@ class Xuat(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "không có gói " + GOI):
             self.chay()
 
+    def test_draft_on_the_target_stops_the_export(self):
+        with mock.patch.object(effect, "deliver", lambda target, repo, prefix, run, build, message: build([{"draft": True, "html_url": "PR-1"}])), \
+                self.assertRaisesRegex(SystemExit, "PR-1 là PR nháp"):
+            effect.main(["xuat", "--source", str(GOC), "--url", str(self.repo), "--work", str(self.root / "w.git"), "--godot", "g",
+                         "--astcenc", "a", "--sha", "a" * 40, "--origin", "o", "--run", "1"])
+
     def test_preview_measures_the_rest_of_the_folder_and_stops_over_budget(self):
         self.dich()
         truoc = self.root / "truoc"
