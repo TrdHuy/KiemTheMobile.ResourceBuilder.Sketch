@@ -14,10 +14,12 @@ uniform float do_duc : hint_range(0.2, 3.0, 0.01) = 1.0; // Độ đục
 uniform float do_sang : hint_range(0.4, 2.0, 0.01) = 1.0; // Độ sáng
 uniform float do_ruc : hint_range(0.0, 2.0, 0.01) = 1.0; // Độ rực màu
 uniform float mep_mem : hint_range(0.2, 1.4, 0.01) = 0.72; // Mép mềm
+uniform float do_nghieng : hint_range(0.3, 1.5, 0.01) = 1.0; // Nghiêng cả hình
 group_uniforms;
 
 // Tọa độ theo điểm ảnh trong game, gốc là tâm hình, y hướng xuống. Công cụ đã tính cỡ ô, co và lech vào UV.
-vec2 diem(vec2 uv){return (uv-0.5)*256.0;}
+// do_nghieng nén chiều dọc quanh gốc: nhỏ hơn 1 là ngả xuống mặt đất, 1 là giữ nguyên.
+vec2 diem(vec2 uv){return (uv-0.5)*vec2(256.0,256.0/do_nghieng);}
 float muot(float a,float b,float x){return smoothstep(a,b,x);}
 float ra(float x){x=clamp(x,0.0,1.0);return 1.0-(1.0-x)*(1.0-x)*(1.0-x);}
 // số ngẫu nhiên tính bằng số nguyên: GPU nào cũng ra cùng một kết quả (dùng sin thì mỗi máy một khác)

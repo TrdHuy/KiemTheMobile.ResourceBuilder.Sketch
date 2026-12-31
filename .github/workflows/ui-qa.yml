@@ -29,6 +29,10 @@ jobs:
           python -m pip install --only-binary=:all: 'Pillow==12.2.0' 'numpy==2.4.6' 'fonttools==4.60.1' -r UI/cong-cu/am/requirements.txt
       - name: Bảng màn khớp quy ước
         run: python UI/cong-cu/bang_man.py --kiem
+      - name: Kịch bản hướng dẫn người mới
+        run: |
+          python UI/cong-cu/huong_dan.py
+          python -m unittest discover -s UI/huong-dan
       - name: Kiểm món, lề 9-slice, bảng màn, font và âm của mọi style
         run: |
           hong=0
