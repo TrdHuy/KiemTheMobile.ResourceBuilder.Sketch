@@ -23,7 +23,7 @@ float min_hat(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);return mix(mix(o_b
 float may(vec2 p){return min_hat(p)*0.55+min_hat(p*2.1+17.0)*0.30+min_hat(p*4.3+5.0)*0.15;}
 
 void fragment(){
-	vec2 p=diem(UV)-vec2(0.0,84.0);float n=may(p/11.0+vec2(0.0,t*5.0)),n2=may(p/4.5+vec2(0.0,t*8.0)),tat=1.0-smoothstep(0.82,1.0,t),moc=ra(t/0.42);vec4 o=vec4(0.0);
+	vec2 p=diem(UV)-vec2(0.0,84.0);float n=may(p/11.0+vec2(0.0,t*5.0)),n2=may(p/8.0+vec2(0.0,t*6.0)),tat=1.0-smoothstep(0.82,1.0,t),moc=ra(t/0.42);vec4 o=vec4(0.0);
 	// khí tím dưới chân, lởm chởm như cánh hoa
 	vec2 d=p/vec2(1.0,0.50);float r=length(d),a=atan(p.y,p.x),gai=o_bam(vec2(floor(a*9.0)+60.0,1.0)),Rk=ban_kinh*(0.55+0.72*smoothstep(0.20,0.60,t)),e=length(p/vec2(1.0,0.62+0.42*step(p.y,0.0)*smoothstep(0.35,0.6,t)))/(Rk*(0.74+0.36*gai))+(0.5-n2)*0.6;
 	float k=(1.0-smoothstep(0.42,1.0,e))*mix(0.35,1.0,smoothstep(0.25,0.52,t))*tat;o=vec4(mix(toi,mix(giua,mau_lanh,smoothstep(0.52,0.72,n)*0.7),smoothstep(0.35,0.62,n2)),0.80)*k*0.88*khi_tim;
