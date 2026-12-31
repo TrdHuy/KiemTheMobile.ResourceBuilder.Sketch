@@ -170,13 +170,14 @@ Vật thể vẽ thang xám theo đúng dáng hình gốc, nhiều vật một t
 
 ## CI
 
-Workflow `export-effect-godot.yml` theo cách chạy của [UI](../README.md#đưa-ui-sang-client-godot) và [map](../README.md#đưa-map-sang-client-godot):
+Workflow `export-effect-godot.yml` theo cách chạy của [UI](../README.md#đưa-ui-sang-client-godot) và [map](../README.md#đưa-map-sang-client-godot), riêng hiệu ứng không tạo PR nháp:
 
 | Cách chạy | Kết quả |
 |---|---|
 | PR đang mở có đổi `Effect/` | Vẽ và kiểm các hiệu ứng bị ảnh hưởng, đăng GIF hình cũ và mới lên PR |
-| PR đang mở có `[effect-godot]` trong tiêu đề | Như trên, thêm PR nháp sang nhánh `godot` của `Client.Resources_001` |
-| Merge vào `master`, hoặc **Run workflow** trên `master` | PR sang nhánh `godot`, sẵn sàng duyệt |
+| Merge vào `master`, hoặc **Run workflow** trên `master` | PR sang nhánh `godot` của `Client.Resources_001`, sẵn sàng duyệt |
+
+Chỉ lượt chạy từ `master` được ghi sang `Client.Resources_001`, nên PR ở đó chỉ gồm hiệu ứng đã merge. Tiêu đề PR không ảnh hưởng tới cách CI chạy.
 
 Sửa một shader, khuôn hay ảnh nhiễu là vẽ lại mọi hiệu ứng dùng nó, ở mọi skin. Sửa file gốc là vẽ lại cả các skin kế thừa file đó.
 
@@ -186,7 +187,8 @@ CI dừng và không tạo PR khi:
 - thiếu gói, thiếu hướng, có khung trống ở giữa, hoặc hình chạm mép ô vẽ;
 - hiệu ứng lặp nhảy hình ở chỗ nối nhiều hơn bước nhảy lớn nhất giữa hai khung liền nhau quá 15%;
 - atlas có cạnh quá 2048, hiệu ứng nặng quá mức chặn, hoặc cả phái vượt quỹ bộ nhớ;
-- hàm nạp của ktmcli không đọc được gói.
+- hàm nạp của ktmcli không đọc được gói;
+- PR hiệu ứng đang mở ở `Client.Resources_001` là PR nháp, vì có thể chứa hình chưa merge.
 
 **Bộ nhớ** tính theo byte ASTC, tức phần RAM hình chiếm khi đã nạp, ghi bằng KB trong [`quy-uoc/tran.json`](quy-uoc/tran.json). Quỹ tính chung cho mỗi thư mục `<phái>/<skin>`, nên một chiêu được nặng hơn nếu các chiêu khác bù lại:
 
