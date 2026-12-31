@@ -2,7 +2,7 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Liệt Hỏa Tình Thiên · ra chiêu",
   "goi": ["effect/202"],
-  "shader": "nhan-khi",
+  "shader": "to-lua-quan-than",
   "khung": 12,
   "huong": 1,
   "lap": false,
