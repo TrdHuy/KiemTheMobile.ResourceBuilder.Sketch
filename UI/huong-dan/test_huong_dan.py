@@ -1,0 +1,150 @@
+"""Bộ kiểm bắt được file sai, và kịch bản chỉ đúng bước theo chuỗi nhiệm vụ tân thủ đã chơi tay ngày 31/12/2026.
+Chạy: python -m unittest discover -s UI/huong-dan"""
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+D = Path(__file__).resolve().parent
+sys.path.insert(0, str(D.parent / 'cong-cu'))
+from huong_dan import kiem
+
+KB, Q = (json.loads(p.read_bytes()) for p in (D.parent / 'ThuyMac/asset/huong-dan/tutorial.json', D / 'quy-uoc.json'))
+HINH = {'hd_hoai_suong', 'hd_tho_san'}
+
+
+def dung(x, s):
+    k = x['is']
+    if k == 'quest':
+        ok = x['id'] in s.get('xong', ()) if x['state'] == 'done' else s.get('nv') == (x['id'], x['state'])
+    elif k == 'quest_type':
+        ok = s.get('nv', (0, ''))[1] == 'taken' and s.get('loai') == x['type']
+    elif k == 'quest_any':
+        ok = 'nv' in s
+    elif k == 'quest_ready':
+        ok = s.get('nv', (0, ''))[1] == 'ready'
+    elif k == 'panel':
+        ok = s.get('bang') == x['name']
+    elif k == 'map':
+        ok = s.get('map', 6) == x['id']
+    elif k in ('idle', 'moved', 'level'):
+        ok = s.get(k, 0) >= x[{'idle': 'seconds', 'moved': 'cells', 'level': 'min'}[k]]
+    else:
+        ok = bool(s.get(k))
+    return ok != x.get('not', False)
+
+
+class Chay:
+    """Luật chọn bước ghi ở contract Scenario của ktmcli."""
+
+    def __init__(self):
+        self.dang, self.lan = None, {}
+
+    def buoc(self, **s):
+        if self.dang and any(dung(x, s) for x in self.dang['done']):
+            self.lan[self.dang['id']] = self.lan.get(self.dang['id'], 0) + 1
+            self.dang = None
+        if self.dang and not all(dung(x, s) for x in self.dang['when']):
+            self.dang = None
+        if not self.dang:
+            self.dang = next((b for g in KB['guides'] if not any(dung(x, s) for x in g['stop']) for b in g['steps']
+                              if (not b['times'] or self.lan.get(b['id'], 0) < b['times']) and all(dung(x, s) for x in b['when'])), None)
+        return self.dang and self.dang['id']
+
+
+class BoKiem(unittest.TestCase):
+    def test_file_that(self):
+        self.assertEqual(kiem(KB, Q, HINH), [])
+
+    def test_bat_loi(self):
+        def sua(f):
+            d = copy.deepcopy(KB)
+            f(d['guides'][0]['steps'][2], d)
+            return kiem(d, Q, HINH)
+        for ten, f in {
+            'loại lạ': lambda b, d: b['when'].append({'is': 'la'}), 'thiếu trường': lambda b, d: b.pop('dim'),
+            'chỗ chỉ lạ': lambda b, d: b['targets'].append('hud.la'), 'người lạ': lambda b, d: b.update(speaker='la'),
+            'bảng lạ': lambda b, d: b['done'].append({'is': 'panel', 'name': 'la'}), 'trùng id': lambda b, d: b.update(id='chao'),
+            'read trong when': lambda b, d: b['when'].append({'is': 'read'}), 'xong ngay': lambda b, d: b['done'].append(b['when'][0]),
+            'câu rỗng': lambda b, d: b.update(text=''), 'sai schema': lambda b, d: d.update(schema='x'),
+            'trạng thái lạ': lambda b, d: b['when'].append({'is': 'quest', 'id': 1, 'state': 'la'}),
+        }.items():
+            with self.subTest(ten):
+                self.assertEqual(len(sua(f)), 1)
+
+
+class ChuoiTanThu(unittest.TestCase):
+    def test_tu_dau_toi_vao_phai(self):
+        c = Chay()
+        nhat_ky = [
+            ('chao', dict(nv=(100, 'ready'))),
+            ('di-chuyen', dict(nv=(100, 'ready'), read=1)),
+            ('tim-thu-linh', dict(nv=(100, 'ready'), moved=6)),
+            (None, dict(nv=(100, 'ready'), pathing=1)),
+            ('bam-nhiem-vu-trong-bang', dict(nv=(100, 'ready'), bang='dialogue')),
+            ('di-tiep', dict(nv=(101, 'ready'))),
+            ('tra-loi', dict(nv=(103, 'taken'), loai=8, bang='dialogue')),
+            ('mac-do', dict(nv=(106, 'ready'), xong={105}, wearable=1)),
+            (None, dict(nv=(106, 'ready'), xong={105}, wearable=1, pathing=1)),
+            ('dot-phao-di', dict(nv=(112, 'taken'), loai=4)),
+            (None, dict(nv=(112, 'taken'), loai=4, pathing=1)),
+            ('dot-phao', dict(nv=(112, 'taken'), loai=4)),
+            ('dot-phao-xac-nhan', dict(nv=(112, 'taken'), loai=4, bang='dialogue')),
+            ('mua-chon-dong', dict(nv=(114, 'taken'), loai=3, bang='dialogue')),
+            ('mua-mon', dict(nv=(114, 'taken'), loai=3, bang='shop')),
+            ('gap-vinh-son', dict(nv=(117, 'offered'))),
+            ('san-thu', dict(nv=(117, 'taken'), loai=2, xong={116})),
+            ('san-thu-auto', dict(nv=(117, 'taken'), loai=2, auto=1)),
+            ('san-du', dict(nv=(117, 'ready'), auto=1, read=1)),
+            ('gap-mon-phai', dict(nv=(123, 'offered'))),
+            ('chon-phai', dict(nv=(136, 'taken'), loai=9)),
+            ('ban-do-phai', dict(nv=(136, 'taken'), loai=9, bang='local_map')),
+            ('ban-do-phai', dict(nv=(136, 'taken'), loai=9, bang='local_map', pathing=1)),
+            ('bat-chuyen', dict(nv=(136, 'taken'), loai=9)),
+            ('toi-phai', dict(nv=(136, 'taken'), loai=9, bang='dialogue')),
+            ('tim-chuong-mon', dict(nv=(136, 'taken'), loai=9, map=17)),
+            ('ban-do-chuong-mon', dict(nv=(136, 'taken'), loai=9, map=17, bang='local_map')),
+            ('bat-chuyen', dict(nv=(136, 'taken'), loai=9, map=17)),
+            ('bai-su', dict(nv=(136, 'taken'), loai=9, map=17, bang='dialogue')),
+            ('bat-chuyen', dict(nv=(136, 'taken'), loai=9, map=17, idle=60)),
+            ('nhan-qua', dict(nv=(136, 'ready'), joined=1)),
+            ('mo-ky-nang', dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1)),
+            ('cong-ky-nang', dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1, bang='skills')),
+            # Dư điểm chưa đủ cấp để học: đóng bảng rồi thì thôi, không mời mở lại.
+            (None, dict(nv=(137, 'offered'), xong={136}, joined=1, skill_points=1)),
+            (None, dict(nv=(137, 'offered'), xong={136}, joined=1, idle=60)),
+        ]
+        for i, (cho, s) in enumerate(nhat_ky):
+            with self.subTest(i=i, cho=cho):
+                self.assertEqual(c.buoc(**s), cho)
+
+    def test_lo_buoc_mac_do_thi_thoi(self):
+        c = Chay()
+        s = dict(nv=(106, 'ready'), xong={105}, wearable=1)
+        for _ in range(2):
+            self.assertEqual(c.buoc(**s), 'mac-do')
+            c.buoc(**s, pathing=1)
+        self.assertEqual(c.buoc(**s), 'di-tiep')
+
+    def test_cau_do_mo_ngay_trong_bang(self):
+        # Nhận nhiệm vụ xong thì câu đố hiện luôn trong bảng đang mở: bước trả lời phải lên thay bước đang hiện.
+        c = Chay()
+        self.assertEqual(c.buoc(nv=(103, 'offered'), bang='dialogue'), 'bam-nhiem-vu-trong-bang')
+        self.assertEqual(c.buoc(nv=(103, 'taken'), loai=8, bang='dialogue'), 'tra-loi')
+
+    def test_dung_yen_nhac_mai(self):
+        c = Chay()
+        s = dict(nv=(101, 'ready'))
+        luot = next(b['times'] for g in KB['guides'] for b in g['steps'] if b['id'] == 'di-tiep')
+        for _ in range(luot):
+            self.assertEqual(c.buoc(**s), 'di-tiep')
+            c.buoc(**s, pathing=1)
+        self.assertIsNone(c.buoc(**s))
+        for _ in range(3):
+            self.assertEqual(c.buoc(**s, idle=20), 'dung-yen')
+            c.buoc(**s, pathing=1)
+
+
+if __name__ == '__main__':
+    unittest.main()
