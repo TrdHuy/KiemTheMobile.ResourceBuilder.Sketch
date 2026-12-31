@@ -176,7 +176,7 @@
   ["24-31", ["@vo_cua_so", "chung/tab_doc*", "nhan-vat/tb_*", "nhan-vat/san_khau", "@o_vat_pham", "@nut", "hud/thanh_khung", "hud/ruot_*", "chung/khung_noi_dung", "@danh_sach", "chung/dau_muc"]],
   ["26", ["@hop_thoai", "chung/nut_tru", "chung/nut_them", "chung/o_nhap"]],
   ["32", ["chung/khung_hop_thoai", "chung/bien_tieu_de", "hud/khung_chan_dung", "chung/nut_dong"]],
-  ["33 35 36 38 41 120", ["@chi_tiet", "chung/nut_dong", "chung/quang_ba"]],
+  ["33 35 36 38 41 120", ["@chi_tiet", "chung/the_*", "chung/muc_*", "chung/nut_dong", "chung/quang_ba"]],
   ["34", ["@vo_cua_so", "@o_vat_pham", "@tien_te", "@nut", "hud/nut_len_ngua", "@thanh_cuon"]],
   ["37", ["@vo_cua_so", "@o_vat_pham", "@tien_te", "@nut", "chung/khung_noi_dung", "@thanh_cuon"]],
   ["39 40", ["@vo_cua_so", "@tab_ngang", "@nut", "hud/vong_ky_nang", "chung/nut_tru", "chung/nut_them", "@danh_sach"]],

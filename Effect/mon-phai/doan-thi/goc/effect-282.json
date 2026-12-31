@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Phong Vân Biến Huyễn · ra chiêu",
+  "goi": ["effect/282"],
+  "shader": "xoay-nuoc-bong",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-4, 0],
+  "thong_so": {}
+}

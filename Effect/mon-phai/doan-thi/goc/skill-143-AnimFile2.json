@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Đoàn Thị · Kim Ngọc Mãn Đường · bay",
+  "goi": ["skill/143/AnimFile2"],
+  "shader": "tia-bay",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -26],
+  "thong_so": {
+    "dai_tia": 190,
+    "day_tia": 4.5,
+    "dinh": 0.75,
+    "mui_nhon": 0.6,
+    "duoi_xe": 0.8,
+    "toi": "#1238a4",
+    "giua": "#3c94fa",
+    "sang": "#d4f0ff"
+  }
+}

@@ -8,6 +8,8 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | `vao-game/` | Tranh nhân vật nam, nữ, logo, bốn nền toàn màn hình, thẻ chọn nhân vật, nút giới tính, ô tên |
 | `nhan-vat-dong/` | Nhân vật nam, nữ chuyển động cho màn chọn và tạo nhân vật, xem [README](../cong-cu/nhan-vat-dong/README.md) |
 | `chan-dung/` | 11 chân dung người chơi, tên trùng `SpriteName` của client (`Male_1`, `Female_1`...) |
+| `huong-dan/` | Bàn tay, mũi tên, vòng và khung sáng cho hướng dẫn người mới (KiemTheMobile#437) |
+| `nguoi-dan/` | Chân dung tròn của người dẫn chuyện, tên dùng trong [tutorial.json](../huong-dan/README.md) |
 | `ky-nang/` | Icon kỹ năng, tên là mã icon của client (`708-1`...). Đủ 269 icon của 12 phái |
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
@@ -43,8 +45,23 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Chat | Font client đang dùng | giữ nguyên |
 | Tên nhân vật, NPC, quái, danh hiệu trên đầu | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
 | Bang hội, chức vụ, nhãn phụ trên đầu | `ChiTangBong-BangHoi` | 23 |
+| Nội dung, mô tả trong thẻ chi tiết vật phẩm | `ChiTangBong-The`, nét thường, đứng | 27 đến 38 |
+| Tiêu đề mục trong thẻ | `ChiTangBong-TheMuc`, đậm, đứng | 36 |
+| Tên vật phẩm, giá trị thuộc tính, tài phú, cường hóa, giá bán | `ChiTangBong-TheDam`, nghiêng đậm | 32 đến 48 |
+| Viên nhãn: loại trang bị, khóa, bán, phân giải | `ChiTangBong-Nhan`, cao và hẹp | 30 |
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
+
+Ba font thẻ vẽ bằng image gen theo mẫu của KiemTheMobile#447, mỗi dáng một bộ nét riêng: `nguon/net-goc-the/` (thường), `net-goc-the-muc/` (đậm đứng), `net-goc-the-dam/` (nghiêng đậm 9,1 độ). Cả ba cùng chiều cao chữ hoa (0,60), chữ thường (0,434), cùng `ascent` 1,17 và `descent` 0,292 nên đặt chung một dòng vẫn thẳng chân. Khóa `ti_le` 0,88 trong `font.json` thu nét và bề ngang còn 0,88 mà giữ chiều cao dòng, để cùng cỡ chữ thì không to hơn các font nội dung khác. Dấu nặng vuông; chữ số cùng bề rộng. `chuan.png` trong mỗi thư mục là ảnh chữ chuẩn, dùng làm ảnh tham khảo khi vẽ thêm chữ.
+
+`ChiTangBong-Nhan` có bộ nét riêng ở `nguon/net-goc-nhan/`, vẽ bằng image gen từ mô tả bằng lời, không theo font có sẵn. Chữ cao và hẹp, đầu nét đứng cắt xiên nhẹ, dấu nặng vuông, chữ số cùng bề rộng. Cao chữ hoa 0,68, cao dòng bằng ba font thẻ. Các dấu cách nhau và cách thân chữ ít nhất 0,05 lần cỡ, nên ở cỡ 30 dấu chồng không dính.
+
+## Thẻ chi tiết vật phẩm
+
+- Hình `chung/the_*` và `chung/muc_*` gấp 1,5 lần cỡ hiện, trừ `muc_*` là 96 px cho cỡ 36. Hai tấm `the_vat_pham`, `muc_the` do `nguon/the/dung_tam.py` dựng từ `nguon/the/khung.png` và `bieu-tuong.png`; sửa ở đó rồi chạy `cat.py`.
+- Thứ tự vẽ: `the_khung`, `the_dau`, `the_vien`. Vẽ `the_vien` sau cùng để nút thắt góc nằm trên nền mực.
+- `the_hien_tai` đặt sát góc trái trên của `the_dau`; tâm dải đi qua điểm (55; 55), chữ xoay 45 độ.
+- Thỏi bạc dùng `chung/bac`, sao dùng `chung/sao_vang` và `chung/sao_trong`.
 
 ## Icon ứng dụng
 

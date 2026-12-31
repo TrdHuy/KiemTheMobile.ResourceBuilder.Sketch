@@ -7,9 +7,9 @@
 	<NPC Code="3569" Name="Mộc Lương" MinimapName="Gỗ" VisibleOnMinimap="1" Title="Chủ Tiệm Gỗ" X="2096" Y="1053" Dir="1" ScriptID="23" />
 	<NPC Code="3568" Name="Trương Tùng Đào" MinimapName="Da" VisibleOnMinimap="1" Title="Chủ Tiệm Da" X="2456" Y="1258" Dir="7" ScriptID="22" />
 	<NPC Code="6778" Name="Thẩm Hà Diệp" MinimapName="Phòng Cụ" VisibleOnMinimap="1" Title="Chủ Tiệm Phòng Cụ" X="1342" Y="2178" Dir="7" ScriptID="25" />
-	<NPC Code="6777" Name="Điềm Tửu Thúc" MinimapName="Binh Khí" VisibleOnMinimap="1" Title="Chủ Tiệm Binh Khí" X="1387" Y="1802" Dir="6" ScriptID="29" />
+	<NPC Code="6777" Name="Bác Ba Nếp" MinimapName="Binh Khí" VisibleOnMinimap="1" Title="Chủ Tiệm Binh Khí" X="1387" Y="1802" Dir="6" ScriptID="29" />
 	<NPC Code="6783" Name="Tạ Hiền" MinimapName="Tiền Trang" VisibleOnMinimap="1" Title="Chủ Tiền Trang" X="2765" Y="2392" Dir="1" ScriptID="14"/>
-	<NPC Code="6781" Name="Bất Động Tiên Sinh" MinimapName="Tạp Hóa" VisibleOnMinimap="1" Title="Chủ Tiệm Tạp Hóa" X="2653" Y="1689" Dir="7" ScriptID="28" />
+	<NPC Code="6781" Name="Cụ Đồ Lười" MinimapName="Tạp Hóa" VisibleOnMinimap="1" Title="Chủ Tiệm Tạp Hóa" X="2653" Y="1689" Dir="7" ScriptID="28" />
 	<NPC Code="3573" Name="Bao Vạn Đồng" MinimapName="" VisibleOnMinimap="1" Title="" X="1828" Y="2224" Dir="1" ScriptID="3" />
 	<NPC Code="2711" Name="Quan Quân Nhu (nghĩa quân)" MinimapName="" VisibleOnMinimap="1" Title="" X="1734" Y="2036" Dir="1" ScriptID="17"/>
 	<NPC Code="6780" Name="Trương Trảm Kinh" MinimapName="Thuốc" VisibleOnMinimap="1" Title="Chủ Tiệm Thuốc" X="2146" Y="1352" Dir="1" ScriptID="27"/>
@@ -18,7 +18,7 @@
 	<NPC Code="2599" Name="Trâu Đức Khoái" MinimapName="Thủ Khố" VisibleOnMinimap="1" Title="Thủ Khố" X="3937" Y="1605" Dir="1" ScriptID="12"/>
 	<NPC Code="3698" Name="Xa Phu" MinimapName="" VisibleOnMinimap="1" Title="" X="4125" Y="1183" Dir="1" ScriptID="13" />
 	<NPC Code="3574" Name="Dã Luyện Đại Sư" MinimapName="" VisibleOnMinimap="1" Title="" X="4228" Y="2034" Dir="7" ScriptID="33"/>
-	<NPC Code="6786" Name="Bạch Thu Lâm" MinimapName="" VisibleOnMinimap="1" Title="Thủ lĩnh nghĩa quân" X="2184" Y="2467" Dir="2" ScriptID="0"/>
+	<NPC Code="6786" Name="Lê Hoài Sương" MinimapName="" VisibleOnMinimap="1" Title="Thủ lĩnh nghĩa quân" X="2184" Y="2467" Dir="2" ScriptID="0"/>
 	<NPC Code="3513" Name="Đường Tế Dân" MinimapName="Đường Môn" VisibleOnMinimap="1" Title="Đệ tử tiếp dẫn Đường Môn" X="4068" Y="2799" Dir="3" ScriptID="52"/>
     <NPC Code="3507" Name="Tịch Huyễn" MinimapName="Thiếu Lâm" VisibleOnMinimap="1" Title="Đệ tử tiếp dẫn Thiếu Lâm" X="3731" Y="2799" Dir="7" ScriptID="51"/>
     <NPC Code="3525" Name="Huyền Tịnh" MinimapName="Nga My" VisibleOnMinimap="1" Title="Đệ tử tiếp dẫn Nga My" X="4406" Y="2799" Dir="7" ScriptID="54"/>

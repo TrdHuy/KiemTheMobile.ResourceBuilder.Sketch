@@ -14,7 +14,7 @@
   "chan-dung",
   "ky-nang",
   "nhan-ten",
-  "bieu-cam",
+  "bieu-cam", "huong-dan", "nguoi-dan",
   "chuyen-dong"
  ],
  "ve": {
@@ -26,6 +26,10 @@
   "Text": "ChiTangBong-Text",
   "NhanVat": "ChiTangBong-NhanVat",
   "BangHoi": "ChiTangBong-BangHoi",
+  "The": "ChiTangBong-The",
+  "TheMuc": "ChiTangBong-TheMuc",
+  "TheDam": "ChiTangBong-TheDam",
+  "Nhan": "ChiTangBong-Nhan",
   "ho": "Chi Tang Bong",
   "so_khong_deu": ["NhanVat", "BangHoi"]
  },

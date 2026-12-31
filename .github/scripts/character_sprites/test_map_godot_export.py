@@ -384,6 +384,54 @@ class MapSwapTests(Fixture):
             with self.assertRaisesRegex(SystemExit, text):
                 self.export(run="7")
 
+    def test_rename(self):
+        """Đổi tên nhân vật: không thêm file nào, chạy lại không đổi thêm, câu có cả tên map vẫn hoàn tác được phần map."""
+        self.game["journal.json"] = dumps({"1": f"Gặp Lão Tạ ở {OLD}", "2": "Lão Tạ Ơn", "Lão Tạ": 1})
+        self.commit(self.world())
+        self.export()
+        plain = self.git("rev-parse", "sketch/map-1^{tree}").strip()
+        self.merge("sketch/map-1")
+        told = lambda ref: json.loads(entries(self.show("base/world.zip", ref))["journal.json"][0])
+        path = self.root / "Terrain/doi-ten.json"
+        declare = lambda *rules: path.write_text(json.dumps({"file": ["journal.json"], "luat": rules}))
+        declare(["Lão Tạ(?! Ơn)", "Cụ Đồ"])
+        self.assertIn("1 câu trong `base/world.zip`", self.export(run="2"))
+        # Sổ của map có ghi câu đó nên theo tên mới.
+        self.assertEqual(self.changed(plain, "sketch/map-2"), {"base/world.zip", "base/catalog.json", self.LEDGER})
+        named = {"1": f"Gặp Cụ Đồ ở {NEW}", "2": "Lão Tạ Ơn", "Lão Tạ": 1}
+        self.assertEqual(told("sketch/map-2"), named)
+        self.merge("sketch/map-2")
+        self.export(run="3")
+        self.assertEqual(self.pulls, [])
+        declare(["Cụ Đồ", "Bác Ba"])
+        self.export(run="4")
+        self.assertEqual(told("sketch/map-4")["1"], f"Gặp Bác Ba ở {NEW}")
+        self.merge("sketch/map-4")
+        self.declare(None)
+        self.export(run="5")
+        self.assertEqual(told("sketch/map-5"), {**named, "1": f"Gặp Bác Ba ở {OLD}"})
+        declare(["Không có", "x"])
+        with self.assertRaisesRegex(SystemExit, "không có câu nào khớp"):
+            self.export(run="6")
+
+    def test_rename_on_map(self):
+        """Tên trong bảng Bản Đồ: lưới cũ của map được thay và lưới của map khác đều theo tên mới, nguồn ở Sketch đã sửa thẳng."""
+        self.game["journal.json"] = dumps({"1": "Gặp Lão Tạ"})
+        grid = "map/thanh/grid-27.zip"
+        self.commit({**self.world(), "map/cu/grid-5.zip": points([[7, "Lão Tạ", 2000, 300]], [[2, "Thành", 1500, 700, 27, 3, 1, 2, 100]]),
+                     grid: points([[8, "Lão Tạ", 1, 2], [9, "Khác", 3, 4]], [[1, OLD, 500, 600, 5, 1, 1400, 650, 100]])})
+        self.server(X=210, Y=430, Name="Cụ Đồ")
+        with self.assertRaisesRegex(SystemExit, "khác gói cũ"):
+            self.export()
+        (self.root / "Terrain/doi-ten.json").write_text(json.dumps({"file": ["journal.json"], "luat": [["Lão Tạ", "Cụ Đồ"]]}))
+        self.assertIn("1 câu trong `base/world.zip`, 2 tên trong danh sách NPC", self.export(run="2"))
+        told = lambda path: [npc[1] for npc in json.loads(entries(self.show(path, "sketch/map-2"))["points.json"][0])["npc"]]
+        self.assertEqual((told(grid), told("map/lang/grid-5.zip"), told("map/cu/grid-5.zip")), (["Cụ Đồ", "Khác"], ["Cụ Đồ"], ["Cụ Đồ"]))
+        self.assertEqual(*(entries(self.show(grid, ref))["land.bin"] for ref in ("godot", "sketch/map-2")))
+        self.merge("sketch/map-2")
+        self.export(run="3")
+        self.assertEqual(self.pulls, [])
+
     def test_base_moves_while_open(self):
         """Nhánh gốc có world.zip mới, còn ghi tên cũ, khi PR đang mở: lấy bản mới rồi đổi tên trên đó."""
         self.export()

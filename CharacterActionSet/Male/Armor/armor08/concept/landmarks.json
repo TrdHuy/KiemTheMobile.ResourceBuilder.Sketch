@@ -1,0 +1,242 @@
+{
+ "schema": "skill131.landmarks.v2",
+ "views": {
+  "front": {
+   "width": 1254,
+   "height": 1254,
+   "sha256": "071d8a5e3fe2fcb1fd254a96c2119ed4400427f6345ef827633bc06547e361eb",
+   "points": {
+    "eyeL": [
+     606,
+     124
+    ],
+    "eyeR": [
+     645,
+     124
+    ],
+    "cheekL": [
+     590,
+     144
+    ],
+    "cheekR": [
+     662,
+     144
+    ],
+    "nose": [
+     626,
+     148
+    ],
+    "chin": [
+     626,
+     189
+    ],
+    "shoulderL": [
+     486,
+     258
+    ],
+    "shoulderR": [
+     765,
+     259
+    ],
+    "elbowL": [
+     345,
+     271
+    ],
+    "elbowR": [
+     903,
+     271
+    ],
+    "wristL": [
+     171,
+     270
+    ],
+    "wristR": [
+     1078,
+     270
+    ],
+    "hipL": [
+     549,
+     574
+    ],
+    "hipR": [
+     702,
+     574
+    ],
+    "kneeL": [
+     543,
+     831
+    ],
+    "kneeR": [
+     704,
+     831
+    ],
+    "ankleL": [
+     502,
+     1149
+    ],
+    "ankleR": [
+     731,
+     1149
+    ],
+    "soleL": [
+     489,
+     1244.0
+    ],
+    "soleR": [
+     752,
+     1244.0
+    ]
+   },
+   "estimated": [
+    "shoulderL",
+    "shoulderR",
+    "elbowL",
+    "elbowR",
+    "hipL",
+    "hipR",
+    "kneeL",
+    "kneeR",
+    "ankleL",
+    "ankleR"
+   ]
+  },
+  "side": {
+   "width": 1254,
+   "height": 1254,
+   "sha256": "7836d7aa446af68b26303fd7bfbbea745483bdc8c8d1fb0aca37766325f54084",
+   "points": {
+    "eyeL": [
+     562,
+     123
+    ],
+    "nose": [
+     535,
+     148
+    ],
+    "chin": [
+     554,
+     189
+    ],
+    "shoulderL": [
+     626,
+     255
+    ],
+    "elbowL": [
+     651,
+     264
+    ],
+    "wristL": [
+     674,
+     262
+    ],
+    "hipL": [
+     604,
+     571
+    ],
+    "kneeL": [
+     589,
+     828
+    ],
+    "ankleL": [
+     620,
+     1147
+    ],
+    "soleL": [
+     554,
+     1237.0
+    ]
+   },
+   "estimated": [
+    "shoulderL",
+    "elbowL",
+    "wristL",
+    "hipL",
+    "kneeL",
+    "ankleL"
+   ]
+  },
+  "back": {
+   "width": 1254,
+   "height": 1254,
+   "sha256": "36f211965ef39303bc9a1ad92b307e3187e4c1b6389e58e131fef27a108a40b6",
+   "points": {
+    "earL": [
+     579,
+     135
+    ],
+    "earR": [
+     672,
+     135
+    ],
+    "shoulderL": [
+     487,
+     258
+    ],
+    "shoulderR": [
+     764,
+     259
+    ],
+    "elbowL": [
+     348,
+     270
+    ],
+    "elbowR": [
+     900,
+     271
+    ],
+    "wristL": [
+     173,
+     270
+    ],
+    "wristR": [
+     1078,
+     270
+    ],
+    "hipL": [
+     548,
+     575
+    ],
+    "hipR": [
+     703,
+     575
+    ],
+    "kneeL": [
+     544,
+     831
+    ],
+    "kneeR": [
+     707,
+     832
+    ],
+    "ankleL": [
+     505,
+     1148
+    ],
+    "ankleR": [
+     739,
+     1148
+    ],
+    "soleL": [
+     507,
+     1228.0
+    ],
+    "soleR": [
+     742,
+     1228.0
+    ]
+   },
+   "estimated": [
+    "shoulderL",
+    "shoulderR",
+    "elbowL",
+    "elbowR",
+    "hipL",
+    "hipR",
+    "kneeL",
+    "kneeR",
+    "ankleL",
+    "ankleR"
+   ]
+  }
+ }
+}
