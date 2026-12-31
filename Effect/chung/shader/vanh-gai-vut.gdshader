@@ -20,12 +20,12 @@ group_uniforms;
 void fragment(){
 	vec2 p=diem(UV);float hien=smoothstep(0.05,0.17,t),tat=1.0-smoothstep(0.66,0.98,t),lan=ra(t/0.34);vec4 o=vec4(0.0);
 	// gợn đất: nhiều vòng dẹt rộng dần, có khe tối
-	vec2 e=(p-vec2(0.0,42.0))/vec2(1.0,0.54);float r=length(e)/(ban_kinh*1.85*(0.55+0.45*lan)),vg=(0.5+0.5*cos(r*26.0-t*3.0))*(1.0-smoothstep(0.55,1.02,r)),na=0.75+0.25*cos(atan(e.y,e.x)*20.0);o=vec4(mix(mix(giua,toi,smoothstep(0.15,0.60,r)),sang,0.12*vg),0.70)*(vg*0.80*na+0.22*(1.0-smoothstep(0.4,1.05,r)))*hien*tat*gon_dat*0.92;
+	vec2 e=(p-vec2(0.0,42.0))/vec2(1.0,0.54);float r=length(e)/(ban_kinh*2.05*(0.55+0.45*lan)),vg=(0.5+0.5*cos(r*26.0-t*3.0))*(1.0-smoothstep(0.55,1.02,r)),na=0.75+0.25*cos(atan(e.y,e.x)*20.0);o=vec4(mix(mix(giua,toi,smoothstep(0.10,0.45,r)),sang,0.12*vg),0.78)*(vg*0.95*na+0.34*(1.0-smoothstep(0.4,1.05,r)))*hien*tat*gon_dat*0.92;
 	// vành gai
-	vec2 q=p-vec2(0.0,10.0);float a=atan(q.y,q.x),d=length(q/vec2(1.0,1.04)),R=ban_kinh*(0.76+0.24*lan),s1=texture(nhieu,vec2(a*1.11408+t*0.4,0.3)).r*texture(nhieu,vec2(a*1.75070,0.8)).r*2.2,x=(d-R)/(ban_kinh*(0.13+0.42*s1)),y=(d-R)/(ban_kinh*0.17);
+	vec2 q=p-vec2(0.0,10.0);float a=atan(q.y,q.x),d=length(q/vec2(1.0,1.04)),R=ban_kinh*(0.76+0.24*lan),s1=texture(nhieu,vec2(a*1.11408+t*0.4,0.3)).r*texture(nhieu,vec2(a*1.75070,0.8)).r*2.2,x=(d-R)/(ban_kinh*(0.09+0.24*s1)),y=(d-R)/(ban_kinh*0.17);
 	float k=(x>0.0?exp(-x*x*1.4):exp(-y*y*1.3))*(0.45+0.80*s1);
 	// đuôi: phần vành trên trái cuốn ra, vút lên phải
-	float u=clamp((q.x+ban_kinh*0.95)/(ban_kinh*2.25),0.0,1.0),yc=-ban_kinh*(0.22+1.55*pow(u,0.62))+ban_kinh*0.12*sin(u*6.0),b=(q.y-yc)/(ban_kinh*(0.34*(1.0-u)+0.16)),s2=texture(nhieu,vec2(q.x*0.055+q.y*0.016,0.35+t*0.3)).r,v=exp(-b*b*1.5)*smoothstep(0.0,0.07,u)*(1.0-smoothstep(0.82,1.0,u))*smoothstep(0.02,0.34,lan*1.5-u*0.9)*(0.35+1.0*s2)*duoi_vut*smoothstep(0.12,0.26,t);
+	float u=clamp((q.x+ban_kinh*0.95)/(ban_kinh*2.25),0.0,1.0),yc=-ban_kinh*(0.22+1.55*pow(u,0.62))+ban_kinh*0.12*sin(u*6.0),b=(q.y-yc)/(ban_kinh*(0.40*(1.0-u)+0.20)),s2=texture(nhieu,vec2(q.x*0.055+q.y*0.016,0.35+t*0.3)).r,v=exp(-b*b*1.5)*smoothstep(0.0,0.07,u)*(1.0-smoothstep(0.82,1.0,u))*smoothstep(0.02,0.34,lan*1.5-u*0.9)*(0.55+1.1*s2)*duoi_vut*smoothstep(0.12,0.26,t);
 	k=max(k*gai,v)*hien*(1.0-smoothstep(0.58,0.92,t));o=tren(vec4(mix(giua*0.82,sang,smoothstep(0.58,1.10,k)),0.86)*min(k,1.0)*0.92,o);
 	// lõi trắng và hạt
 	vec2 c=p-vec2(-2.0,-14.0);float l=exp(-dot(c,c)/90.0)*1.3+exp(-dot(c,c)/420.0)*0.35;l*=hien*(1.0-smoothstep(0.42,0.70,t))*loi;o=cong(o,vec4(mix(mau_hat,vec3(1.0),smoothstep(0.25,0.8,l)),0.9)*min(l,1.0));
