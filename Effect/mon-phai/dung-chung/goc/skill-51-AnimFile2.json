@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Hành Vân Quyết, Câu Hồn Tĩnh · bay",
+  "goi": ["skill/51/AnimFile2"],
+  "shader": "khoi-mem",
+  "khung": 9,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-2, -19],
+  "thong_so": {
+    "ban_kinh": 112,
+    "det": 0.7,
+    "so_cum": 16,
+    "no_ra": 0.75,
+    "co_cum": 0.4,
+    "sao_lap_lanh": 1.4,
+    "toi": "#24508c",
+    "giua": "#84b8ec",
+    "sang": "#f4fcff"
+  }
+}

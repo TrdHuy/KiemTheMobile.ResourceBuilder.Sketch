@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Băng Tâm Ngọc Lăng, Kim Ngọc Mãn Đường · ra chiêu",
+  "goi": ["effect/283"],
+  "shader": "xoay-nuoc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [5, 18],
+  "thong_so": {
+    "ban_kinh": 70,
+    "nghieng": 0.68,
+    "so_canh": 4,
+    "do_xoan": 3.4,
+    "tinh_the": 5,
+    "cot_sang": 1,
+    "canh_day": 0.7,
+    "hat_sang": 1.5,
+    "toon": 0.3,
+    "toi": "#2c34a8",
+    "giua": "#6c8cf8",
+    "sang": "#e8f0ff"
+  }
+}
