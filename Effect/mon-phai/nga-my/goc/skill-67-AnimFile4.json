@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Phiêu Tuyết Xuyên Vân · nổ",
   "goi": ["skill/67/AnimFile4"],
-  "shader": "khoi-mem",
+  "shader": "cau-vanh-khoi",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-2, -2],
-  "thong_so": {
-    "ban_kinh": 82,
-    "det": 0.85,
-    "so_cum": 15,
-    "co_cum": 0.5,
-    "vong_khi": 1,
-    "sao_lap_lanh": 1.8,
-    "boc_len": 6,
-    "loi_sang": 1.2,
-    "toi": "#3c1a9c",
-    "giua": "#9c62f4",
-    "sang": "#f2e2ff"
-  }
+  "lech": [-3, -5],
+  "thong_so": {}
 }

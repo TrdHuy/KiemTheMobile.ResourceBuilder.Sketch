@@ -2,18 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Phật Quang Chiến Khí · trạng thái 2",
   "goi": ["effect/518"],
-  "shader": "hao-than",
+  "shader": "cot-mem-dai-hoa",
   "khung": 10,
   "huong": 1,
   "lap": true,
-  "o": 512,
-  "lech": [-4, 36],
-  "thong_so": {
-    "ban_kinh": 40,
-    "cao": 186,
-    "nua_rong": 34,
-    "toi": "#7c1c9c",
-    "giua": "#e068ec",
-    "sang": "#ffe6ff"
-  }
+  "o": 384,
+  "lech": [-5, -55],
+  "thong_so": {}
 }

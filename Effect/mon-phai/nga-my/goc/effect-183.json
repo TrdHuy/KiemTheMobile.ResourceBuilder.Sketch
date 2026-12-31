@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Phong Sương Toái Ảnh · ra chiêu",
   "goi": ["effect/183"],
-  "shader": "cau-khi",
-  "khung": 11,
+  "shader": "cau-tinh-van",
+  "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-2, -14],
-  "thong_so": {
-    "ban_kinh": 74,
-    "than_cau": 0.8,
-    "so_dai": 2,
-    "nga_dai": 0.3,
-    "may": 0.6,
-    "loi_chop": 0.6,
-    "manh_vang": 1,
-    "toon": 0.25,
-    "mau_dai": "#f0c8ff",
-    "toi": "#3c1a9c",
-    "giua": "#9c62f4",
-    "sang": "#f2e2ff"
-  }
+  "lech": [-3, -14],
+  "thong_so": {}
 }
