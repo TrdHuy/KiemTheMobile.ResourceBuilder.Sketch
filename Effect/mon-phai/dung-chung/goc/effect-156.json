@@ -9,19 +9,19 @@
   "o": 384,
   "lech": [4, -8],
   "thong_so": {
-    "ban_kinh": 76,
+    "ban_kinh": 108,
     "det": 0.72,
     "than_cau": 0,
     "vo_cau": 0.6,
+    "loi_chop": 0.5,
     "so_dai": 2,
     "nga_dai": 0.62,
-    "vanh_rong": 1.2,
     "may": 0,
-    "loi_chop": 0.5,
+    "vanh_rong": 1.2,
     "manh_vang": 1.2,
-    "mau_dai": "#fff6a0",
     "toi": "#8a6a04",
     "giua": "#f4dc38",
-    "sang": "#fffde0"
+    "sang": "#fffde0",
+    "mau_dai": "#fff6a0"
   }
 }

@@ -9,17 +9,16 @@
   "o": 384,
   "lech": [2, 30],
   "thong_so": {
-    "ban_kinh": 70,
+    "ban_kinh": 87,
     "no_vong": 1.2,
     "cao_cot": 92,
     "nghieng": 0.52,
-    "tu_khi": 1,
+    "than_cot": 0.9,
     "tam_tu": 112,
     "dai_luon": 1.2,
-    "than_cot": 0.9,
-    "mau_khi": "#9cd8ff",
     "toi": "#4a28a8",
     "giua": "#7cdcc0",
-    "sang": "#f0fff8"
+    "sang": "#f0fff8",
+    "mau_khi": "#9cd8ff"
   }
 }
