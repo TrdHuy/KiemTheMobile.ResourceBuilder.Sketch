@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Đoạn Hồn Thích · nổ",
+  "goi": ["skill/31/AnimFile4"],
+  "shader": "mui-ten-chum",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, -4],
+  "thong_so": {}
+}
