@@ -43,8 +43,19 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Chat | Font client đang dùng | giữ nguyên |
 | Tên nhân vật, NPC, quái, danh hiệu trên đầu | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
 | Bang hội, chức vụ, nhãn phụ trên đầu | `ChiTangBong-BangHoi` | 23 |
+| Chữ trong thẻ chi tiết vật phẩm | `ChiTangBong-The` | 27 đến 34 |
+| Tên vật phẩm, tiêu đề mục, số trong thẻ | `ChiTangBong-TheDam` | 32 đến 42 |
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
+
+`The` và `TheDam` cùng dựng từ bộ nét đứng ở `nguon/net-goc-the/`, vẽ bằng image gen theo mẫu của KiemTheMobile#447. `TheDam` là bản kéo nghiêng 9,6 độ và làm đậm bằng `font.json`, không có nét riêng. `chuan.png` ở đó là ảnh chữ chuẩn, dùng làm ảnh tham khảo khi vẽ thêm chữ.
+
+## Thẻ chi tiết vật phẩm
+
+- Hình `chung/the_*` và `chung/muc_*` gấp 1,5 lần cỡ hiện, trừ `muc_*` là 96 px cho cỡ 36. Hai tấm `the_vat_pham`, `muc_the` do `nguon/the/dung_tam.py` dựng từ `nguon/the/khung.png` và `bieu-tuong.png`; sửa ở đó rồi chạy `cat.py`.
+- Thứ tự vẽ: `the_khung`, `the_dau`, `the_vien`. Vẽ `the_vien` sau cùng để nút thắt góc nằm trên nền mực.
+- `the_hien_tai` đặt sát góc trái trên của `the_dau`; tâm dải đi qua điểm (55; 55), chữ xoay 45 độ.
+- Thỏi bạc dùng `chung/bac`, sao dùng `chung/sao_vang` và `chung/sao_trong`.
 
 ## Icon ứng dụng
 

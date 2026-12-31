@@ -20,3 +20,5 @@ ve('font.png',1480,[('Title',52,t) for t in CHU]+[('Title',60,'Hành Trang  Đ�
 if 'NhanVat' in BO.font:
     ve('font-nhan-ten.png',2400,[x for b,m in (('NhanVat',['Pfull130  LăngKhách  ThiênPhong  ĐoạnVân  ThanhVânKiếm','Đầu Lĩnh Hắc Phong  Thiên Hạ Vô Song  Lý Phú Quý','Nguyễn Thị Quỳnh Hương  Trần Đại Nghĩa  Đỗ Thế Kỷ']),('BangHoi',['[Bang hội] KtmQaBang · Bang chủ  Phó Bang  Thành viên','[Bang hội] Hoa Sơn  Lv.28  Thương Nhân  Rương Minh Giáo','Tuyệt Đỉnh Kungfu  Hỗ trợ đầy đủ  dễ đọc ở kích thước nhỏ']))
      for x in [(b,60,t) for t in CHU]+[(b,56,t) for t in m]+[(b,24,'   '.join(m[:2])),(b,24,'ế ộ ữ ỡ ẵ Ấ Ổ Đ ị ỷ   I l 1  O 0  rn m  Il1 O0 rnm')]])
+if 'The' in BO.font:
+    ve('font-the.png',2400,[x for b in ('The','TheDam') for x in [(b,60,t) for t in CHU]+[(b,56,'Yêu cầu cấp độ: 110  Ngũ hành trang bị: Thổ  +250 điểm'),(b,33,'(+4) Mỗi 5 giây hồi phục nội lực: +17 điểm  Kinh nghiệm trong thương tổn thất: +25%  100/100')]])
