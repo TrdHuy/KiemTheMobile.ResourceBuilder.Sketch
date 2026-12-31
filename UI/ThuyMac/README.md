@@ -43,12 +43,13 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Chat | Font client đang dùng | giữ nguyên |
 | Tên nhân vật, NPC, quái, danh hiệu trên đầu | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
 | Bang hội, chức vụ, nhãn phụ trên đầu | `ChiTangBong-BangHoi` | 23 |
-| Chữ trong thẻ chi tiết vật phẩm | `ChiTangBong-The` | 27 đến 34 |
-| Tên vật phẩm, tiêu đề mục, số trong thẻ | `ChiTangBong-TheDam` | 32 đến 42 |
+| Nội dung, mô tả, nhãn trong thẻ chi tiết vật phẩm | `ChiTangBong-The`, nét thường, đứng | 24 đến 34 |
+| Tiêu đề mục trong thẻ | `ChiTangBong-TheMuc`, đậm, đứng | 32 |
+| Tên vật phẩm, giá trị thuộc tính, tài phú, cường hóa, giá bán | `ChiTangBong-TheDam`, nghiêng đậm | 28 đến 42 |
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
 
-`The` và `TheDam` cùng dựng từ bộ nét đứng ở `nguon/net-goc-the/`, vẽ bằng image gen theo mẫu của KiemTheMobile#447. `TheDam` là bản kéo nghiêng 9,6 độ và làm đậm bằng `font.json`, không có nét riêng. `chuan.png` ở đó là ảnh chữ chuẩn, dùng làm ảnh tham khảo khi vẽ thêm chữ.
+Ba font thẻ vẽ bằng image gen theo mẫu của KiemTheMobile#447, mỗi dáng một bộ nét riêng: `nguon/net-goc-the/` (thường), `net-goc-the-muc/` (đậm đứng), `net-goc-the-dam/` (nghiêng đậm 9,1 độ). Cả ba cùng chiều cao chữ hoa (0,68), chữ thường (0,493), cùng `ascent` 1,17 và `descent` 0,292 nên đặt chung một dòng vẫn thẳng chân. Dấu nặng vuông; chữ số cùng bề rộng. `chuan.png` trong mỗi thư mục là ảnh chữ chuẩn, dùng làm ảnh tham khảo khi vẽ thêm chữ.
 
 ## Thẻ chi tiết vật phẩm
 
