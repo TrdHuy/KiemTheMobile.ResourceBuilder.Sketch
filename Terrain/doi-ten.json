@@ -1,0 +1,19 @@
+{
+ "vi": "KiemTheMobile#437: tên thuần Việt cho năm người dẫn chuyện tân thủ, khớp npcs.xml và SystemTasks.xml của GameServer",
+ "file": ["journal.json", "items.json"],
+ "luat": [
+  ["\\bThu Di\\b", "Dì Sương"],
+  ["Bạch Thu Lâm", "Lê Hoài Sương"],
+  ["(?<!Trung )(?<!Bạch )Thu Lâm", "Hoài Sương"],
+  ["Đi[ềể]m Tửu Thúc", "Bác Ba Nếp"],
+  ["Điềm Tửu(?! Thúc)", "Bác Ba Nếp"],
+  ["Tửu Thúc", "Bác Ba Nếp"],
+  ["(?:Lão )?Bất Động [Tt]iên [Ss]inh", "Cụ Đồ Lười"],
+  ["Bất Động(?! Minh)", "Đồ Lười"],
+  ["Hứa Sĩ Vĩ", "Phan Vĩnh Sơn"],
+  ["Sĩ Vĩ", "Vĩnh Sơn"],
+  ["\\bTiểu Thạch\\b", "Văn Núi"],
+  ["Thẩm Thiết Thạch?\\b", "Thẩm Văn Núi"],
+  ["(?<!Huyền )Thiết Thạch", "Văn Núi"]
+ ]
+}
