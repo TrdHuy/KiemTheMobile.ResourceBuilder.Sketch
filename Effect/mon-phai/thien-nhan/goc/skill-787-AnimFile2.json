@@ -2,21 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Huyễn Ảnh Truy Hồn Thương · bay",
   "goi": ["skill/787/AnimFile2"],
-  "shader": "luoi-khi",
+  "shader": "luoi-cheo",
   "khung": 4,
   "huong": 16,
   "lap": true,
   "o": 256,
   "lech": [0, 14],
-  "thong_so": {
-    "nua_cao": 44,
-    "day_luoi": 30,
-    "do_cong": 0.9,
-    "dai_duoi": 70,
-    "duoi_khi": 0.6,
-    "tan_lua": 1.6,
-    "toi": "#8a5a08",
-    "giua": "#ffd22c",
-    "sang": "#fffbd0"
-  }
+  "thong_so": {}
 }

@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Hàng Long Bất Vũ, Hóa Kình Quyết · ra chiêu",
+  "goi": ["effect/156"],
+  "shader": "cau-khi",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, -8],
+  "thong_so": {
+    "ban_kinh": 108,
+    "det": 0.72,
+    "than_cau": 0,
+    "vo_cau": 0.6,
+    "loi_chop": 0.5,
+    "so_dai": 2,
+    "nga_dai": 0.62,
+    "may": 0,
+    "vanh_rong": 1.2,
+    "manh_vang": 1.2,
+    "toi": "#8a6a04",
+    "giua": "#f4dc38",
+    "sang": "#fffde0",
+    "mau_dai": "#fff6a0"
+  }
+}

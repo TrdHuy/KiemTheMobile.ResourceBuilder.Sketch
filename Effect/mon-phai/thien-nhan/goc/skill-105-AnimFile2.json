@@ -2,14 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Thiên Ngoại Lưu Tinh · bay",
   "goi": ["skill/105/AnimFile2"],
-  "shader": "sao-lua",
+  "shader": "thien-thach",
   "khung": 6,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [-4, 26],
-  "thong_so": {
-    "ban_kinh": 17,
-    "dai_duoi": 175
-  }
+  "lech": [-4, -60],
+  "thong_so": {}
 }

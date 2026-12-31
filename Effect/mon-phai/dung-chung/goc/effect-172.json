@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Tang Hồn Đinh, Bách Độc Xuyên Tâm · ra chiêu",
+  "goi": ["effect/172"],
+  "shader": "nhan-doc",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, -24],
+  "thong_so": {}
+}
