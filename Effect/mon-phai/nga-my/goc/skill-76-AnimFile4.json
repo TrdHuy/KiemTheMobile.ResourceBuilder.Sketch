@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Phật Âm Chiến Ý · nổ",
   "goi": ["skill/76/AnimFile4"],
-  "shader": "tinh-van",
+  "shader": "long-xoay-tia",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
   "lech": [1, -12],
-  "thong_so": {
-    "ban_kinh": 84,
-    "nghieng": 0.95,
-    "so_canh": 9,
-    "do_xoan": 2.4,
-    "vien_tia": 1.2,
-    "sao_nhon": 1.2,
-    "vao_ra": 1,
-    "toon": 0.15,
-    "toi": "#7c1c9c",
-    "giua": "#e068ec",
-    "sang": "#ffe6ff"
-  }
+  "thong_so": {}
 }

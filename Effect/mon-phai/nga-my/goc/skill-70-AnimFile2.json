@@ -2,22 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Tứ Tượng Đồng Quy · bay",
   "goi": ["skill/70/AnimFile2"],
-  "shader": "kiem-bay",
-  "vat": "kiem",
+  "shader": "dan-tieu-khi",
   "khung": 4,
   "huong": 16,
   "lap": true,
   "o": 256,
-  "lech": [0, -18],
-  "thong_so": {
-    "dai_kiem": 74,
-    "so_kiem": 3,
-    "gian_ngang": 15,
-    "so_le": 24,
-    "vien": 0.1,
-    "hao_quang": 1.6,
-    "toi": "#241ca0",
-    "giua": "#6a78fa",
-    "sang": "#e6ecff"
-  }
+  "lech": [0, -19],
+  "thong_so": {}
 }

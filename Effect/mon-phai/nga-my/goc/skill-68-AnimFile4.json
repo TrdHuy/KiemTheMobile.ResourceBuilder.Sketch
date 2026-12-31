@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Từ Hàng Phổ Độ · nổ",
   "goi": ["skill/68/AnimFile4"],
-  "shader": "kinh-van",
+  "shader": "cot-u-vong-chu",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [0, 36],
-  "thong_so": {
-    "ban_kinh": 52,
-    "nghieng": 0.6,
-    "so_tru": 3,
-    "cao_tru": 92,
-    "cot_sang": 1.2,
-    "vong_nam": 0.8,
-    "so_sao": 0,
-    "bui_sang": 1.4,
-    "vao_ra": 1,
-    "toi": "#241ca0",
-    "giua": "#6a78fa",
-    "sang": "#e6ecff"
-  }
+  "lech": [0, -14],
+  "thong_so": {}
 }

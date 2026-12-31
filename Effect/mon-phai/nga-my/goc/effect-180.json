@@ -2,24 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Phiêu Tuyết Xuyên Vân · ra chiêu",
   "goi": ["effect/180"],
-  "shader": "bong-khi",
-  "khung": 11,
+  "shader": "vanh-co-sao",
+  "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 384,
   "lech": [-4, -6],
-  "thong_so": {
-    "ban_kinh": 58,
-    "so_bong": 6,
-    "co_bong": 0.78,
-    "ruot": 1,
-    "chop_sao": 1.1,
-    "sao": 1.6,
-    "vao_ra": 1,
-    "toon": 0.2,
-    "mau_hai": "#d45cf0",
-    "toi": "#2c1c9c",
-    "giua": "#7a5cf4",
-    "sang": "#f0e6ff"
-  }
+  "thong_so": {}
 }

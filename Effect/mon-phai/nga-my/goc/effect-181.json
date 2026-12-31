@@ -2,25 +2,11 @@
   "phien_ban": 1,
   "ten": "Nga My · Từ Hàng Phổ Độ · ra chiêu",
   "goi": ["effect/181"],
-  "shader": "sen-toa",
-  "vat": "hoa-sen",
+  "shader": "sen-no-cot",
   "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [4, 14],
-  "thong_so": {
-    "cao_vat": 104,
-    "ban_kinh": 66,
-    "vao_ra": 1,
-    "cot_sang": 1.2,
-    "tia_dung": 1.4,
-    "cao_cot": 140,
-    "do_ro": 0.8,
-    "vien": 0.2,
-    "mau_vong": "#a868f4",
-    "toi": "#7c1c9c",
-    "giua": "#e068ec",
-    "sang": "#ffe6ff"
-  }
+  "lech": [3, -28],
+  "thong_so": {}
 }
