@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thừa Long Quyết · bay",
+  "goi": ["skill/164/AnimFile2"],
+  "shader": "chuy-vang-bay",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -14],
+  "thong_so": {}
+}

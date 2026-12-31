@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Đoạn Hồn Thích · ra chiêu",
+  "goi": ["effect/159"],
+  "shader": "cot-no-bui",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -3],
+  "thong_so": {}
+}

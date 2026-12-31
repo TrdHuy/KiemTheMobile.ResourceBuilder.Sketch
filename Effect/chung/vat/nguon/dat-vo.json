@@ -1,0 +1,26 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo skill/106/AnimFile2: hai hố vỡ ở nửa trên, 12 cụm lửa văng xếp 6 x 2 ở nửa dưới; cắt nguyên tấm thành một khuôn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet of separate objects on a black background. NO grid lines, NO text, NO numbers, NO watermark. No object may touch another object or the sheet border; leave at least 24 pixels of pure black between objects.",
+    "Layout. Top half of the sheet (y 0 to 512): exactly 2 large objects side by side, one centered in the left half, one centered in the right half. Bottom half (y 512 to 1024): exactly 12 small objects in a strict grid of 6 columns by 2 rows, each cell 256x256, object centered and filling about 75 percent of its cell.",
+    "Purpose: grayscale relief mask for a wuxia game's meteor impact spell; a shader will colorize it. Style: clean semi-toon 3D render look, crisp confident shapes, strong depth, key light from the upper right, a few large well-designed forms that still read when shrunk to one quarter size, no noise.",
+    "Strictly neutral grayscale only. Background: perfectly flat pure black #000000, no ground plane, no glow, no smoke, no dust, no shadow, no particles.",
+    "TOP, two impact craters smashed into flat ground, seen from a high three-quarter game camera about 40 degrees above the horizon, so everything lies flat on the ground and is foreshortened: wider than tall by about 1.7 to 1. Each has a shallow bowl with broken stepped floor, chunks of cracked rock inside, and a jagged saw-tooth broken lip. From the lip, 11 to 14 fissures run outward over the ground in all directions like a shattered plate: each fissure is a wide wedge where it leaves the crater, tapers to a needle point, bends in sharp angular zigzags and forks once or twice into thinner branches; lengths clearly uneven, the longest about as long as the crater radius. IMPORTANT: draw the fissures themselves as solid light gray shapes (their inside is light gray with a slightly darker edge line), all firmly attached to the crater, and do NOT draw any ground surface between them: between fissures there is only pure black background. The crater floor uses dark to middle gray, never darker than 15 percent gray; the broken lip is light gray to white.",
+    "Left crater: the main impact, big, regular, with fissures all around. Right crater: a rougher secondary burst, more irregular outline, bowl longer on one side, fewer but thicker fissures.",
+    "BOTTOM, 12 different clumps of burning debris thrown up by the explosion, matching the flying pieces in goc.png: each is a soft torn tongue of fire wrapped around a small lump, like a curled flame petal or a burning rag of lava, with a bright white core, smooth gray folds, and one ragged tail trailing downward. Rounded flowing silhouettes with a few pointed flame tips. Not polygons, not crystals, not paper scraps, not rocks with flat facets. Vary them: 4 broad and curled, 4 long and streaked, 4 small and compact.",
+    "goc.png shows two enlarged frames of the small blurry original; keep the character of its crater, cracks and fire clumps, but draw them properly and beautifully.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "dat-vo",
+      "mo_ta": "Hai hố đất vỡ có vết nứt tỏa và 12 cụm lửa văng",
+      "cat": [0, 0, 1536, 1024],
+      "khung": [768, 512],
+      "cao": 482,
+      "ca_manh": true
+    }
+  ]
+}

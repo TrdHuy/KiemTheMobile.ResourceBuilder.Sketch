@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Vân Long Kích · bay",
+  "goi": ["skill/100/AnimFile2"],
+  "shader": "mui-lao",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 512,
+  "lech": [0, -19],
+  "thong_so": {}
+}

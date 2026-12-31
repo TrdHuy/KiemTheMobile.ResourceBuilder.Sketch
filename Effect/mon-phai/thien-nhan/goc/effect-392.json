@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Nhẫn · Phi Hồng Vô Tích · trạng thái",
+  "goi": ["effect/392"],
+  "shader": "vanh-lua-ho",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [0, 20],
+  "thong_so": {}
+}
