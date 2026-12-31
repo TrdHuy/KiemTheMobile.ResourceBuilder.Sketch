@@ -73,7 +73,7 @@ def kiem(d, q, hinh):
 
 
 if __name__ == '__main__':
-    tep = Path(sys.argv[1]) if len(sys.argv) > 1 else UI / 'huong-dan/tutorial.json'
+    tep = Path(sys.argv[1]) if len(sys.argv) > 1 else UI / 'ThuyMac/asset/huong-dan/tutorial.json'
     q = json.loads((UI / 'huong-dan/quy-uoc.json').read_bytes())
     hinh = set(json.loads((UI / 'quy-uoc/mon.json').read_bytes())['nhom']['nguoi-dan'])
     d = json.loads(tep.read_bytes())

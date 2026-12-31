@@ -10,7 +10,7 @@ D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D.parent / 'cong-cu'))
 from huong_dan import kiem
 
-KB, Q = (json.loads((D / f'{t}.json').read_bytes()) for t in ('tutorial', 'quy-uoc'))
+KB, Q = (json.loads(p.read_bytes()) for p in (D.parent / 'ThuyMac/asset/huong-dan/tutorial.json', D / 'quy-uoc.json'))
 HINH = {'hd_bach_thu_lam_1', 'hd_tho_san'}
 
 

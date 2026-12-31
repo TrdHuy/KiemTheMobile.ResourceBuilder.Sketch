@@ -1,6 +1,6 @@
 # Hướng dẫn người mới
 
-`tutorial.json` là kịch bản hướng dẫn của KiemTheMobile#437: hiện câu nào, lúc nào, chỉ vào đâu. Sửa file này là đổi hướng dẫn, không phải build lại client.
+[`tutorial.json`](../ThuyMac/asset/huong-dan/tutorial.json) là kịch bản hướng dẫn của KiemTheMobile#437: hiện câu nào, lúc nào, chỉ vào đâu. Sửa file này là đổi hướng dẫn, không phải build lại client. File nằm cạnh hình của nhóm `huong-dan` nên CI đóng cả hai vào `ui/huong-dan.zip`.
 
 - Mỗi khung hình chỉ hiện một bước. Guide đứng trước thắng guide đứng sau, bước đứng trước thắng bước đứng sau.
 - `when`: đủ tất cả thì được hiện. `done`: đủ một điều kiện là xong một lần. `times`: xong bao nhiêu lần thì thôi, `0` là nhắc mãi.
