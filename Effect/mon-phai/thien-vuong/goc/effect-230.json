@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Hành Vân Quyết · ra chiêu",
+  "goi": ["effect/230"],
+  "shader": "cot-to-sang",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-3, -8],
+  "thong_so": {}
+}

@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiên Vương · Thiên Vương Chiến Ý · trạng thái 2",
+  "goi": ["effect/501"],
+  "shader": "vanh-lua-tinh-the",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -109],
+  "thong_so": {}
+}
