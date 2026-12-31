@@ -2,23 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Liệt Hỏa Tình Thiên · nổ",
   "goi": ["skill/97/AnimFile4"],
-  "shader": "dam-lua",
+  "shader": "lua-nut-dat",
   "khung": 11,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [3, 22],
-  "thong_so": {
-    "nua_rong": 44,
-    "cao": 128,
-    "bung_len": 1,
-    "tam_dat": 2.1,
-    "quang_dat": 1.1,
-    "nut_dat": 1.4,
-    "vanh_quet": 1,
-    "thuon": 0.7,
-    "toi": "#a81a08",
-    "giua": "#ff5a1c",
-    "sang": "#ffe09a"
-  }
+  "lech": [3, -25],
+  "thong_so": {}
 }

@@ -2,18 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Phi Hồng Vô Tích · trạng thái",
   "goi": ["effect/392"],
-  "shader": "vong-lua",
+  "shader": "vanh-lua-ho",
   "khung": 10,
   "huong": 1,
   "lap": true,
   "o": 384,
-  "lech": [0, 34],
-  "thong_so": {
-    "vao_ra": 0,
-    "ban_kinh": 62,
-    "cao_lua": 84,
-    "toi": "#a05c08",
-    "giua": "#ffd028",
-    "sang": "#fffbc0"
-  }
+  "lech": [0, 20],
+  "thong_so": {}
 }

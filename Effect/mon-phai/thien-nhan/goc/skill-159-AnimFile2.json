@@ -2,22 +2,11 @@
   "phien_ban": 1,
   "ten": "Thiên Nhẫn · Hỏa Liên Phần Hoa · bay",
   "goi": ["skill/159/AnimFile2"],
-  "shader": "vat-dung",
-  "vat": "hoa-sen",
-  "khung": 10,
+  "shader": "ho-coc",
+  "khung": 8,
   "huong": 1,
   "lap": false,
   "o": 384,
   "lech": [-6, 38],
-  "thong_so": {
-    "vao_ra": 0,
-    "cao_vat": 92,
-    "hao_quang": 1.5,
-    "so_nan": 14,
-    "vong_dat": 0.8,
-    "bui_sang": 1.2,
-    "toi": "#8c3c08",
-    "giua": "#f49a28",
-    "sang": "#ffeab0"
-  }
+  "thong_so": {}
 }

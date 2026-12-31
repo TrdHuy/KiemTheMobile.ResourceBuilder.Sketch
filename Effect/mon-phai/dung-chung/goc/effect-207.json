@@ -1,0 +1,12 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Tung Hạc Công, Thôi Sơn Điền Hải · ra chiêu",
+  "goi": ["effect/207"],
+  "shader": "canh-lua",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, 8],
+  "thong_so": {}
+}

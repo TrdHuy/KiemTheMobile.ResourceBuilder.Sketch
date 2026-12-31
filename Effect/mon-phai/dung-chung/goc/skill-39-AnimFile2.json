@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Hồi Phong Lạc Nhạn, Truy Tâm Tiễn · bay",
+  "goi": ["skill/39/AnimFile2"],
+  "shader": "vat-bay",
+  "vat": "mui-ten",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -22],
+  "thong_so": {
+    "dai_vat": 84,
+    "dai_duoi": 0.9,
+    "rong_duoi": 0.13,
+    "hao_quang": 1.2,
+    "toi": "#0a5a14",
+    "giua": "#38d048",
+    "sang": "#e0ffd0"
+  }
+}

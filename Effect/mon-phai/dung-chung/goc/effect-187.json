@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Bích Hải Triều Sinh, Sơ Ảnh · ra chiêu",
+  "goi": ["effect/187"],
+  "shader": "song-nuoc",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, 16],
+  "thong_so": {
+    "ban_kinh": 80
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Dùng chung · Phá Giới Đao Pháp, Hoành Hành Vô Kỵ · ra chiêu",
+  "goi": ["effect/152"],
+  "shader": "cot-khi",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 36],
+  "thong_so": {
+    "ban_kinh": 90,
+    "no_vong": 1.25,
+    "cao_cot": 96,
+    "nghieng": 0.52,
+    "than_cot": 0.5,
+    "tu_khi": 0,
+    "dai_luon": 0.8,
+    "bat_giac_": 1.3,
+    "toi": "#a84808",
+    "giua": "#ffa030",
+    "sang": "#fff0c8",
+    "mau_khi": "#ffa030"
+  }
+}
