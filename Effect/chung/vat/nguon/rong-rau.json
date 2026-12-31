@@ -1,0 +1,72 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "kich_thuoc": [1536, 1024],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 2 rows of equal 512x512 cells. Cells 1 to 5 (reading order) hold the SAME dragon head seen from five camera angles; cell 6 stays empty.",
+    "poses.png shows the small blurry original in exactly the same cells. Copy the flight direction, tilt and view of each cell faithfully. The flame trail and the glow behind the head are effects: do NOT draw them.",
+    "The subject: a slender Chinese dragon head flying at high speed, built from many fine flowing golden threads and strands swept backward like a comet: small elegant snout, closed jaws, long thread-like mane hugging the head and streaming backward, TWO long straight bright antlers swept back and up, and TWO long thin curling whiskers that reach FORWARD beyond the snout with a small hook at the tip. The mane ends in thin pointed strands. No legs, no claws, no body.",
+    "Same design, same size and same drawing scale in all cells: the head with its mane is about 330 pixels long when seen from the side. Camera looks down from above at about 45 degrees.",
+    "Rendering: clean semi-toon 3D look, crisp silhouette, strong sculpted volume, dark gray shadow, light gray, near white highlight, key light from the upper right. Everything strictly NEUTRAL GRAYSCALE, every part at least 35 percent gray EXCEPT the two antlers and the two whiskers, which are flat pure BLUE #0000FF (whiskers about 8 pixels thick). Background perfectly flat pure black #000000: no ground, no shadow, no glow, no particles, no fire, no smoke. Nothing may touch or cross a cell border. NO grid lines, NO text, NO watermark.",
+    "Cells in reading order, the snout always points along the flight direction:",
+    "1. flying toward the viewer, snout points straight DOWN: head seen from the front-top, perfectly symmetric, both horns and both sides visible",
+    "2. flying toward the LOWER RIGHT, snout points to the lower right (about 40 degrees below horizontal): three-quarter front view",
+    "3. flying to the RIGHT, snout points exactly RIGHT: clean side profile, horizontal",
+    "4. flying away to the UPPER RIGHT, snout points to the upper right (about 40 degrees above horizontal): three-quarter back view, seen from behind and above",
+    "5. flying away, snout points straight UP: head seen from the back-top, perfectly symmetric, no eyes visible",
+    "poses.png là hướng 0, 14, 12, 10, 8 của skill/91/AnimFile2 phóng lớn."
+  ],
+  "o": [264, 264],
+  "dang": 1,
+  "noi_gay": false,
+  "hang": [
+    {
+      "tam": "rong-rau.png",
+      "o_dau": 0,
+      "dat": [
+        [33, 49, 198]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "lat": 7
+    },
+    {
+      "lat": 6
+    },
+    {
+      "lat": 5
+    },
+    {
+      "tam": "rong-rau.png",
+      "o_dau": 4,
+      "dat": [
+        [33, 19, 198]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "rong-rau.png",
+      "o_dau": 3,
+      "dat": [
+        [43, 31, 212]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "rong-rau.png",
+      "o_dau": 2,
+      "dat": [
+        [22, 13, 224]
+      ],
+      "bat_dau": 0
+    },
+    {
+      "tam": "rong-rau.png",
+      "o_dau": 1,
+      "dat": [
+        [29, 35, 212]
+      ],
+      "bat_dau": 0
+    }
+  ]
+}

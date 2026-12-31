@@ -2,23 +2,13 @@
   "phien_ban": 1,
   "ten": "Cái Bang · Bổng Đả Ác Cẩu · ra chiêu",
   "goi": ["effect/199"],
-  "shader": "dai-xoay",
+  "shader": "quet-gay",
   "khung": 12,
   "huong": 1,
   "lap": false,
-  "o": 512,
+  "o": 1024,
   "lech": [0, -20],
   "thong_so": {
-    "ban_kinh": 140,
-    "nghieng": 0.6,
-    "so_dai": 5,
-    "lech_mat": 0.1,
-    "be_rong": 0.1,
-    "duoi": 0.8,
-    "vong_nen": 1.2,
-    "bui_sang": 1,
-    "toi": "#b43c04",
-    "giua": "#ffa028",
-    "sang": "#fff2c0"
+    "dai_khi": 0.8
   }
 }
