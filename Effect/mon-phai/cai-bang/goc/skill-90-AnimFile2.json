@@ -9,7 +9,10 @@
   "lap": true,
   "o": 384,
   "lech": [0, 0],
+  "hat_giong": 48,
   "thong_so": {
+    "co_dau": 1.55,
+    "mui": 58,
     "dai_lua": 176
   }
 }
