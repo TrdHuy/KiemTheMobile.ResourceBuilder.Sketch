@@ -1,0 +1,3 @@
+version: 3
+action: RangeWDie
+source: ../../armor00/actions/RangeWDie.legacy-adapter.yml

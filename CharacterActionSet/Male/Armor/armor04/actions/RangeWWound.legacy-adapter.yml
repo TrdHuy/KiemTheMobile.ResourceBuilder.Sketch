@@ -1,0 +1,3 @@
+version: 3
+action: RangeWWound
+source: ../../armor00/actions/RangeWWound.legacy-adapter.yml

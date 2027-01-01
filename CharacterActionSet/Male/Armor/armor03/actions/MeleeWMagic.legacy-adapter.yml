@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWMagic
+source: ../../armor00/actions/MeleeWMagic.legacy-adapter.yml

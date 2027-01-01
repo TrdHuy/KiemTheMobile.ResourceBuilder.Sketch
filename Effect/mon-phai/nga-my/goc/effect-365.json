@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Quang Chiến Khí · ra chiêu",
+  "goi": ["effect/365"],
+  "shader": "sen-toa",
+  "vat": "phat",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, -14],
+  "thong_so": {
+    "cao_vat": 142,
+    "do_ro": 0.86,
+    "ban_kinh": 70,
+    "ha_vong": 52,
+    "so_nan": 18,
+    "vao_ra": 1,
+    "toi": "#8c2890",
+    "giua": "#e880d8",
+    "sang": "#fff0e0",
+    "mau_vong": "#b468f0",
+    "toon": 1,
+    "vien": 0.76,
+    "do_nghieng": 1.06
+  }
+}

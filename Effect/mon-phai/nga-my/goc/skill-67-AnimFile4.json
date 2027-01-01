@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phiêu Tuyết Xuyên Vân · nổ",
+  "goi": ["skill/67/AnimFile4"],
+  "shader": "cau-vanh-khoi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-3, -5],
+  "thong_so": {
+    "vien": 0
+  }
+}

@@ -1,0 +1,3 @@
+version: 3
+action: RideNormalStand
+source: ../../armor00/actions/RideNormalStand.legacy-adapter.yml

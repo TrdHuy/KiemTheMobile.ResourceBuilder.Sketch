@@ -1,0 +1,3 @@
+version: 3
+action: RangeWFightStand
+source: ../../armor00/actions/RangeWFightStand.legacy-adapter.yml

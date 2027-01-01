@@ -53,6 +53,8 @@ def kiem(d, q, hinh):
                 dieu_kien(x, f'{ten}.when')
             for x in s['done']:
                 dieu_kien(x, f'{ten}.done', True)
+            if any(x.get('is') == 'started' for x in s['done']):
+                loi.append(f'{ten}: started chỉ dùng trong when')
             if not s['when'] or not s['done']:
                 loi.append(f'{ten}: when và done không được rỗng')
             if s['speaker'] and s['speaker'] not in d['speakers']:

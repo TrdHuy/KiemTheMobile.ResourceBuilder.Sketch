@@ -67,8 +67,20 @@ class AdapterTests(unittest.TestCase):
             (model.parent / name).write_text(name)
         own = model.with_name("legacy-adapter.yml")
         own.write_text("version: 3\nbase: armor00  # dùng lại dáng\n")
-        self.assertEqual(adapter_files(model, "FreeRun"), [own, self.shared, self.pose])
-        self.assertEqual(adapter_files(model, "JumpFly"), [own, self.shared])
+        with self.assertRaisesRegex(ValueError, "armor01 thiếu actions/FreeRun"):
+            adapter_files(model, "FreeRun")
+        link = model.parent / "actions/FreeRun.legacy-adapter.yml"
+        link.write_text("version: 3\naction: FreeRun\nsource: ../../armor00/actions/FreeRun.legacy-adapter.yml\n")
+        self.assertEqual(adapter_files(model, "FreeRun"), [own, self.shared, link, self.pose])
+        jump = link.with_name("JumpFly.legacy-adapter.yml")
+        jump.write_text(link.read_text().replace("FreeRun", "JumpFly"))
+        with self.assertRaisesRegex(ValueError, "không có ở armor00"):
+            adapter_files(model, "JumpFly")
+        # Tệp riêng dùng thẳng, không kéo theo tệp của model gốc.
+        jump.write_text("version: 3\naction: JumpFly\nfk: {}\n")
+        self.assertEqual(adapter_files(model, "JumpFly"), [own, self.shared, jump])
+        self.assertEqual(select(model, {self.pose.with_name(jump.name)}), [])
+        self.assertEqual(select(model, {link}), ["FreeRun"])
         self.assertEqual(variant(model, "FreeRun"), "legacy")
         # Sửa adapter gốc thì model kế thừa cũng phải dựng lại.
         self.assertEqual(select(model, {self.pose}), ["FreeRun"])

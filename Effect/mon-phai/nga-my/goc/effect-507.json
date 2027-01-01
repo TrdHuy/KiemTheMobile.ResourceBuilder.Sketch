@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Thanh Âm Phạn Xướng · trạng thái 2",
+  "goi": ["effect/507"],
+  "shader": "dia-gon-vong",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 38],
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
+}

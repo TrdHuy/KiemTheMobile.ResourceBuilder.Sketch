@@ -414,6 +414,30 @@ class MapSwapTests(Fixture):
         with self.assertRaisesRegex(SystemExit, "không có câu nào khớp"):
             self.export(run="6")
 
+    def test_herb_sources(self):
+        """Terrain/doi-ten.json thật: mười dược liệu quý ghi nguồn rơi (KiemTheMobile#473), món khác giữ nguyên, chạy lại không đổi thêm."""
+        rules = json.loads((Path(__file__).resolve().parents[3] / "Terrain/doi-ten.json").read_text(encoding="utf-8"))
+        rules["luat"] = [rule for rule in rules["luat"] if " quý" in rule[0]]
+        tail = "<enter><color=gold>Có thể gia công thành Bột {} bằng kỹ năng sống [gia công thuốc].<color>"
+        herbs = [(kind, name, level) for level, *names in (
+            ("dưới cấp 30", "kết cánh", "kim ngân hoa"), ("cấp 30 đến 49", "bối mẫu", "tử thảo"), ("cấp 50 đến 69", "chu quả", "hạ cô thảo"),
+            ("cấp 70 đến 89", "trùng thảo", "đại hoàng"), ("cấp 90 trở lên", "tuyết liên", "bạch long tu"))
+            for kind, name in zip(("Dược liệu", "Thuốc"), names)]
+        others = [f"{kind} quý{end}" for kind in ("Dược liệu", "Thuốc") for end in ("", ".", ", trị được nhiều bệnh nan y.", "." + tail.format("khác"))]
+        text = lambda rows: {str(i): {"Intro": row} for i, row in enumerate([*rows, *others])}
+        self.game = {"journal.json": dumps({"1": others}), **self.game, "items.json": dumps(text(f"{k} quý." + tail.format(n) for k, n, _ in herbs))}
+        self.declare(None)
+        self.commit(self.world())
+        (self.root / "Terrain/doi-ten.json").write_text(json.dumps(rules))
+        self.assertEqual(len(rules["luat"]), 10)
+        self.assertIn("10 câu trong `base/world.zip`, 0 tên", self.export())
+        before, after = (entries(self.show("base/world.zip", ref)) for ref in ("godot", "sketch/map-1"))
+        self.assertEqual(json.loads(after["items.json"][0]), text(f"{k} quý, rơi từ quái Tinh Anh, Thủ Lĩnh {s}." + tail.format(n) for k, n, s in herbs))
+        self.assertEqual({n for n in before if before[n] != after[n]}, {"items.json"})
+        self.merge("sketch/map-1")
+        self.export(run="2")
+        self.assertEqual(self.pulls, [])
+
     def test_rename_on_map(self):
         """Tên trong bảng Bản Đồ: lưới cũ của map được thay và lưới của map khác đều theo tên mới, nguồn ở Sketch đã sửa thẳng."""
         self.game["journal.json"] = dumps({"1": "Gặp Lão Tạ"})

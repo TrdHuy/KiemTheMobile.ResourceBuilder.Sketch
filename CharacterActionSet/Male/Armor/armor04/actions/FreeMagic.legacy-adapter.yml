@@ -1,0 +1,3 @@
+version: 3
+action: FreeMagic
+source: ../../armor00/actions/FreeMagic.legacy-adapter.yml

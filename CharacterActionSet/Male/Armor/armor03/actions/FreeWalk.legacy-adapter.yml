@@ -1,0 +1,3 @@
+version: 3
+action: FreeWalk
+source: ../../armor00/actions/FreeWalk.legacy-adapter.yml

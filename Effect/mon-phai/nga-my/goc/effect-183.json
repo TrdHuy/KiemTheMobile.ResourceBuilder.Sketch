@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phong Sương Toái Ảnh · ra chiêu",
+  "goi": ["effect/183"],
+  "shader": "cau-tinh-van",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-3, -14],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.26,
+    "do_duc": 0.51,
+    "do_sang": 1.29,
+    "do_ruc": 0.67
+  }
+}

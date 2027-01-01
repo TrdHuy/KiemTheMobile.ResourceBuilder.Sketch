@@ -1,5 +1,5 @@
 {
- "vi": "KiemTheMobile#437: tên thuần Việt cho năm người dẫn chuyện tân thủ, khớp npcs.xml và SystemTasks.xml của GameServer",
+ "vi": "KiemTheMobile#437: tên thuần Việt cho năm người dẫn chuyện tân thủ, khớp npcs.xml và SystemTasks.xml của GameServer. KiemTheMobile#473: nguồn rơi của mười dược liệu quý, khớp stuffitem.xml của Extension",
  "file": ["journal.json", "items.json"],
  "luat": [
   ["\\bThu Di\\b", "Dì Sương"],
@@ -14,6 +14,16 @@
   ["Sĩ Vĩ", "Vĩnh Sơn"],
   ["\\bTiểu Thạch\\b", "Văn Núi"],
   ["Thẩm Thiết Thạch?\\b", "Thẩm Văn Núi"],
-  ["(?<!Huyền )Thiết Thạch", "Văn Núi"]
+  ["(?<!Huyền )Thiết Thạch", "Văn Núi"],
+  ["^Dược liệu quý\\.(?=<enter>.*thành Bột kết cánh bằng)", "Dược liệu quý, rơi từ quái Tinh Anh, Thủ Lĩnh dưới cấp 30."],
+  ["^Thuốc quý\\.(?=<enter>.*thành Bột kim ngân hoa bằng)", "Thuốc quý, rơi từ quái Tinh Anh, Thủ Lĩnh dưới cấp 30."],
+  ["^Dược liệu quý\\.(?=<enter>.*thành Bột bối mẫu bằng)", "Dược liệu quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 30 đến 49."],
+  ["^Thuốc quý\\.(?=<enter>.*thành Bột tử thảo bằng)", "Thuốc quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 30 đến 49."],
+  ["^Dược liệu quý\\.(?=<enter>.*thành Bột chu quả bằng)", "Dược liệu quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 50 đến 69."],
+  ["^Thuốc quý\\.(?=<enter>.*thành Bột hạ cô thảo bằng)", "Thuốc quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 50 đến 69."],
+  ["^Dược liệu quý\\.(?=<enter>.*thành Bột trùng thảo bằng)", "Dược liệu quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 70 đến 89."],
+  ["^Thuốc quý\\.(?=<enter>.*thành Bột đại hoàng bằng)", "Thuốc quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 70 đến 89."],
+  ["^Dược liệu quý\\.(?=<enter>.*thành Bột tuyết liên bằng)", "Dược liệu quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 90 trở lên."],
+  ["^Thuốc quý\\.(?=<enter>.*thành Bột bạch long tu bằng)", "Thuốc quý, rơi từ quái Tinh Anh, Thủ Lĩnh cấp 90 trở lên."]
  ]
 }
