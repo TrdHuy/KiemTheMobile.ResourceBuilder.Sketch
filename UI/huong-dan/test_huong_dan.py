@@ -26,6 +26,10 @@ def dung(x, s):
         ok = s.get('nv', (0, ''))[1] == 'ready'
     elif k == 'panel':
         ok = s.get('bang') == x['name']
+    elif k in ('product', 'started'):
+        ok = s.get(k) == x[{'product': 'id', 'started': 'name'}[k]]
+    elif k == 'item':
+        ok = x['id'] in s.get('tui', ())
     elif k == 'map':
         ok = s.get('map', 6) == x['id']
     elif k in ('idle', 'moved', 'level'):
@@ -141,6 +145,51 @@ class ChuoiTanThu(unittest.TestCase):
         for g in KB['guides']:
             if g['newcomer']:
                 self.assertTrue(any(dung(x, dict(level=30)) for x in g['stop']), g['id'])
+
+    def test_day_che_tao(self):
+        """Nhiệm vụ 144, 145 (KiemTheMobile#465): mua khoáng, luyện thỏi, rèn kiếm, trả; nguyên liệu mất thì nhắc mua lại."""
+        c, xong = Chay(), {136, 143}
+        di = [('offered', (), None, 'che-nhan-144'), ('offered', (), 'dialogue', 'che-bang-144-offered'),
+              ('taken', (), None, 'che-mua-gap'), ('taken', (), 'dialogue', 'che-mua-dong'), ('taken', (), 'shop', 'che-mua-mon'),
+              ('taken', (2384,), 'shop', 'che-thoi-mo'), ('taken', (2384,), 'crafting', 'che-thoi'),
+              ('ready', (2385,), 'crafting', 'che-tra-144'), ('ready', (2385,), 'dialogue', 'che-bang-144-ready')]
+        for tt, tui, bang, doi in di:
+            with self.subTest(buoc=doi):
+                self.assertEqual(c.buoc(nv=(144, tt), loai=10, tui=tui, bang=bang, xong=xong, level=40), doi)
+        xong = xong | {144}
+        for tt, tui, bang, doi in [('offered', (2385,), None, 'che-nhan-145'), ('offered', (2385,), 'dialogue', 'che-bang-145-offered'),
+                                   ('taken', (2385,), None, 'che-kiem-mo'), ('taken', (2385,), 'crafting', 'che-kiem'),
+                                   ('ready', (3787,), 'crafting', 'che-tra-145')]:
+            with self.subTest(buoc=doi):
+                self.assertEqual(c.buoc(nv=(145, tt), loai=10, tui=tui, bang=bang, xong=xong, level=40), doi)
+        self.assertIsNone(c.buoc(nv=(146, 'offered'), xong=xong | {145}, level=40))
+
+    def test_nut_huong_dan_che_tao(self):
+        """Nút Hướng dẫn trong Kỹ Năng Sống: làm theo từ đầu tới lúc ra thỏi, đóng bảng giữa chừng thì vẫn chỉ tiếp được."""
+        con = next(g for g in KB['guides'] if g['id'] == 'lam-theo-che-tao')['steps']
+        dang = None
+        for bang, tui, mon, them, doi in [
+                ('crafting', (), 0, {}, 'lam-gia-cong'), ('crafting', (), 0, {'read': 1}, 'lam-che-tao'),
+                ('crafting', (), 0, {'read': 1}, 'lam-chon'), ('crafting', (), 2385, {}, 'lam-nguyen-lieu'),
+                ('crafting', (), 2385, {'read': 1}, 'lam-dong'), (None, (), 0, {}, 'lam-toi-tiem'),
+                ('crafting', (), 2385, {}, 'lam-dong'), (None, (), 0, {}, 'lam-toi-tiem'),
+                ('dialogue', (), 0, {}, 'lam-hoi-mua'), (None, (), 0, {}, 'lam-toi-tiem'),
+                ('dialogue', (), 0, {}, 'lam-hoi-mua'), ('shop', (), 0, {}, 'lam-mua'),
+                ('shop', (2384,), 0, {}, 'lam-mo-lai'), ('crafting', (2384,), 0, {}, 'lam-chon-lai'),
+                ('crafting', (2384,), 2385, {}, 'lam-che'), (None, (2384,), 0, {}, 'lam-mo-lai'),
+                # Server trừ nguyên liệu ngay lúc bắt đầu chế: vẫn phải chờ chế xong, kể cả khi túi có sẵn một thỏi.
+                ('crafting', (2384,), 2385, {}, 'lam-che'), ('crafting', (2385,), 2385, {}, 'lam-che'),
+                ('crafting', (2385,), 2385, {'crafted': 1}, 'lam-xong'),
+                ('crafting', (2385,), 2385, {'read': 1}, 'lam-len-cap'), ('crafting', (2385,), 2385, {'read': 1}, None)]:
+            s = dict(started='crafting', bang=bang, tui=tui, product=mon, **them)
+            if dang and any(dung(x, s) for x in dang['done']):
+                con, dang = con[con.index(dang) + 1:], None
+            if not dang or not all(dung(x, s) for x in dang['when']):
+                dang = next((b for b in con if all(dung(x, s) for x in b['when'])), None)
+            with self.subTest(buoc=doi):
+                self.assertEqual(dang and dang['id'], doi)
+        # Không bấm nút thì không bước nào của phần này tự hiện.
+        self.assertIsNone(Chay().buoc(bang='crafting', level=40, xong={136}))
 
     def test_dung_yen_nhac_mai(self):
         c = Chay()

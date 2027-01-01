@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Từ Hàng Phổ Độ · nổ",
+  "goi": ["skill/68/AnimFile4"],
+  "shader": "cot-u-vong-chu",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -14],
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
+}

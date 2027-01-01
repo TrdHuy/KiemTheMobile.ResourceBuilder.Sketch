@@ -26,8 +26,10 @@ python3 -m unittest discover -s "$P"
 Với model có `legacy-adapter.yml`, CI dựng A3 thuần và một bản tương thích
 Legacy từ cùng cảnh gốc. Tool adapter có SHA riêng, không thay SHA Designer
 trong model. Tệp `actions/<Tên>.legacy-adapter.yml` chỉ căn tư thế của action
-đó. Nếu thiếu tệp riêng, chỉ dùng hình thể chung. Nếu khai báo action mà thiếu
-adapter model, dừng để sửa cấu hình.
+đó. Model không kế thừa mà thiếu tệp này thì chỉ dùng hình thể chung. Model có
+`base` phải có tệp cho mọi action: tệp ba dòng `version`, `action`, `source` trỏ
+sang model gốc, hoặc tệp riêng có `fk`, `ik`. Thiếu tệp thì CI dừng và ghi tên bộ,
+tên action. Nếu khai báo action mà thiếu adapter model, dừng để sửa cấu hình.
 
 - Dùng `[sprite-build]` trong tiêu đề PR. Khi thay đổi hình thể chung, toàn bộ
   action của model nằm trong phạm vi. Khi chỉ thay tệp riêng, dựng action đó.

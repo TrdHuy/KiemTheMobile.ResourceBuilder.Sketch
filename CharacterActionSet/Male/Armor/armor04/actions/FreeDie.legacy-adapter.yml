@@ -1,0 +1,3 @@
+version: 3
+action: FreeDie
+source: ../../armor00/actions/FreeDie.legacy-adapter.yml

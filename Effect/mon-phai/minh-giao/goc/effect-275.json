@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Càn Khôn Đại Na Di · ra chiêu",
+  "goi": ["effect/275"],
+  "shader": "vong-bac-sao",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, 2],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.38,
+    "do_duc": 0.53,
+    "do_sang": 1.57,
+    "do_ruc": 1.35
+  }
+}

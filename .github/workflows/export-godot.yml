@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 env:
-  # Bộ duy nhất mà build-character-sprites.yml render được.
+  # Bộ được xuất tự động khi merge PR. Chạy tay thì chọn bộ bằng path.
   RENDER_MODEL: CharacterActionSet/Male/Armor/armor00/model.yml
   TOOL: .github/scripts/character_sprites/godot_export.py
   VARIANT: ${{ inputs.variant || 'auto' }}
@@ -79,9 +79,15 @@ jobs:
           elif [[ -n "$names" ]]; then
             missing=$(python3 "$TOOL" collect "$model" $names --variant "$VARIANT" --repo "$GITHUB_REPOSITORY" --out "$RUNNER_TEMP/sprites")
           fi
-          if [[ -n "$missing" && "$model" != "$RENDER_MODEL" ]]; then
-            echo "::error::Workflow render chưa hỗ trợ $model. Thiếu ZIP: $missing"
-            exit 1
+          # Workflow render nhận action của bộ khác armor00 theo dạng armor01.FreeRun.
+          asset=$(basename "$(dirname "$model")")
+          if [[ -n "$missing" && "$asset" != armor00 ]]; then
+            if [[ "$model" != CharacterActionSet/Male/Armor/* ]]; then
+              echo "::error::Workflow render chưa hỗ trợ $model. Thiếu ZIP: $missing"
+              exit 1
+            fi
+            missing=$(printf "$asset.%s " $missing)
+            missing=${missing% }
           fi
           {
             echo "model=$model"

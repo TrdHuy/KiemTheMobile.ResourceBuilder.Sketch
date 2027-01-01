@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Sư Tử Hống · ra chiêu",
+  "goi": ["effect/157"],
+  "shader": "su-tu-hong",
+  "vat": "su-tu",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 1024,
+  "lech": [0, 0],
+  "thong_so": {
+    "do_ro": 0.49,
+    "toon": 1,
+    "vien": 0.57,
+    "do_duc": 0.24,
+    "do_sang": 1.67,
+    "do_ruc": 1.45
+  }
+}

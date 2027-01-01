@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phong Sương Toái Ảnh · bay",
+  "goi": ["skill/73/AnimFile2"],
+  "shader": "mua-la-vong-cham",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "co": 1.5,
+  "lech": [-8, -78],
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
+}

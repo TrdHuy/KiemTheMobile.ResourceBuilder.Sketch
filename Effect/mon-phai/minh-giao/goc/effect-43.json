@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Kim Qua Thiết Mã · trạng thái",
+  "goi": ["effect/43"],
+  "shader": "vanh-chu-doi-ngua",
+  "vat": "doi-ngua",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 30],
+  "thong_so": {
+    "ban_kinh": 51,
+    "cao_ngua": 38,
+    "chu_khac": 0.27,
+    "vet_sang": 0.44,
+    "ho_tren": 0,
+    "toon": 1,
+    "vien": 0.32,
+    "do_duc": 0.53,
+    "do_sang": 1.03,
+    "do_ruc": 1.55,
+    "do_nghieng": 0.9
+  }
+}

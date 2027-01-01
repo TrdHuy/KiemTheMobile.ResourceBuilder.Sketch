@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWFightStand
+source: ../../armor00/actions/DoubleWFightStand.legacy-adapter.yml

@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWDie
+source: ../../armor00/actions/MeleeWDie.legacy-adapter.yml

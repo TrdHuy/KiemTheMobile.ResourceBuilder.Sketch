@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Từ Hàng Phổ Độ · bay",
+  "goi": ["skill/68/AnimFile2"],
+  "shader": "soi-roi-vong-to",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [2, -43],
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
+}

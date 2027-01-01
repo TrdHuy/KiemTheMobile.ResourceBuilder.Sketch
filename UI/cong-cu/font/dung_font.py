@@ -14,7 +14,7 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.svgLib.path import SVGPath
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 sys.path.insert(0,str(Path(__file__).resolve().parents[1])); from bo import Bo
-BO=Bo(sys.argv[1]); CAP=680; TREN,DUOI=1150,-350; H=TREN-DUOI; LE=300
+BO=Bo(sys.argv[1]); CAP=680; TREN,DUOI=1150,-450; H=TREN-DUOI; LE=300
 KIEU=sys.argv[2:] or list(BO.doc('font.json'))
 if __name__=='__main__' and len(KIEU)>1:
     sys.exit(max(subprocess.run([sys.executable,__file__,sys.argv[1],b]).returncode for b in KIEU))   # lần lượt để đỡ tốn RAM
@@ -24,7 +24,7 @@ C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
    'so':['0123456789','.,:;!?()/%','&@#*\'"[]+='],'dau':[['sac','huyen','hoi','nga'],['nang','trang','mu','gach'],'ơưƠƯ'],   # chữ ở từng hàng của tấm so và dau
    'cao_thuong':None,'cao_so':.97,   # cao chữ thường, chữ số so với chữ hoa; None là lấy theo tấm
    'co_chu_dau':1,               # chữ ơ ư Ơ Ư của tấm dau vẽ to hơn chữ gốc thì ghi tỉ lệ thu lại [thường, hoa]
-   'phan':{},                   # ghi đè phần móc hoặc gạch lấy từ tấm dau, xem PHAN; null là không lấy, đ Đ thành chữ gốc thêm gạch
+   'phan':{},                   # ghi đè phần móc hoặc gạch lấy từ tấm dau, xem PHAN; null là không lấy, đ Đ thành chữ gốc thêm gạch; "ca" là dùng nguyên chữ của tấm dau
    'gach':[490,1,300,330],      # chỗ đặt gạch của đ, độ dày các dấu gạch, bề dài gạch của đ và Đ (bỏ trống là 300, 330)
    'phong_dau':1,                # cỡ các ký hiệu dựng từ tấm dau: ~ ` | ‹ › « » 《 》
    'tam':{},                     # {tấm: [phóng ngang, phóng dọc, gọt nét mỗi bên theo px của tấm, kéo nghiêng thêm (âm là bớt)]}, cân cỡ, độ đậm và góc giữa các tấm vẽ riêng
@@ -33,6 +33,7 @@ C={'net_goc':'net-goc',          # thư mục tấm nét trong nguon/
    'ti_le':1,                   # cỡ hiện so với cỡ chữ: 0.88 là nét và bề ngang nhỏ còn 0,88, chiều cao dòng giữ nguyên. Ghi vào unitsPerEm, không đụng đường nét
    'chinh':{},                   # {các chữ: [tỉ lệ phóng thêm, dịch dọc, gọt nét mỗi bên, phóng riêng bề ngang (bỏ trống là 1)]}
    'can_hang':None,              # {vuot, len, t, xuong}: co dọc từng chữ cho chân, đỉnh chạm đúng đường kẻ; chữ tròn vượt ra `vuot`, len là đỉnh b d h k l, t là đỉnh chữ t, xuong là đáy g p q y. None là giữ như tấm
+   'sau':None,                   # đuôi chữ thường được xuống sâu nhất bao nhiêu; sâu hơn thì chỉ phần dưới đường chân bị nén lại. None là giữ như tấm
    'net':None,                   # độ đậm nét cần đạt {hoa, thuong, so, dau}; dau là phần gọt mỗi bên. None là giữ nét của tấm
    'muot':2.6,'nguong':127,'bo_hat':150,'lap_lo':120,'gop_diem':1.2,   # làm mượt, ngưỡng, bỏ hạt nhỏ, lấp lỗ nhỏ, sai số đường nét của potrace
    'do_min':1,                   # đồ nét ở khung lớn gấp mấy lần, để cạnh xiên thẳng và cung tròn đều; gop_diem tính theo điểm của khung lớn
@@ -107,6 +108,10 @@ def nap(d,hang,k,chan,t=0.):
         for c in h: g[c]=got(dat(d[c][0],k,(day-d[c][2]-4)*k-t),t)
 nap(hoa,['ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ'],kH,'BCDEHIKLMNORSUWXZ',tH); nap(thuong,['abcdefg','hijklmn','opqrstu','vwxyz'],kT,'abcdehiklmnorsuvwxz',tT)
 nap(so,C['so'],kS,'0123456789.:!?%&@#',tS); CO_SAN=set(g)
+if C['sau']:
+    for c in thuong:
+        m=g[c]; y=khit(m)[2]
+        if y<-C['sau']: p=m[TREN:TREN-y]; n=round(C['sau']); q=np.array(Image.fromarray(np.uint8(p)).resize((p.shape[1],n),Image.BICUBIC),np.float32); m=m.copy(); m[TREN:]=0; m[TREN:TREN+n]=q; g[c]=m
 for c in '.:!?': g[c]=np.roll(g[c],khit(g[c])[2],0)   # chân dấu câu nằm đúng đường chân chữ
 for c in ',;': g[c]=np.roll(g[c],khit(g[c])[2]+95,0)
 if C['can_hang']:   # hai đường kẻ dưới, trên của từng nhóm chữ
@@ -121,8 +126,9 @@ XH=khit(g['x'])[3]; D=lambda t:dau[t][0]; DR=0.62*kT
 PHAN={'ơ':('o',.78,9,.84),'ư':('u',.7,9,.80),'Ơ':('O',.78,9,.88),'Ư':('U',.75,9,.86),'đ':('d',0,9,.70),'Đ':('D',-9,.60,.30,.68),**C['phan']}   # chữ gốc; phần lấy từ tấm dau: từ x, tới x, từ y, tới y theo khổ chữ gốc
 for c in C['dau'][2] if C['cao_thuong'] else '':   # tấm dau vẽ sẵn cả chữ, cùng cỡ với hai tấm chữ: thân giữ chữ gốc, chỉ lấy móc hoặc gạch
     if not PHAN[c]: continue
-    goc,x0,x1,y0,y1=(*PHAN[c],9)[:5]; n='hoa' if c.isupper() else 'thuong'; k=(kH if c.isupper() else kT)*(C['co_chu_dau'] if C['co_chu_dau']==1 else C['co_chu_dau'][c.isupper()]); t=(do_net(dau,c)*k-NET[n])/2 if NET else 0
+    ca=PHAN[c]=='ca'; goc,x0,x1,y0,y1=('ouOUdD'['ơưƠƯđĐ'.index(c)],0,0,0,0) if ca else (*PHAN[c],9)[:5]; n='hoa' if c.isupper() else 'thuong'; k=(kH if c.isupper() else kT)*(C['co_chu_dau'] if C['co_chu_dau']==1 else C['co_chu_dau'][c.isupper()]); t=(do_net(dau,c)*k-NET[n])/2 if NET else 0
     m=got(dat(D(c),k,-4*k-t),t); u,b=khit(g[goc]),khit(m); m=np.roll(m,u[1]-b[1] if c=='Đ' else u[0]-b[0],1); m=np.roll(m,b[2]-u[2],0); w,h=u[1]-u[0],u[3]-u[2]
+    if ca: g[c]=m; continue
     vung=np.zeros_like(m); vung[max(0,TREN-round(u[2]+y1*h)):TREN-round(u[2]+y0*h),max(0,round(u[0]+x0*w)):round(u[0]+x1*w)]=1; g[c]=got(got(np.maximum(g[goc],m*vung),-14),14)   # khép khe nhỏ ở chỗ nối
 for c,goc in zip('ơưƠƯ','ouOU'):   # móc lấy từ tấm dấu, thân dùng đúng chữ gốc
     if c in g: continue

@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phiêu Tuyết Xuyên Vân · ra chiêu",
+  "goi": ["effect/180"],
+  "shader": "vanh-co-sao",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-4, -6],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.37,
+    "do_duc": 0.84,
+    "do_sang": 1.28
+  }
+}

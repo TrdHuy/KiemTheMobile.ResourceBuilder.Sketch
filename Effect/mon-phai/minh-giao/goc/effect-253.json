@@ -1,0 +1,29 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thâu Thiên Hoán Nhật · ra chiêu",
+  "goi": ["effect/253"],
+  "shader": "vong-kinh-chu",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-6, -12],
+  "thong_so": {
+    "ban_kinh": 44,
+    "so_chu": 11,
+    "di_xuong": -72,
+    "bui_theo": 1.2,
+    "vong_dat": 1,
+    "lech_vong": 36,
+    "tia_dung": 1,
+    "toi": "#1c4870",
+    "giua": "#8cbce4",
+    "sang": "#f4faff",
+    "toon": 1,
+    "vien": 0.78,
+    "do_duc": 2.08,
+    "do_sang": 1.48,
+    "do_ruc": 1.56,
+    "mep_mem": 0.8
+  }
+}

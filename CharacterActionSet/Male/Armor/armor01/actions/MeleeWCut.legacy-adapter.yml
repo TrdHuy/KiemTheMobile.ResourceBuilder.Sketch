@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWCut
+source: ../../armor00/actions/MeleeWCut.legacy-adapter.yml

@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Long Thôn Thức · ra chiêu",
+  "goi": ["effect/270"],
+  "shader": "sua-tua-vong",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [4, -20],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.4,
+    "do_duc": 0.26,
+    "do_sang": 1.15,
+    "do_ruc": 0.78
+  }
+}

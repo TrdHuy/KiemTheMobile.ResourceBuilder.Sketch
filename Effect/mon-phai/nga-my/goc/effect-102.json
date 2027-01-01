@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phổ Độ Chúng Sinh · trạng thái",
+  "goi": ["effect/102"],
+  "shader": "kinh-van",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 23],
+  "thong_so": {
+    "ban_kinh": 49,
+    "nghieng": 0.7,
+    "toi": "#2c2494",
+    "giua": "#8c84f8",
+    "sang": "#f0ecff",
+    "toon": 1,
+    "vien": 1,
+    "do_nghieng": 0.99
+  }
+}
