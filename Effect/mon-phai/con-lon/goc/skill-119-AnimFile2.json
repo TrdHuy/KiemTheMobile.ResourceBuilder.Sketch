@@ -26,6 +26,8 @@
     "sang": "#fbffd0",
     "bang_dam": "#3f6fc0",
     "bang": "#86b8f4",
-    "bang_sang": "#eefaff"
+    "bang_sang": "#eefaff",
+    "toon": 0,
+    "vien": 0
   }
 }

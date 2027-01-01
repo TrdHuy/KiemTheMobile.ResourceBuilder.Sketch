@@ -37,5 +37,5 @@ void fragment(){
 	lb=min(lb,1.0)*smoothstep(0.32,0.42,t)*(1.0-smoothstep(0.52,0.64,t))*luoi_bac;o=cong(o,vec4(vec3(0.82,0.90,0.88),0.75)*lb*0.86);
 	// mảnh vụn sẫm và đốm vàng nhạt
 	float m=0.0,v=0.0;for(float i=0.0;i<30.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.7+6.0);float g=z.x*PI2+t*1.4;vec2 q=xoay(z2.x*3.0)*(p-vec2(cos(g),sin(g))*ban_kinh*(0.10+0.42*z.y)*(0.8+0.4*t)-vec2(0.0,8.0*t));float b=1.0-smoothstep(0.7,1.3,abs(q.x)/2.3+abs(q.y)/1.0);if(i<22.0)m+=b;else v+=dom(q,1.5);}
-	m=min(m,1.0)*smoothstep(0.24,0.36,t)*(1.0-smoothstep(0.86,1.0,t))*manh;v=min(v,1.0)*smoothstep(0.16,0.26,t)*(1.0-smoothstep(0.62,0.78,t))*manh;o=tren(vec4(toi*0.5,1.0)*m*0.90,o);o=cong(o,vec4(0.86,0.88,0.42,0.7)*v*0.72);COLOR=cuoi(o)*COLOR.a;
+	m=min(m,1.0)*smoothstep(0.24,0.36,t)*(1.0-smoothstep(0.86,1.0,t))*manh;v=min(v,1.0)*smoothstep(0.16,0.26,t)*(1.0-smoothstep(0.62,0.78,t))*manh;o=tren(vec4(toi*0.5,1.0)*m*0.90,o);o=cong(o,vec4(0.86,0.88,0.42,0.7)*v*0.72);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -35,5 +35,5 @@ void fragment(){
 	float s=clamp((t-0.72)/0.28,0.0,1.0);if(t>0.72){float tat=1.0-smoothstep(0.55,1.0,s);vec2 q=p/vec2(1.0,0.62)-vec2(0.0,12.0);float R=30.0+30.0*ra(s*1.5),m=1.0-smoothstep(0.55,1.0,length(q)/R+(0.5-nx)*0.95),f=0.0;m*=smoothstep(0.10,0.36,length(q)/R);o=tren(vec4(mix(mau_dat*0.75,mix(mau_dat,sang,0.5),smoothstep(0.45,0.75,nx)),0.85)*m*tat*dat_no*0.85,o);
 		for(float i=0.0;i<22.0;i+=1.0){vec2 z=bam(i*2.9+7.0),z2=bam(i*4.7+3.0);float g=z.x*PI2;f+=dom(p-vec2(cos(g),sin(g)*0.55)*R*(0.7+0.7*z.y)-vec2(0.0,6.0-10.0*sin(s*3.1416)),0.8+1.0*z2.x);}f=min(f,1.0)*tat*dat_no;o=cong(o,vec4(mix(mau_dat,sang,0.3)*f,f*0.8));
 		float cs=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 z=bam(i*3.7+2.0);float x=p.x-(z.x-0.5)*48.0;cs+=exp(-x*x*(0.5+1.2*z.y))*smoothstep(12.0,-6.0,p.y)*(1.0-smoothstep(50.0,96.0,-p.y+z.y*24.0));}cs=min(cs,1.0)*(1.0-smoothstep(0.45,1.0,s))*cot_sang;o=cong(o,vec4(mix(mau_dat,sang,0.45)*cs,cs*0.6)*0.72);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

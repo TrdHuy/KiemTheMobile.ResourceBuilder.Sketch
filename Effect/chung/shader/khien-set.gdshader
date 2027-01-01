@@ -54,5 +54,5 @@ void fragment(){
 	float bui=0.0; for(float i=0.0;i<14.0;i+=1.0){vec2 b=bam(i*3.7+hat_giong*41.0);float gg=(i+b.x*0.8)/14.0*6.2832;bui+=dom(p-vec2(cos(gg),sin(gg))*mix(12.0,84.0,ra(t/0.6))*(0.55+0.5*b.y),1.5+b.x);}
 	bui*=1.0-muot(0.22,0.66,t); o+=vec4(sang*bui*0.8,bui*0.3);
 	o+=vec4(giua*exp(-r*r/5200.0)*0.14*hien,0.0);
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,0.0,0.0,1.0))*COLOR.a;
 }

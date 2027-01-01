@@ -9,6 +9,8 @@
   "o": 512,
   "lech": [0, -18],
   "thong_so": {
-    "so_gay": 7
+    "so_gay": 7,
+    "toon": 0,
+    "vien": 0
   }
 }

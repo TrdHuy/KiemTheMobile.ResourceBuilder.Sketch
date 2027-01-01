@@ -123,6 +123,15 @@ uniform vec3 giua : source_color = vec3(0.24, 0.56, 0.95); // Màu chính
 
 Thông số chung khai trong `chung.gdshaderinc`, shader nào cũng có: `toon` gom màu thành ba dải, `vien` là nét viền theo màu đậm của chiêu, `do_duc` độ đục, `do_sang` độ sáng, `do_ruc` độ rực màu, `mep_mem` độ mềm của mép, `do_nghieng` ngả cả hình xuống mặt đất.
 
+**Shader nào cũng phải nhận đủ thông số chung.** Hình vẽ bằng `tong`, `lop`, `quang`, `net_sang` thì đã nhận sẵn phần các hàm đó dùng. Phần còn thiếu thì đưa cả hình qua `net_chung` ở bước cuối:
+
+```glsl
+COLOR = cuoi(net_chung(o, 1.0, 1.0, 1.0)) * COLOR.a;   // lần lượt bật toon, vien, mep_mem
+```
+
+- Thông số shader đã tự dùng thì ghi `0.0` để không ăn hai lần.
+- `toon = 0`, `vien = 0`, `mep_mem = 0.72` trả lại đúng hình chưa qua `net_chung`. Nối hàm này vào shader đang dùng thì ghi `toon` và `vien` bằng `0` trong file thông số để hình đã duyệt không đổi.
+
 **Độ nghiêng**
 
 - `do_nghieng` nén chiều dọc của cả hình quanh gốc `diem`. `1` giữ nguyên, nhỏ hơn thì hình nằm xuống, lớn hơn thì hình dựng lên. Hàm `diem(UV)` đã tính sẵn, shader không phải làm gì thêm.

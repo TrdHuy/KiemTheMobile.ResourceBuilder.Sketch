@@ -34,5 +34,5 @@ void fragment(){
 	// bóng người: đặc rồi rã thành hạt từ ngoài vào
 	float ng=nguoi((p-vec2(0.0,2.0))/co_nguoi)*co_nguoi,ra_=smoothstep(0.30,0.82,t),hat=smoothstep(0.32+0.46*ra_,0.40+0.50*ra_,texture(nhieu,p*0.075+0.1).r*0.65+n2*0.35),than=1.0-smoothstep(-1.2,1.0,ng+(nx-0.5)*3.0),m=than*mix(1.0,hat,smoothstep(0.18,0.36,t))*(1.0-smoothstep(0.82,0.94,t))*nguoi_sang;
 	float hq=exp(-max(ng,0.0)*0.09)*(1.0-smoothstep(0.20,0.55,t))*nguoi_sang;o=cong(o,vec4(giua,0.6)*hq*0.9);float s=clamp(-ng/6.0,0.0,1.0);o=tren(vec4(mix(mix(giua,sang,0.35),mix(sang,vec3(1.0),0.55),s*(1.0-0.6*ra_)),0.95)*min(m,1.0),o);
-	COLOR=cuoi(o*hien*tat)*COLOR.a;
+	COLOR=cuoi(net_chung(o*hien*tat,1.0,1.0,1.0))*COLOR.a;
 }
