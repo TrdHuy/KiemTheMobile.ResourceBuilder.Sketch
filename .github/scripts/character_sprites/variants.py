@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import re
 
-ADAPTER_REVISION = "50bb726918866912b8fff989a9b7785b8832823a"
+ADAPTER_REVISION = "6ad5a515369398020bf7fa61fab7463cb0068fcc"
 
 
 def base_adapter(shared):
