@@ -8,7 +8,12 @@
   "lap": true,
   "o": 384,
   "lech": [0, -14],
+  "hat_giong": 22,
   "thong_so": {
-    "vien": 0
+    "toon": 1,
+    "vien": 0.68,
+    "do_duc": 0.26,
+    "do_sang": 1.89,
+    "do_ruc": 1.44
   }
 }

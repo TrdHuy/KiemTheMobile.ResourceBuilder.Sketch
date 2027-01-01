@@ -10,6 +10,10 @@
   "co": 1.11,
   "lech": [7, 11],
   "thong_so": {
-    "vien": 0
+    "toon": 1,
+    "vien": 0.66,
+    "do_duc": 0.23,
+    "do_sang": 1.66,
+    "do_ruc": 1.61
   }
 }

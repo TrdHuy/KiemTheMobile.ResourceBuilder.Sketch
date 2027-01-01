@@ -9,7 +9,10 @@
   "o": 512,
   "lech": [6, -30],
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "toon": 1,
+    "vien": 0.54,
+    "do_duc": 0.29,
+    "do_sang": 1.7,
+    "do_ruc": 1.59
   }
 }
