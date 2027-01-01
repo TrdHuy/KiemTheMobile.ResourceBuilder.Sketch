@@ -3,7 +3,7 @@
   "ten": "Nga My · Phiêu Tuyết Xuyên Vân · bay",
   "goi": ["skill/67/AnimFile2"],
   "shader": "tay-bay-tan",
-  "vat": "tay-an-chi",
+  "vat": "tay-nam-goc",
   "khung": 4,
   "huong": 16,
   "lap": true,
@@ -11,7 +11,6 @@
   "lech": [4, -8],
   "thong_so": {
     "dai_vat": 96,
-    "xoay_theo": 0,
     "hao_quang": 0.3,
     "duoi_khi": 0,
     "dai_duoi": 0.5,
