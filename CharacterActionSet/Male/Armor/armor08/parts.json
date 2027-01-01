@@ -5025,5 +5025,6 @@
     "gravity": 1.69,
     "wind": 0.3,
     "clearance": 0.0
-  }
+  },
+  "cloth_motion": {"waist": -0.03, "hem": -0.9, "front": [-0.03, 0.09], "wind": 6.5}
 }
