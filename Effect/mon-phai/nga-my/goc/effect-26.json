@@ -10,7 +10,14 @@
   "o": 256,
   "lech": [0, 24],
   "thong_so": {
-    "toon": 0.25,
-    "vien": 0.3
+    "toon": 1,
+    "vien": 0.68,
+    "co_sen": 31,
+    "ban_kinh": 45,
+    "vong_an": 0.44,
+    "do_duc": 2.04,
+    "do_sang": 1.39,
+    "do_ruc": 1.33,
+    "mep_mem": 0.38
   }
 }
