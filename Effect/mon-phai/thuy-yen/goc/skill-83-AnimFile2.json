@@ -2,24 +2,15 @@
   "phien_ban": 1,
   "ten": "Thúy Yên · Băng Tâm Tiên Tử · bay",
   "goi": ["skill/83/AnimFile2"],
-  "shader": "vat-bay",
-  "vat": "nu-hiep-kiem",
-  "khung": 3,
+  "shader": "tien-nu-bay",
+  "vat": "tien-nu-nam-goc",
+  "khung": 4,
   "huong": 16,
   "lap": true,
-  "o": 384,
-  "lech": [0, -8],
+  "o": 256,
+  "lech": [0, -14],
   "thong_so": {
-    "dai_vat": 146,
-    "xoay_theo": 0,
-    "dai_duoi": 0.7,
-    "rong_duoi": 0.13,
-    "duoi_khi": 0,
-    "hao_quang": 0.2,
-    "vien": 0.15,
-    "toon": 0.35,
-    "toi": "#0a46d2",
-    "giua": "#1ea8fa",
-    "sang": "#eafcff"
+    "toon": 0,
+    "vien": 0
   }
 }
