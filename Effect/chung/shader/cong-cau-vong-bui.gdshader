@@ -35,5 +35,5 @@ void fragment(){
 	float th=smoothstep(0.18,0.28,t)*(1.0-smoothstep(0.76,0.92,t))*hat_trang;o=cong(o,vec4(vec3(0.90,1.0,0.94),0.6)*min(g*0.4,1.0)*0.55*th);o=tren(vec4(vec3(1.0),0.97)*min(f,1.0)*th,o);
 	// vòng vàng
 	float v=0.0;for(float i=0.0;i<2.0;i+=1.0){vec2 w=xoay(i*0.35-0.10)*(p+vec2(i*7.0-3.0,6.0))/vec2(1.0+0.35*sin(t*6.0+i*2.2),0.92);float R=cao*0.70,e=(length(w)-R),x=mod(atan(w.y,w.x)-1.57-(i==0.0?1.0:-1.0)*t*7.0,PI2)/PI2,b=pow(abs(x*2.0-1.0),2.0);v+=exp(-pow(e/(0.8+2.6*b*b),2.0))*(0.22+0.78*b);}
-	o=cong(o,vec4(mix(vec3(0.94,0.78,0.36),vec3(1.0,1.0,0.86),smoothstep(0.55,1.0,v)),0.90)*min(v,1.0)*0.95*vong_vang*smoothstep(-0.05,0.04,t)*(1.0-smoothstep(0.92,1.0,t)));COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(vec3(0.94,0.78,0.36),vec3(1.0,1.0,0.86),smoothstep(0.55,1.0,v)),0.90)*min(v,1.0)*0.95*vong_vang*smoothstep(-0.05,0.04,t)*(1.0-smoothstep(0.92,1.0,t)));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

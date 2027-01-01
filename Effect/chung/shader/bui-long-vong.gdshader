@@ -32,5 +32,5 @@ void fragment(){
 	// hai vòng nhỏ đan nhau ở giữa
 	float g=0.0;for(float i=-1.0;i<2.0;i+=2.0){vec2 w=xoay(i*0.35)*(p+vec2(i*9.0,20.0))/vec2(0.62,1.0);g+=exp(-pow((length(w)-27.0)/1.9,2.0));}o=cong(o,vec4(mix(giua,sang,0.5),0.85)*min(g,1.0)*0.86*smoothstep(0.32,0.40,t)*(1.0-smoothstep(0.50,0.60,t))*vong_sang);
 	// ngọn lửa nhỏ trên đỉnh
-	vec2 f=(p+vec2(0.0,bay_cao+38.0))/vec2(13.0,20.0);float nf=min_hat(p/4.0+vec2(0.0,t*22.0)),mf=1.0-smoothstep(0.45,1.0,length(f)+(0.5-nf)*0.95);o=cong(o,vec4(mix(vec3(0.04,0.60,0.16),sang,smoothstep(0.55,0.85,nf)*mf*0.8),0.86)*mf*smoothstep(0.62,0.72,t)*(1.0-smoothstep(0.93,1.0,t)));COLOR=cuoi(o)*COLOR.a;
+	vec2 f=(p+vec2(0.0,bay_cao+38.0))/vec2(13.0,20.0);float nf=min_hat(p/4.0+vec2(0.0,t*22.0)),mf=1.0-smoothstep(0.45,1.0,length(f)+(0.5-nf)*0.95);o=cong(o,vec4(mix(vec3(0.04,0.60,0.16),sang,smoothstep(0.55,0.85,nf)*mf*0.8),0.86)*mf*smoothstep(0.62,0.72,t)*(1.0-smoothstep(0.93,1.0,t)));COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

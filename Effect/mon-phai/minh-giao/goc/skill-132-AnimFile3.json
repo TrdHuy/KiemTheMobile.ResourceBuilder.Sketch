@@ -17,6 +17,8 @@
     "toi": "#045c0c",
     "giua": "#0cc818",
     "sang": "#e8ffd8",
-    "lui_dan": 1
+    "lui_dan": 1,
+    "toon": 0,
+    "vien": 0
   }
 }

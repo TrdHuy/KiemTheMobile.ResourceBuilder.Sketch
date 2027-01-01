@@ -29,5 +29,5 @@ void fragment(){
 	o=cong(o,vec4(mix(vec3(0.70,0.80,0.52),sang,min(f,1.0)),0.90)*min(f,1.0)*0.94*cung_bac*hien*(1.0-smoothstep(0.56,0.76,t)));
 	// đốm tròn mềm và sao bốn cánh
 	float g=0.0,w=0.0;for(float i=0.0;i<46.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong),z2=bam(i*4.1+4.0);float ag=i*2.39996,u=0.18+1.30*sqrt(z.y)*ra(t*0.85+0.05);vec2 c=p-vec2(cos(ag),sin(ag)*0.74)*ban_kinh*u,b=abs(c);float co=1.1+2.3*z2.x*z2.x,nh=0.5+0.5*sin(t*11.0+i*1.9);if(mod(i,5.0)<1.0)w+=(dom(c,1.2)+exp(-b.x*1.2-b.y*0.20)+exp(-b.y*1.2-b.x*0.20))*(0.35+0.65*nh);else g+=exp(-dot(c,c)/(co*co))*smoothstep(0.06,0.16,t)*(1.0-smoothstep(0.55+0.30*z2.y,0.70+0.30*z2.y,t));}
-	o=cong(o,vec4(vec3(0.94,1.0,0.94),0.92)*min(g,1.0)*0.92*sao);o=cong(o,vec4(1.0,1.0,1.0,0.95)*min(w,1.0)*sao*smoothstep(-0.03,0.05,t)*(1.0-smoothstep(0.86,1.0,t)));COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(vec3(0.94,1.0,0.94),0.92)*min(g,1.0)*0.92*sao);o=cong(o,vec4(1.0,1.0,1.0,0.95)*min(w,1.0)*sao*smoothstep(-0.03,0.05,t)*(1.0-smoothstep(0.86,1.0,t)));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

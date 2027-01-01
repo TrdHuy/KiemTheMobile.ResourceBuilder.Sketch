@@ -33,5 +33,5 @@ void fragment(){
 	float l=length(p-vec2(0.0,2.0)),nt=may(p/3.4+vec2(t*3.0,0.0)),R=12.5+(nt-0.5)*3.0;o=cong(o,vec4(mau_than,0.6)*exp(-l*l/330.0)*0.72*loi_than);o=tren(vec4(mix(mau_than*0.75,vec3(1.0,0.90,0.34),smoothstep(0.38,0.66,nt+0.25*(1.0-l/R)*(0.6+0.6*sin(t*PI2)))),0.97)*(1.0-smoothstep(R-1.5,R+0.8,l))*loi_than,o);
 	// ba đốm bay vòng, kéo đuôi mảnh
 	for(float i=0.0;i<3.0;i+=1.0){float ag=i*2.09+1.75-t*4.6;vec2 c=vec2(cos(ag),sin(ag))*ban_kinh*mix(1.22,1.04,v),q=p-c;float k=length(q);o=cong(o,vec4(0.05,0.86,0.06,0.72)*exp(-k*k/62.0)*0.98*dom_bay);o=cong(o,vec4(0.92,1.0,0.30,0.95)*exp(-k*k/9.0)*dom_bay);}
-	COLOR=cuoi(o*smoothstep(-0.05,0.02,t))*COLOR.a;
+	COLOR=cuoi(net_chung(o*smoothstep(-0.05,0.02,t),1.0,1.0,1.0))*COLOR.a;
 }

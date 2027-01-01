@@ -34,5 +34,5 @@ void fragment(){
 	float an=(1.0-smoothstep(-1.5,1.5+5.0*nh,ng))*smoothstep(0.04,0.14,t)*(1.0-smoothstep(0.50,0.66,t))*bong_nguoi;o=tren(vec4(mix(giua,sang,0.35+0.35*smoothstep(-20.0,26.0,q.y))*(0.82+0.18*sin(p.y*0.7)),0.86)*an*mix(0.95,0.60,nh),o);
 	// cung cuộn: bốn đến sáu tâm cuộn quanh vành, mỗi tâm nhiều cung lệch nhau
 	float f=0.0;for(float i=0.0;i<6.0;i+=1.0){vec2 z=bam(i*3.7+hat_giong);float g=i/6.0*PI2+0.52+t*1.3,rr=co_cuon*(0.82+0.18*sin(g)+0.10*s);vec2 c=vec2(cos(g)*R*1.02,sin(g)*R*0.74-14.0);for(float j=0.0;j<6.0;j+=1.0){vec2 z2=bam(i*7.0+j*2.3+3.0);vec2 u=p-c-vec2((j-2.5)*2.7*cos(g),(z2.x-0.5)*5.0);float l=length(u/vec2(1.0,0.84))-rr*(1.0-0.045*j),b=mod(atan(u.y,u.x)-g-2.2+t*7.0*(cos(g)>0.0?1.0:-1.0)-j*0.12,PI2)/PI2,x=smoothstep(0.02,0.35,b)*(1.0-smoothstep(0.50,0.88,b));f+=exp(-pow(l/(0.55+1.1*x*z2.y),2.0))*x*(0.40+0.60*z2.y);}}
-	o=cong(o,vec4(mix(giua,sang,min(f,1.0)),0.90)*min(f,1.0)*0.90*cung*hien*mix(1.0,0.72,smoothstep(0.6,1.0,t)));COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(giua,sang,min(f,1.0)),0.90)*min(f,1.0)*0.90*cung*hien*mix(1.0,0.72,smoothstep(0.6,1.0,t)));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }
