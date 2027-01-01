@@ -48,5 +48,5 @@ void fragment(){
 	o=cong(o,vec4(giua,0.7)*exp(-dot(d,d)/(ban_kinh*ban_kinh*0.42))*0.72*smoothstep(0.16,0.28,t)*(1.0-smoothstep(0.40,0.58,t))*khoi_luc);
 	// bọt khí: vòng nhỏ và hạt, tung lên
 	float f=0.0,fw=0.0;for(float i=0.0;i<190.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong),z2=bam(i*4.1+4.0);float g=i*2.39996,s=ra((t-0.20)/0.42),nho=z2.y*z2.y;vec2 a=c-vec2(cos(g)*92.0*sqrt(z.x),-22.0+sin(g)*(sin(g)<0.0?106.0:44.0)*sqrt(z.x))*mix(0.12,1.0,s)-vec2(0.0,-8.0*t);float co=0.9+2.0*nho,l=length(a),x=mix(1.0-smoothstep(0.4,1.1,l/co),exp(-pow((l-co)/0.7,2.0)),step(0.62,nho))*(0.3+0.7*abs(sin(t*8.0+z2.x*6.3)));if(z.y>0.72)fw+=x;else f+=x;}
-	float hb=smoothstep(0.22,0.32,t)*(1.0-smoothstep(0.70,0.94,t))*bot_khi;o=cong(o,vec4(giua*1.15,0.92)*min(f,1.0)*hb);o=cong(o,vec4(0.90,1.0,0.94,0.95)*min(fw,1.0)*hb);COLOR=cuoi(o)*COLOR.a;
+	float hb=smoothstep(0.22,0.32,t)*(1.0-smoothstep(0.70,0.94,t))*bot_khi;o=cong(o,vec4(giua*1.15,0.92)*min(f,1.0)*hb);o=cong(o,vec4(0.90,1.0,0.94,0.95)*min(fw,1.0)*hb);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

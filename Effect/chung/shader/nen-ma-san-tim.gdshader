@@ -35,5 +35,5 @@ void fragment(){
 	// bệ đá và lửa ma, mọc rồi tắt lệch nhịp
 	for(float i=0.0;i<5.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong),b=p-cho(i);float s=smoothstep(0.03+0.05*i,0.16+0.05*i,t)*(1.0-smoothstep(0.72+0.10*z.x,0.90+0.08*z.x,t)),hd=min_hat(p/2.4+i*7.0);vec2 e=b-vec2(0.0,1.0);float da=max(abs(e.x)*0.55+abs(e.y)*0.95,abs(e.y)*1.4)-4.6*(0.75+0.5*hd);o=tren(vec4(mix(vec3(0.05,0.01,0.01),mau_da*1.5,hd),0.96)*(1.0-smoothstep(-0.8,0.8,da))*s*lua_ma,o);
 		float y=(-b.y-2.0)/(cao_lua*(0.55+0.45*s)),nl=may(vec2(b.x/4.0+i*5.0,(b.y+t*150.0)/6.0)),w=8.8*sqrt(max(1.0-y,0.0))*(0.62+0.38*sin(y*6.0-t*20.0+i)),x=abs(b.x-1.8*sin(y*5.0-t*16.0+i))/max(w,0.5),lm=smoothstep(-0.05,0.08,y)*(1.0-smoothstep(0.45,1.05,x+(0.5-nl)*1.1))*(1.0-smoothstep(0.70,1.0,y));o=cong(o,vec4(giua*0.7,0.36)*exp(-dot(b+vec2(0.0,cao_lua*0.45),(b+vec2(0.0,cao_lua*0.45))*vec2(1.6,0.6))/160.0)*0.55*s*lua_ma);o=tren(vec4(mix(mix(toi,giua,smoothstep(0.25,0.5,nl)),sang,smoothstep(0.55,0.75,nl)*(1.0-0.5*y)),0.92)*lm*s*lua_ma,o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

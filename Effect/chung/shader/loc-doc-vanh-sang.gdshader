@@ -31,5 +31,5 @@ void fragment(){
 	float s=r/R,mk=smoothstep(0.30,0.60,s)*(1.0-smoothstep(0.92,1.14,s+(0.5-n)*0.25));o=cong(o,vec4(mix(mix(toi,giua,0.35+0.8*n),mau_vang,smoothstep(0.55,0.75,n)*0.6),0.82)*mk*(0.32+0.42*n+0.42*ga)*0.78*hien*tat*vanh_dat);o=cong(o,vec4(giua,0.6)*exp(-pow((s-0.90)/0.10,2.0))*0.62*hien*tat*vanh_dat);
 	// hai lưỡi sáng: ngoài vàng trắng, trong trắng
 	for(float i=0.0;i<2.0;i+=1.0){float Rl=R*(i<1.0?0.90:0.56),b=mod(g+(i<1.0?t*2.2+0.7:-t*1.2-0.0)-(i<1.0?1.1:-1.0)+PI2,PI2)/PI2,cu=smoothstep(0.10,0.34,b)*(1.0-smoothstep(0.48,0.76,b)),w=ban_kinh*(i<1.0?0.070:0.050)*cu+0.3,l=(r-Rl)*mix(0.7,1.0,abs(cos(g)));float e=(1.0-smoothstep(w*0.5,w*1.25,abs(l)))*cu;vec3 m=i<1.0?mix(mau_vang,vec3(1.0,1.0,0.86),smoothstep(0.4,0.95,cu)):sang;o=cong(o,vec4(mix(giua,mau_vang,0.6),0.6)*exp(-l*l/(w*w*3.0+4.0))*cu*0.62*smoothstep(0.08,0.24,t)*(1.0-smoothstep(0.60,0.84,t))*luoi_sang);o=tren(vec4(m,0.95)*e*smoothstep(0.08,0.24,t)*(1.0-smoothstep(0.50,0.80,t))*luoi_sang,o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -39,5 +39,5 @@ void fragment(){
 	float kd=exp(-pow((r/ban_kinh-0.46)/0.10,2.0))*smoothstep(0.42,0.66,n);o=cong(o,vec4(giua,0.6)*kd*(0.35+0.35*nh)*hien*tat*khi_doc);
 	vec2 q=p-vec2(2.0,-5.0-1.0*nh),cv=vec2(dai_coc,dai_coc*0.8)*vec2(1.0,1.0+0.03*nh);vec3 v=vat_e(q,cv);o=tren(vec4(0.01,0.02,0.01,0.85)*(1.0-smoothstep(0.6,1.0,length((q-vec2(0.0,cv.y*0.34))/(cv*vec2(0.52,0.18)))))*hien*tat,o);o=tren(vec4(0.01,0.03,0.01,0.95)*smoothstep(-2.2,-0.4,v.z)*hien*tat,o);
 	float bg=smoothstep(0.05,0.30,q.y/cv.y)*(1.0-smoothstep(0.55,0.8,v.x));o=tren(vec4(mix(tong(v.x*1.0-0.06,toi,giua,sang),mau_bung,bg*0.8),0.98)*v.y*hien*tat,o);
-	vec2 m=q-cv*vec2(0.185,-0.145);o=tren(vec4(mau_mat,0.95)*exp(-dot(m,m)/7.0)*(0.7+0.3*nh)*hien*tat,o);COLOR=cuoi(o)*COLOR.a;
+	vec2 m=q-cv*vec2(0.185,-0.145);o=tren(vec4(mau_mat,0.95)*exp(-dot(m,m)/7.0)*(0.7+0.3*nh)*hien*tat,o);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

@@ -32,5 +32,5 @@ void fragment(){
 	float s=abs(c.x)/(W+0.5),a1=0.0;for(float i=0.0;i<3.0;i+=1.0){vec2 k=p/(3.6+i*1.4)+vec2(i*9.0,i*4.0);float m=mix(min_hat(k+vong(0.35)),min_hat(xoay(0.6)*k*1.4+i),0.4);a1=max(a1,1.0-smoothstep(0.010,0.048,abs(m-0.5)));}
 	float vg=smoothstep(0.15,0.75,s)*(1.0-smoothstep(0.95,1.50,s+0.35*(n-0.5)))*smoothstep(-ban_kinh*2.2,-ban_kinh*1.2,y)*(1.0-smoothstep(ban_kinh*1.25,ban_kinh*1.75,y));vg=max(vg,smoothstep(ban_kinh*0.7,ban_kinh*1.1,y)*(1.0-smoothstep(ban_kinh*1.3,ban_kinh*1.8,y+s*5.0))*(1.0-smoothstep(0.7,1.4,abs(c.x)/ban_kinh)));o=cong(o,vec4(mix(mix(mau_hong,giua,smoothstep(-30.0,-4.0,y)),toi*1.5,smoothstep(0.9,1.4,s)),0.88)*a1*vg*0.90*gan_mau);
 	// lõi sáng
-	vec2 q=p-vec2(0.0,17.0);float lo=0.92+0.08*sin(ti*2.0);o=cong(o,vec4(mix(giua,sang,0.35),0.80)*exp(-dot(q,q)/(ban_kinh*ban_kinh*0.26))*0.84*lo*loi_sang);o=cong(o,vec4(mix(sang,vec3(1.0),0.5),0.97)*exp(-pow(dot(q,q)/(ban_kinh*ban_kinh*0.050),1.2))*loi_sang);COLOR=cuoi(o)*COLOR.a;
+	vec2 q=p-vec2(0.0,17.0);float lo=0.92+0.08*sin(ti*2.0);o=cong(o,vec4(mix(giua,sang,0.35),0.80)*exp(-dot(q,q)/(ban_kinh*ban_kinh*0.26))*0.84*lo*loi_sang);o=cong(o,vec4(mix(sang,vec3(1.0),0.5),0.97)*exp(-pow(dot(q,q)/(ban_kinh*ban_kinh*0.050),1.2))*loi_sang);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }
