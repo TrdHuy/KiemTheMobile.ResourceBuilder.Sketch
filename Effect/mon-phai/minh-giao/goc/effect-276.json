@@ -7,7 +7,8 @@
   "huong": 1,
   "lap": false,
   "o": 512,
-  "lech": [3, 1],
+  "co": 1.46,
+  "lech": [-1, -27],
   "thong_so": {
     "toon": 0,
     "vien": 0
