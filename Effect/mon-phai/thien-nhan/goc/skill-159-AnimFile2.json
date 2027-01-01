@@ -14,11 +14,10 @@
     "anh_lua": 0.65,
     "vet_nut": 1.82,
     "tan_lua": 1.19,
-    "toon": 0.27,
-    "vien": 0.42,
+    "toon": 0,
+    "vien": 0,
     "do_duc": 1.67,
     "do_sang": 1.81,
-    "do_ruc": 1.79,
-    "mep_mem": 0.53
+    "do_ruc": 1.79
   }
 }

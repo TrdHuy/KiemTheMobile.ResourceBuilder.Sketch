@@ -31,5 +31,5 @@ void fragment(){
 	float k=(1.0-smoothstep(0.10,0.75,abs(r-0.42)*1.6))*smoothstep(0.38,0.72,texture(nhieu,p*0.022+vong(0.05)).r)*hoi_khi;o=cong(o,vec4(giua,0.45)*k*0.36);
 	// lá khô cong
 	for(float i=0.0;i<7.0;i+=1.0){vec2 z=bam(i*3.9+hat_giong+2.0),z2=bam(i*6.1+5.0);float b=(i+0.7*z.x)/7.0*PI2;vec2 q=xoay(-(b+1.2*z2.x-0.6))*(diem(UV)-vec2(cos(b),sin(b)*nghieng)*ban_kinh*(0.55+0.36*z.y));float L=2.6+3.6*z2.y;q.y+=q.x*q.x*0.05;float d=abs(q.y)-2.0*(1.0-q.x*q.x/(L*L)),a=(1.0-smoothstep(-0.3,0.7,d))*step(abs(q.x),L);o=tren(vec4(mix(mau_la*0.55,mau_la,smoothstep(1.2,-1.2,q.y)),0.96)*a*la_kho,o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

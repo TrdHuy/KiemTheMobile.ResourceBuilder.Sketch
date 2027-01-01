@@ -85,5 +85,5 @@ void fragment(){
 	o=tren(truoc,o);
 	if(hat_tuyet>0.0){float s=0.0;for(float i=0.0;i<26.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong*5.0),z2=bam(i*2.3+8.0);float hi=fract(z.x+t),gg=(z.y+t)*PI2,R=rong(hi)*(1.0+0.5*z2.x);s+=dom(p-vec2(cos(gg)*R,sin(gg)*R*nghieng-hi*cao_loc),0.9+1.2*z2.y)*sin(hi*3.1416);}
 		s=min(s*hat_tuyet,1.0);o=cong(o,vec4(mix(bang_sang,vec3(1.0),0.6)*s,s*0.75));}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,0.0))*COLOR.a;
 }

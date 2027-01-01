@@ -49,5 +49,5 @@ void fragment(){
 			float b=(r-R)/(0.8+1.7*dd);o=tren(mem(exp(-b*b)*dd*net_luon*1.25,m*0.45,m,mix(m,vec3(1.0),0.7),0.90)*bien(0.10,0.60),o);}}
 	if(manh_vang>0.0){float s=0.0;for(float i=0.0;i<26.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong*11.0),z2=bam(i*4.3+6.0);float gg=z.x*PI2,xa=(rong+ban_kinh*0.4)*(0.2+0.85*z.y)*ra(t/0.8);s+=dom(d-vec2(cos(gg),sin(gg))*xa,1.0+1.2*z2.x)*(1.0-muot(0.40+0.35*z2.y,1.0,t));}s=min(s*manh_vang,1.0)*muot(0.05,0.2,t);o=cong(o,vec4(mix(sang,vec3(1.0),0.4)*s,s*0.72));}
 	if(chop>0.0){vec2 e=abs(p);float c=ban_kinh,k=bien(0.10,0.18)*(1.0-muot(0.18,0.42,t)),s=exp(-dot(e,e)/(c*c*0.06))+0.8*exp(-e.x*0.55-e.y/c*2.0)+0.8*exp(-e.y*0.55-e.x/c*2.0);s=min(s*chop*k,1.0);float qg=exp(-dot(e,e)/(c*c*0.45))*k*chop;o=tren(mem(qg*0.8,toi,giua,sang,0.5),o);o=tren(vec4(mix(sang,vec3(1.0),0.7)*s,s*0.85),o);}
-	COLOR=cuoi(o*(1.0-muot(0.86,1.0,t)))*COLOR.a;
+	COLOR=cuoi(net_chung(o*(1.0-muot(0.86,1.0,t)),1.0,1.0,0.0))*COLOR.a;
 }

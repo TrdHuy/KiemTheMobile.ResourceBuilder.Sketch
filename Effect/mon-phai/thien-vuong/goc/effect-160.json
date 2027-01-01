@@ -9,6 +9,8 @@
   "o": 512,
   "lech": [6, -2],
   "thong_so": {
-    "ban_kinh": 130
+    "ban_kinh": 130,
+    "toon": 0,
+    "vien": 0
   }
 }

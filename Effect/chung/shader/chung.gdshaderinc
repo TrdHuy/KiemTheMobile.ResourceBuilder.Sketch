@@ -40,6 +40,28 @@ vec3 lua(float h){h=clamp(h,0.0,1.3);return vec3(min(1.0,h*2.3),clamp(h*1.22-0.2
 const vec3 DEN_CHINH = vec3(0.46,-0.60,0.66);
 // bước cuối: rực, sáng, đục. Các biến này chỉnh được lúc chạy
 vec4 cuoi(vec4 o){o=clamp(o,0.0,1.0);float a=1.0-pow(1.0-min(o.a,0.999),do_duc);float f=o.a>0.002?a/o.a:do_duc;vec3 c=o.rgb*f*do_sang;float x=dot(c,vec3(0.299,0.587,0.114));return clamp(vec4(mix(vec3(x),c,do_ruc),a),0.0,1.0);}
+// Nét chung cho hình tự pha màu: đưa cả hình qua hàm này ngay trong cuoi(). Ba số sau bật (1.0) hay bỏ (0.0) toon, vien,
+// mep_mem; bỏ thông số mà shader đã tự dùng. toon = 0, vien = 0, mep_mem = 0.72 thì trả lại đúng hình cũ.
+const float MEP_GOC = 0.72;
+vec4 net_chung(vec4 o,float co_toon,float co_vien,float co_mep){
+	float kt=co_toon*toon,kv=co_vien*vien,km=co_mep*(mep_mem-MEP_GOC);if(abs(km)<0.001)km=0.0;
+	if(kt==0.0&&kv==0.0&&km==0.0)return o;
+	o=clamp(o,0.0,1.0);float x=max(o.r,max(o.g,o.b)),phu=max(o.a,x),e=phu;vec3 c=o.rgb/max(phu,0.002);
+	// mép: nhỏ hơn mốc thì gọn lại, lớn hơn thì phần mờ tan sớm hơn
+	if(km<0.0)e=mix(e,max(e,0.55)*smoothstep(0.14,0.40,e),clamp(-km/(MEP_GOC-0.2),0.0,1.0));
+	if(km>0.0)e*=mix(1.0,smoothstep(0.0,0.85,e),clamp(km/(1.4-MEP_GOC),0.0,1.0));
+	float w=clamp(fwidth(e),0.010,0.08),sang_=max(c.r,max(c.g,c.b)),w2=clamp(fwidth(sang_),0.012,0.08),e0=e;
+	// toon: độ phủ và độ sáng cùng gom thành bậc, mép bậc rộng cỡ 1,5 px
+	if(kt>0.0){
+		float b=0.32*smoothstep(0.10-w,0.10+w,e)+0.30*smoothstep(0.36-w,0.36+w,e)+0.38*smoothstep(0.70-w,0.70+w,e);e=mix(e,b,kt);
+		float l=0.24+0.24*smoothstep(0.34-w2,0.34+w2,sang_)+0.26*smoothstep(0.60-w2,0.60+w2,sang_)+0.26*smoothstep(0.85-w2,0.85+w2,sang_);
+		c*=mix(1.0,min(l/max(sang_,0.002),1.6),kt);
+	}
+	vec4 r=vec4(c*e,o.a*e/max(phu,0.002));
+	// viền: một nét theo màu đậm của chính chỗ đó, chạy dọc mép hình
+	if(kv>0.0){float v=smoothstep(0.24-w*2.4,0.24-w*1.0,e0)*(1.0-smoothstep(0.24+w*0.6,0.24+w*2.0,e0))*kv;r=vec4(c*0.20*v,v*0.92)+r*(1.0-v*0.92);}
+	return r;
+}
 vec4 tren(vec4 a,vec4 b){return a+b*(1.0-a.a);}
 // chuyển mềm <-> dải gọn: mép dải rộng cỡ 1,5 px nên không răng cưa
 float dai(float a,float b,float g,float e){float w=clamp(fwidth(e)*0.8,0.012,0.06);return mix(smoothstep(a,b,e),smoothstep(g-w,g+w,e),toon);}

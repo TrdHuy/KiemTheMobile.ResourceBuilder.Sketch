@@ -35,5 +35,5 @@ void fragment(){
 	// mảnh vỡ: miếng dẹt sáng, văng ra và nhỏ dần
 	float f=0.0;for(float i=0.0;i<30.0;i+=1.0){vec2 z=bam(i*3.3+hat_giong),z2=bam(i*5.9+4.0);float g=z.x*PI2,b=(0.35+0.75*z.y)*cao*(0.55+1.35*ra(t*0.9));vec2 q=xoay(-(g+z2.x*3.0+t*2.0))*(p-vec2(cos(g),sin(g))*b);float co=mix(6.0,2.0,t)*(0.45+0.75*z2.y);f+=1.0-smoothstep(0.75,1.25,abs(q.x)/co+abs(q.y)/(co*0.5));}
 	f=min(f,1.0)*manh;o=tren(vec4(mix(sang,vec3(1.0,1.0,0.86),1.0-smoothstep(0.1,0.6,t)),0.95)*f,o);
-	COLOR=cuoi(o*hien*het)*COLOR.a;
+	COLOR=cuoi(net_chung(o*hien*het,1.0,1.0,1.0))*COLOR.a;
 }

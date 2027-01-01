@@ -52,5 +52,5 @@ void fragment(){
 	o=cong(o,vec4(mix(giua,sang,0.55),0.7)*min(g,1.0)*0.62*vet_gio);
 	o=tren(da_chay(p,dau*1.10,mod(floor(t*11.5),4.0),troi),o);
 	float f=0.0;for(float i=0.0;i<16.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong+5.0),z2=bam(i*4.3+1.0);float k=fract(z.x+t*2.0);vec2 u=p-vec2((z.y-0.5)*dau*(0.75+0.75*k),dau*0.25-k*dau*3.6);f+=exp(-(u.x*u.x+u.y*u.y*0.07)/(0.55+0.8*z2.x))*(1.0-k)*smoothstep(0.0,0.1,k);}
-	o=cong(o,vec4(sang,0.9)*min(f,1.0)*0.95*tan_lua);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(sang,0.9)*min(f,1.0)*0.95*tan_lua);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

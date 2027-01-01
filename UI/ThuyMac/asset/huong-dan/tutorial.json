@@ -8,7 +8,7 @@
   "vinh-son": {"name": "Phan Vĩnh Sơn", "portrait": ""}
  },
  "guides": [
-  {"id": "tan-thu", "newcomer": true, "stop": [{"is": "quest", "id": 136, "state": "done"}], "steps": [
+  {"id": "tan-thu", "newcomer": true, "stop": [{"is": "quest", "id": 136, "state": "done"}, {"is": "level", "min": 30}], "steps": [
    {"id": "chao", "when": [{"is": "quest", "id": 100, "state": "ready"}, {"is": "panel", "name": "dialogue", "not": true}], "done": [{"is": "read"}], "times": 1, "speaker": "hoai-suong", "text": "Thiếu hiệp tỉnh rồi sao? Ta là Lê Hoài Sương, thủ lĩnh nghĩa quân ở đây.", "targets": [], "gesture": "", "dim": false},
    {"id": "di-chuyen", "when": [{"is": "quest", "id": 100, "state": "ready"}, {"is": "panel", "name": "dialogue", "not": true}, {"is": "pathing", "not": true}], "done": [{"is": "moved", "cells": 6}], "times": 1, "speaker": "hoai-suong", "text": "Kéo vòng tròn này để đi thử vài bước.", "targets": ["hud.stick"], "gesture": "drag", "dim": true},
    {"id": "tim-thu-linh", "when": [{"is": "quest", "id": 100, "state": "ready"}, {"is": "panel", "name": "dialogue", "not": true}, {"is": "pathing", "not": true}, {"is": "fighting", "not": true}], "done": [{"is": "pathing"}, {"is": "panel", "name": "dialogue"}], "times": 2, "speaker": "hoai-suong", "text": "Bấm vào ô nhiệm vụ, thiếu hiệp sẽ tự tìm đường tới gặp ta.", "targets": ["quest.main", "quest.tab", "quest.unfold"], "gesture": "tap", "dim": true},
@@ -41,7 +41,7 @@
    {"id": "cong-ky-nang", "when": [{"is": "joined"}, {"is": "skill_points"}, {"is": "panel", "name": "skills"}], "done": [{"is": "skill_points", "not": true}, {"is": "panel", "name": "skills", "not": true}], "times": 1, "speaker": "", "text": "Chọn nhánh võ công, cộng hết điểm rồi bấm Xác nhận.", "targets": ["skills.points", "skills.confirm"], "gesture": "tap", "dim": true},
    {"id": "cong-tiem-nang", "when": [{"is": "points"}, {"is": "level", "min": 10}, {"is": "panel", "name": "dialogue", "not": true}, {"is": "pathing", "not": true}, {"is": "fighting", "not": true}], "done": [{"is": "points", "not": true}, {"is": "pathing"}], "times": 1, "speaker": "", "text": "Thiếu hiệp có điểm tiềm năng chưa dùng.", "targets": ["profile.confirm", "profile.points", "hud.profile", "hud.menu"], "gesture": "tap", "dim": true}
   ]},
-  {"id": "loi-nhac", "newcomer": true, "stop": [{"is": "quest", "id": 136, "state": "done"}], "steps": [
+  {"id": "loi-nhac", "newcomer": true, "stop": [{"is": "quest", "id": 136, "state": "done"}, {"is": "level", "min": 30}], "steps": [
    {"id": "dung-yen", "when": [{"is": "quest_any"}, {"is": "quest", "id": 136, "state": "taken", "not": true}, {"is": "idle", "seconds": 20}, {"is": "panel", "name": "dialogue", "not": true}, {"is": "pathing", "not": true}, {"is": "fighting", "not": true}], "done": [{"is": "pathing"}, {"is": "panel", "name": "dialogue"}], "times": 0, "speaker": "", "text": "Bấm ô nhiệm vụ để đi tiếp.", "targets": ["quest.main", "quest.tab", "quest.unfold"], "gesture": "tap", "dim": false}
   ]}
  ]
