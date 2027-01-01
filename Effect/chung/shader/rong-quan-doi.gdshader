@@ -37,5 +37,5 @@ void fragment(){
 	for(float k=0.0;k<2.0;k+=1.0){float best=999.0,ss=0.0,ng=0.0;for(float i=0.0;i<72.0;i+=1.0){float s0=i/72.0,s1=(i+1.0)/72.0;vec2 a=duong(t*0.5+k*0.5-s0*dai_than),b=duong(t*0.5+k*0.5-s1*dai_than),v=b-a;float h=clamp(dot(p-a,v)/dot(v,v),0.0,1.0);vec2 e=p-a-v*h;float dd=length(e);if(dd<best){best=dd;ss=mix(s0,s1,h);ng=(v.x*e.y-v.y*e.x)>0.0?dd:-dd;}}
 		o=cong(o,vec4(giua,0.6)*exp(-best*best/(day_than*day_than*0.16))*0.34);vec4 r=ve_vat(vec2((ss-0.5)*200.0,-ng),vec2(200.0,day_than*2.0))*step(best,day_than);truoc=tren(r,truoc);}
 	o=tren(truoc,o);
-	float f=0.0;for(float i=0.0;i<30.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.1+3.0);float q=fract(z2.x+t);vec2 c=duong(z.x)*(0.85+0.4*z.y)-vec2(0.0,18.0*q);f+=dom(p-c,0.8+0.8*z2.y)*sin(q*3.1416);}o=cong(o,vec4(sang,0.95)*min(f,1.0)*vay_lua);COLOR=cuoi(o)*COLOR.a;
+	float f=0.0;for(float i=0.0;i<30.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.1+3.0);float q=fract(z2.x+t);vec2 c=duong(z.x)*(0.85+0.4*z.y)-vec2(0.0,18.0*q);f+=dom(p-c,0.8+0.8*z2.y)*sin(q*3.1416);}o=cong(o,vec4(sang,0.95)*min(f,1.0)*vay_lua);COLOR=cuoi(net_chung(o,0.0,0.0,1.0))*COLOR.a;
 }

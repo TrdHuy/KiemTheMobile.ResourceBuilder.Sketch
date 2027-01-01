@@ -33,5 +33,5 @@ void fragment(){
 	// cầu trong, viền dày
 	float s=r/R;o=cong(o,vec4(mix(toi,giua,0.5),0.66)*(1.0-smoothstep(0.97,1.0,s))*(0.40+0.5*smoothstep(0.4,1.0,s)+0.25*(h-0.5))*0.62*(1.0-0.5*smoothstep(0.45,0.65,t))*hc*tat*cau_vang);o=tren(vec4(mix(mix(giua,sang,0.25),mau_cam,smoothstep(0.50,0.72,t)),0.88)*(exp(-pow((r-R)/1.3,2.0))+0.32*exp(-pow((r-R*0.93)/(R*0.07),2.0)))*0.92*hc*tat*cau_vang,o);
 	float e=chum_set(p,7.0,R*1.0,1.0,5.0+hat_giong);o=cong(o,vec4(sang,0.95)*(1.0-smoothstep(0.3,1.4,e))*smoothstep(0.06,0.18,t)*(1.0-smoothstep(0.42,0.60,t))*gai_trang);
-	float b=0.0;for(float i=0.0;i<60.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong+3.0),z2=bam(i*4.1+4.0);float gg=i*2.39996,s1=ra((t-0.15)/0.8);b+=dom(p-vec2(cos(gg),sin(gg))*ban_kinh*(0.1+1.9*z.x*s1)-vec2(0.0,10.0*t*t),0.55+0.5*z2.x)*(0.3+0.7*abs(sin(t*8.0+z2.y*6.3)));}o=cong(o,vec4(mix(giua,sang,0.4),0.92)*min(b,1.0)*hc*tat*bui_vang);COLOR=cuoi(o)*COLOR.a;
+	float b=0.0;for(float i=0.0;i<60.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong+3.0),z2=bam(i*4.1+4.0);float gg=i*2.39996,s1=ra((t-0.15)/0.8);b+=dom(p-vec2(cos(gg),sin(gg))*ban_kinh*(0.1+1.9*z.x*s1)-vec2(0.0,10.0*t*t),0.55+0.5*z2.x)*(0.3+0.7*abs(sin(t*8.0+z2.y*6.3)));}o=cong(o,vec4(mix(giua,sang,0.4),0.92)*min(b,1.0)*hc*tat*bui_vang);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

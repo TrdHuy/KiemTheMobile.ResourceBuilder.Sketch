@@ -36,5 +36,5 @@ void fragment(){
 	// nổ: quầng rực, tơ xù quanh mép
 	float hn=smoothstep(0.46,0.60,t)*(1.0-smoothstep(0.86,1.0,t)),Rn=ban_kinh*mix(0.50,1.05,ra((t-0.46)/0.45)),nn=may(p/9.0+3.0),to=min_hat(vec2(abs(g)*17.0+3.0,r/22.0)),s=r/Rn,nhat=smoothstep(0.68,0.88,t);
 	o=cong(o,vec4(mix(mix(mau_cam,giua,smoothstep(0.75,0.35,s)),vec3(0.62,0.56,0.34),nhat),0.82)*(1.0-smoothstep(0.30,0.96,s+(0.5-nn)*0.45+(0.5-to)*0.22))*hn*no_vang);o=cong(o,vec4(sang,0.96)*exp(-s*s*7.5)*(0.75+0.4*to)*hn*(1.0-0.85*nhat)*no_vang);
-	float q1=min_hat((p+bx*0.7)/4.5+9.0);o=cong(o,vec4(giua,0.82)*(1.0-smoothstep(0.02,0.11,abs(q1-0.5)))*smoothstep(0.58,0.78,s)*(1.0-smoothstep(0.92,1.10,s+(0.5-nn)*0.3))*0.46*hn*no_vang);COLOR=cuoi(o)*COLOR.a;
+	float q1=min_hat((p+bx*0.7)/4.5+9.0);o=cong(o,vec4(giua,0.82)*(1.0-smoothstep(0.02,0.11,abs(q1-0.5)))*smoothstep(0.58,0.78,s)*(1.0-smoothstep(0.92,1.10,s+(0.5-nn)*0.3))*0.46*hn*no_vang);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

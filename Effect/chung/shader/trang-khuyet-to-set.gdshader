@@ -31,5 +31,5 @@ void fragment(){
 	float vc=smoothstep(0.40,0.55,u)*(1.0-smoothstep(0.70,0.92,u))*(1.0-smoothstep(0.15,0.62,abs(y)/H));o=cong(o,vec4(giua,0.90)*vc*smoothstep(0.42,0.64,n*0.55+m2*0.5)*0.84*luoi_set);
 	float f=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong);float yy=(i-4.0)/4.0*H*0.96,L=dai_duoi*(0.45+0.5*z.x);f+=exp(-pow((y-yy-0.5*sin(t*PI2+i))/0.6,2.0))*smoothstep(-L,-L*0.4,x)*(1.0-smoothstep(-22.0,-8.0,x))*(0.35+0.5*z.y);}for(float i=0.0;i<3.0;i+=1.0){float l=length(vec2(x+30.0+i*13.0,y*0.82))-H*(0.74-0.12*i);f+=0.40*exp(-l*l/0.9)*step(-34.0-i*13.0,x);}o=cong(o,vec4(mau_cam,0.76)*min(f,1.0)*0.72*vet_gio);
 	// trăng khuyết: giao của hai vòng tròn
-	float r1=length(vec2(x+H*0.98,y))-H,r2=length(vec2(x+H*1.52,y))-H*1.08,tk=(1.0-smoothstep(-0.8,0.8,r1))*smoothstep(-5.0,3.5,r2);o=cong(o,vec4(mau_cam,0.55)*exp(-max(r1,0.0)/2.6)*step(0.0,r1)*smoothstep(-H*1.0,-H*0.3,x)*0.66*luoi_trang);o=tren(vec4(mix(giua,sang,smoothstep(0.0,14.0,r2)*0.6),0.95)*tk*luoi_trang,o);COLOR=cuoi(o)*COLOR.a;
+	float r1=length(vec2(x+H*0.98,y))-H,r2=length(vec2(x+H*1.52,y))-H*1.08,tk=(1.0-smoothstep(-0.8,0.8,r1))*smoothstep(-5.0,3.5,r2);o=cong(o,vec4(mau_cam,0.55)*exp(-max(r1,0.0)/2.6)*step(0.0,r1)*smoothstep(-H*1.0,-H*0.3,x)*0.66*luoi_trang);o=tren(vec4(mix(giua,sang,smoothstep(0.0,14.0,r2)*0.6),0.95)*tk*luoi_trang,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -33,5 +33,5 @@ void fragment(){
 	o=cong(o,vec4(mix(toi,giua,mix(1.0,0.35,smoothstep(0.40,0.70,t))),0.76)*mk*(0.44+0.42*mix(1.0,vg,smoothstep(0.35,0.55,t))+0.2*to)*hn*quang_no);o=cong(o,vec4(sang,0.90)*exp(-r*r/(ban_kinh*ban_kinh*0.045))*hn*(1.0-smoothstep(0.40,0.60,t))*quang_no);
 	// kim trắng bắn ra, sao chéo ở đầu kim
 	float f=0.0,q=0.0;for(float i=0.0;i<18.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+3.0);float gg=(i+z.x*0.8)/18.0*PI2,s0=ban_kinh*mix(0.05,0.18+0.70*z.y,k),L=ban_kinh*(0.16+0.30*z2.x);vec2 u=vec2(cos(gg),sin(gg));float x=(dot(c,u)-s0)/L,y=dot(c,vec2(-u.y,u.x));f+=exp(-y*y/(0.25+0.8*max(x,0.0)))*step(0.0,x)*(1.0-smoothstep(0.85,1.0,x));if(mod(i,2.0)<1.0)q+=sao4(xoay(0.7854)*(c-u*(s0+L)),1.0,6.5)*(0.3+0.7*z2.y);}
-	o=cong(o,vec4(1.0,1.0,0.88,0.90)*min(f,1.0)*0.84*hn*kim_trang);o=cong(o,vec4(1.0,1.0,0.90,0.96)*min(q,1.0)*hn*(1.0-smoothstep(0.62,0.80,t))*kim_trang);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(1.0,1.0,0.88,0.90)*min(f,1.0)*0.84*hn*kim_trang);o=cong(o,vec4(1.0,1.0,0.90,0.96)*min(q,1.0)*hn*(1.0-smoothstep(0.62,0.80,t))*kim_trang);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

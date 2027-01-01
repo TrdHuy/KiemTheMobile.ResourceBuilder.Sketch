@@ -37,5 +37,5 @@ void fragment(){
 	// chuông vàng nhỏ xoay quanh
 	float s=0.0,s2=0.0;for(float i=0.0;i<6.0;i+=1.0){float gg=i*1.0472+t*3.2;vec2 e=c+vec2(0.0,mix(34.0,46.0,k))-vec2(cos(gg),sin(gg)*0.62)*ban_kinh*mix(0.56,0.70,k);float dd=max(length(e*vec2(1.0,0.86))-4.2,abs(e.x)+e.y*0.4-4.6);s+=1.0-smoothstep(-0.6,0.8,dd);s2+=exp(-dot(e-vec2(1.2,-1.4),e-vec2(1.2,-1.4))/3.0);}o=tren(vec4(mix(giua,mau_cot,0.35),0.94)*min(s,1.0)*hien*tat*hat_vang,o);o=cong(o,vec4(sang,0.95)*min(s2,1.0)*hien*tat*hat_vang);
 	float f=0.0,f2=0.0;for(float i=0.0;i<64.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong),z2=bam(i*4.1+5.0);float gg=i*2.39996+t*1.5;bool a=i<22.0;float Rh=a?ban_kinh*0.42*sqrt(z.x)*mix(0.6,1.4,t):ban_kinh*mix(0.45,0.84,k)*(0.85+0.2*z.x);vec2 e=c+vec2(0.0,a?36.0+20.0*k:mix(20.0,40.0*z.y,k))-vec2(cos(gg),sin(gg)*0.66)*Rh;float q=dom(e,0.8+0.7*z2.x)*(0.3+0.7*abs(sin(t*7.0+z2.y*6.3)));if(a)f+=q;else f2+=q;}
-	o=cong(o,vec4(mau_ngoc,0.95)*min(f,1.0)*hien*(1.0-smoothstep(0.66,0.95,t))*hat_vang);o=cong(o,vec4(mix(giua,sang,0.4),0.92)*min(f2,1.0)*smoothstep(0.04,0.16,t)*tat*hat_vang);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mau_ngoc,0.95)*min(f,1.0)*hien*(1.0-smoothstep(0.66,0.95,t))*hat_vang);o=cong(o,vec4(mix(giua,sang,0.4),0.92)*min(f2,1.0)*smoothstep(0.04,0.16,t)*tat*hat_vang);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

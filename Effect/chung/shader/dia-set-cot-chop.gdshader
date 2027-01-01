@@ -32,5 +32,5 @@ void fragment(){
 	float e=chum_set(p,5.0,R*1.02,0.70,floor(t*5.0)*3.0+hat_giong);o=cong(o,vec4(giua,0.6)*exp(-e*e/10.0)*0.55*hien*tat*tia_set);o=cong(o,vec4(sang,0.95)*(1.0-smoothstep(0.3,1.3,e))*0.92*hien*tat*tia_set);
 	// cột chớp và tâm
 	float c1=smoothstep(0.10,0.28,t)*(1.0-smoothstep(0.72,0.90,t)),w=mix(2.4,9.0,exp(-pow((t-0.50)/0.10,2.0)));o=cong(o,vec4(mix(giua,vec3(1.0,0.96,0.84),0.65),0.70)*exp(-pow(p.x/w,2.0))*(1.0-smoothstep(0.35,1.0,abs(p.y)/(ban_kinh*1.04)))*0.80*c1*cot_chop);
-	float to=min_hat(vec2(abs(atan(p.x,p.y))*12.0,2.0));o=cong(o,vec4(sang,0.8)*exp(-r*r/(R*R*(0.030+0.05*to)))*hien*tat*cot_chop);o=tren(vec4(1.0,1.0,0.92,0.97)*exp(-pow(r/(R*0.135),4.0))*hien*tat*cot_chop,o);o=cong(o,vec4(mix(toi,giua,0.4),0.5)*exp(-r*r/90.0)*0.6*ng*(1.0-smoothstep(0.9,1.0,t))*cot_chop);COLOR=cuoi(o)*COLOR.a;
+	float to=min_hat(vec2(abs(atan(p.x,p.y))*12.0,2.0));o=cong(o,vec4(sang,0.8)*exp(-r*r/(R*R*(0.030+0.05*to)))*hien*tat*cot_chop);o=tren(vec4(1.0,1.0,0.92,0.97)*exp(-pow(r/(R*0.135),4.0))*hien*tat*cot_chop,o);o=cong(o,vec4(mix(toi,giua,0.4),0.5)*exp(-r*r/90.0)*0.6*ng*(1.0-smoothstep(0.9,1.0,t))*cot_chop);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

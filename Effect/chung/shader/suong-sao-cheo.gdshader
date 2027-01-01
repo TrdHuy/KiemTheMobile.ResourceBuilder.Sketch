@@ -25,5 +25,5 @@ float sao4(vec2 c,float co,float dai){vec2 b=abs(c);return min(exp(-dot(c,c)/(co
 void fragment(){
 	vec2 p=diem(UV);float n=may(p/13.0+vong(0.55)),y=p.y/cao_than,w=rong_than*(1.0-0.30*smoothstep(0.1,-1.0,y)),l=length(vec2(p.x/w,y*1.02));vec4 o=vec4(mix(toi,giua,0.25+0.55*n),0.56)*(1.0-smoothstep(0.20,1.0,l+(0.5-n)*0.75))*(0.62+0.38*smoothstep(-0.4,0.6,y))*0.56*suong;
 	float s=0.0,q=0.0;for(float i=0.0;i<40.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+6.0);vec2 c=xoay(0.7854)*(p-vec2((z.x-0.5)*rong_than*2.7,(fract(i*0.618)-0.5)*cao_than*1.72));float nh=pow(0.5+0.5*sin(PI2*(t+z2.x)),2.0),co=z2.y*z2.y;s+=sao4(c,0.8+0.5*z.y,1.4+8.0*co)*(0.12+0.88*nh);q+=exp(-dot(c,c)/(5.0+10.0*co))*(0.2+0.8*nh);}
-	o=cong(o,vec4(giua,0.7)*min(q,1.0)*0.42*sao);o=cong(o,vec4(sang,0.95)*min(s,1.0)*sao);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(giua,0.7)*min(q,1.0)*0.42*sao);o=cong(o,vec4(sang,0.95)*min(s,1.0)*sao);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }
