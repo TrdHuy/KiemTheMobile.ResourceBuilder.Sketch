@@ -10,9 +10,7 @@
   "o": 256,
   "lech": [-2, -8],
   "thong_so": {
-    "dai_vat": 44,
-    "toi": "#2c5c04",
-    "giua": "#a4e020",
-    "sang": "#fbffc8"
+    "toon": 0,
+    "vien": 0
   }
 }
