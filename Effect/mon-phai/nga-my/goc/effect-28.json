@@ -8,12 +8,26 @@
   "huong": 1,
   "lap": true,
   "o": 256,
-  "lech": [0, 24],
+  "lech": [0, 34],
   "thong_so": {
-    "ban_kinh": 45,
-    "rong_vat": 106,
+    "ban_kinh": 51,
+    "nghieng": 0.75,
+    "so_canh": 23,
+    "do_xoan": 1.25,
+    "vong_hoa": 1.31,
+    "rong_vat": 129,
+    "vo_canh": 0.43,
     "nang": 2,
-    "toon": 0.15,
-    "vien": 0.0
+    "nghieng_vat": 0.62,
+    "mem_canh": 10,
+    "trong_canh": 0.11,
+    "phan_sao": 1.91,
+    "toon": 1,
+    "vien": 0.59,
+    "do_duc": 0.91,
+    "do_sang": 1.22,
+    "do_ruc": 0.85,
+    "mep_mem": 0.69,
+    "do_nghieng": 0.8
   }
 }
