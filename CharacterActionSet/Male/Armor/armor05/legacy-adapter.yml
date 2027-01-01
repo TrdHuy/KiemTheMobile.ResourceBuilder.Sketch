@@ -1,0 +1,14 @@
+version: 3
+# Dùng lại toàn bộ hình thể, khung và tệp căn dáng của armor00. Dưới đây chỉ ghi phần khác.
+base: armor00
+neck:
+  # Độ cao có vòng cổ kín trên model armor05.
+  cut_offset_bu: 0.028
+  # Điểm lấy màu da cổ trên texture của armor05.
+  skin_uv: [0.20728, 0.78735]
+  fit:
+    offset_bu: [0.001, 0.005, 0.001]
+    tilt_bu: [0, 0.009]
+    width_factor: 0.95
+    blend_bu: 0.08
+    rise_bu: 0.034
