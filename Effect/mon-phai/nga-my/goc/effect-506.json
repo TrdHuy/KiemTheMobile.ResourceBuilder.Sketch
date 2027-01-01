@@ -8,12 +8,12 @@
   "huong": 1,
   "lap": true,
   "o": 256,
-  "lech": [0, 29],
+  "lech": [0, 19],
   "thong_so": {
-    "ban_kinh": 54,
-    "rong_vat": 98,
+    "ban_kinh": 45,
+    "rong_vat": 106,
     "nang": 2,
-    "toon": 0.3,
-    "vien": 0.25
+    "toon": 0.15,
+    "vien": 0.0
   }
 }
