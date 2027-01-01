@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Tuyết Ảnh · ra chiêu",
+  "goi": ["effect/188"],
+  "shader": "mai-roi-khoi-lam",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-3, -42],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.56,
+    "do_duc": 0.21,
+    "do_sang": 1.81,
+    "do_ruc": 1.45
+  }
+}

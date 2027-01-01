@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Băng Tung Vô Ảnh · bay",
+  "goi": ["skill/87/AnimFile2"],
+  "shader": "mui-bang-to-bay",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 512,
+  "lech": [0, -15],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.75,
+    "do_duc": 0.3,
+    "do_sang": 1.81,
+    "do_ruc": 1.58
+  }
+}

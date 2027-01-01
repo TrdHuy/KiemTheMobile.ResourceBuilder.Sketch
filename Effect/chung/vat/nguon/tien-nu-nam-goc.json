@@ -1,0 +1,40 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo skill/83/AnimFile2: một tiên nữ cầm kiếm bay nhìn từ năm góc, lưới 3 x 2, cắt nguyên tấm thành một khuôn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 2 rows, each cell 512x512, containing 5 views of the SAME character, one per cell, the sixth cell (bottom right) left pure black. Each figure including her sword is centered in its cell, all at the same body scale (body about 330 pixels tall), at least 30 pixels of pure black to every cell edge. NO grid lines, NO text, NO numbers, NO watermark.",
+    "The character: an adult ice fairy swordswoman of a wuxia legend, gracefully leaping through the air, fully dressed in long layered opaque hanfu robes with a high closed collar, long sleeves and a long flowing skirt, white trousers and boots, hair in a neat high bun, a wide waist sash. She thrusts a slim straight sword forward with one fully extended arm, the other arm sweeps back. The robe and skirt stream away from her flight direction in a few big clean shapes. No loose thin ribbons, no detached lines.",
+    "The sword always points exactly along her flight direction. Views, in reading order:",
+    "1 (top left): flying LEFT, side profile, sword pointing straight left, robe streaming to the right.",
+    "2 (top middle): flying toward the LOWER LEFT, towards the viewer, three-quarter FRONT view, face visible, sword pointing down-left at about 35 degrees below horizontal, robe streaming to the upper right.",
+    "3 (top right): flying DOWN straight towards the viewer, FRONT view seen slightly from above, face visible, sword arm reaching down in front beside her body, sword pointing straight down, robe and skirt spreading out on both sides and behind her.",
+    "4 (bottom left): flying toward the UPPER LEFT, away from the viewer, three-quarter BACK view, we see her back and bun and not her face, sword pointing up-left at about 35 degrees above horizontal, skirt streaming to the lower right.",
+    "5 (bottom middle): flying UP straight away from the viewer, straight BACK view, we see her back and bun, arm raised, sword pointing straight up, skirt streaming down below her.",
+    "Purpose: grayscale relief mask for a wuxia game's spell effect; a shader will colorize it as a translucent icy blue spirit, and each figure is shown only about 110 pixels tall. Style: clean semi-toon painted character, large smooth light-and-dark volumes, few folds, readable silhouette, no fine line art, no black outlines, no fine ornament.",
+    "Strictly neutral grayscale only. Skin, sword and boots are the brightest (85 to 97 percent gray), the robe is mid gray (40 to 70 percent) with lighter edges, the hair is darker (about 28 percent). Nothing in the figure is darker than 18 percent gray. Background: perfectly flat pure black #000000, no glow, no smoke, no shadow.",
+    "goc.png shows the tiny blurry originals in the order side, lower-left, down, upper-left, up; follow their poses and facing. kieu.png shows the drawing style and clothing of a previous side view of her; keep the same character, simpler.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "tien-nu-nam-goc",
+      "mo_ta": "Tiên nữ cầm kiếm: bay sang trái, chéo xuống trái, xuống; chéo lên trái nhìn lưng, lên nhìn lưng",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        768,
+        512
+      ],
+      "cao": 468,
+      "ca_manh": true
+    }
+  ]
+}

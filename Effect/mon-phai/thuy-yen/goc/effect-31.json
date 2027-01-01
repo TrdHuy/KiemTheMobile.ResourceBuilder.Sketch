@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Tuyết Ảnh · trạng thái",
+  "goi": ["effect/31"],
+  "shader": "vong-lua-doi-mau",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -10],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.68,
+    "do_duc": 0.25,
+    "do_sang": 1.69,
+    "do_ruc": 1.52
+  }
+}

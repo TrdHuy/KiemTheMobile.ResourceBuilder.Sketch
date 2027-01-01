@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Mục Dã Lưu Tinh · nổ",
+  "goi": ["skill/86/AnimFile4"],
+  "shader": "cau-tinh-the-vun",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, -11],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.68,
+    "do_duc": 0.35,
+    "do_sang": 1.75
+  }
+}

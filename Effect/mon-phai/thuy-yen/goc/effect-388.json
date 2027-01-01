@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Thập Diện Mai Phục · trạng thái",
+  "goi": ["effect/388"],
+  "shader": "kiem-treo",
+  "vat": "kiem",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [0, -138],
+  "thong_so": {
+    "cao_vat": 52,
+    "ban_kinh": 21,
+    "day_dai": 2.8,
+    "toon": 0.98,
+    "vien": 0.71
+  }
+}

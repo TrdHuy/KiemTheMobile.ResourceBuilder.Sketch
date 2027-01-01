@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Phong Quyển Tàn Tuyết · bay",
+  "goi": ["skill/80/AnimFile2"],
+  "shader": "mui-bang",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [-29, -8],
+  "thong_so": {
+    "dai_mui": 184,
+    "day_mui": 4,
+    "duoi_khi": 1.14,
+    "vong_quan": 1.43,
+    "ban_kinh_vong": 21,
+    "bui_sang": 1.45,
+    "toi": "#1450b4",
+    "giua": "#4cc4f4",
+    "sang": "#eafcff",
+    "toon": 1,
+    "do_duc": 0.3,
+    "do_sang": 1.86,
+    "do_ruc": 1.77
+  }
+}
