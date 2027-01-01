@@ -16,10 +16,12 @@
     "ha_vong": 52,
     "so_nan": 18,
     "vao_ra": 1,
-    "vien": 0.2,
-    "mau_vong": "#b468f0",
     "toi": "#8c2890",
     "giua": "#e880d8",
-    "sang": "#fff0e0"
+    "sang": "#fff0e0",
+    "mau_vong": "#b468f0",
+    "toon": 1,
+    "vien": 0.76,
+    "do_nghieng": 1.06
   }
 }
