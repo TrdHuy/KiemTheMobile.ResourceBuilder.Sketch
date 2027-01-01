@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Phong Hoa Tuyết Nguyệt · ra chiêu",
+  "goi": ["effect/190"],
+  "shader": "vong-ngoc-sao-cheo",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-2, -10],
+  "thong_so": {
+    "toon": 0.99,
+    "vien": 0.57,
+    "do_duc": 0.23,
+    "do_sang": 1.86,
+    "do_ruc": 1.61
+  }
+}

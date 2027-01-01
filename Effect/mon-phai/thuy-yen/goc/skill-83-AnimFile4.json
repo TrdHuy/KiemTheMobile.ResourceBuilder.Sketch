@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Băng Tâm Tiên Tử · nổ",
+  "goi": ["skill/83/AnimFile4"],
+  "shader": "hoa-suong-to-bang",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -22],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.55,
+    "do_duc": 0.29,
+    "do_sang": 1.87
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Bích Hải Triều Sinh · nổ",
+  "goi": ["skill/81/AnimFile4"],
+  "shader": "tinh-the-no-vong",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -10],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.44,
+    "do_duc": 0.25,
+    "do_sang": 1.73,
+    "do_ruc": 1.44
+  }
+}

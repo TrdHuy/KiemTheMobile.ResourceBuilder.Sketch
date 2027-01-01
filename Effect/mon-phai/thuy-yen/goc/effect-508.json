@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thúy Yên · Tuyết Ánh Hồng Trần · trạng thái 2",
+  "goi": ["effect/508"],
+  "shader": "vom-mui-khia",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -29],
+  "thong_so": {
+    "vien": 0.68,
+    "toon": 1,
+    "do_duc": 0.26,
+    "do_sang": 1.89,
+    "do_ruc": 1.44
+  }
+}
