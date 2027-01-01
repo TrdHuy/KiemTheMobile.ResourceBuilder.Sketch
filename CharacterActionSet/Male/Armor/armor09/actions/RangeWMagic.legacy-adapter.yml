@@ -1,0 +1,3 @@
+version: 3
+action: RangeWMagic
+source: ../../armor00/actions/RangeWMagic.legacy-adapter.yml
