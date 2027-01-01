@@ -12,15 +12,20 @@
   "thong_so": {
     "dai_vat": 96,
     "xoay_theo": 0,
-    "dai_duoi": 0.5,
-    "rong_duoi": 0.3,
     "hao_quang": 0.3,
     "duoi_khi": 0,
+    "dai_duoi": 0.5,
+    "rong_duoi": 0.3,
     "bong_mo": 0.25,
-    "vien": 0.15,
-    "toon": 0.35,
+    "tan_goc": 0.32,
     "toi": "#6236d8",
     "giua": "#b084fa",
-    "sang": "#f6ecff"
+    "sang": "#f6ecff",
+    "toon": 0.98,
+    "vien": 0.74,
+    "do_duc": 2.17,
+    "do_sang": 0.95,
+    "do_ruc": 1.85,
+    "mep_mem": 0.9
   }
 }

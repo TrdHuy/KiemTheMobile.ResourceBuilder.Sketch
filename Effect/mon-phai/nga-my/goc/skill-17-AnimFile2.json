@@ -3,18 +3,14 @@
   "ten": "Nga My · Kiếm Ảnh Phật Quang · bay",
   "goi": ["skill/17/AnimFile2"],
   "shader": "doan-tuong",
-  "vat": "bo-tat-nghieng",
+  "vat": "phat-nam-goc",
   "khung": 3,
   "huong": 16,
   "lap": true,
-  "o": 384,
-  "lech": [-4, -12],
+  "o": 512,
+  "lech": [0, 0],
   "thong_so": {
-    "nho_dan": 0.74,
-    "cao_vat": 92,
-    "cach": 34,
-    "toi": "#7c1c9c",
-    "giua": "#e068ec",
-    "sang": "#ffe6ff"
+    "toon": 0,
+    "vien": 0
   }
 }
