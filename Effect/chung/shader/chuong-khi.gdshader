@@ -60,5 +60,5 @@ void fragment(){
 	o=cong(o,vanh*truoc);
 	// chớp trắng ở chân lúc chuông đậm nhất
 	for(float i=0.0;i<3.0;i+=1.0){float g=1.5708+(i-1.0)*0.85+0.2;vec2 c=p-vec2(cos(g)*nua_rong,y0+H*cs+sin(g)*nua_rong*sn);o=cong(o,vec4(vec3(1.0,0.86,0.56),0.9)*(exp(-dot(c,c)/90.0)*0.8+exp(-abs(c.x)*0.9-abs(c.y)*0.10)*0.7)*smoothstep(0.14,0.28,t)*(1.0-smoothstep(0.34,0.52,t))*chop_chan);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,0.0,0.0,1.0))*COLOR.a;
 }

@@ -66,5 +66,5 @@ void fragment(){
 		vec2 e=(p-g)/vec2(1.0,0.5);o=cong(o,vec4(mix(giua,sang,0.5),0.7)*exp(-dot(e,e)/(co_da*co_da*0.55))*(1.0-smoothstep(0.0,0.40,s))*0.80);
 		float ce=clamp(q.y/(co_da*6.6),0.0,1.0),nd=may(vec2(q.x/4.0+i*5.0,(q.y-t*400.0)/11.0)),m=(1.0-smoothstep(0.5,1.1,abs(q.x+(nd-0.5)*co_da*0.6*ce)/(co_da*mix(0.44,0.24,ce))))*smoothstep(0.0,co_da*0.5,q.y)*(1.0-smoothstep(0.6,1.0,ce))*smoothstep(mix(0.30,0.50,ce),mix(0.50,0.64,ce),nd);
 		o=tren(vec4(mix(giua,mix(mau_than*1.8,toi,0.35),smoothstep(0.0,0.75,ce)),1.0)*m*mix(0.92,0.50,ce)*ra_*che,o);o=tren(da_chay(vec2(q.x,-q.y),co_da,mod(i+floor(s*5.0),4.0),t*400.0)*ra_*che,o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

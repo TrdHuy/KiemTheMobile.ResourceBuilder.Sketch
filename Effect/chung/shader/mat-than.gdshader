@@ -23,5 +23,5 @@ void fragment(){
 	float ri=length(p)/(W*0.44),e2=0.25+0.45*(1.0-smoothstep(0.55,1.0,ri))+0.55*(1.0-smoothstep(0.0,0.5,ri));vec3 trang=mix(sang,vec3(1.0),0.5),tr=mix(tong(e2,toi,giua,sang),trang,smoothstep(0.96,1.08,ri));tr=mix(tr,toi*0.35,(1.0-smoothstep(0.30,0.38,ri)));
 	float lo=1.0-smoothstep(0.10,0.17,length(p-vec2(W*0.12,-W*0.12))/W);tr=mix(tr,vec3(1.0),lo);o=tren(vec4(tr,1.0)*trong_*0.96,o);
 	float mi=abs(x)<1.0?abs(d):length(vec2(abs(p.x)-W,p.y));o=tren(net_sang(mi,1.0,toi,giua,sang,1.0),o);
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,0.0,0.0,1.0))*COLOR.a;
 }

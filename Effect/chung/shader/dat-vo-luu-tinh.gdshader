@@ -73,5 +73,5 @@ void fragment(){
 		float an=min_hat(q/4.5+i*7.0),ng=kv.x*1.08+(an-0.5)*0.42-smoothstep(0.35,1.0,s)*0.62-0.05,ph=smoothstep(-0.6,0.7,kv.y)*smoothstep(-0.10,0.22,ng+0.16)*smoothstep(0.0,0.10,s)*(1.0-smoothstep(0.70,1.0,s)),kh=smoothstep(0.45,0.95,s)*smoothstep(0.35,0.9,-c.y/bay_xa+0.25);
 		vec3 m=mix(mix(mau_dat*1.6,toi*1.1,smoothstep(0.02,0.18,ng)),giua,smoothstep(0.16,0.42,ng));m=mix(m,sang,smoothstep(0.50,0.92,ng));m=mix(m,vec3(0.24,0.18,0.13),kh*0.80);
 		o=cong(o,vec4(mix(toi,giua,0.4),0.4)*exp(min(kv.y,0.0)/3.0)*0.20*(1.0-kh)*smoothstep(0.0,0.10,s)*(1.0-smoothstep(0.55,0.9,s))*cum_lua*tl);o=tren(vec4(m,1.0)*ph*mix(0.96,0.40,kh)*min(cum_lua,1.0)*tl,o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }
