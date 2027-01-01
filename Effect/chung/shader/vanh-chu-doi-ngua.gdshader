@@ -39,5 +39,5 @@ void fragment(){
 	// các vòng mảnh
 	float v=0.0;for(float i=0.0;i<5.0;i+=1.0){float e=(r-R*(i==0.0?0.99:(i==1.0?0.845:(i==2.0?0.705:(i==3.0?0.565:0.52)))))/(i==3.0?1.3:0.7);v+=exp(-e*e)*(0.45+0.55*smoothstep(-0.2,0.8,sin(a*2.0+t*PI2+i*1.7)));}o=cong(o,vec4(mix(giua,sang,0.55),0.85)*min(v,1.0)*ho*0.88);
 	float vs=0.0;for(float i=0.0;i<4.0;i+=1.0){float g=mod(a-1.5708-i*1.5708-t*1.5708+3.1416,PI2)-3.1416,w=g*r;vs+=exp(-w*w/4.0)*smoothstep(0.50,0.60,y)*(1.0-smoothstep(1.02,1.14,y))+0.5*exp(-w*w/40.0-pow((y-0.86)/0.10,2.0));}o=cong(o,vec4(mix(giua,sang,0.25),0.85)*min(vs,1.0)*0.85*ho*vet_sang);
-	vec2 ts=vec2(textureSize(vat,0));vec4 n=ve_vat(p+vec2(0.0,4.0),vec2(cao_ngua*ts.x/ts.y,cao_ngua)*1.12);float l=length((p+vec2(0.0,4.0))/vec2(1.3,1.0));o=cong(o,vec4(giua,0.6)*exp(-l*l/(cao_ngua*cao_ngua*0.32))*(0.38+0.08*sin(t*PI2)));o=tren(n*0.96,o);COLOR=cuoi(o)*COLOR.a;
+	vec2 ts=vec2(textureSize(vat,0));vec4 n=ve_vat(p+vec2(0.0,4.0),vec2(cao_ngua*ts.x/ts.y,cao_ngua)*1.12);float l=length((p+vec2(0.0,4.0))/vec2(1.3,1.0));o=cong(o,vec4(giua,0.6)*exp(-l*l/(cao_ngua*cao_ngua*0.32))*(0.38+0.08*sin(t*PI2)));o=tren(n*0.96,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

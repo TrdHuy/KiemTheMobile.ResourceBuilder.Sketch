@@ -45,5 +45,5 @@ void fragment(){
 	// vòng lông vũ và hạt sáng nở ra
 	float s=ra((t-0.52)/0.42),Rl=rong_canh*(0.30+0.28*s),tl=smoothstep(0.52,0.62,t)*(1.0-smoothstep(0.80,0.96,t)),n=min_hat(c/2.0+t*3.0),b=exp(-pow((l-Rl)/(rong_canh*0.055),2.0));o=cong(o,vec4(mix(vec3(0.44,0.66,0.72),vec3(1.0),smoothstep(0.62,0.85,n)),0.85)*b*smoothstep(0.42,0.66,n)*tl*0.95*vong_long);
 	float f=0.0;for(float i=0.0;i<24.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+5.0);float g=i*2.39996+t*0.8,u=rong_canh*(0.14+0.26*z.y+0.20*s);vec2 x=xoay(z2.x*6.28+t*3.0)*(c-vec2(cos(g),sin(g))*u);float g2=length(vec2(x.x,x.y+0.10*x.x*x.x))/(2.6+1.8*z2.y);f+=(1.0-smoothstep(0.7,1.0,length(x/vec2(3.6+1.6*z2.y,1.5))))*step(0.0,g2);}o=tren(vec4(mix(vec3(0.94,0.76,0.62),vec3(1.0),0.35),0.92)*min(f,1.0)*smoothstep(0.32,0.42,t)*(1.0-smoothstep(0.80,0.94,t))*0.9*vong_long,o);
-	float x=(0.7+0.3*sin(t*20.0))*smoothstep(0.04,0.14,t)*(1.0-smoothstep(0.78,0.92,t));o=cong(o,vec4(1.0,0.78,0.52,0.7)*exp(-l*l/170.0)*0.75*x);o=cong(o,vec4(1.0,1.0,0.92,0.96)*exp(-l*l/34.0)*x);COLOR=cuoi(o)*COLOR.a;
+	float x=(0.7+0.3*sin(t*20.0))*smoothstep(0.04,0.14,t)*(1.0-smoothstep(0.78,0.92,t));o=cong(o,vec4(1.0,0.78,0.52,0.7)*exp(-l*l/170.0)*0.75*x);o=cong(o,vec4(1.0,1.0,0.92,0.96)*exp(-l*l/34.0)*x);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

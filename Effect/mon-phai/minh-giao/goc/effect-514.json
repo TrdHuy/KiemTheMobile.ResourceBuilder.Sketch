@@ -11,6 +11,8 @@
   "lech": [-1, 38],
   "thong_so": {
     "ban_kinh": 66,
-    "cao_ngua": 31
+    "cao_ngua": 31,
+    "toon": 0,
+    "vien": 0
   }
 }

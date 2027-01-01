@@ -31,5 +31,5 @@ void fragment(){
 			e0+=exp(-y*y/(0.6+0.9*h))*tr*h*h*(0.95-0.22*j);float d=length(vec2(x-xa,y));sg+=(exp(-d*d*0.42)+0.22*exp(-d*0.42))*(1.0-0.2*j);}
 		float a=min(e0,1.0)*mo;o=tren(vec4(mix(mc,ms,0.25)*a,a*0.85),o);float b=min(sg,1.0)*mo;o=tren(vec4(ms*b,b*0.92),o);
 		float hq=exp(-r*r/(R*R*0.42))*0.16*mo;o=tren(o,vec4(mix(mt,mc,0.7)*hq,hq*0.70));float ch=min(exp(-r*r/(R*R*0.030))*1.2,1.0)*chop*(1.0-muot(0.10,0.45,k));ch=min(ch,1.0);o=tren(vec4(mix(ms,vec3(1.0),0.6)*ch,ch*0.9),o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,0.0,0.0,1.0))*COLOR.a;
 }

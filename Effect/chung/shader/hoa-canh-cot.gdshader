@@ -38,5 +38,5 @@ void fragment(){
 	// giữ nét tơ dày đều trên màn hình dù hoa nằm nghiêng và cánh xoắn
 	float xs=xo*l/ban_kinh;vec2 u_=h/max(l,0.001);float day_net=length(vec2(-u_.y-xs*u_.x,(u_.x-xs*u_.y)/nghieng_hoa));
 	for(float i=0.0;i<5.0;i+=1.0){float k=(i+1.0)/5.0,w=gg*0.46*k*sin(clamp(y,0.0,1.0)*3.1416)*(1.0-0.35*y),e=(abs(b)-w)*l/day_net;f+=exp(-e*e/0.45)*(0.35+0.65*k);}
-	f=min(f,1.0)*(1.0-smoothstep(0.86,1.0,y))*smoothstep(0.04,0.16,y);o=cong(o,vec4(mix(giua,sang,f*0.75),0.85)*f*hien*tat);o=cong(o,vec4(giua,0.4)*exp(-l*l/900.0)*0.40*hien*tat);COLOR=cuoi(o)*COLOR.a;
+	f=min(f,1.0)*(1.0-smoothstep(0.86,1.0,y))*smoothstep(0.04,0.16,y);o=cong(o,vec4(mix(giua,sang,f*0.75),0.85)*f*hien*tat);o=cong(o,vec4(giua,0.4)*exp(-l*l/900.0)*0.40*hien*tat);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

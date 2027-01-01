@@ -33,5 +33,5 @@ void fragment(){
 	o=tren(vec4(toi*0.35,0.75)*smoothstep(0.62,0.80,nn)*exp(-pow((l-Rq*1.16)/(ban_kinh*0.17),2.0))*tren_*tq*0.72*nan_quat*smoothstep(-0.1,-0.6,sin(b)),o);
 	// vành chéo
 	float v=0.0;for(float i=0.0;i<2.0;i+=1.0){vec2 w=xoay(i==0.0?-0.30:0.42)*(p-vec2(i==0.0?6.0:-5.0,-3.0))/vec2(1.0,0.80);float k=(length(w)-ban_kinh*(0.66+0.10*i))/1.3,g=mod(atan(w.y,w.x)*(i==0.0?1.0:-1.0)-t*9.0-i*2.0,PI2)/PI2;v+=(exp(-k*k)+0.18*exp(-k*k/9.0))*(0.18+0.82*g*g);}
-	o=cong(o,vec4(mix(giua,sang,0.72),0.85)*min(v,1.0)*0.92*vanh_cheo*smoothstep(0.16,0.28,t)*(1.0-smoothstep(0.62,0.80,t)));COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(giua,sang,0.72),0.85)*min(v,1.0)*0.92*vanh_cheo*smoothstep(0.16,0.28,t)*(1.0-smoothstep(0.62,0.80,t)));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -33,5 +33,5 @@ void fragment(){
 	o=cong(o,vec4(mix(giua,vec3(0.72,1.0,0.90),0.7),0.8)*k*0.80*tia_xuyen*hien*(1.0-smoothstep(0.42,0.78,t)));
 	// cụm lấp lánh
 	float s=0.0;for(float i=0.0;i<34.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong),z2=bam(i*4.7+2.0);float cu=mod(i,3.0),ag=2.6+cu*2.3-t*1.6;vec2 c=vec2(cos(ag),sin(ag)*0.7)*R*(0.42+0.16*cu)+(z-0.5)*R*0.44;s+=dom(p-c,0.7+1.0*z2.x)*step(0.35,fract(z2.y+t*4.0));}
-	o=tren(vec4(vec3(0.96,1.0,0.90),0.96)*min(s,1.0)*lap_lanh*hien*tat,o);COLOR=cuoi(o)*COLOR.a;
+	o=tren(vec4(vec3(0.96,1.0,0.90),0.96)*min(s,1.0)*lap_lanh*hien*tat,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

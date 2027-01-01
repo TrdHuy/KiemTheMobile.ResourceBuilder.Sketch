@@ -13,10 +13,10 @@
     "cot_to": 1.45,
     "may_khi": 0.96,
     "hoa_van": 1.15,
-    "vien": 0.57,
+    "vien": 0,
     "do_duc": 1.24,
     "do_sang": 1.21,
     "do_ruc": 0.93,
-    "mep_mem": 0.76
+    "toon": 0
   }
 }

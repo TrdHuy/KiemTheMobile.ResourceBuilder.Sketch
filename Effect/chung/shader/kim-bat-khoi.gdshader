@@ -33,5 +33,5 @@ void fragment(){
 	float k=0.0;for(float i=0.0;i<11.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong+6.0);float g=-3.30+(i+z.x*0.8)/11.0*3.60,L=dai_kim*(0.70+0.75*z.y)*s,u=dot(p,vec2(cos(g),sin(g))),w=abs(dot(p,vec2(-sin(g),cos(g)))),x=u/max(L,1.0);k=max(k,(1.0-smoothstep(0.0,1.7*(1.0-abs(x*2.0-1.0)*0.8)+0.15,w))*step(0.0,x)*step(x,1.0));}
 	float cu=smoothstep(0.58,0.74,t);o=tren(vec4(mix(sang,mix(giua,vec3(0.86,0.62,0.12),0.7),cu),0.94)*k*kim*smoothstep(0.18,0.26,t)*mix(1.0,0.72,cu)*(1.0-smoothstep(0.88,1.0,t)),o);
 	float w=0.0,g0=0.0;for(float i=0.0;i<18.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong+2.0),z2=bam(i*4.3+7.0);float g=z.x*PI2;vec2 u=p+vec2(0.0,18.0)-vec2(cos(g),sin(g)*0.9)*ban_kinh*(0.35+0.75*z.y)*(0.55+0.55*s),b=abs(u);float a=smoothstep(0.12+0.10*z2.x,0.20+0.10*z2.x,t)*(1.0-smoothstep(0.48+0.22*z2.y,0.62+0.22*z2.y,t));w+=(dom(u,1.2+1.4*z2.x)+0.5*(exp(-b.x*1.1-b.y*0.36)+exp(-b.y*1.1-b.x*0.36)))*a;g0+=exp(-dot(u,u)/26.0)*a;}
-	o=cong(o,vec4(sang,0.6)*min(g0,1.0)*0.42*sao);o=cong(o,vec4(mix(sang,vec3(1.0),0.5),0.95)*min(w,1.0)*sao);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(sang,0.6)*min(g0,1.0)*0.42*sao);o=cong(o,vec4(mix(sang,vec3(1.0),0.5),0.95)*min(w,1.0)*sao);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -46,5 +46,5 @@ void fragment(){
 	float ta2=0.0,tn=0.0;if(t>0.40)for(float i=0.0;i<84.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+15.0),z2=bam(i*6.7+5.0);float gg=(floor(z.x*so_cuc)+0.5+(z2.x-0.5)*0.7)/so_cuc*PI2+0.12,s=clamp((t-0.42)/0.58,0.0,1.0),song=1.0-muot(0.74+0.34*z2.y,0.84+0.34*z2.y,s);
 		vec2 d=p-vec2(cos(gg),sin(gg))*(rv*(0.72+0.50*z.y)+15.0*s)-vec2(0.0,5.0*s*s);float nh=0.55+0.45*sin(t*44.0+i*2.3);ta2+=1.25*dom(d,1.1+1.2*z2.x*z2.x)*nh*song;tn+=exp(-dot(d,d)/26.0)*0.30*song*step(0.55,z2.x);}
 	float hd=muot(0.42,0.56,t);ta2=min(ta2*tan_lua,1.0)*hd;tn=min(tn*tan_lua,1.0)*hd;o=tren(vec4(giua*tn,tn*0.6),o);o=cong(o,vec4(mix(giua,sang,0.35+0.5*ta2)*ta2,ta2*0.85));
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,0.0))*COLOR.a;
 }

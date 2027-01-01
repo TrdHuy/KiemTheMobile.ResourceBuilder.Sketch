@@ -28,5 +28,5 @@ void fragment(){
 	// dải xoắn: đường sin quanh trục, nửa sau mờ hơn
 	float moc=ra(t/0.40),f=0.0,g=0.0;vec3 c=vec3(0.0);for(float i=0.0;i<7.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong),z2=bam(i*4.7+2.0);float H=cao*(0.65+0.45*z.x)*moc,y=(p.y-10.0+16.0*z2.y)/-H;if(y<0.0||y>1.0)continue;float pha=y*(5.0+3.0*z.y)*(z2.x<0.4?-1.0:1.0)+i*2.1+t*6.0,R=ban_kinh*(0.62-0.22*y)*(0.65+0.45*z2.y),q=p.x-sin(pha)*R,do_=abs(cos(pha)*R*(5.0+3.0*z.y)/H),e=abs(q)/sqrt(1.0+do_*do_),w=(0.8+1.5*z.y*z.y)*sin(y*3.1416),a=(1.0-smoothstep(w*0.4,w+0.6,e))*smoothstep(0.0,0.18,y)*(1.0-smoothstep(0.72,1.0,y))*(0.42+0.58*smoothstep(-0.5,0.6,cos(pha)));
 		vec3 m=i<3.0?mix(giua,vec3(0.94,1.0,0.94),0.70):(i<5.0?vec3(0.22,0.86,0.92):vec3(0.86,0.72,0.98));c+=mix(mix(giua,sang,0.5),m,nhuom)*a;f+=a;g+=exp(-e*e/22.0)*a*0.0+exp(-e*e/20.0)*smoothstep(0.0,0.2,y)*(1.0-smoothstep(0.7,1.0,y))*step(i,2.5);}
-	c/=max(f,0.001);o=cong(o,vec4(giua,0.5)*min(g,1.0)*0.36*tat*hien*(1.0-x*0.6));o=cong(o,vec4(c,0.92)*min(f,1.0)*0.95*day_xoan*hien*(1.0-smoothstep(0.74,0.99,t)));COLOR=cuoi(o)*COLOR.a;
+	c/=max(f,0.001);o=cong(o,vec4(giua,0.5)*min(g,1.0)*0.36*tat*hien*(1.0-x*0.6));o=cong(o,vec4(c,0.92)*min(f,1.0)*0.95*day_xoan*hien*(1.0-smoothstep(0.74,0.99,t)));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }
