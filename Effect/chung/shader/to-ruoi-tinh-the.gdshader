@@ -28,5 +28,5 @@ void fragment(){
 	// sợi cong dài
 	float f=0.0;for(float i=0.0;i<17.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.9+2.0);vec2 c=(z-0.5)*R*0.62,q=xoay(i*1.13+t*0.5)*(p-c);float L=R*(0.30+0.46*z2.x),yy=(z2.y-0.5)*0.030*q.x*q.x*(60.0/ban_kinh);f+=exp(-pow((q.y-yy)/0.62,2.0))*(1.0-smoothstep(0.45,1.0,abs(q.x)/L))*(0.45+0.55*z.x);}o=cong(o,vec4(mix(giua,sang,0.62),0.92)*min(f,1.0)*smoothstep(0.08,0.20,t)*(1.0-smoothstep(0.82,0.97,t))*to_roi);
 	float v=0.0;for(float i=0.0;i<44.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong+5.0),z2=bam(i*4.1+4.0);float g=i*2.39996;vec2 w=xoay(0.4*(z2.x-0.5))*(p-vec2(cos(g),sin(g))*R*(i<30.0?0.42:1.02)*sqrt(z.x)*s);float co=0.7+2.4*z2.y*z2.y;v+=(1.0-smoothstep(0.8,1.15,max(abs(w.x),abs(w.y))/co))*(1.0-smoothstep(0.60+0.36*z2.x,0.70+0.30*z2.x,t));}o=tren(vec4(mix(giua,sang,0.72),0.93)*min(v,1.0)*0.92*smoothstep(0.04,0.12,t)*manh_vuong,o);
-	o=tren(vec4(sang,0.97)*(1.0-smoothstep(0.55,1.0,r/(ban_kinh*0.17)+(0.5-h)*0.7))*smoothstep(-0.03,0.04,t)*(1.0-smoothstep(0.08,0.20,t))*may_lam,o);COLOR=cuoi(o)*COLOR.a;
+	o=tren(vec4(sang,0.97)*(1.0-smoothstep(0.55,1.0,r/(ban_kinh*0.17)+(0.5-h)*0.7))*smoothstep(-0.03,0.04,t)*(1.0-smoothstep(0.08,0.20,t))*may_lam,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }
