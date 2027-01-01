@@ -1,0 +1,3 @@
+version: 3
+action: RideRun
+source: ../../armor00/actions/RideRun.legacy-adapter.yml
