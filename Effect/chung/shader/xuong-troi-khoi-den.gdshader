@@ -34,9 +34,11 @@ void fragment(){
 	o=vec4(0.15,0.23,0.13,0.55)*(1.0-smoothstep(0.90,1.0,s))*0.46*hien*(1.0-smoothstep(0.24,0.52,t))*khoi_den;
 	float mk=(1.0-smoothstep(mix(0.94,0.72,to),1.04,s+(0.5-n)*0.55*to))*smoothstep(-0.05,0.62,s+(n-0.5)*0.4);o=tren(vec4(mix(toi,giua,(0.35+0.65*h)*(1.0-0.6*to)),0.95)*mk*smoothstep(0.26,0.72,n*0.8+h*0.22)*0.90*smoothstep(0.02,0.26,t)*tat*khoi_den,o);
 	vec2 kc=p-vec2(-4.0,-62.0);o=tren(vec4(0.07,0.08,0.07,0.6)*(1.0-smoothstep(0.2,1.0,length(kc/vec2(1.2,0.8))/48.0+(0.5-n)*0.8))*0.34*smoothstep(0.10,0.3,t)*tat*khoi_den,o);
+	// phần khói ở trên là lớp mềm, không kẻ nét toon
+	vec4 mem=o*((1.0-pow(1.0-min(o.a,0.995),2.6))/max(o.a,0.002));o=vec4(0.0);
 	// bộ xương trồi lên: phần dưới mặt đất bị che
 	for(float i=0.0;i<5.0;i+=1.0){vec2 z=bam(i*3.7+hat_giong+1.0);float x0=(i-2.0)*30.0+(z.x-0.5)*10.0,y0=mod(i,2.0)<1.0?66.0:46.0,s1=ra((t-0.02-0.09*mod(i*2.0,5.0))/0.34),H=cao_xuong*(0.78+0.24*z.y);if(s1<=0.0)continue;vec2 q=xoay((z.y-0.5)*0.24)*(p-vec2(x0,y0+H*0.5-H*s1));vec3 v=vat_e(q,vec2(H*0.5,H));float che=1.0-smoothstep(y0-4.0,y0+1.0,p.y);o=tren(vec4(mix(vec3(0.02),vec3(0.24,0.27,0.24),smoothstep(0.45,0.95,v.x)),0.92)*v.y*che*0.86*(1.0-smoothstep(0.62,0.92,t))*bo_xuong,o);}
 	// nét chém: cung elip nghiêng mảnh
 	for(float i=0.0;i<4.0;i+=1.0){float s2=(t-0.02-0.13*i)/0.34;if(s2<=0.0||s2>=1.0)continue;float ng=i<1.0?0.62:(i<2.0?0.42:(i<3.0?-0.80:0.62));vec2 q=xoay(-ng)*(p-vec2(0.0,6.0));float L=ban_kinh*0.98,x=q.x/L,y=q.y-16.0*(1.0-x*x)*(i<2.0?1.0:0.4),dx=x*(i==2.0?-1.0:1.0)-mix(-1.0,1.3,s2);float f=exp(-pow(y/(0.5+1.1*max(1.0-x*x,0.0)),2.0))*(1.0-smoothstep(-0.02,0.02,dx))*smoothstep(-1.5,-0.1,dx)*smoothstep(1.0,0.86,abs(x));vec3 m=mod(i,2.0)<1.0?sang:mau_luc;o=cong(o,vec4(m,0.94)*f*(1.0-smoothstep(0.7,1.0,s2))*net_chem);o=cong(o,vec4(m,0.4)*f*0.0);}
-	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
+	COLOR=cuoi(tren(net_chung(o,1.0,1.0,1.0),mem))*COLOR.a;
 }

@@ -19,7 +19,10 @@
     "khoi_den": 0,
     "nut_dat": 1,
     "no_bui": 1,
-    "toon": 0,
-    "vien": 0
+    "toon": 1,
+    "vien": 0.61,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
   }
 }

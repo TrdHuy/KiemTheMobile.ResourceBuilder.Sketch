@@ -33,6 +33,8 @@ void fragment(){
 	// khói: chân rộng, thót lên trên, lục hóa đen
 	float y=clamp(-c.y/cao_khoi,-0.3,1.0),H=mix(0.62,1.0,ra(t/0.5)),w=ban_kinh*mix(0.36,0.26,clamp(y,0.0,1.0))*(1.0+0.3*sin(y*7.0-t*5.0)*y),kx=abs(c.x-6.0*sin(y*5.0+t*4.0)*y)/w,kh=(1.0-smoothstep(0.30,1.05,kx+(0.5-n)*0.9))*smoothstep(-0.14,0.08,y)*(1.0-smoothstep(0.35*H,0.95*H,y+(0.5-n)*0.4))*(1.0-smoothstep(0.80,0.98,y));float den=smoothstep(0.30,0.52,t);
 	o=tren(vec4(mix(mix(giua,sang,0.35*smoothstep(0.55,0.75,n)),vec3(0.05,0.07,0.05),den),0.84)*kh*(0.45+0.65*n)*mix(0.92,0.66,den)*smoothstep(0.02,0.16,t)*(1.0-smoothstep(0.66,1.0,t))*khoi_luc,o);
+	// phần khói ở trên là lớp mềm, không kẻ nét toon
+	vec4 mem=o*((1.0-pow(1.0-min(o.a,0.995),2.6))/max(o.a,0.002));o=vec4(0.0);
 	// vòng khí mảnh đứng quanh
-	float f=0.0;for(float i=0.0;i<2.0;i+=1.0){vec2 v=(c+vec2(0.0,22.0+16.0*i))/vec2(1.0,0.86-0.36*i);float l=length(v)-ban_kinh*mix(0.28,0.40,ra(t/0.5)),b=mod(atan(v.y,v.x)-t*5.0-i*2.0,PI2)/PI2;f+=exp(-l*l/1.6)*smoothstep(0.1,0.6,b)*(1.0-smoothstep(0.92,1.0,b));}o=tren(vec4(giua*0.8,0.80)*min(f,1.0)*0.80*hien*(1.0-smoothstep(0.46,0.76,t))*vong_khi,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
+	float f=0.0;for(float i=0.0;i<2.0;i+=1.0){vec2 v=(c+vec2(0.0,22.0+16.0*i))/vec2(1.0,0.86-0.36*i);float l=length(v)-ban_kinh*mix(0.28,0.40,ra(t/0.5)),b=mod(atan(v.y,v.x)-t*5.0-i*2.0,PI2)/PI2;f+=exp(-l*l/1.6)*smoothstep(0.1,0.6,b)*(1.0-smoothstep(0.92,1.0,b));}o=tren(vec4(giua*0.8,0.80)*min(f,1.0)*0.80*hien*(1.0-smoothstep(0.46,0.76,t))*vong_khi,o);COLOR=cuoi(tren(net_chung(o,1.0,1.0,1.0),mem))*COLOR.a;
 }

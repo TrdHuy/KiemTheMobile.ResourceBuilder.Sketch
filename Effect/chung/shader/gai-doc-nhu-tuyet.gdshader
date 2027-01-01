@@ -28,6 +28,8 @@ float sao4(vec2 c,float co,float dai){vec2 b=abs(c);return min(exp(-dot(c,c)/(co
 void fragment(){
 	vec2 p=diem(UV),c=p-vec2(0.0,12.0);float r=length(c),hien=smoothstep(0.24,0.34,t),k=ra((t-0.24)/0.30),tat=1.0-smoothstep(0.66,0.96,t),n=may(p/11.0+3.0);vec4 o=vec4(0.0);vec3 m1=mix(mix(sang,mau_ngoc,smoothstep(0.44,0.62,t)),mau_lam,smoothstep(0.64,0.82,t));
 	o=vec4(0.12,0.11,0.10,0.66)*(1.0-smoothstep(0.55,1.0,length((c-vec2(0.0,14.0))/vec2(0.70,1.15))/(ban_kinh*0.60)+(0.5-n)*0.3))*0.56*hien*tat*bong_sam;
+	// phần khói ở trên là lớp mềm, không kẻ nét toon
+	vec4 mem=o*((1.0-pow(1.0-min(o.a,0.995),1.6))/max(o.a,0.002));o=vec4(0.0);
 	// vệt bắn lên lúc đầu
 	float f=0.0;for(float i=0.0;i<54.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+1.0);float s=ra(t/0.30);vec2 a=vec2((z.x-0.5)*mix(10.0,54.0,s)*(1.0-0.6*z.y),mix(58.0,58.0-116.0*z.y,s));vec2 u=xoay((z.x-0.5)*0.8)*(p-a);f+=1.0-smoothstep(0.5,1.2,length(u/vec2(1.1,1.4+4.0*z2.x)));}o=cong(o,vec4(giua*0.4+vec3(0.0,0.62,0.0),0.94)*min(f,1.0)*smoothstep(-0.05,0.02,t)*(1.0-smoothstep(0.22,0.34,t))*vet_ban);
 	// tua cong: mỗi tua là cung parabol từ tâm
@@ -35,5 +37,5 @@ void fragment(){
 		if(i<11.0){float b=smoothstep(0.62,0.72,x)*(1.0-smoothstep(0.96,1.04,x)),y2=q.y-cg*L*(0.55*x*x+1.3*pow(max(x-0.55,0.0),2.0));g2+=exp(-pow(y2/1.0,2.0))*b;}}
 	o=cong(o,vec4(mix(m1,giua,0.25*n),0.80)*min(g1,1.0)*0.86*hien*tat*tua_cong);o=cong(o,vec4(mix(m1,mau_ngoc,0.4),0.88)*min(g2,1.0)*smoothstep(0.34,0.44,t)*(1.0-smoothstep(0.74,0.98,t))*tua_cong);
 	float ti=0.0;for(float i=0.0;i<16.0;i+=1.0){vec2 z=bam(i*2.1+9.0);float g=(i+z.x*0.5)/16.0*PI2;vec2 u=vec2(cos(g),sin(g));float x=dot(c,u),y=abs(dot(c,vec2(-u.y,u.x))),L=ban_kinh*(0.16+0.14*z.y);ti+=(1.0-smoothstep(0.2,1.0,y/(1.7*(1.0-x/L)+0.1)))*step(0.0,x)*step(x,L);}o=cong(o,vec4(mix(m1,mau_ngoc,smoothstep(0.4,0.6,t)*0.5),0.92)*min(ti+0.8*exp(-r*r/40.0),1.0)*hien*(1.0-smoothstep(0.80,1.0,t))*tua_cong);
-	float s=0.0;for(float i=0.0;i<18.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+5.0),z2=bam(i*4.3+3.0);float g=i*2.39996;vec2 e=c-vec2(cos(g),sin(g))*ban_kinh*(0.12+0.72*z.x)*k;s+=(exp(-dot(e,e)/(2.0+5.0*z2.x))+sao4(e,0.8,1.0+2.6*z2.y))*(0.3+0.7*abs(sin(t*9.0+z2.x*6.3)));}o=cong(o,vec4(1.0,1.0,0.98,0.95)*min(s,1.0)*hien*(1.0-smoothstep(0.60,0.78,t))*sao);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
+	float s=0.0;for(float i=0.0;i<18.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+5.0),z2=bam(i*4.3+3.0);float g=i*2.39996;vec2 e=c-vec2(cos(g),sin(g))*ban_kinh*(0.12+0.72*z.x)*k;s+=(exp(-dot(e,e)/(2.0+5.0*z2.x))+sao4(e,0.8,1.0+2.6*z2.y))*(0.3+0.7*abs(sin(t*9.0+z2.x*6.3)));}o=cong(o,vec4(1.0,1.0,0.98,0.95)*min(s,1.0)*hien*(1.0-smoothstep(0.60,0.78,t))*sao);COLOR=cuoi(tren(net_chung(o,0.0,1.0,1.0),mem))*COLOR.a;
 }

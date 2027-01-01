@@ -35,8 +35,10 @@ void fragment(){
 	// cầu khói đổi màu
 	vec3 m=mix(mix(mau_trang,giua*0.72,luc),mau_lam,lam);float s=r/R;o=cong(o,vec4(m,0.80)*(1.0-smoothstep(0.55,1.05,s+(0.5-n)*0.18))*(0.42+0.5*exp(-dot(c+vec2(4.0,10.0),c+vec2(4.0,10.0))/420.0)+0.25*n)*mix(0.92,0.62,lam)*no*tat*cau_khoi);
 	float cu=0.0;for(float i=0.0;i<3.0;i+=1.0){vec2 e=xoay(0.6*i-0.5)*(c+vec2(-6.0+5.0*i,14.0-4.0*i));float le=length(e/vec2(1.0,0.90))-R*(0.36+0.13*i),b=mod(atan(e.y,e.x)-t*4.0-i*1.8,PI2)/PI2;cu+=exp(-pow(le/(0.8+1.5*b),2.0))*smoothstep(0.2,0.75,b)*(1.0-smoothstep(0.9,1.0,b));}o=cong(o,vec4(mix(m,vec3(1.0),0.35*(1.0-luc)),0.80)*min(cu,1.0)*0.72*no*tat*cau_khoi);
+	// phần khói ở trên là lớp mềm, không kẻ nét toon
+	vec4 mem=o*((1.0-pow(1.0-min(o.a,0.995),1.3))/max(o.a,0.002));o=vec4(0.0);
 	// dải lục sẫm quấn quanh
 	float d=0.0,dt=0.0;for(float i=0.0;i<4.0;i+=1.0){vec2 e=xoay(i<1.0?0.10:(i<2.0?0.75:(i<3.0?-0.35:0.05)))*(c-vec2(0.0,i<1.0?-6.0:(i<3.0?4.0:30.0)))/vec2(1.0,i<1.0?0.40:(i<3.0?0.62:0.34));float Rd=R*(i<3.0?0.76:0.62),le=(length(e)-Rd),b=mod(atan(e.y,e.x)-t*3.6-i*1.5,PI2)/PI2,w=0.9+2.0*sin(b*3.14);float x=(1.0-smoothstep(w*0.5,w*1.15,abs(le)*0.7))*smoothstep(0.08,0.30,b)*(1.0-smoothstep(0.86,1.0,b))*(0.62+0.38*step(0.0,sin(le*3.0)));d=max(d,x);}
 	o=tren(vec4(mix(toi,mau_lam*0.7,lam*0.7),0.92)*d*0.66*smoothstep(0.20,0.36,t)*(1.0-smoothstep(0.70,0.90,t))*dai_quan,o);
-	float ss=0.0;for(float i=0.0;i<17.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+5.0),z2=bam(i*4.3+3.0);float g=i*0.21-0.1;vec2 e=c-vec2(cos(g),sin(g)*0.72)*R*(0.34+0.56*z.x)+vec2(0.0,6.0-10.0*t);ss+=(exp(-dot(e,e)/(0.9+2.0*z2.x))+sao4(e,0.9,1.0+4.6*z2.y*z2.y))*(0.3+0.7*abs(sin(t*9.0+z2.x*6.3)));}o=cong(o,vec4(1.0,1.0,1.0,0.96)*min(ss,1.0)*smoothstep(0.38,0.48,t)*(1.0-smoothstep(0.88,1.0,t))*sao);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
+	float ss=0.0;for(float i=0.0;i<17.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+5.0),z2=bam(i*4.3+3.0);float g=i*0.21-0.1;vec2 e=c-vec2(cos(g),sin(g)*0.72)*R*(0.34+0.56*z.x)+vec2(0.0,6.0-10.0*t);ss+=(exp(-dot(e,e)/(0.9+2.0*z2.x))+sao4(e,0.9,1.0+4.6*z2.y*z2.y))*(0.3+0.7*abs(sin(t*9.0+z2.x*6.3)));}o=cong(o,vec4(1.0,1.0,1.0,0.96)*min(ss,1.0)*smoothstep(0.38,0.48,t)*(1.0-smoothstep(0.88,1.0,t))*sao);COLOR=cuoi(tren(net_chung(o,0.0,1.0,1.0),mem))*COLOR.a;
 }
