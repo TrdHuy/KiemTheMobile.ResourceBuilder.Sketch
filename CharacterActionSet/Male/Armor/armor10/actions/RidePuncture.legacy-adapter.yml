@@ -1,0 +1,3 @@
+version: 3
+action: RidePuncture
+source: ../../armor00/actions/RidePuncture.legacy-adapter.yml

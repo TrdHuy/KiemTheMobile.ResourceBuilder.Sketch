@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWNormalStand
+source: ../../armor00/actions/DoubleWNormalStand.legacy-adapter.yml
