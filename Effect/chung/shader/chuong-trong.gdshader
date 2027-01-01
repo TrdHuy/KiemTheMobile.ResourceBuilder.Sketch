@@ -53,5 +53,5 @@ void fragment(){
 		float s=clamp(0.62-dot(kk,vec2(0.5,0.85))/Rn*0.55,0.0,1.0),lo=length(kk-vec2(0.0,1.0))/(Rn*0.52);vec4 nu=vec4(mix(toi,giua,0.35+0.65*s),0.95)*m;nu=tren(vec4(mix(toi*0.7,sang,smoothstep(0.30,0.85,1.0-length(kk-vec2(-1.2,-1.0))/(Rn*0.62))),0.95)*(1.0-smoothstep(0.86,1.05,lo))*m,nu);nu=cong(nu,vec4(sang,0.9)*(exp(-pow((l-Rn+0.8)/0.9,2.0))*0.75+exp(-pow((lo-1.0)*Rn*0.52/0.8,2.0))*0.45)*m);float gn=atan(sin(b),c)-qx,cn=clamp(qs*0.42+exp(-gn*gn/0.55)*qs*0.9,0.0,1.0);o=tren(nu*than*mix(0.30,0.98,cn),o);}
 	// vành khí mỏng trôi từ vai xuống chân, đúng độ nghiêng của chân chuông
 	float f=0.0;for(float i=0.0;i<4.0;i+=1.0){float k=(i+t)/4.0,w=mix(0.28,1.0,k),rw=ban_(w)*1.07;vec2 e=(p-vec2(0.0,y0+w*H*cs))/vec2(1.0,sn);float l=length(e)-rw;f+=(exp(-pow(l/1.5,2.0))+0.4*exp(-pow((l+3.4)/1.2,2.0)))*sin(k*3.1416)*(0.45+0.55*smoothstep(-0.2,0.6,e.y/rw));}
-	o=cong(o,vec4(mix(giua,sang,0.2),0.7)*min(f,1.0)*0.42*vanh_khi);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(giua,sang,0.2),0.7)*min(f,1.0)*0.42*vanh_khi);COLOR=cuoi(net_chung(o,0.0,0.0,1.0))*COLOR.a;
 }

@@ -45,5 +45,5 @@ void fragment(){
 	// 5. hạt vụn
 	float h=0.0;for(float i=0.0;i<22.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong+4.0),z2=bam(i*6.1+1.0);float s=clamp((t-0.30-0.12*z2.y)/0.55,0.0,1.0);vec2 q=p-vec2(cos(z.x*PI2),sin(z.x*PI2)*0.85)*mix(8.0,R*(0.55+0.55*z.y),ra(s));h+=dom(q,0.8+0.8*z2.x)*sin(s*3.1416);}
 	h=min(h*hat_vun,1.0)*0.8;o=cong(o,vec4(mix(sang,vec3(1.0),0.3)*h,h*0.7));
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,0.0))*COLOR.a;
 }

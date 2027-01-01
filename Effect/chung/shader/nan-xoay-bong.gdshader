@@ -33,5 +33,5 @@ void fragment(){
 	float cv=0.0;for(float i=0.0;i<34.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*4.3+6.0);float g=z.x*PI2-t*1.4;vec2 u=xoay(z2.x*6.0+t*2.0)*(p-vec2(cos(g),sin(g)*0.74)*ban_kinh*(0.16+0.58*z.y)*(0.75+0.4*t));cv+=(1.0-smoothstep(0.6,1.05,length(u/vec2(2.7+1.4*z2.y,1.5))))*(0.6+0.4*z2.x);}o=tren(vec4(mix(mau_hong,sang,0.75),0.88)*min(cv,1.0)*0.86*hien*tat*canh_vo,o);
 	// bong bóng nổi lên và to dần
 	float b=0.0,bm=0.0;for(float i=0.0;i<8.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong+4.0),z2=bam(i*5.7+1.0);float s=clamp((t+0.10-0.26*z2.x)/0.85,0.0,1.0),R=8.0+17.0*s*(0.6+0.5*z2.y);vec2 c=vec2((z.x-0.62)*ban_kinh*1.05,(z.y-0.45)*ban_kinh*0.80-34.0*s*z2.x);float l=length(p-c),k=smoothstep(0.0,0.06,s)*(1.0-smoothstep(0.72,1.0,s));b+=(exp(-pow((l-R)/0.9,2.0))+0.45*exp(-pow((l-R+3.0)/0.9,2.0)))*k;bm+=smoothstep(R*0.5,R,l)*step(l,R)*k;}
-	o=cong(o,vec4(vec3(0.60,0.72,0.92),0.55)*min(bm,1.0)*0.26*bong_bong);o=cong(o,vec4(vec3(0.76,0.88,1.0),0.85)*min(b,1.0)*0.50*bong_bong);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(vec3(0.60,0.72,0.92),0.55)*min(bm,1.0)*0.26*bong_bong);o=cong(o,vec4(vec3(0.76,0.88,1.0),0.85)*min(b,1.0)*0.50*bong_bong);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

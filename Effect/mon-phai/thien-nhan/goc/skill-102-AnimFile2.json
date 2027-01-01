@@ -16,6 +16,8 @@
     "co_hat": 17,
     "toi": "#d82c06",
     "giua": "#ff6a0c",
-    "sang": "#fff070"
+    "sang": "#fff070",
+    "toon": 0,
+    "vien": 0
   }
 }

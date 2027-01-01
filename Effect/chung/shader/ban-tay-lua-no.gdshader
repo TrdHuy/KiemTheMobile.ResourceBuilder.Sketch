@@ -51,5 +51,5 @@ void fragment(){
 	float f=0.0;for(float i=0.0;i<18.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong),z2=bam(i*5.7+2.0);float s0=0.08+z2.x*0.42,u=clamp((t-s0)/(1.0-s0),0.0,1.0);
 		f+=step(s0,t)*sin(u*3.1416)*dom(p-vec2((z.x-0.5)*58.0+(z2.y-0.5)*40.0*u,(z.y-0.4)*58.0-46.0*u*(0.5+z2.x)),0.8+0.8*z.y);}
 	f=min(f*tan_lua,1.0);o=cong(o,vec4(mix(giua,sang,0.6)*f,f*0.7));
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,0.0))*COLOR.a;
 }
