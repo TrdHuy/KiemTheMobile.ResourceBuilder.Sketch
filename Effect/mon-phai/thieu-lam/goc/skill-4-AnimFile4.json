@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Ma Kha Vô Lượng · nổ",
+  "goi": ["skill/4/AnimFile4"],
+  "shader": "khoi-sang-dom",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [-2, -2],
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
+}

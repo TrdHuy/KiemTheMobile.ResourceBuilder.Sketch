@@ -1,0 +1,33 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ cho effect/482: rồng nhìn nghiêng, thân thẳng để shader uốn theo đường lượn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape image: a single Chinese dragon in pure side profile, head at the LEFT facing left, tail at the RIGHT, its body stretched out PERFECTLY STRAIGHT and horizontal along the vertical middle of the image like a ruler: no waves, no bends, no coils. Total length about 1440 pixels, centered, at least 30 pixels of pure black to every border. One dragon only, NO text, NO numbers, NO watermark.",
+    "Proportions: the head with horns, open jaws, whiskers and a short swept-back mane takes the first 300 pixels and is about 270 pixels tall. The body is slender and even, about 85 pixels thick behind the neck, tapering gradually to about 30 pixels near the tail. Along the whole back a regular row of large clear backward-leaning triangular spikes, about 45 pixels tall. Two pairs of SHORT small legs with claws tucked close to the belly. The tail ends in a flame-shaped tuft about 130 pixels long. Large simple belly plates, scales only suggested by a few broad marks.",
+    "Purpose: grayscale light mask for a wuxia game's spell effect; a shader bends the straight body along a curve and colorizes it as a dragon made of fire; the dragon is shown only about 12 pixels thick. So: bold simple silhouette, big readable head, clear spikes. Style: clean semi-toon 3D sculpture glowing from inside, smooth volumes, no outlines, no fine lines.",
+    "Strictly neutral grayscale: body 50 to 90 percent gray, brightest along the back and on the face, eye sockets and mouth cavity dark. Background: perfectly flat pure black #000000, no glow, no fire, no smoke.",
+    "goc.png shows the small blurry original animation in which two such dragons spiral around a person; rb.png is the older wavy dragon for character design reference only.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "rong-thang",
+      "mo_ta": "Rồng nhìn nghiêng thân thẳng, đầu bên trái, gai lưng lên trên",
+      "cat": [
+        0,
+        290,
+        1536,
+        660
+      ],
+      "khung": [
+        512,
+        128
+      ],
+      "cao": 116
+    }
+  ]
+}
