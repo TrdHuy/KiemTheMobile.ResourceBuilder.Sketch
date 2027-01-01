@@ -11,4 +11,5 @@ neck:
     tilt_bu: [0, 0.009]
     width_factor: 0.95
     blend_bu: 0.08
-    rise_bu: 0.034
+    # Đỉnh cổ ngang armor00: cut_offset_bu + rise_bu = 0,039.
+    rise_bu: 0.011
