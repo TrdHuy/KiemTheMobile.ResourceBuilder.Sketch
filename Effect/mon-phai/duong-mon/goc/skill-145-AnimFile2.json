@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Tiểu Lý Phi Đao · bay",
+  "goi": ["skill/145/AnimFile2"],
+  "shader": "phi-dao-lon",
+  "khung": 6,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [-5, -7],
+  "thong_so": {
+    "dai_dao": 36,
+    "dai_nho": 22,
+    "day_dao": 1.53,
+    "luong_khi": 0.8,
+    "vet_hat": 2,
+    "hao_quang": 1.64,
+    "toon": 1,
+    "vien": 0.4,
+    "do_duc": 0.25,
+    "do_sang": 1.91,
+    "do_ruc": 1.5
+  }
+}

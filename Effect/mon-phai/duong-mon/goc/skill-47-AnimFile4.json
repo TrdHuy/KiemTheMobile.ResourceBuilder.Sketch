@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Tiểu Lý Phi Đao · nổ",
+  "goi": ["skill/47/AnimFile4"],
+  "shader": "kim-tu-ve-no",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -11],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.34,
+    "do_duc": 0.23,
+    "do_sang": 1.74,
+    "do_ruc": 1.44
+  }
+}

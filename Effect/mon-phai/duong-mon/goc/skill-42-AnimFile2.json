@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Thiên La Địa Võng · bay 2",
+  "goi": ["skill/42/AnimFile2"],
+  "shader": "mui-lao-trang",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, -11],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.68,
+    "do_duc": 0.29,
+    "do_sang": 1.92,
+    "do_ruc": 1.46
+  }
+}
