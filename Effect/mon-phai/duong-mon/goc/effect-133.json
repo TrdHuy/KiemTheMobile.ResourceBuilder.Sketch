@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Đoạn Cân Nhẫn · trạng thái",
+  "goi": ["effect/133"],
+  "shader": "dau-lau-lua",
+  "vat": "dau-lau",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-1, -127],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.48,
+    "do_duc": 0.38,
+    "do_sang": 1.71,
+    "do_ruc": 1.54
+  }
+}

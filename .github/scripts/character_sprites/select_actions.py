@@ -37,7 +37,10 @@ def select(model, changed):
         # Đổi adapter của model gốc thì dựng lại cả các model kế thừa.
         shared.add(base)
         for name, paths in clips.items():
-            paths.add(base.parent / "actions" / f"{name}.legacy-adapter.yml")
+            # Action có tệp riêng không đổi theo model gốc.
+            pose = model.parent / "actions" / f"{name}.legacy-adapter.yml"
+            if not pose.is_file() or re.search(r"^source:", pose.read_text(encoding="utf-8"), re.M):
+                paths.add(base.parent / "actions" / pose.name)
     if any(not re.fullmatch(r"[A-Za-z0-9_]+", name) for name in clips):
         raise ValueError("Tên action không hợp lệ")
     if not changed or changed & shared or any(p.is_relative_to(scripts) for p in changed):

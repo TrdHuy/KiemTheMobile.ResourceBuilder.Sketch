@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import re
 
-ADAPTER_REVISION = "09aa3d54a69b8c1352667494016ae4ba048c5efb"
+ADAPTER_REVISION = "9629379c2ae2fb94a6d461e08c8b907b7c33ad79"
 
 
 def base_adapter(shared):
@@ -19,7 +19,7 @@ def base_adapter(shared):
 
 
 def adapter_files(model, action):
-    """Tệp adapter của action: của model, của model gốc nếu có kế thừa, rồi tệp căn dáng."""
+    """Tệp adapter của action: của model, của model gốc nếu có kế thừa, rồi tệp căn dáng và tệp được tham chiếu."""
     shared = model.with_name("legacy-adapter.yml")
     name = f"actions/{action}.legacy-adapter.yml"
     if not shared.is_file():
@@ -27,12 +27,18 @@ def adapter_files(model, action):
             raise ValueError(f"Thiếu {shared} cho {model.parent / name}")
         return []
     base = base_adapter(shared)
-    files = [shared, base] if base else [shared]
-    for file in list(files):
-        # Tệp riêng của model thay hẳn tệp cùng tên của model gốc.
-        if (file.parent / name).is_file():
-            return [*files, file.parent / name]
-    return files
+    pose = model.parent / name
+    if not base:
+        return [shared, pose] if pose.is_file() else [shared]
+    if not pose.is_file():
+        raise ValueError(f"{model.parent.name} thiếu {name}. Thêm tệp tham chiếu hoặc tệp riêng")
+    # Tệp tham chiếu kéo theo tệp của model gốc. Nội dung do legacy_adapter.py kiểm khi dựng.
+    if not re.search(r"^source:", pose.read_text(encoding="utf-8"), re.M):
+        return [shared, base, pose]
+    target = base.parent / name
+    if not target.is_file():
+        raise ValueError(f"{model.parent.name}/{name} trỏ tới tệp không có ở {base.parent.name}")
+    return [shared, base, pose, target]
 
 
 def config_key(path, model):

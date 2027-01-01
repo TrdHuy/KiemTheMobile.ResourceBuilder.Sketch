@@ -1,0 +1,3 @@
+version: 3
+action: RangeWPuncture
+source: ../../armor00/actions/RangeWPuncture.legacy-adapter.yml

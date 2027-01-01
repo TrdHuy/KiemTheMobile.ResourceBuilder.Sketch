@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Tôi Độc Thuật · trạng thái 2",
+  "goi": ["effect/503"],
+  "shader": "vanh-day-gon-nuoc",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 30],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.54,
+    "do_duc": 0.38,
+    "do_sang": 1.88,
+    "do_ruc": 1.55
+  }
+}

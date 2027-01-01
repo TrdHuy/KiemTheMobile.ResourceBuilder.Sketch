@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Đoạn Cân Nhẫn · ra chiêu",
+  "goi": ["effect/239"],
+  "shader": "tru-to-xoay-khoi",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, 5],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.5,
+    "do_duc": 0.28,
+    "do_sang": 1.8,
+    "do_ruc": 1.48
+  }
+}

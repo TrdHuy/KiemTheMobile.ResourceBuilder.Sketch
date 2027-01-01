@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Vạn Vật Câu Phần · ra chiêu",
+  "goi": ["effect/273"],
+  "shader": "bui-long-vong",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [5, -8],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.61,
+    "do_duc": 0.95,
+    "do_sang": 1.44,
+    "do_ruc": 1.33,
+    "mep_mem": 0.48
+  }
+}

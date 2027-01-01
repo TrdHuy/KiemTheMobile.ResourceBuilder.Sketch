@@ -1,0 +1,3 @@
+version: 3
+action: RangeWWalk
+source: ../../armor00/actions/RangeWWalk.legacy-adapter.yml

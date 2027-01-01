@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Truy Tâm Tiễn · ra chiêu",
+  "goi": ["effect/162"],
+  "shader": "mat-vong-ngoc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [1, -12],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.53,
+    "do_duc": 0.32,
+    "do_sang": 1.62,
+    "do_ruc": 1.35
+  }
+}

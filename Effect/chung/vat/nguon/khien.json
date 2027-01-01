@@ -1,0 +1,33 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ cho effect/486: tấm khiên nhìn thẳng",
+  "kich_thuoc": [
+    1254,
+    1254
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1024x1024 image: a single ornate Chinese wuxia heater shield, straight front view, perfectly left-right symmetric, centered, about 700 pixels wide and 880 pixels tall, at least 40 pixels of black to every edge. NO text, NO watermark, NO hands, NO weapons.",
+    "The shield: flat top with two small upward horns at the corners and a shallow notch in the middle, sides running down to a sharp point. A thick raised metal rim, a fierce beast-brow ornament across the upper third, two large smooth plain concave panels in the middle split by a raised vertical ridge, a small cloud-scroll ornament above the lower point.",
+    "Purpose: grayscale relief mask for a game's status icon, shown only about 40 pixels tall. So: very few, very big, clear shapes; thick bright rim; no fine engraving. Style: clean semi-toon 3D relief, smooth volumes, no outlines.",
+    "Strictly neutral grayscale only. Rim and ornaments 70 to 98 percent gray, panels 25 to 45 percent, grooves 10 to 15 percent but not pure black. Light from upper right. Background: perfectly flat pure black #000000, no glow, no shadow.",
+    "goc.png shows the small blurry original, keep its shape and idea but draw it properly.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "khien",
+      "mo_ta": "Tấm khiên nhìn thẳng, viền dày, nhọn đáy",
+      "cat": [
+        173,
+        49,
+        1080,
+        1185
+      ],
+      "khung": [
+        256,
+        256
+      ],
+      "cao": 216
+    }
+  ]
+}

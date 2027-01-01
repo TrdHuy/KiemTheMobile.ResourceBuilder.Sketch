@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Thiên La Địa Võng · nổ",
+  "goi": ["skill/41/AnimFile4"],
+  "shader": "chop-vang-luoi-khi",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-3, -11],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.48,
+    "do_duc": 0.23,
+    "do_sang": 1.78,
+    "do_ruc": 1.25
+  }
+}

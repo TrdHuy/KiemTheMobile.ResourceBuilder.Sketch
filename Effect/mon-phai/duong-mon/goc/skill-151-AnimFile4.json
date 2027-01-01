@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Đoạn Cân Nhẫn · nổ",
+  "goi": ["skill/151/AnimFile4"],
+  "shader": "no-bong-tia-roi",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [-1, -16],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.48,
+    "do_duc": 0.23,
+    "do_sang": 1.72,
+    "do_ruc": 1.54
+  }
+}

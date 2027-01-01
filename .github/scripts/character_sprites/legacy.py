@@ -161,6 +161,9 @@ def compose(meta, entries, sorter, root=None, *, armor=None):
         for i, direction in enumerate(directions):
             frame_id = ids[i][t]
             parts = sprites[direction, frame_id]
+            if "HEAD" in parts and "HAIR" in meta["roles"]:
+                # Mũ kín của Legacy (ví dụ helm09) không có lớp tóc, coi như trống.
+                parts.setdefault("HAIR", (Image.new("RGBA", (1, 1)), 0, 0))
             absent = set(meta["roles"]) - parts.keys()
             if absent:
                 raise Missing(

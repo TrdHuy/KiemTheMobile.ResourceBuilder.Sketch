@@ -1,0 +1,3 @@
+version: 3
+action: RideWound
+source: ../../armor00/actions/RideWound.legacy-adapter.yml

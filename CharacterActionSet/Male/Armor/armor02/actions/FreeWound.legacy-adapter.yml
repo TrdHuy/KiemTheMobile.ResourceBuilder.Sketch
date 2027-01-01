@@ -1,0 +1,3 @@
+version: 3
+action: FreeWound
+source: ../../armor00/actions/FreeWound.legacy-adapter.yml

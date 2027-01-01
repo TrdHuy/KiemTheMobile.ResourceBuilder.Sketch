@@ -1,0 +1,3 @@
+version: 3
+action: FreeAttack
+source: ../../armor00/actions/FreeAttack.legacy-adapter.yml

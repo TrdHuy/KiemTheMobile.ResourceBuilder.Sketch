@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Câu Hồn Tĩnh · nổ",
+  "goi": ["skill/46/AnimFile4"],
+  "shader": "cau-may-vo",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-4, -24],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.53,
+    "do_duc": 0.28,
+    "do_sang": 2,
+    "do_ruc": 1.73
+  }
+}

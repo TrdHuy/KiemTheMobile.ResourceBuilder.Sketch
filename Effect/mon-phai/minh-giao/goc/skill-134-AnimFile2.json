@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Càn Khôn Đại Na Di · bay",
+  "goi": ["skill/134/AnimFile2"],
+  "shader": "cung-xoan-vong",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [1, 4],
+  "thong_so": {
+    "toon": 0.82,
+    "vien": 0.63,
+    "do_duc": 0.35,
+    "do_sang": 1.7
+  }
+}

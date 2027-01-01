@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Thiên Trúc Tuyệt Đao · bay",
+  "goi": ["skill/24/AnimFile2"],
+  "shader": "trang-khuyet-to-set",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [-4, -16],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.72,
+    "do_duc": 0.35,
+    "do_sang": 1.81,
+    "do_ruc": 1.52,
+    "mep_mem": 0.55
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Ảnh Tung Trận · bay 2",
+  "goi": ["skill/575/AnimFile2"],
+  "shader": "co-rach-khe-sang",
+  "vat": "co-dat-nut",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [14, 5],
+  "thong_so": {
+    "gio": 2,
+    "an_thu": 0.4,
+    "tia_hat": 0.8,
+    "suong_luc": 1.35,
+    "toon": 1,
+    "vien": 0.5,
+    "do_duc": 2.12,
+    "do_sang": 1.12,
+    "do_ruc": 1.59
+  }
+}

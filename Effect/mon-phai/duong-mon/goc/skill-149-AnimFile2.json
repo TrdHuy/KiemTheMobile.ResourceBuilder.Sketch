@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Hấp Tinh Trận · bay",
+  "goi": ["skill/149/AnimFile2"],
+  "shader": "tinh-van-tam-vang",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [0, 38],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.62,
+    "do_duc": 0.31,
+    "do_sang": 1.82,
+    "do_ruc": 1.29
+  }
+}

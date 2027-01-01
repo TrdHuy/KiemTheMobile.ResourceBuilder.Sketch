@@ -14,9 +14,10 @@
   "bieu-cam": ["bc_0", "bc_1", "bc_2", "bc_3", "bc_4", "bc_5", "bc_6", "bc_7", "bc_8", "bc_9", "bc_10", "bc_11", "bc_12", "bc_13", "bc_14", "bc_15", "bc_16", "bc_17", "bc_18", "bc_19", "bc_20", "bc_21", "bc_22", "bc_23", "bc_24", "bc_25", "bc_26", "bc_27", "bc_28", "bc_29", "bc_30", "bc_31", "bc_32", "bc_33", "bc_34", "bc_35", "bc_36", "bc_37", "bc_38", "bc_39", "bc_40", "bc_41", "bc_42", "bc_43", "bc_44", "bc_45", "bc_46", "bc_47", "bc_48", "bc_49", "bc_50", "bc_51", "bc_52", "bc_53", "bc_54", "bc_55", "bc_56", "bc_57", "bc_58", "bc_59", "bc_60", "bc_61", "bc_62", "bc_63", "bc_64", "bc_65", "bc_66", "bc_67", "bc_68", "bc_69", "bc_70", "bc_71", "bc_72", "bc_73", "bc_74", "bc_75", "bc_76", "bc_77", "bc_78", "bc_79", "bc_80", "bc_81", "bc_82", "bc_83", "bc_84", "bc_85", "bc_86", "bc_87", "bc_88", "bc_89", "bc_90", "bc_91", "bc_92", "bc_93", "bc_94", "bc_95", "bc_96", "bc_97", "bc_98", "bc_99", "bc_100", "bc_101", "bc_102", "bc_103", "bc_104", "bc_105", "bc_106", "bc_107", "bc_108", "bc_109", "bc_110", "bc_111", "bc_112", "bc_113", "bc_114", "bc_115", "bc_116", "bc_117", "bc_118", "bc_119", "bc_120", "bc_121", "bc_122", "bc_123", "bc_124", "bc_125", "bc_126", "bc_127", "bc_128", "bc_129", "bc_130", "bc_131", "bc_132", "bc_133", "bc_134", "bc_135", "bc_136", "bc_137", "bc_138", "bc_139", "bc_140", "bc_141", "bc_142", "bc_143", "bc_144", "bc_145", "bc_146", "bc_147"],
   "huong-dan": ["hd_tay", "hd_tay_nhan", "hd_tay_keo", "hd_tay_mo", "hd_mui_ten", "hd_vong", "hd_khung_sang"],
   "nguoi-dan": ["hd_hoai_suong", "hd_long_ngu", "hd_tho_san", "hd_dieu_tu"],
-  "chuyen-dong": ["vet_muc", "dau_an"]
+  "chuyen-dong": ["vet_muc", "dau_an"],
+  "che-tao": ["khung_vien", "nen_ngoai", "dau_canh", "canh_nui", "dai_da", "nut_doc", "nut_doc_chon", "tab", "tab_chon", "nut_lon", "nut_lon_phu", "dong_chon", "bien_mon", "he_kim", "he_moc", "he_thuy", "he_hoa", "he_tho", "tinh_luc", "hoat_luc", "an_son", "canh_mai", "truc_goc", "truc_mo", "vet_xanh", "linh_tran"]
  },
- "nen_dac": ["chung/nen", "nhan-vat/san_khau", "hoat-dong/bieu_ngu", "vao-game/nen_tai", "vao-game/nen_dang_nhap", "vao-game/nen_nhan_vat", "vao-game/nen_ban_do"],
- "long_trong": ["chung/khung", "hud/khung_chan_dung", "hud/khung_muc_tieu", "hud/khung_ban_do", "hud/vong_ky_nang", "hud/vong_dang_chon", "hud/vong_phu"],
+ "nen_dac": ["chung/nen", "nhan-vat/san_khau", "hoat-dong/bieu_ngu", "vao-game/nen_tai", "vao-game/nen_dang_nhap", "vao-game/nen_nhan_vat", "vao-game/nen_ban_do", "che-tao/nen_ngoai", "che-tao/dau_canh", "che-tao/canh_nui"],
+ "long_trong": ["chung/khung", "hud/khung_chan_dung", "hud/khung_muc_tieu", "hud/khung_ban_do", "hud/vong_ky_nang", "hud/vong_dang_chon", "hud/vong_phu", "che-tao/khung_vien"],
  "dia_tron": ["chan-dung", "ky-nang", "nguoi-dan"]
 }

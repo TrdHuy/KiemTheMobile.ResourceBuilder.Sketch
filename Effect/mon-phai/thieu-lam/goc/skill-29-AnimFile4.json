@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Thất Tinh La Sát Côn · nổ",
+  "goi": ["skill/29/AnimFile4"],
+  "shader": "cot-dap-da-vang",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, -1],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.62,
+    "do_duc": 0.26,
+    "do_sang": 1.74,
+    "do_ruc": 0.64
+  }
+}

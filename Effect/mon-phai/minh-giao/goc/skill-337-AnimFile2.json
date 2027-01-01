@@ -1,0 +1,17 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Phách Địa Thế · bay 2",
+  "goi": ["skill/337/AnimFile2"],
+  "shader": "kim-bat-khoi",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [11, -18],
+  "thong_so": {
+    "vong_dat": 0.34,
+    "toon": 1,
+    "vien": 0.26,
+    "do_duc": 0.51
+  }
+}

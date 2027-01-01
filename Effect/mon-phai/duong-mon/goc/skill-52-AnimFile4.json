@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Đường Môn · Triền Thân Thích · nổ",
+  "goi": ["skill/52/AnimFile4"],
+  "shader": "xuc-tu-moc",
+  "vat": "xuc-tu",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-8, -20],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.69,
+    "do_duc": 0.25,
+    "do_sang": 1.05,
+    "do_ruc": 0.86
+  }
+}
