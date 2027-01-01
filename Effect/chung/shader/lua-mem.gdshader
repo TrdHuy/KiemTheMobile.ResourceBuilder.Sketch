@@ -30,5 +30,5 @@ float ngon(vec2 p,float w,float c,float th,float y0,float s){   // độ nóng c
 void fragment(){
 	vec2 p=diem(UV)-vec2(0.0,cao*0.5);float s=mix(1.0,1.0-0.62*t,lui_dan),h=ngon(p,nua_rong*mix(1.0,s,0.5),cao*s,thuon,tam_nong,co_hat)-lui_dan*0.45*t*t;
 	float a=smoothstep(0.04,0.62,h)*(1.0-smoothstep(0.90,1.12,-p.y/cao))*(1.0-smoothstep(nua_rong*1.2,nua_rong*1.7,abs(p.x)));vec4 o=vec4(mix(mix(toi,giua,smoothstep(0.28,0.78,h)),sang,smoothstep(0.88,1.42,h)),0.86)*a*0.92;
-	COLOR=cuoi(o*mix(1.0,1.0-smoothstep(0.72,1.0,t),lui_dan))*COLOR.a;
+	COLOR=cuoi(net_chung(o*mix(1.0,1.0-smoothstep(0.72,1.0,t),lui_dan),1.0,1.0,1.0))*COLOR.a;
 }

@@ -12,6 +12,8 @@
     "ban_kinh": 50,
     "toi": "#8a7418",
     "giua": "#ecdc5c",
-    "sang": "#fffde0"
+    "sang": "#fffde0",
+    "toon": 0,
+    "vien": 0
   }
 }

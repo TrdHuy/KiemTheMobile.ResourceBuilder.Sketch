@@ -20,6 +20,8 @@
     "quang_ngoai": 0.35,
     "toi": "#03540a",
     "giua": "#22c832",
-    "sang": "#d8ffd0"
+    "sang": "#d8ffd0",
+    "toon": 0,
+    "vien": 0
   }
 }

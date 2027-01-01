@@ -34,5 +34,5 @@ void fragment(){
 	float vm=exp(-pow((r-ban_kinh*(0.42+0.20*smoothstep(0.0,0.3,t)))/2.6,2.0))*(1.0-smoothstep(0.24,0.40,t))*hien;o=cong(o,vec4(vec3(0.62,0.58,0.52),0.6)*vm*0.72*vanh_nan);
 	// lưỡi khí cong lượn quanh
 	float w=0.0;for(float i=0.0;i<6.0;i+=1.0){vec2 z=bam(i*3.7+hat_giong);float g=i/6.0*PI2+t*4.4,R=ban_kinh*(0.94+0.12*z.x);vec2 c=vec2(cos(g),sin(g))*ban_kinh*0.18;float u=mod(atan(p.y-c.y,p.x-c.x)-g,PI2)/PI2*2.7,h=(length((p-c)/vec2(0.96,1.05))-R+7.0*u)/(0.7+3.6*u*(1.15-u));if(u<1.0)w+=exp(-h*h)*smoothstep(0.0,0.15,u)*(1.0-smoothstep(0.86,1.0,u));}
-	w=min(w,1.0)*hien*(1.0-smoothstep(0.40,0.54,t))*luoi;o=tren(vec4(mix(giua,sang,smoothstep(0.1,0.6,w)),0.94)*w,o);COLOR=cuoi(o)*COLOR.a;
+	w=min(w,1.0)*hien*(1.0-smoothstep(0.40,0.54,t))*luoi;o=tren(vec4(mix(giua,sang,smoothstep(0.1,0.6,w)),0.94)*w,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

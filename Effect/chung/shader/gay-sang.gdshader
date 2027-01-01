@@ -36,5 +36,5 @@ void fragment(){
 	o=tren(vec4(mix(giua,sang,0.35+0.65*l),0.95)*a,o);
 	// hạt sáng trôi ngược, dày ở gần đầu
 	float f=0.0;if(hat>0.0){for(float i=0.0;i<46.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong),z2=bam(i*4.3+5.0);float c=fract(t+z2.x),x=2.0+z.x*z.x*dai_duoi*0.62+c*16.0,y=(z.y-0.5)*quang_rong*1.25*(1.0-x/dai_duoi);f+=dom(vec2(s-x,w-y),0.55+0.75*z2.y)*sin(c*3.1416);}f=min(f*hat,1.0);}
-	o=cong(o,vec4(mix(giua,sang,0.7)*f,f*0.75));COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(giua,sang,0.7)*f,f*0.75));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

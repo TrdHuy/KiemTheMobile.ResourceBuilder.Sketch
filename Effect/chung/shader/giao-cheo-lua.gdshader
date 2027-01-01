@@ -37,5 +37,5 @@ void fragment(){
 		float k=t*1.5-0.15,h=exp(-pow((s-min(k,1.0))/0.075,2.0))*e*luoi;o=cong(o,vec4(sang,0.95)*h*smoothstep(0.0,0.2,t)*(1.0-smoothstep(0.80,1.0,t))*anh_thep);gl+=sao4(p-b,0.7*K,3.4*K)*exp(-pow((t-0.76)/0.12,2.0));gl+=0.8*exp(-dot(p-b,p-b)/(1.6*K*K))*exp(-pow((t-0.76)/0.14,2.0));}
 	// lửa đỏ ôm hai cán ngay dưới chỗ giao
 	vec2 q=vec2(abs(p.x)-max(p.y,0.0)*nua_rong/nua_cao,p.y-nua_cao*0.26);float fr=1.0-smoothstep(0.30,1.0,length(q/vec2(nua_rong*0.46,nua_cao*0.40))+(0.5-n2)*0.75);o=tren(vec4(mix(mau_do,vec3(1.0,0.42,0.03),smoothstep(0.48,0.72,n)),0.94)*fr*0.92*lua_do,o);
-	o=cong(o,vec4(1.0,1.0,0.90,0.95)*min(gl,1.0)*anh_thep);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(1.0,1.0,0.90,0.95)*min(gl,1.0)*anh_thep);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

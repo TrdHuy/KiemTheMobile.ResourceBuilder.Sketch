@@ -46,5 +46,5 @@ void fragment(){
 	float hl=smoothstep(0.18,0.95,y)*(0.45+0.95*smoothstep(0.35,0.72,nl));vach+=mau_lua*hl*(0.24+0.85*smoothstep(0.08,0.40,e))*0.62*anh_lua;
 	o=tren(vec4(toi*0.6,0.9)*smoothstep(-2.4,0.0,h.y)*0.8,o);o=tren(vec4(min(mix(da,vach,vm),vec3(1.0)),1.0)*m,o);
 	// tàn lửa bay lên khỏi miệng hố
-	float f=0.0;for(float i=0.0;i<16.0;i+=1.0){vec2 b=bam(i*3.1+hat_giong),b2=bam(i*4.7+2.0);float q=fract(b.x+t);vec2 u=p-vec2((b.y-0.5)*R*1.5+3.0*sin(q*6.0+b2.x*6.0),R*det*0.5-q*R*(1.0+0.6*b2.y));f+=exp(-dot(u,u)/(0.5+0.9*b2.x))*sin(q*3.1416);}o=cong(o,vec4(mix(mau_lua,sang,0.5),0.95)*min(f,1.0)*tan_lua);COLOR=cuoi(o)*COLOR.a;
+	float f=0.0;for(float i=0.0;i<16.0;i+=1.0){vec2 b=bam(i*3.1+hat_giong),b2=bam(i*4.7+2.0);float q=fract(b.x+t);vec2 u=p-vec2((b.y-0.5)*R*1.5+3.0*sin(q*6.0+b2.x*6.0),R*det*0.5-q*R*(1.0+0.6*b2.y));f+=exp(-dot(u,u)/(0.5+0.9*b2.x))*sin(q*3.1416);}o=cong(o,vec4(mix(mau_lua,sang,0.5),0.95)*min(f,1.0)*tan_lua);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

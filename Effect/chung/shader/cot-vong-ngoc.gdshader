@@ -29,5 +29,5 @@ void fragment(){
 	// miếng ngọc: lúc đầu đứng rời ở hai bên, sau xoay thành vành elip
 	float gop=smoothstep(0.42,0.56,t),f=0.0,l2=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 roi=i<6.0?vec2(mod(i,2.0)==0.0?-1.0:1.0,floor(i*0.5)-1.0)*vec2(ban_kinh*1.36,31.0)+vec2(0.0,6.0):vec2((i-7.0)*14.0,cao*0.44);float g=i/9.0*PI2+t*3.0;vec2 vanh=vec2(cos(g)*ban_kinh*1.48,18.0+sin(g)*ban_kinh*0.80);
 		vec2 c=mix(roi,vanh,gop),q=(p-c)/1.35/vec2(mix(0.80,1.12,gop*abs(sin(g))),1.0);float k=length(q),a=atan(q.y,q.x),h=exp(-pow((k-8.6-1.4*cos(a*4.0))/0.95,2.0))+0.85*exp(-pow((k-4.4-1.0*cos(a*4.0+3.14))/0.85,2.0))+0.7*exp(-k*k/2.0);float bat=mix(i>5.0?(i==7.0?1.0:0.0):(floor(i*0.5)==1.0?0.0:1.0),1.0,gop);f+=h*bat;l2+=(exp(-abs(q.x+q.y)*0.9-k*0.11)+exp(-abs(q.x-q.y)*0.9-k*0.11))*bat*(1.0-gop);}
-	o=cong(o,vec4(mix(mau_ngoc,sang,0.35*(1.0-gop)),0.82)*min(f,1.0)*0.90*mieng_ngoc*hien*tat);o=cong(o,vec4(sang,0.85)*min(l2,1.0)*0.82*ts*mieng_ngoc);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(mau_ngoc,sang,0.35*(1.0-gop)),0.82)*min(f,1.0)*0.90*mieng_ngoc*hien*tat);o=cong(o,vec4(sang,0.85)*min(l2,1.0)*0.82*ts*mieng_ngoc);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

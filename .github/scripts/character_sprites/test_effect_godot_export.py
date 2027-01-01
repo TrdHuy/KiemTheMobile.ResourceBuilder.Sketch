@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -98,6 +99,11 @@ class Nguon(unittest.TestCase):
         loi = self.loi()
         for phan in ("uniform khai sai contract: uniform float x", "khai lại uniform chung: toon", "không được dùng TIME"):
             self.assertIn(phan, loi)
+
+    def test_shader_must_use_every_shared_setting(self):
+        p = self.goc / "chung/shader/dong-xoay.gdshader"
+        p.write_text(re.sub(r"net_chung\((.*),1\.0,1\.0,0\.0\)", r"\1", p.read_text()))
+        self.assertIn("dong-xoay.gdshader: chưa nhận thông số chung toon, vien:", self.loi())
 
     def test_hash_follows_everything_drawn_but_not_the_name(self):
         ma = lambda: nguon.Kho(self.goc).hieu_ung["vo-dang/goc/skill-107-AnimFile4"].nguon
