@@ -1,0 +1,133 @@
+{
+ "ve": {
+  "anh_mau": "nguon/che-tao/concept.png",
+  "phong_cach": "The attached image is the approved mock-up of this game window (Chinese ink-wash wuxia UI: misty blue-grey ink mountains, rice paper, deep indigo and jade lacquer, aged gold trim, crimson accents). Match its motifs, proportions, line weight and colours for the matching objects, but draw only the objects asked for, never the whole window and never its text."
+ },
+ "tam": [
+  {
+   "ten": "khung_vien",
+   "kho": "1536x1024",
+   "luoi": [
+    1,
+    1
+   ],
+   "ghi": "Only the border itself, nothing inside or outside it.",
+   "mon": {
+    "khung_vien": "one large landscape rectangular window border like the outer border of the mock-up: a thin double line of aged gold with a fine black inner line, elegant scrolling auspicious-cloud ornaments in the four corners and one small cloud ornament at the middle of the top edge; straight plain edges between ornaments so the border can be stretched; rounded inner corners; the whole centre is completely empty and transparent"
+   }
+  },
+  {
+   "ten": "nen_ngoai",
+   "kho": "1536x1024",
+   "luoi": [
+    1,
+    1
+   ],
+   "ghi": "One continuous ink-wash painting filling the whole canvas edge to edge. No people, no interface elements, no frame, no border, no text.",
+   "mon": {
+    "nen_ngoai": "pale rice-paper landscape behind the window of the mock-up: misty blue-grey ink mountains, drifting clouds, a quiet lake with dark rocks along the bottom edge, all soft and light, calm in the middle"
+   }
+  },
+  {
+   "ten": "dau_canh",
+   "kho": "1536x512",
+   "luoi": [
+    1,
+    1
+   ],
+   "ghi": "One continuous ink-wash painting filling the whole canvas edge to edge. No people, no interface elements, no frame, no border, no text.",
+   "mon": {
+    "dau_canh": "wide header banner like the top band of the mock-up: warm rice paper on the left third kept almost empty for a title, a pale red sun disc slightly left of the centre, a blue-green mountain with a small pagoda and a waterfall just right of the centre, soft distant mountains and mist to the right"
+   }
+  },
+  {
+   "ten": "canh_nui",
+   "kho": "1024x1024",
+   "luoi": [
+    1,
+    1
+   ],
+   "ghi": "One continuous ink-wash painting filling the whole canvas edge to edge. No people, no interface elements, no frame, no border, no text.",
+   "mon": {
+    "canh_nui": "the centre scene of the mock-up WITHOUT the sword, the pedestal and the light effects: blue-grey misty gorge, dark pine branches and a small pagoda at the left edge, cliffs with waterfalls and a small pavilion at the right edge, a broad calm pale misty space in the middle and top centre, rolling white clouds along the bottom"
+   }
+  },
+  {
+   "ten": "dai_da",
+   "kho": "1536x1024",
+   "luoi": [
+    1,
+    1
+   ],
+   "ghi": "Only the pedestal, nothing above it, no light effects, no sword.",
+   "mon": {
+    "dai_da": "the round low carved stone pedestal of the mock-up seen slightly from above: dark stone blocks, thin aged-gold cloud inlays on the side, a flat circular top engraved with concentric rings, and at the front centre an empty round socket ready to hold a medallion"
+   }
+  },
+  {
+   "ten": "nut",
+   "kho": "1536x1024",
+   "luoi": [
+    2,
+    4
+   ],
+   "ghi": "All blank, no lettering, no icons. Wide flat plaques with straight middles so they can be stretched sideways.",
+   "mon": {
+    "nut_doc": "short wide rice-paper plaque with notched concave corners and a thin dark and aged-gold double rim, like the 'Gia cong' button of the mock-up",
+    "nut_doc_chon": "the same plaque in deep jade-green lacquer with a bright gold rim and a warm golden glow around it, like the 'Che tao' button",
+    "tab": "long low plaque in very dark green-black lacquer with notched corners and a thin muted gold rim, like the 'Phong cu' tab",
+    "tab_chon": "the same long plaque in bright warm golden parchment with a strong gold rim, like the 'Vu khi' tab",
+    "nut_lon": "large plaque in deep jade-green lacquer with ornate gold cloud-shaped ends and a bright gold rim, like the 'CHE TAO' button",
+    "nut_lon_phu": "the same large plaque in rice-paper cream with ornate gold cloud-shaped ends, like the 'CHE TAT CA' button",
+    "dong_chon": "long flat list-row highlight: warm golden parchment with a bright gold notched rim and soft golden glow, like the selected 'Truong kiem' row",
+    "bien_mon": "long dark indigo ink-brush banner with ragged dry-brush ends and two thin gold lines, like the banner behind the item name"
+   }
+  },
+  {
+   "ten": "dau_hieu",
+   "kho": "1536x1024",
+   "luoi": [
+    4,
+    2
+   ],
+   "ghi": "Each medallion uses the same round aged-gold cloud-edged rim and dark core, one single bold gold Chinese character exactly as given, correctly written.",
+   "mon": {
+    "he_kim": "round medallion with the character 金",
+    "he_moc": "round medallion with the character 木",
+    "he_thuy": "round medallion with the character 水",
+    "he_hoa": "round medallion with the character 火",
+    "he_tho": "round medallion with the character 土",
+    "tinh_luc": "glossy green jade orb with a white cloud swirl, thin gold rim, no character",
+    "hoat_luc": "glossy blue orb with a white water swirl, thin gold rim, no character",
+    "an_son": "small upright rectangular cinnabar-red seal stamp with rounded worn corners and the three latin capital letters C T B stacked vertically in cream"
+   }
+  },
+  {
+   "ten": "trang_tri",
+   "kho": "1536x1024",
+   "luoi": [
+    2,
+    2
+   ],
+   "ghi": "Delicate transparent decorations, no background, no paper.",
+   "mon": {
+    "canh_mai": "a blossoming red plum branch entering from the upper right corner and reaching to the left, like the one at the top right of the mock-up",
+    "truc_goc": "a cluster of dark ink bamboo leaves hanging from the upper left, like the one at the left edge of the mock-up",
+    "truc_mo": "faint pale grey-blue ink bamboo growing upward with a little mist at its foot, like the one at the bottom of the dark side column",
+    "vet_xanh": "one soft horizontal translucent pale jade-green brush stroke with dry ends, like the one behind 'Du nguyen lieu'"
+   }
+  },
+  {
+   "ten": "linh_tran",
+   "kho": "1024x1024",
+   "luoi": [
+    1,
+    1
+   ],
+   "ghi": "Pure black #000000 background everywhere else, for additive blending. No sword, no pedestal, no scenery, no letters.",
+   "mon": {
+    "linh_tran": "a large luminous golden magic array seen exactly from the front: thin concentric circles, fine tick marks, small diamond points on the outer ring, a faint eight-pointed geometric pattern, thin crisp glowing lines, perfectly centred and perfectly circular, empty dark centre"
+   }
+  }
+ ]
+}

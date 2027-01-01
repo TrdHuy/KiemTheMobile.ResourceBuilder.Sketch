@@ -29,7 +29,13 @@
   [300, ["thanh_doi", "thanh_don", "thanh_boss"]],
   [96, ["bieu-cam/*"]],
   [220, ["huong-dan/*"]],
-  [320, ["nguoi-dan/*"]]
+  [320, ["nguoi-dan/*"]],
+  [1400, ["khung_vien", "nen_ngoai", "dau_canh"]],
+  [1100, ["canh_nui", "dai_da"]],
+  [768, ["linh_tran"]],
+  [620, ["che-tao/nut"]],
+  [190, ["che-tao/dau_hieu"]],
+  [560, ["che-tao/trang_tri"]]
  ],
  "nhan": {"bieu-cam": [0.032, "#fff6e2"]},
  "khung": {
@@ -119,7 +125,14 @@
   "the_thanh_vien": [0.2, 0.15, 0.2, 0.3],
   "the_thanh_vien_chon": [0.2, 0.15, 0.2, 0.3],
   "the_hang": [0.15, 0.15, 0.15, 0.36],
-  "the_hang_vip": [0.2, 0.2, 0.2, 0.2]
+  "the_hang_vip": [0.2, 0.2, 0.2, 0.2],
+  "nut_doc": [0.2, 0.5, 0.2, 0.5],
+  "nut_doc_chon": [0.22, 0.5, 0.22, 0.5],
+  "tab": [0.09, 0.5, 0.09, 0.5],
+  "tab_chon": [0.09, 0.5, 0.09, 0.5],
+  "nut_lon": [0.16, 0.5, 0.16, 0.5],
+  "nut_lon_phu": [0.16, 0.5, 0.16, 0.5],
+  "dong_chon": [0.1, 0.5, 0.1, 0.5]
  },
- "quang": ["dong_ds_chon", "tab_doc_chon"]
+ "quang": ["dong_ds_chon", "tab_doc_chon", "nut_doc_chon", "dong_chon"]
 }
