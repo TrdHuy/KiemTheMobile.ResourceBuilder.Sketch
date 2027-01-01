@@ -9,7 +9,6 @@
   "o": 256,
   "lech": [2, 4],
   "thong_so": {
-    "vao_ra": 0,
     "ban_kinh": 38,
     "nghieng": 0.6,
     "so_chu": 5,
@@ -19,8 +18,15 @@
     "quang_vanh": 0,
     "bui_theo": 0,
     "sao": 1.8,
+    "vao_ra": 0,
     "toi": "#2c6818",
     "giua": "#a4e46c",
-    "sang": "#fdffe4"
+    "sang": "#fdffe4",
+    "toon": 1,
+    "do_duc": 0.91,
+    "do_sang": 1.82,
+    "do_ruc": 1.96,
+    "mep_mem": 0.4,
+    "do_nghieng": 0.85
   }
 }

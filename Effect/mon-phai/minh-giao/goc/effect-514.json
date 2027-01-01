@@ -10,9 +10,16 @@
   "o": 256,
   "lech": [-1, 38],
   "thong_so": {
-    "ban_kinh": 66,
-    "cao_ngua": 31,
-    "toon": 0,
-    "vien": 0
+    "ban_kinh": 51,
+    "cao_ngua": 38,
+    "chu_khac": 0.27,
+    "vet_sang": 0.44,
+    "ho_tren": 0,
+    "toon": 1,
+    "vien": 0.32,
+    "do_duc": 0.53,
+    "do_sang": 1.03,
+    "do_ruc": 1.55,
+    "do_nghieng": 0.9
   }
 }
