@@ -9,6 +9,7 @@ group_uniforms Hinh;
 uniform float co_sen : hint_range(30.0, 80.0, 1) = 62.0; // Cỡ hoa sen
 uniform float be_canh : hint_range(0.6, 1.5, 0.01) = 1.18; // Bề ngang cánh
 uniform float do_no : hint_range(0.0, 1.0, 0.01) = 0.6; // Độ nở
+uniform float quay : hint_range(0.0, 600.0, 5) = 300.0; // Hoa quay nhanh
 uniform float do_ro : hint_range(0.2, 1.2, 0.01) = 0.90; // Độ rõ của cánh
 uniform float quang_sen : hint_range(0.0, 2.0, 0.01) = 1.0; // Quầng quanh hoa
 uniform float mua_giot : hint_range(0.0, 2.0, 0.01) = 1.0; // Mưa giọt sáng
@@ -43,7 +44,7 @@ vec4 canh(vec2 p,float g,float L,float g0,float g1,float ro){
 			if(abs(v)<0.56){vec4 m=texture(vat,CANH.xy+vec2(v,0.5-k)*CANH.zw);
 				float d=(m.g-0.5)*48.0*L/256.0*mix(0.45,1.0,sqrt(tt)),a=smoothstep(-0.6,0.8,d),ria=(1.0-smoothstep(0.3,2.2,d))*a;
 				// sáng từ phải trên, đầu cánh sáng, gốc cánh chìm vào lòng hoa
-				float mat=0.5+0.5*dot(normalize(vec2(c+v*1.4*-s,s+v*1.4*c)),normalize(DEN_CHINH.xy)),e=-0.02+0.50*k+0.46*mat+0.16*m.r-0.45*abs(v)+0.18*smoothstep(0.0,0.6,s)+0.22*(min_hat(vec2(v*9.0+g*7.0,k*2.5))-0.5);
+				float mat=0.5+0.5*dot(normalize(vec2(c+v*1.4*-s,s+v*1.4*c)),normalize(DEN_CHINH.xy)),e=-0.02+0.50*k+0.46*mat+0.16*m.r-0.45*abs(v)+0.18*smoothstep(0.0,0.6,s)+0.22*(min_hat(vec2(v*9.0+20.0,k*2.5))-0.5);
 				vec3 mau=mix(mix(toi,giua,smoothstep(0.05,0.48,e)),sang,smoothstep(0.42,0.90,e)*0.90);
 				vec4 b=vec4(mix(mau,sang,ria*(0.25+0.45*mat)),1.0)*a*min(ro*do_ro*mix(smoothstep(0.02,0.52,k),1.0,0.85*smoothstep(0.2,0.8,s)),0.97);o=tren(b,o);}}
 		f0=f1;}
@@ -60,13 +61,13 @@ float khoang(float a,float b,float c,float d){return smoothstep(a,b,t)*(1.0-smoo
 void fragment(){
 	vec2 p=diem(UV),q=p-TAM;vec4 o=vec4(0.0);
 	// hoa sen: nụ khép, bung ra, cánh cao tan trước
-	float no=ra(clamp((t-0.02)/0.28,0.0,1.0)),hien=smoothstep(-0.03,0.13,t),L=co_sen*mix(0.72,1.0,no),b=PI2/6.0,xoay_=(0.5+0.24*smoothstep(0.10,0.42,t))*b;
+	float no=ra(clamp((t-0.02)/0.28,0.0,1.0)),hien=smoothstep(-0.03,0.13,t),L=co_sen*mix(0.72,1.0,no),b=PI2/6.0,pha=0.5+quay/60.0*(t-0.05),xoay_=(fract(pha+0.5)-0.5)*b,ben=xoay_>0.0?-1.0:1.0;
 	float n0=mix(0.95,mix(0.85,0.10,do_no),no),n1=mix(2.05,mix(1.35,0.75,do_no),no),tan_=smoothstep(0.28,0.60,t);
 	if(t<0.64){
 		float gan=99.0;vec4 h=vec4(0.0);
 		// vẽ từ sau ra trước
-		for(float i=0.0;i<6.0;i+=1.0){float k=ceil(i*0.5)*(mod(i,2.0)<0.5?1.0:-1.0),g=-PI2*0.25+k*b+xoay_,tr=smoothstep(0.1,1.0,sin(g)),nga=no*0.34*tr,L1=L*(1.0-0.14*tr*no);vec2 q1=q+vec2(0.0,9.0*tr*no);h=tren(canh(q1,g,L1,n0-nga,n1-nga*1.5,1.0),h);gan=min(gan,gan_canh(q1,g,L1,n0-nga,n1-nga*1.5));
-			float g2=g+b*0.5,s2=sin(g2),ng2=no*0.42*smoothstep(0.1,1.0,s2);h=tren(canh(q+vec2(0.0,5.0*no*smoothstep(0.1,1.0,s2)),g2,L*0.72,n0+0.12-ng2,n1+0.10-ng2,0.85)*smoothstep(0.08,0.22,1.0+s2),h);}
+		for(float i=0.0;i<6.0;i+=1.0){float k=ceil(i*0.5)*(mod(i,2.0)<0.5?-ben:ben),g=-PI2*0.25+k*b+xoay_,tr=smoothstep(0.1,1.0,sin(g)),nga=no*0.34*tr,L1=L*(1.0-0.14*tr*no);vec2 q1=q+vec2(0.0,9.0*tr*no);h=tren(canh(q1,g,L1,n0-nga,n1-nga*1.5,1.0),h);gan=min(gan,gan_canh(q1,g,L1,n0-nga,n1-nga*1.5));
+			float g2=g+b*0.20,s2=sin(g2),ng2=no*0.42*smoothstep(0.1,1.0,s2);h=tren(canh(q+vec2(0.0,5.0*no*smoothstep(0.1,1.0,s2)),g2,L*0.72,n0+0.12-ng2,n1+0.10-ng2,0.85),h);}
 		float hat=min_hat(p/vec2(2.2,3.4))*0.45+min_hat(p/9.0+5.0)*0.55,cao=smoothstep(-52.0,26.0,q.y),con=smoothstep(tan_*1.5-0.5,tan_*1.5-0.15,hat*0.45+cao*0.55);
 		h*=con*(1.0-0.55*tan_)*(1.0-smoothstep(0.50,0.63,t));
 		o=vec4(mix(giua,sang,0.25),0.45)*exp(-pow(max(gan,0.0)/5.5,1.3))*0.46*quang_sen*hien*(1.0-0.75*smoothstep(18.0,40.0,q.y))*(1.0-smoothstep(0.24,0.46,t));
