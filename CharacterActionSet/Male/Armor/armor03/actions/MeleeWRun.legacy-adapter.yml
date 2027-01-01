@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWRun
+source: ../../armor00/actions/MeleeWRun.legacy-adapter.yml

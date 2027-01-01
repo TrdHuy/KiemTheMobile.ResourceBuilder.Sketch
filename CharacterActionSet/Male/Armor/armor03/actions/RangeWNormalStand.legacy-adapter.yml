@@ -1,0 +1,3 @@
+version: 3
+action: RangeWNormalStand
+source: ../../armor00/actions/RangeWNormalStand.legacy-adapter.yml

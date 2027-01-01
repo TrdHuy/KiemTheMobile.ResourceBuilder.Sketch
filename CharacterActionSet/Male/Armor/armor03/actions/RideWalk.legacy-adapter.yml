@@ -1,0 +1,3 @@
+version: 3
+action: RideWalk
+source: ../../armor00/actions/RideWalk.legacy-adapter.yml
