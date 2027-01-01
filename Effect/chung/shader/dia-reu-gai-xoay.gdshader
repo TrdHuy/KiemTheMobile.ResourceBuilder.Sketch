@@ -39,5 +39,5 @@ void fragment(){
 	// lưỡi sáng lượn trong mặt đĩa
 	float ls=0.0;for(float i=0.0;i<3.0;i+=1.0){float g=mod(a-t*w0-i*w0*3.0-1.2*y+3.1416,PI2)-3.1416,l=(y-0.52-0.10*sin(g*1.5))*ban_kinh;ls+=exp(-pow(l/(2.6*max(0.0,1.0-abs(g)/0.55)+0.2),2.0))*step(abs(g),0.55);}o=cong(o,vec4(mix(giua,sang,0.70),0.85)*min(ls,1.0)*kn*0.85*mat_reu);
 	// gai cam cong quanh mép
-	float s=mod(a-t*w0+w0*0.5,w0)-w0*0.5,x=(y-0.84)/0.52,uon=0.30*x*x*w0*0.9,e=(s-uon)*r,w=3.8*pow(max(1.0-x,0.0),0.8),g=(1.0-smoothstep(w*0.5,w+0.5,abs(e)))*step(0.0,x)*step(x,1.0);o=tren(vec4(mix(mau_gai*0.75,mix(mau_gai,vec3(1.0,0.96,0.40),0.5),1.0-smoothstep(0.0,0.7,x)),0.95)*g*(0.34+0.64*kn)*gai_cam,o);COLOR=cuoi(o)*COLOR.a;
+	float s=mod(a-t*w0+w0*0.5,w0)-w0*0.5,x=(y-0.84)/0.52,uon=0.30*x*x*w0*0.9,e=(s-uon)*r,w=3.8*pow(max(1.0-x,0.0),0.8),g=(1.0-smoothstep(w*0.5,w+0.5,abs(e)))*step(0.0,x)*step(x,1.0);o=tren(vec4(mix(mau_gai*0.75,mix(mau_gai,vec3(1.0,0.96,0.40),0.5),1.0-smoothstep(0.0,0.7,x)),0.95)*g*(0.34+0.64*kn)*gai_cam,o);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

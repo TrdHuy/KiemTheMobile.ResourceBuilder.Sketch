@@ -33,5 +33,5 @@ void fragment(){
 	// hai lưỡi con lật theo nhịp và cung lục
 	for(float i=0.0;i<2.0;i+=1.0){float s=i*2.0-1.0,ph=k+i*2.4;vec2 c=vec2(-30.0+4.0*cos(ph),s*(26.0+3.0*sin(ph)));vec2 w=xoay(s*0.75+0.9*sin(ph))*(vec2(x,y)-c);float e=abs(w.y)/(2.2*max(1.0-abs(w.x)/13.0,0.0)+0.1);o=cong(o,vec4(giua,0.7)*exp(-(w.x*w.x*0.3+w.y*w.y)/10.0)*0.72*luoi_con);o=tren(vec4(mix(giua,sang,0.90),0.95)*(1.0-smoothstep(0.6,1.05,e))*step(abs(w.x),13.0)*luoi_con,o);
 		vec2 h=vec2(x+24.0,y-s*13.0);float l=length(h/vec2(1.15,0.9))-22.0-1.5*c1,g=atan(h.y*s,h.x),cu=smoothstep(-0.5,0.4,g)*(1.0-smoothstep(1.3+0.3*s1,2.2,g));o=cong(o,vec4(mix(giua,sang,0.12),0.84)*exp(-pow(l/(0.9+1.6*cu),2.0))*cu*0.86*cung_luc);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

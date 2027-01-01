@@ -27,5 +27,5 @@ void fragment(){
 	// cọc vẽ từ sau ra trước theo góc
 	for(float i=0.0;i<22.0;i+=1.0){if(i>=so_coc)break;float k=floor((i+1.0)*0.5)*(mod(i,2.0)<1.0?1.0:-1.0),g=-1.5708+k*PI2/so_coc;vec2 z=bam(i*3.3+hat_giong),z2=bam(i*5.7+3.0);g+=(z.x-0.5)*0.46;vec2 c=vec2(cos(g),sin(g)*0.62)*ban_kinh*(0.62+0.56*z2.x);float sau=smoothstep(0.7,-0.8,sin(g)),L=dai_coc*(0.22+0.44*z.y+0.62*sau*(0.45+0.55*z2.y))*moc*smoothstep(0.0,0.06,t-0.05*z.x+0.04),W=3.9*(0.62+0.5*z.y);vec2 u=normalize(vec2(cos(g)*0.95+(z2.x-0.5)*0.8,mix(0.10,-1.15,sau)-0.20)),q=p-c;float x=dot(q,u)/max(L,1.0),y=dot(q,vec2(-u.y,u.x)),w=W*(1.0-x)*min(1.0,L/14.0);if(x<-0.12||x>1.0)continue;
 		float a=(1.0-smoothstep(w-0.6,w+0.4,abs(y)))*smoothstep(-0.12,-0.04,x);float kh=smoothstep(-0.9,0.7,y/max(w,0.3)*(cos(g)>0.0?-1.0:1.0)),hn=min_hat(q/1.8+i*7.0);vec3 mc=mix(mix(giua*0.75,vec3(0.94,0.52,0.05),kh+0.35*(hn-0.5)),mix(vec3(0.58,0.70,0.04),sang,kh),smoothstep(0.08,0.42,x+0.18*(hn-0.5)));mc=mix(mc,vec3(0.20,0.46,0.08),phai*0.85);o=tren(vec4(mc,0.97)*a*coc,o);o=cong(o,vec4(sang,0.6)*exp(-pow((abs(y)-w)/0.7,2.0))*step(0.1,x)*0.24*(1.0-phai)*coc);}
-	COLOR=cuoi(o*tat*smoothstep(-0.05,0.03,t))*COLOR.a;
+	COLOR=cuoi(net_chung(o*tat*smoothstep(-0.05,0.03,t),1.0,1.0,1.0))*COLOR.a;
 }

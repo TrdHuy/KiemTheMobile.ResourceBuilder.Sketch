@@ -35,5 +35,5 @@ void fragment(){
 	float st=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 z=bam(i*2.9+6.0);float g=(i+z.x)/9.0*PI2;vec2 u=vec2(cos(g),sin(g));st=max(st,(1.0-smoothstep(0.0,0.9,abs(tia_set_d(p,u*R*0.25,u*R*(0.75+0.45*z.y),i+floor(t*9.0),5.0))))*step(0.4,z.y));}o=cong(o,vec4(giua,0.85)*st*0.72*tl*set_lam);
 	// chớp vàng: tia dày rồi sao bốn cánh
 	float k=min_hat(vec2(abs(a)*12.0+30.0,t*4.0)),Rc=R*mix(0.10,0.34,smoothstep(0.04,0.32,t)),c=exp(-r/(Rc*(0.85+0.25*k)));o=cong(o,vec4(giua,0.92)*min(c*1.35,1.0)*(0.75+0.35*n)*smoothstep(-0.05,0.04,t)*(1.0-smoothstep(0.70,1.0,t))*chop_vang);o=cong(o,vec4(mix(sang,vec3(1.0),0.85),0.99)*exp(-r*r/(Rc*Rc*(0.85+1.3*k)))*smoothstep(-0.04,0.05,t)*(1.0-smoothstep(0.72,0.98,t))*chop_vang);
-	o=cong(o,vec4(mix(giua,vec3(0.60,0.90,0.80),0.35),0.8)*sao4(p,3.0,20.0)*0.90*smoothstep(0.55,0.70,t)*(1.0-smoothstep(0.80,1.0,t))*chop_vang);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(giua,vec3(0.60,0.90,0.80),0.35),0.8)*sao4(p,3.0,20.0)*0.90*smoothstep(0.55,0.70,t)*(1.0-smoothstep(0.80,1.0,t))*chop_vang);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }
