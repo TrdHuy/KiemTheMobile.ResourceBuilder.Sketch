@@ -22,5 +22,5 @@ void fragment(){
 	float nhan_=1.0-smoothstep(0.24,0.46,t);vec3 c=mix(mix(giua,sang,0.38*smoothstep(0.5,1.0,e)*smoothstep(0.42,0.7,nx)),toi*0.4,nhan_*0.85);
 	vec2 v=q/vec2(1.0,0.40);float Rv=ban_kinh*(0.62+0.38*len_),d=(length(v)-Rv)/(3.4+1.2*sin(atan(v.y,v.x)*2.0+t*4.0)),k=exp(-d*d)*vanh_toi*hien*(1.0-smoothstep(0.60,0.96,t)),sau=step(q.y,0.0);
 	o=tren(vec4(toi*0.75,1.0)*k*0.78*sau,o);o=tren(vec4(c,0.88)*e*0.86*khoi*hien*tat,o);o=tren(vec4(toi*0.75,1.0)*k*0.82*(1.0-sau),o);
-	float s=exp(-pow((length(v)-Rv+2.6)/1.0,2.0))*(0.5+0.5*sin(atan(v.y,v.x)+t*5.0))*hien*(1.0-smoothstep(0.60,0.92,t));o=cong(o,vec4(sang,0.6)*s*0.42*vanh_toi);COLOR=cuoi(o)*COLOR.a;
+	float s=exp(-pow((length(v)-Rv+2.6)/1.0,2.0))*(0.5+0.5*sin(atan(v.y,v.x)+t*5.0))*hien*(1.0-smoothstep(0.60,0.92,t));o=cong(o,vec4(sang,0.6)*s*0.42*vanh_toi);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

@@ -31,5 +31,5 @@ void fragment(){
 	k=min(k*dai_tim,1.0)*smoothstep(0.46,0.64,t)*(1.0-smoothstep(0.80,1.0,t));o=tren(vec4(mau_tim,1.0)*k*0.66,o);
 	// sao trắng lóe quanh vòng
 	float w=0.0;for(float i=0.0;i<13.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong),z2=bam(i*4.7+6.0);float g=z.x*PI2,s0=0.30+0.26*z2.x,b=smoothstep(s0,s0+0.06,t)*(1.0-smoothstep(s0+0.10,s0+0.28,t));vec2 c=p-vec2(cos(g)*0.84,sin(g)*0.74)*ban_kinh*(0.75+0.3*z.y)-vec2(0.0,6.0);w+=(dom(c,2.2+3.4*z2.y)*1.2+0.45*exp(-abs(c.x)*0.9-abs(c.y)*0.16)+0.45*exp(-abs(c.y)*0.9-abs(c.x)*0.16))*b;}
-	w=min(w*sao,1.0);o=cong(o,vec4(mix(giua,sang,smoothstep(0.0,0.45,w))*w,w*0.85));COLOR=cuoi(o)*COLOR.a;
+	w=min(w*sao,1.0);o=cong(o,vec4(mix(giua,sang,smoothstep(0.0,0.45,w))*w,w*0.85));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

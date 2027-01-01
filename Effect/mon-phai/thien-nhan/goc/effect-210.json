@@ -13,10 +13,10 @@
     "ban_kinh": 57,
     "lua_giua": 0.87,
     "toi": "#a32e00",
-    "toon": 0.81,
+    "toon": 0,
     "do_duc": 1.4,
     "do_sang": 1.17,
     "do_ruc": 1.56,
-    "mep_mem": 0.48
+    "vien": 0
   }
 }

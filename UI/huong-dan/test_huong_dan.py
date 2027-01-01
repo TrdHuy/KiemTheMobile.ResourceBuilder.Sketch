@@ -133,6 +133,15 @@ class ChuoiTanThu(unittest.TestCase):
         self.assertEqual(c.buoc(nv=(103, 'offered'), bang='dialogue'), 'bam-nhiem-vu-trong-bang')
         self.assertEqual(c.buoc(nv=(103, 'taken'), loai=8, bang='dialogue'), 'tra-loi')
 
+    def test_cap_cao_la_nguoi_cu(self):
+        # Lên cấp bằng đường khác, chưa làm nhiệm vụ tân thủ: không coi là người mới nữa.
+        s = dict(nv=(106, 'ready'), xong={105}, wearable=1, idle=60)
+        self.assertEqual(Chay().buoc(**s, level=29), 'mac-do')
+        self.assertIsNone(Chay().buoc(**s, level=30))
+        for g in KB['guides']:
+            if g['newcomer']:
+                self.assertTrue(any(dung(x, dict(level=30)) for x in g['stop']), g['id'])
+
     def test_dung_yen_nhac_mai(self):
         c = Chay()
         s = dict(nv=(101, 'ready'))

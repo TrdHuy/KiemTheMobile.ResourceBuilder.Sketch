@@ -44,5 +44,5 @@ void fragment(){
 		float as=clamp(dot(n,normalize(vec3(-0.35,-0.70,0.62))),0.0,1.0),v=0.22+0.62*as+0.20*smoothstep(0.5,1.0,mu)*co;v=mix(v,v*0.42,ra_*(1.0-dn)*smoothstep(0.30,0.62,co));v=mix(v,0.30+0.60*as,dn);v+=vd*0.34*(0.5+as);vec3 m=tong(clamp(v,0.0,1.0),toi,giua,sang);m=mix(m,toi*0.8,smoothstep(0.86,1.0,l)*0.55);dau=vec4(m,0.99)*(1.0-smoothstep(1.0-0.5/R,1.0+0.6/R,l));dau=cong(dau,vec4(1.0,1.0,0.90,0.9)*pow(as,14.0)*0.85*step(l,1.0));}
 	if(a.z>0.001){o=tren(can,o);o=tren(dau,o);o=tren(mui_,o);}else{o=tren(mui_,o);o=tren(dau,o);o=tren(can,o);}
 	// sao chéo lấp lánh trên đầu và cán
-	float s=0.0;for(float i=0.0;i<13.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+5.0),z2=bam(i*4.3+3.0);float g=i*2.39996;vec2 q=i<9.0?C+vec2(cos(g),sin(g))*R*(0.25+0.85*z.x):mix(gc,dc,z.x);s+=sao4(xoay(0.7854)*(p-q),0.8,2.0+5.5*z2.x)*pow(abs(sin(t*3.1416+z2.y*3.1416)),2.0);}o=cong(o,vec4(1.0,0.98,0.78,0.95)*min(s,1.0)*0.9*sao);COLOR=cuoi(o)*COLOR.a;
+	float s=0.0;for(float i=0.0;i<13.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong+5.0),z2=bam(i*4.3+3.0);float g=i*2.39996;vec2 q=i<9.0?C+vec2(cos(g),sin(g))*R*(0.25+0.85*z.x):mix(gc,dc,z.x);s+=sao4(xoay(0.7854)*(p-q),0.8,2.0+5.5*z2.x)*pow(abs(sin(t*3.1416+z2.y*3.1416)),2.0);}o=cong(o,vec4(1.0,0.98,0.78,0.95)*min(s,1.0)*0.9*sao);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }

@@ -8,5 +8,8 @@
   "lap": true,
   "o": 256,
   "lech": [0, 14],
-  "thong_so": {}
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
 }

@@ -26,5 +26,5 @@ void fragment(){
 	for(float i=0.0;i<so_vong;i+=1.0){vec2 z=bam(i*3.7+hat_giong+2.0);float t0=i*0.125,s=clamp((t-t0+0.02)/(i==so_vong-1.0?0.66:0.52),0.0,1.0),R=ban_kinh*(0.42+0.58*ra(s))*(0.80+0.20*fract(i*0.5+0.5)*2.0*0.5),g=i*2.4+0.6;vec2 c=i==0.0?vec2(0.0):vec2(-cos(g)*0.9,sin(g)*0.7)*lech_tam*(0.7+0.4*z.y);
 		float r=length(p-c),a=step(0.001,s)*(1.0-smoothstep(0.45,1.0,s)),v=exp(-pow((r-R)/net_vong,2.0)),v2=exp(-pow((r-R*cach_doi)/net_vong,2.0)),k=smoothstep(R*cach_doi,R*cach_doi+1.5,r)*(1.0-smoothstep(R-1.5,R,r));
 		o=cong(o,vec4(toi,0.6)*k*0.42*a*khi_giua);o=cong(o,vec4(mix(giua,sang,(1.0-s)*0.45),0.88)*(v+v2*0.88)*a);o=cong(o,vec4(giua,0.3)*exp(-abs(r-R)/3.2)*0.20*a);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

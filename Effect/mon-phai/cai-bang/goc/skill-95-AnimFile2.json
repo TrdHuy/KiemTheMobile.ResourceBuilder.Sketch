@@ -21,6 +21,8 @@
     "toi": "#c04a04",
     "giua": "#ffb414",
     "sang": "#fff9a0",
-    "mau_duoi": "#1f6f86"
+    "mau_duoi": "#1f6f86",
+    "toon": 0,
+    "vien": 0
   }
 }
