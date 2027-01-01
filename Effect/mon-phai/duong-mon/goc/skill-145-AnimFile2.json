@@ -9,7 +9,16 @@
   "o": 256,
   "lech": [-5, -7],
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "dai_dao": 36,
+    "dai_nho": 22,
+    "day_dao": 1.53,
+    "luong_khi": 0.8,
+    "vet_hat": 2,
+    "hao_quang": 1.64,
+    "toon": 1,
+    "vien": 0.4,
+    "do_duc": 0.25,
+    "do_sang": 1.91,
+    "do_ruc": 1.5
   }
 }
