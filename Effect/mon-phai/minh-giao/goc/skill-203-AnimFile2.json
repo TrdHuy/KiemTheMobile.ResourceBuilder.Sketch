@@ -11,9 +11,11 @@
   "thong_so": {
     "ban_kinh": 54,
     "so_chum": 9,
-    "do_ruc": 1.4,
     "tam_ngang": 46,
     "tam_doc": 54,
-    "giu_cuoi": 0.6
+    "giu_cuoi": 0.6,
+    "toon": 1,
+    "vien": 0.82,
+    "do_ruc": 1.4
   }
 }

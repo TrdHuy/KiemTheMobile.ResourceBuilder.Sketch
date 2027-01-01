@@ -9,6 +9,10 @@
   "o": 384,
   "lech": [-2, 25],
   "thong_so": {
-    "ban_kinh": 60
+    "tia_vang": 1.06,
+    "do_dac": 0.36,
+    "toon": 0.67,
+    "vien": 0.5,
+    "do_duc": 2.39
   }
 }
