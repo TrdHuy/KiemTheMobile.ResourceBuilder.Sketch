@@ -1,0 +1,3 @@
+version: 3
+action: RangeWCut
+source: ../../armor00/actions/RangeWCut.legacy-adapter.yml
