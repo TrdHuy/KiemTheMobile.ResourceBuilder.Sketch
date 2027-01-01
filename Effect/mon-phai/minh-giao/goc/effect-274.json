@@ -3,15 +3,17 @@
   "ten": "Minh Giáo · Khốn Hổ Vân Tiếu · ra chiêu",
   "goi": ["effect/274"],
   "shader": "canh-tien-vong",
-  "vat": "canh-tien",
+  "vat": "canh-anh-sang",
   "khung": 13,
   "huong": 1,
   "lap": false,
   "o": 512,
-  "co": 1.17,
-  "lech": [-1, -39],
+  "lech": [0, 0],
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "toon": 1,
+    "vien": 0.47,
+    "do_duc": 0.76,
+    "do_sang": 1.13,
+    "do_ruc": 1.27
   }
 }
