@@ -1,0 +1,10 @@
+version: 3
+# Dùng lại toàn bộ hình thể, khung và tệp căn dáng của armor00. Dưới đây chỉ ghi phần khác.
+base: armor00
+neck:
+  # Vòng cổ của armor02 chỉ kín trong khoảng 0,006 đến 0,008, mức 0,005 của armor00 bị hở.
+  cut_offset_bu: 0.007
+  # Điểm lấy màu da cổ trên texture của armor02.
+  skin_uv: [0.51685, 0.13665]
+  # Tóc A3 dài đè lên vai và tay, nên vẽ lại tay khi không có tóc.
+  redraw_hands: true
