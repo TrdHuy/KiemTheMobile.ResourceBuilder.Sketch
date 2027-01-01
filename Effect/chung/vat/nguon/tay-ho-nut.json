@@ -1,0 +1,36 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ cho skill/62: trái là tay, phải là vết nứt nhìn nghiêng",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape image with two separate objects.",
+    "LEFT (x 50 to 480, y 90 to 930): one demonic withered hand reaching straight down, back of the hand facing the viewer, wrist at the top cut off in ragged smoke-like tatters, fingers pointing down and slightly spread: four fingers and a thumb, gaunt with strong knuckles and tendons, each finger ending in a long curved sharp claw. Skin 50 to 90 percent gray with clear light and shade from the upper right, grooves 15 to 25 percent, claws dark 28 to 36 percent gray with one bright edge.",
+    "RIGHT (x 560 to 1490, y 180 to 850): cracked ground seen in perspective as a flattened ellipse, width about 900, height about 640: about sixteen jagged cracks radiate outward from a central area, thick (16 pixels) near the center and tapering to needle points at the ellipse edge, each forking irregularly once or twice; a few short curved cracks link neighbours like a broken ring. Organic, irregular lengths, no grid, no drawn circle outline, only the cracks themselves on pure black. Cracks 60 to 95 percent white.",
+    "Strictly neutral grayscale only, NO color, NO text, NO letters, NO watermark, NO frame. Background: perfectly flat pure black #000000, no glow, no shadow, no haze. The two objects must not touch each other, leave at least 50 pixels of pure black between them and to every edge.",
+    "Purpose: grayscale relief mask for a mobile game effect, later tinted green by a shader and shown about 5 times smaller. So shapes must be clear and solid, no fine engraving.",
+    "ref.png shows the small blurry original; keep its idea and layout but draw it properly.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "tay-ho-nut",
+      "mo_ta": "Bàn tay quỷ móng dài chụp xuống và vết nứt tỏa quanh hố",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        768,
+        512
+      ],
+      "cao": 496,
+      "ca_manh": true,
+      "giu_lo": true
+    }
+  ]
+}
