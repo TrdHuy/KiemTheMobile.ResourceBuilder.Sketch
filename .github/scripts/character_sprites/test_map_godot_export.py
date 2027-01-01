@@ -124,6 +124,19 @@ class Fixture(unittest.TestCase):
 
 
 class MapExportTests(Fixture):
+    def test_monsters(self):
+        spawn = lambda x: (self.map / "server/Monsters.xml").write_text(f'<Map><Monsters><Monster ID="1" Code="9" X="{x}" Y="430" Radius="300" /></Monsters></Map>')
+        spawn(610)
+        self.write("server/quai.json", {"9": "Quỷ Sứ"})
+        self.assertEqual(terrain.markers(self.map)["monster"], [[9, "Quỷ Sứ", 610, 430]])
+        terrain.grid(self.map, SIZE)
+        spawn(10)
+        with self.assertRaisesRegex(SystemExit, "Quỷ Sứ đứng ở ô không đi được"):
+            terrain.grid(self.map, SIZE)
+        self.write("server/quai.json", {})
+        with self.assertRaisesRegex(SystemExit, "thiếu tên quái 9"):
+            terrain.markers(self.map)
+
     def test_draft_then_master(self):
         text = self.export("--draft")
         # Map đang chạy trong game (index/map/5.json) không bị đụng tới.
@@ -134,7 +147,7 @@ class MapExportTests(Fixture):
                           "bounds": [2100, 2100, 104, 103], "grid": "map/lang/grid-5.zip", "images": "map/lang/images.zip",
                           "preview": "map/lang/preview.zip", "layers": "map/lang/layers.zip"})
         self.assertEqual(self.git("show", "sketch/map-1:README.md").replace(terrain.README_ROW, "", 1), README)
-        self.assertIn("1 NPC, 1 cổng, 1 vật lay", text)
+        self.assertIn("1 NPC, 1 cổng, 0 bãi quái, 1 vật lay", text)
         self.assertIn("https://anh/map-5.png", text)
         self.assertTrue(self.pulls[0]["draft"])
         first = self.git("rev-parse", "sketch/map-1")
