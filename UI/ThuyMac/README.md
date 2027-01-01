@@ -14,6 +14,7 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | `chung/` | Khung, nền, nút, ô vật phẩm, tab, ô nhập, thanh, biểu tượng dùng ở mọi màn |
 | `hud/` | Màn chính: chân dung, thanh máu, bản đồ nhỏ, kỹ năng, menu, PK |
 | `nhan-vat/` | Ô trang bị, sân khấu nhân vật, ngũ hành, luyện hóa |
+| `che-tao/` | Bảng Kỹ Năng Sống (KiemTheMobile#492): khung góc mây, cảnh núi, đài đá, nút dọc, tab, huy hiệu năm hệ, linh trận. Hình mẫu là `nguon/che-tao/concept.png` |
 | `xa-hoi/` | Kênh chat, thư, bạn bè, tổ đội, gia tộc, bang hội |
 | `bieu-cam/` | 148 biểu cảm chat 96 px. `bc_<N>` là hình của mã `#N`, tức thẻ `<sprite=N>`, N từ 0 đến 147 |
 | `nhan-ten/` | Nhãn trên đầu nhân vật: khung, thanh, năm shader, gói hiệu ứng quan hàm và tài phú, xem [README](../cong-cu/nhan-ten/README.md) |
@@ -27,6 +28,7 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 - `chan-dung/` và `ky-nang/` là đĩa tròn đặc, vẽ dưới khung. Đường kính và tâm tính theo khung: `khung_chan_dung` 0,70 chiều rộng, tâm (0,506; 0,492); `khung_muc_tieu` 0,69, tâm (0,498; 0,522); `vong_ky_nang` 0,84, tâm (0,497; 0,508); `vong_dang_chon` 0,71, tâm (0,503; 0,512).
 - `hud/vong_phu` là vòng cho nút kỹ năng nhỏ, tâm ở giữa ảnh, lòng vòng 0,83 chiều rộng ảnh. Đĩa kỹ năng đặt 0,87 để không hở mép.
 - Hai tấm `hud/nen_man_chinh` và `hud/bieu_tuong_man_chinh` là tấm đã sửa. Tấm Codex vẽ nằm ở `nguon/hud/`; vẽ lại thì chuyển tấm mới vào đó rồi chạy `nguon/hud/dung_tam.py` trước `cat.py`.
+- `che-tao/linh_tran`: Codex vẽ trên nền đen, `nguon/che-tao/dung_tam.py` đổi độ sáng thành độ trong. Vẽ lại thì chạy script này trước `cat.py`.
 - Màu nền icon kỹ năng cho biết loại chiêu: đỏ là đòn đánh, xanh mực là bị động, vàng là hỗ trợ và vòng sáng. Icon chưa có trong `ky-nang/` thì dùng hình cũ.
 - Tấm kỹ năng đã sửa tay: `725-1` thêm mặt trời thứ chín ở giữa, `715-1` thêm ngôi sao thứ bảy. Vẽ lại hai tấm này thì phải đếm lại.
 
