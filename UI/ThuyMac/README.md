@@ -45,14 +45,15 @@ Hình và font cho toàn bộ UI trong game của KiemTheMobile#315, dựng theo
 | Chat | Font client đang dùng | giữ nguyên |
 | Tên nhân vật, NPC, quái, danh hiệu trên đầu | `ChiTangBong-NhanVat` | 31, xem [README nhãn tên](../cong-cu/nhan-ten/README.md) |
 | Bang hội, chức vụ, nhãn phụ trên đầu | `ChiTangBong-BangHoi` | 23 |
-| Nội dung, mô tả trong thẻ chi tiết vật phẩm | `ChiTangBong-The`, nét thường, đứng | 27 đến 38 |
-| Tiêu đề mục trong thẻ | `ChiTangBong-TheMuc`, đậm, đứng | 36 |
-| Tên vật phẩm, giá trị thuộc tính, tài phú, cường hóa, giá bán | `ChiTangBong-TheDam`, nghiêng đậm | 32 đến 48 |
+| Nội dung, mô tả trong thẻ chi tiết vật phẩm, chữ nội dung ở mọi màn | `ChiTangBong-The`, viết tay, nét vừa | 27 đến 38 |
+| Tiêu đề mục trong thẻ | `ChiTangBong-TheMuc`, viết tay, đậm | 36 |
+| Tên món ở đầu thẻ | `ChiTangBong-TenMon`, bút lông mép hơi xơ | 32 đến 36 |
+| Giá trị thuộc tính, tài phú, cường hóa, giá bán | `ChiTangBong-TheDam`, viết tay, hơi đậm, nghiêng | 32 đến 43 |
 | Viên nhãn: loại trang bị, khóa, bán, phân giải | `ChiTangBong-Nhan`, cao và hẹp | 30 |
 
 Chữ trên giấy sáng dùng `#23282d`, trên nền mực và nút màu dùng `#f6e7c1`. Chữ đặt thẳng lên cảnh game cần viền tối khoảng 6 px. Chiều cao dòng của Title và Text là 1,46 lần cỡ chữ, của NhanVat và BangHoi là 1,35 đến 1,37 lần.
 
-Ba font thẻ vẽ bằng image gen theo mẫu của KiemTheMobile#447, mỗi dáng một bộ nét riêng: `nguon/net-goc-the/` (thường), `net-goc-the-muc/` (đậm đứng), `net-goc-the-dam/` (nghiêng đậm 9,1 độ). Cả ba cùng chiều cao chữ hoa (0,60), chữ thường (0,434), cùng `ascent` 1,17 và `descent` 0,292 nên đặt chung một dòng vẫn thẳng chân. Khóa `ti_le` 0,88 trong `font.json` thu nét và bề ngang còn 0,88 mà giữ chiều cao dòng, để cùng cỡ chữ thì không to hơn các font nội dung khác. Dấu nặng vuông; chữ số cùng bề rộng. `chuan.png` trong mỗi thư mục là ảnh chữ chuẩn, dùng làm ảnh tham khảo khi vẽ thêm chữ.
+Bốn font thẻ vẽ bằng image gen theo bốn bảng mẫu của KiemTheMobile#489, mỗi font một bộ nét riêng: `nguon/net-goc-the/` (Content), `net-goc-the-muc/` (Section), `net-goc-the-dam/` (Attribute), `net-goc-ten-mon/` (Item Title). Chữ hoa cao 0,60 lần cỡ, `ascent` 1,17 và `descent` 0,292 giống nhau nên đặt chung một dòng vẫn thẳng chân. Khóa `sau` giữ đuôi chữ g, j, y trong chiều cao dòng. Chữ ơ ư đ lấy nguyên từ tấm `dau` (`"phan": "ca"`) để móc liền nét với thân. Chữ số cùng bề rộng. `chuan.png` trong mỗi thư mục là bảng mẫu của ticket, dùng làm ảnh tham khảo khi vẽ thêm chữ.
 
 `ChiTangBong-Nhan` có bộ nét riêng ở `nguon/net-goc-nhan/`, vẽ bằng image gen từ mô tả bằng lời, không theo font có sẵn. Chữ cao và hẹp, đầu nét đứng cắt xiên nhẹ, dấu nặng vuông, chữ số cùng bề rộng. Cao chữ hoa 0,68, cao dòng bằng ba font thẻ. Các dấu cách nhau và cách thân chữ ít nhất 0,05 lần cỡ, nên ở cỡ 30 dấu chồng không dính.
 
