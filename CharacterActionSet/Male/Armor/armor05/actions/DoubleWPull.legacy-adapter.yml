@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWPull
+source: ../../armor00/actions/DoubleWPull.legacy-adapter.yml
