@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWMagic
+source: ../../armor00/actions/DoubleWMagic.legacy-adapter.yml

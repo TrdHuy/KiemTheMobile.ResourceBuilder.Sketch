@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWWound
+source: ../../armor00/actions/MeleeWWound.legacy-adapter.yml

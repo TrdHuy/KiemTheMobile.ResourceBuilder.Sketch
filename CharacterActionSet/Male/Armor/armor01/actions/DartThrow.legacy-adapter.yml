@@ -1,0 +1,3 @@
+version: 3
+action: DartThrow
+source: ../../armor00/actions/DartThrow.legacy-adapter.yml

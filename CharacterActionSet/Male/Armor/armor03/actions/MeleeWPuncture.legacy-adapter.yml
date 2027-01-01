@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWPuncture
+source: ../../armor00/actions/MeleeWPuncture.legacy-adapter.yml
