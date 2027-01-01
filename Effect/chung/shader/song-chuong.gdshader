@@ -32,5 +32,5 @@ void fragment(){
 	// lõi chớp sau lưỡi đầu và tia sáng ngang thân
 	vec2 q=vec2(s-15.0,w);float c=exp(-dot(q,q)/(70.0+22.0*sin(PI2*t)))+0.40*exp(-abs(q.x)*1.1-abs(q.y)*0.055)*exp(-q.y*q.y/900.0);c=min(c*loi_chop,1.0);o=cong(o,vec4(mix(giua,mix(sang,vec3(1.0),0.6),c),0.9)*c);
 	float f=0.0;for(float i=0.0;i<30.0;i+=1.0){vec2 z=bam(i*2.7+hat_giong),z2=bam(i*5.1+3.0);float k=fract(t+z2.x);f+=dom(vec2(s-6.0-z.x*cach*so_lop*0.7-k*14.0,w-(z.y-0.5)*nua_cao*1.5),0.55+0.6*z2.y)*sin(k*3.1416);}
-	f=min(f,1.0);o=cong(o,vec4(sang*f,f*0.7));COLOR=cuoi(o)*COLOR.a;
+	f=min(f,1.0);o=cong(o,vec4(sang*f,f*0.7));COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

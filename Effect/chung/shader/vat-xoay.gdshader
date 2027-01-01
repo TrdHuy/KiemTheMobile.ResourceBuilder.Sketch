@@ -33,5 +33,5 @@ void fragment(){
 	for(float i=3.0;i>0.0;i-=1.0)o=tren(ve_vat(xoay(-(g-ch*0.24*i))*p,co_,0.0)*bong_mo*(0.52-0.14*i),o);
 	o=tren(ve_vat(xoay(-g)*p,co_,0.15),o);
 	if(bui_sang>0.0){float s=0.0;for(float i=0.0;i<10.0;i+=1.0){vec2 z=bam(i*3.3+hat_giong),z2=bam(i*2.1+9.0);float k=fract(z.x+t),gg=i*2.39996+g*0.3;s+=dom(p-vec2(cos(gg),sin(gg))*R*(0.7+0.75*k),0.9+1.1*z2.y)*sin(k*3.1416);}s=min(s*bui_sang,1.0);o=cong(o,vec4(mix(sang,vec3(1.0),0.3)*s,s*0.7));}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,0.0,1.0,0.0))*COLOR.a;
 }

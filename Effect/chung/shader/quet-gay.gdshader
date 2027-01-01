@@ -30,5 +30,5 @@ void fragment(){
 	float nong=clamp(1.05-abs(r-0.78)*2.6+(n1-0.5)*1.1,0.0,1.0)*(1.0-mat*0.8);o=tren(vec4(mix(mix(toi,giua,smoothstep(0.0,0.55,nong)),sang,smoothstep(0.80,1.25,nong)),0.88)*x*(0.45+0.5*nong),o);
 	// gậy và ba bóng mờ
 	for(float i=0.0;i<4.0;i+=1.0){float g=q-i*0.42;vec2 v=vec2(cos(g),sin(g)*nghieng);float d=doan(p,v*4.0,v*ban_kinh*0.62),k=exp(-d*d*(i==0.0?0.55:1.5))*(i==0.0?1.0:0.42-0.08*i)*smoothstep(0.0,0.06,t)*(1.0-smoothstep(0.82,0.98,t));o=cong(o,vec4(mix(giua,sang,i==0.0?1.0:0.4),0.85)*min(k*gay_sang,1.0));}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

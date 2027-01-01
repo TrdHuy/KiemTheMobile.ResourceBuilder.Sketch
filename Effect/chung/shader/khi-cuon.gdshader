@@ -33,5 +33,5 @@ void fragment(){
 	f=min(f*bui_vang,1.0)*hien*tat;o=cong(o,vec4(mix(mau_bui,vec3(1.0,0.95,0.6),0.5)*f,f*0.8));
 	// sợi khí đỏ cam lượn quanh
 	float s=0.0;for(float i=0.0;i<3.0;i+=1.0){vec2 z=bam(i*3.9+hat_giong+5.0);vec2 w=xoay(z.x*2.6-1.3+i)*p/(R*vec2(0.94,0.30+0.28*z.y));float g=atan(w.y,w.x),u=mod(g-PI2*(t*1.1+z.y),PI2)/PI2;s+=exp(-pow((length(w)-1.0)*R*0.42/0.62,2.0))*smoothstep(0.45,1.0,u);}
-	s=min(s*soi_khi*0.8,1.0)*smoothstep(0.0,0.10,t)*(1.0-smoothstep(0.72,0.95,t));o=cong(o,vec4(mix(giua,sang,0.25)*s,s*0.75)*0.85);COLOR=cuoi(o)*COLOR.a;
+	s=min(s*soi_khi*0.8,1.0)*smoothstep(0.0,0.10,t)*(1.0-smoothstep(0.72,0.95,t));o=cong(o,vec4(mix(giua,sang,0.25)*s,s*0.75)*0.85);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

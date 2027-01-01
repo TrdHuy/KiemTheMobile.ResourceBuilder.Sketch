@@ -11,6 +11,8 @@
   "thong_so": {
     "toi": "#5c3c08",
     "giua": "#f0d890",
-    "sang": "#fff8dc"
+    "sang": "#fff8dc",
+    "toon": 0,
+    "vien": 0
   }
 }

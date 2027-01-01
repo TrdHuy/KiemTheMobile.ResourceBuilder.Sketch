@@ -19,6 +19,8 @@
     "chop": 1.2,
     "toi": "#5c6c80",
     "giua": "#c8d6e4",
-    "sang": "#ffffff"
+    "sang": "#ffffff",
+    "toon": 0,
+    "vien": 0
   }
 }
