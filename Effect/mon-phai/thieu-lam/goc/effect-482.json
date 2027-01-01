@@ -10,7 +10,13 @@
   "o": 256,
   "lech": [5, -13],
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "dai_than": 140,
+    "tia_than": 0.99,
+    "khoi_do": 1.75,
+    "toon": 1,
+    "vien": 0.52,
+    "do_duc": 0.33,
+    "do_sang": 1.59,
+    "do_ruc": 0.99
   }
 }
