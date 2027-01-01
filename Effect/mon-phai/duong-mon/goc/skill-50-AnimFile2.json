@@ -2,14 +2,19 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Độc Thích Cốt · bay 2",
   "goi": ["skill/50/AnimFile2"],
-  "shader": "coc-nhon-vanh",
+  "shader": "gai-xuong-doc",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 256,
   "lech": [-1, 14],
+  "hat_giong": 7,
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "toon": 1,
+    "vien": 0.57,
+    "do_duc": 0.63,
+    "do_sang": 1.42,
+    "do_ruc": 1.59,
+    "mep_mem": 1.04
   }
 }

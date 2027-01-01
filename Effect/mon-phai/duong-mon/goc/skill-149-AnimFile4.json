@@ -9,6 +9,14 @@
   "o": 384,
   "lech": [-1, 9],
   "thong_so": {
-    "vien": 0
+    "khoi_dat": 1.38,
+    "xoay_van": 0.98,
+    "tru_to": 0.76,
+    "toon": 1,
+    "vien": 0.47,
+    "do_duc": 0.34,
+    "do_sang": 1.32,
+    "do_ruc": 1.34,
+    "mep_mem": 0.29
   }
 }

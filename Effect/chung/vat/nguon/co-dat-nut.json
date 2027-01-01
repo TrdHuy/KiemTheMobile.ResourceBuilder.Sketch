@@ -1,0 +1,36 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ cho skill/575: trên là khe nứt phát sáng, dưới là cờ trải phẳng, shader tự cắt và lượn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape image with two separate objects.",
+    "TOP HALF, full width (y 50 to 530): glowing ground cracks seen in low perspective (flattened vertically), like lightning roots burned into the earth. Main center at about x 480, y 290: twelve jagged tapering cracks radiate from it in all directions, each forking two or three times into thin pointed branches, some reaching x 80 and x 900; small irregular bright pools where cracks meet. Second smaller center at about x 1080, y 350 with eight forked cracks reaching x 1450. A few thin cracks connect both centers. Cracks: thick near the centers (about 16 pixels), tapering to needle points, organic and irregular, never parallel, never grid-like. Crack core 95 percent white near centers, fading to 55 percent gray at the tips.",
+    "BOTTOM HALF (y 590 to 980, x 300 to 1240): one torn war banner, flat and straight like laid on a table, pole side on the left as a straight vertical edge, NO pole. Square cloth on the left two thirds, 65 to 85 percent gray with soft long folds; along the whole top edge and the right side it is shredded into many curved flame-like ragged spikes, dark 30 to 42 percent gray, sweeping to the right, longest one at the far right; the bottom edge is torn with short rags. In the middle of the cloth one round seal emblem: a ring with a simple abstract beast-face swirl inside, 35 percent gray, clearly visible.",
+    "Strictly neutral grayscale only, NO color, NO text, NO letters, NO watermark, NO frame. Background: perfectly flat pure black #000000, no glow, no shadow, no haze. The two objects must not touch each other, leave at least 50 pixels of pure black between them and to every edge.",
+    "Purpose: grayscale relief mask for a mobile game effect, later tinted green by a shader and shown about 5 times smaller. So shapes must be clear and solid, no fine engraving.",
+    "ref.png shows the small blurry original; keep its idea and layout but draw it properly.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "co-dat-nut",
+      "mo_ta": "Hai cụm khe nứt lan như rễ và lá cờ rách có ấn thú",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        768,
+        512
+      ],
+      "cao": 496,
+      "ca_manh": true,
+      "giu_lo": true
+    }
+  ]
+}

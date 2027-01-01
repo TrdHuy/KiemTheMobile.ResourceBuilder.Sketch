@@ -2,14 +2,22 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Bạo Vũ Lê Hoa · bay",
   "goi": ["skill/43/AnimFile2"],
-  "shader": "vanh-gai-ngoc-kim",
+  "shader": "mua-kim-hoi-tam",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 384,
-  "lech": [-2, -16],
+  "lech": [-3, -16],
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "dai_kim": 1.42,
+    "day_kim": 0.65,
+    "nhip": 5,
+    "kim_ngoc": 1.04,
+    "suong": 2,
+    "toon": 1,
+    "vien": 0.64,
+    "do_duc": 0.22,
+    "do_sang": 1.9,
+    "do_ruc": 1.33
   }
 }

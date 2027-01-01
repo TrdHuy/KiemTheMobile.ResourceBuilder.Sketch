@@ -2,14 +2,20 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Độc Thích Cốt · nổ",
   "goi": ["skill/45/AnimFile4"],
-  "shader": "coc-nhon-vanh",
+  "shader": "gai-xuong-doc",
   "khung": 12,
   "huong": 1,
   "lap": false,
   "o": 256,
   "lech": [-1, 14],
   "thong_so": {
-    "toon": 0,
-    "vien": 0
+    "cong_gai": 1.01,
+    "bui_luc": 1.55,
+    "dat_nut": 1.8,
+    "toon": 1,
+    "vien": 0.55,
+    "do_duc": 0.51,
+    "do_sang": 1.65,
+    "do_ruc": 1.53
   }
 }
