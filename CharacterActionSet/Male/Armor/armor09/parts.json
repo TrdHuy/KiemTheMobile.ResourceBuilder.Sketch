@@ -5222,5 +5222,6 @@
   },
   "topology_sha256": {
     "model": "8637d9b068ee3d07b98be91b9e77df5bae7b8994ecefc1dc1d958dab04568f3d"
-  }
+  },
+  "cloth_motion": {"waist": -0.03, "hem": -0.9, "front": [-0.03, 0.09], "wind": 6.5}
 }
