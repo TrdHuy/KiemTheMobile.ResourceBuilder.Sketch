@@ -2,7 +2,7 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Thánh Hỏa Lệnh Pháp · trạng thái",
   "goi": ["effect/378"],
-  "shader": "vong-kinh",
+  "shader": "vong-kinh-chu",
   "khung": 15,
   "huong": 1,
   "lap": true,
