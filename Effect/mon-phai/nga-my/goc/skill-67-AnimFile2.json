@@ -1,0 +1,30 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phiêu Tuyết Xuyên Vân · bay",
+  "goi": ["skill/67/AnimFile2"],
+  "shader": "tay-bay-tan",
+  "vat": "tay-nam-goc",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [4, -8],
+  "thong_so": {
+    "dai_vat": 96,
+    "hao_quang": 0.3,
+    "duoi_khi": 0,
+    "dai_duoi": 0.5,
+    "rong_duoi": 0.3,
+    "bong_mo": 0.25,
+    "tan_goc": 0.32,
+    "toi": "#6236d8",
+    "giua": "#b084fa",
+    "sang": "#f6ecff",
+    "toon": 0.98,
+    "vien": 0.74,
+    "do_duc": 2.17,
+    "do_sang": 0.95,
+    "do_ruc": 1.85,
+    "mep_mem": 0.9
+  }
+}

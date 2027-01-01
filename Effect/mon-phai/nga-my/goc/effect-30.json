@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Thiên Phật Thiên Diệp · trạng thái",
+  "goi": ["effect/30"],
+  "shader": "kinh-van",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 28],
+  "thong_so": {
+    "ban_kinh": 49,
+    "nghieng": 0.7,
+    "toi": "#2c2494",
+    "giua": "#8c84f8",
+    "sang": "#f0ecff"
+  }
+}

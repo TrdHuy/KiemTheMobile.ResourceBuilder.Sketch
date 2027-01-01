@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Quang Chiến Khí · trạng thái",
+  "goi": ["effect/379"],
+  "shader": "cot-mem-dai-hoa",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "co": 1.22,
+  "lech": [-2, -31],
+  "thong_so": {
+    "toon": 0.99,
+    "vien": 0.12,
+    "do_sang": 0.98,
+    "do_ruc": 0.93
+  }
+}

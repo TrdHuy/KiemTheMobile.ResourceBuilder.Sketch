@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Thanh Âm Phạn Xướng · trạng thái",
+  "goi": ["effect/29"],
+  "shader": "dia-gon-vong",
+  "khung": 12,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 28],
+  "thong_so": {
+    "toon": 0.98,
+    "vien": 0.56,
+    "do_duc": 1.05,
+    "do_sang": 1.14,
+    "do_nghieng": 0.86
+  }
+}

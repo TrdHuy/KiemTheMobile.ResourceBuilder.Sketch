@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Lưu Thủy Quyết · trạng thái",
+  "goi": ["effect/27"],
+  "shader": "ngan-ha-xoay",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 34],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.16,
+    "do_duc": 0.6,
+    "do_sang": 1.74,
+    "do_ruc": 1.04,
+    "mep_mem": 0.64,
+    "do_nghieng": 0.86
+  }
+}

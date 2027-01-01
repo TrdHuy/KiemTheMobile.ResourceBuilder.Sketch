@@ -1,0 +1,23 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Tâm Từ Hựu · trạng thái 2",
+  "goi": ["effect/504"],
+  "shader": "sen-xoay",
+  "vat": "canh-sen",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 29],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.68,
+    "co_sen": 31,
+    "ban_kinh": 45,
+    "vong_an": 0.44,
+    "do_duc": 2.04,
+    "do_sang": 1.39,
+    "do_ruc": 1.33,
+    "mep_mem": 0.38
+  }
+}
