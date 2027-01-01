@@ -33,5 +33,5 @@ void fragment(){
 		float h=clamp((t-t0-0.02)/0.36,0.0,1.0),g=atan(q.y/0.7,q.x),l=length(q/vec2(1.0,0.7)),n=0.5+0.5*cos(g*8.0);o=cong(o,vec4(mix(toi,mau_hoa,0.6),0.8)*(1.0-smoothstep(0.55,1.0,l/(15.0*(0.55+0.45*n)*ra(h*3.0)+0.1)))*0.80*step(0.001,h)*(1.0-smoothstep(0.55,1.0,h)));}
 	// lá và mảnh trắng
 	for(float i=0.0;i<20.0;i+=1.0){vec2 z=bam(i*3.1+hat_giong+7.0),z2=bam(i*5.3+3.0);float s=clamp((t-0.10*z2.x)/0.92,0.0,1.0);vec2 u=xoay(z2.x*6.0+t*4.0*(z.x-0.5))*(p-vec2((z.x-0.5)*ban_kinh*3.1+9.0*sin(t*5.0+i),-cao*(0.12+0.62*z.y)*(1.0-0.30*s)+30.0*s*z2.y));float la=1.0-smoothstep(0.7,1.05,length(vec2(u.x/4.8,u.y/2.9*(1.0+0.35*u.x/4.8))));if(mod(i,2.0)<1.0)o=tren(vec4(mau_la*(0.65+0.5*step(0.0,u.y)),0.95)*la*smoothstep(0.08,0.18,t)*(1.0-smoothstep(0.58+0.2*z2.y,0.84+0.15*z2.y,t))*la_bay,o);else o=tren(vec4(sang,0.92)*(1.0-smoothstep(0.6,1.05,length(u/vec2(3.2,0.9))))*(1.0-smoothstep(0.40,0.62,t))*la_bay,o);}
-	COLOR=cuoi(o)*COLOR.a;
+	COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

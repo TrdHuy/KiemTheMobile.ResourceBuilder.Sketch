@@ -34,5 +34,5 @@ void fragment(){
 	// cột hồng và tia rơi
 	float y=clamp(-p.y/cao_cot,0.0,1.0),W=mix(19.0,25.0,smoothstep(0.10,0.35,t)),c=(1.0-smoothstep(W-2.0,W+1.0,abs(p.x)))*step(p.y,4.0*sqrt(max(1.0-p.x*p.x/(W*W),0.0)))*(1.0-smoothstep(0.55,1.0,y))*(0.55+0.45*min_hat(vec2(p.x/2.6,7.0)));o=cong(o,vec4(mix(vec3(0.90,0.26,0.80),sang,0.35*(1.0-y)),0.70)*c*0.74*hien*(1.0-smoothstep(0.60,0.86,t))*cot_hong);
 	float f=0.0;for(float i=0.0;i<9.0;i+=1.0){vec2 z=bam(i*2.9+hat_giong),z2=bam(i*4.7+3.0);float x=p.x-(z.x-0.5)*ban_kinh*1.5,s=clamp((t-0.16-0.45*z2.x)/0.38,0.0,1.0),y1=mix(-cao_cot*1.1,-4.0,s),L=cao_cot*(0.65+0.5*z.y);f+=exp(-x*x*2.2)*smoothstep(y1-L,y1-L*0.4,p.y)*(1.0-smoothstep(y1-3.0,y1,p.y))*step(0.001,s)*(1.0-smoothstep(0.84,1.0,s));}
-	o=cong(o,vec4(mix(giua,sang,0.6),0.92)*min(f,1.0)*tia_roi);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(mix(giua,sang,0.6),0.92)*min(f,1.0)*tia_roi);COLOR=cuoi(net_chung(o,1.0,1.0,1.0))*COLOR.a;
 }

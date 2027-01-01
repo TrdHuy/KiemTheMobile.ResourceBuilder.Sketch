@@ -15,6 +15,8 @@
     "sao_mui": 0.3,
     "toi": "#3a1470",
     "giua": "#8a3cf0",
-    "sang": "#e4d4ff"
+    "sang": "#e4d4ff",
+    "toon": 0,
+    "vien": 0
   }
 }

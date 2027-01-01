@@ -36,5 +36,5 @@ void fragment(){
 	float w=0.0;for(float i=0.0;i<6.0;i+=1.0){vec2 z=bam(i*2.9+7.0);float g=i*1.047+0.5;vec2 c=p-vec2(cos(g),sin(g)*0.62)*ban_kinh*0.42;w+=exp(-abs(c.x+c.y)*0.7-length(c)*0.075)+exp(-abs(c.x-c.y)*0.7-length(c)*0.075);}o=cong(o,vec4(sang,0.9)*min(w,1.0)*0.80*smoothstep(0.26,0.38,t)*(1.0-smoothstep(0.50,0.62,t)));
 	// bụi phun: cung parabol, kéo vệt mảnh về cuối
 	float b=0.0,ve=0.0;for(float i=0.0;i<86.0;i+=1.0){vec2 z=bam(i*2.3+hat_giong),z2=bam(i*4.1+4.0);float s2=clamp((t-0.12*z2.x-0.06)/0.86,0.0,1.0),vx=(z.x-0.5)*2.0,vy=0.55+0.85*z.y;vec2 c=vec2(vx*ban_kinh*1.15*s2,-ban_kinh*(vy*1.9*s2-1.7*s2*s2)-18.0),v=normalize(vec2(vx*1.15,-(vy*1.9-3.4*s2))),u=p-c;float x=dot(u,v),yy=dot(u,vec2(-v.y,v.x)),L=1.0+9.0*smoothstep(0.55,0.85,t);b+=exp(-yy*yy/(0.35+0.5*z2.y)-x*x/(1.0+0.0*L))*step(0.001,s2);ve+=exp(-yy*yy*2.0)*smoothstep(-L*1.6,0.0,x)*step(x,0.0)*step(0.001,s2);}
-	o=cong(o,vec4(sang,0.95)*min(b+ve*0.42,1.0)*(1.0-smoothstep(0.86,1.0,t))*bui_phun);COLOR=cuoi(o)*COLOR.a;
+	o=cong(o,vec4(sang,0.95)*min(b+ve*0.42,1.0)*(1.0-smoothstep(0.86,1.0,t))*bui_phun);COLOR=cuoi(net_chung(o,0.0,1.0,1.0))*COLOR.a;
 }
