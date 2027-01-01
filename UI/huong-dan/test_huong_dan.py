@@ -171,11 +171,14 @@ class ChuoiTanThu(unittest.TestCase):
         for bang, tui, mon, them, doi in [
                 ('crafting', (), 0, {}, 'lam-gia-cong'), ('crafting', (), 0, {'read': 1}, 'lam-che-tao'),
                 ('crafting', (), 0, {'read': 1}, 'lam-chon'), ('crafting', (), 2385, {}, 'lam-nguyen-lieu'),
-                ('crafting', (), 2385, {'read': 1}, 'lam-dong'), (None, (), 0, {}, 'lam-toi-tiem'),
-                ('crafting', (), 2385, {}, 'lam-dong'), (None, (), 0, {}, 'lam-toi-tiem'),
-                ('dialogue', (), 0, {}, 'lam-hoi-mua'), (None, (), 0, {}, 'lam-toi-tiem'),
-                ('dialogue', (), 0, {}, 'lam-hoi-mua'), ('shop', (), 0, {}, 'lam-mua'),
-                ('shop', (2384,), 0, {}, 'lam-mo-lai'), ('crafting', (2384,), 0, {}, 'lam-chon-lai'),
+                ('crafting', (), 2385, {'read': 1}, 'lam-dong'), (None, (), 0, {}, 'lam-ban-do'),
+                ('crafting', (), 2385, {}, 'lam-dong'), (None, (), 0, {}, 'lam-ban-do'),
+                ('local_map', (), 0, {}, 'lam-ban-do-chon'), ('local_map', (), 0, {'pathing': 1}, 'lam-dong-ban-do'),
+                (None, (), 0, {}, 'lam-toi-tiem'), ('crafting', (), 2385, {}, 'lam-dong'), (None, (), 0, {}, 'lam-toi-tiem'),
+                ('dialogue', (), 0, {}, 'lam-hoi-mua'), ('shop', (), 0, {}, 'lam-mua'), ('shop', (2384,), 0, {}, 'lam-mo-lai'),
+                # Lỡ bán lại viên khoáng, trong túi có sẵn thỏi cũ: chỉ mua lại, không được báo xong.
+                ('shop', (2385,), 0, {}, 'lam-mua'), ('shop', (2384, 2385), 0, {}, 'lam-mo-lai'),
+                ('crafting', (2384,), 0, {}, 'lam-chon-lai'),
                 ('crafting', (2384,), 2385, {}, 'lam-che'), (None, (2384,), 0, {}, 'lam-mo-lai'),
                 # Server trừ nguyên liệu ngay lúc bắt đầu chế: vẫn phải chờ chế xong, kể cả khi túi có sẵn một thỏi.
                 ('crafting', (2384,), 2385, {}, 'lam-che'), ('crafting', (2385,), 2385, {}, 'lam-che'),
