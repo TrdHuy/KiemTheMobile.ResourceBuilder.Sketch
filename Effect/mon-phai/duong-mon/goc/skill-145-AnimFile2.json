@@ -2,12 +2,12 @@
   "phien_ban": 1,
   "ten": "Đường Môn · Tiểu Lý Phi Đao · bay",
   "goi": ["skill/145/AnimFile2"],
-  "shader": "phi-dao-luc-xoay",
-  "khung": 4,
+  "shader": "phi-dao-lon",
+  "khung": 6,
   "huong": 16,
   "lap": true,
   "o": 256,
-  "lech": [0, -4],
+  "lech": [-5, -7],
   "thong_so": {
     "toon": 0,
     "vien": 0
