@@ -26,6 +26,8 @@ def dung(x, s):
         ok = s.get('nv', (0, ''))[1] == 'ready'
     elif k == 'panel':
         ok = s.get('bang') == x['name']
+    elif k == 'item':
+        ok = x['id'] in s.get('tui', ())
     elif k == 'map':
         ok = s.get('map', 6) == x['id']
     elif k in ('idle', 'moved', 'level'):
@@ -141,6 +143,24 @@ class ChuoiTanThu(unittest.TestCase):
         for g in KB['guides']:
             if g['newcomer']:
                 self.assertTrue(any(dung(x, dict(level=30)) for x in g['stop']), g['id'])
+
+    def test_day_che_tao(self):
+        """Nhiệm vụ 144, 145 (KiemTheMobile#465): mua khoáng, luyện thỏi, rèn kiếm, trả; nguyên liệu mất thì nhắc mua lại."""
+        c, xong = Chay(), {136, 143}
+        di = [('offered', (), None, 'che-nhan-144'), ('offered', (), 'dialogue', 'che-bang-144-offered'),
+              ('taken', (), None, 'che-mua-gap'), ('taken', (), 'dialogue', 'che-mua-dong'), ('taken', (), 'shop', 'che-mua-mon'),
+              ('taken', (2384,), 'shop', 'che-thoi-mo'), ('taken', (2384,), 'crafting', 'che-thoi'),
+              ('ready', (2385,), 'crafting', 'che-tra-144'), ('ready', (2385,), 'dialogue', 'che-bang-144-ready')]
+        for tt, tui, bang, doi in di:
+            with self.subTest(buoc=doi):
+                self.assertEqual(c.buoc(nv=(144, tt), loai=10, tui=tui, bang=bang, xong=xong, level=40), doi)
+        xong = xong | {144}
+        for tt, tui, bang, doi in [('offered', (2385,), None, 'che-nhan-145'), ('offered', (2385,), 'dialogue', 'che-bang-145-offered'),
+                                   ('taken', (2385,), None, 'che-kiem-mo'), ('taken', (2385,), 'crafting', 'che-kiem'),
+                                   ('ready', (3787,), 'crafting', 'che-tra-145')]:
+            with self.subTest(buoc=doi):
+                self.assertEqual(c.buoc(nv=(145, tt), loai=10, tui=tui, bang=bang, xong=xong, level=40), doi)
+        self.assertIsNone(c.buoc(nv=(146, 'offered'), xong=xong | {145}, level=40))
 
     def test_dung_yen_nhac_mai(self):
         c = Chay()
