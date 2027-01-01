@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWWalk
+source: ../../armor00/actions/DoubleWWalk.legacy-adapter.yml

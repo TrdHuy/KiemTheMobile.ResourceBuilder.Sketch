@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWDie
+source: ../../armor00/actions/DoubleWDie.legacy-adapter.yml
