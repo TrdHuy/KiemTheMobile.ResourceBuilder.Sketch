@@ -1,0 +1,39 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo effect/274: đôi cánh bằng ánh sáng, ba thế khép, xòe nửa, dang rộng xếp ngang, cắt nguyên hàng thành một khuôn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 2 rows, each cell 512x512. Only the TOP row is used: three poses of the same pair of wings, one per cell; the whole bottom row stays pure black. Each pair is centered in its cell, perfectly left-right symmetric about the cell's vertical center line, the shoulder joint at the same height in all cells, at least 24 pixels of pure black to every cell edge. NO grid lines, NO text, NO numbers, NO watermark. No body, no character, no face: only the two wings meeting at the center.",
+    "The wings: ethereal fairy / phoenix wings made of LIGHT, not of solid feathers: each wing is a few broad overlapping translucent veils that sweep outward from a bright shoulder, with soft luminous streaks flowing along them and a flowing wispy trailing edge that dissolves into thin feathery tips, two slender ribbon tails hanging down near the center. Silky, airy, graceful.",
+    "Poses, left to right:",
+    "1: wings folded, hanging down close together like a closed cloak, narrow and tall.",
+    "2: wings half open, drooping downward and outward in an arch.",
+    "3: wings fully spread wide, tips lifted high and outward, filling about 460 pixels of width.",
+    "Purpose: grayscale light-intensity mask for a wuxia game's spell effect; a shader colorizes it, shown only about 230 pixels wide. Style: soft painterly glow with smooth gradients; broad shapes that still read when small; absolutely NO outlines, NO hard cut edges, NO individually drawn stiff feathers, NO metallic look.",
+    "Strictly neutral grayscale. Brightest (95 percent) near the shoulders and along the main streaks, falling smoothly to 10 percent at the dissolving tips. Background: perfectly flat pure black #000000, no smoke, no sparkles, no halo circle.",
+    "goc.png shows the three small blurry original poses in the same order; keep their idea and silhouette but paint them properly.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "canh-anh-sang",
+      "mo_ta": "Đôi cánh ánh sáng ba thế: khép, xòe nửa, dang rộng",
+      "cat": [
+        0,
+        40,
+        1536,
+        470
+      ],
+      "khung": [
+        1024,
+        288
+      ],
+      "cao": 260,
+      "ca_manh": true,
+      "giu_lo": true
+    }
+  ]
+}

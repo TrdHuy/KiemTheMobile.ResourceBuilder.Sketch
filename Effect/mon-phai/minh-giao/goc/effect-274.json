@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Khốn Hổ Vân Tiếu · ra chiêu",
+  "goi": ["effect/274"],
+  "shader": "canh-tien-vong",
+  "vat": "canh-anh-sang",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, 0],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.47,
+    "do_duc": 0.76,
+    "do_sang": 1.13,
+    "do_ruc": 1.27
+  }
+}

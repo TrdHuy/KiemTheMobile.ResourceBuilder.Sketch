@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Vạn Vật Câu Phần · nổ 2",
+  "goi": ["skill/147/AnimFile4"],
+  "shader": "cau-no",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-2, 15],
+  "thong_so": {
+    "ban_kinh": 60
+  }
+}

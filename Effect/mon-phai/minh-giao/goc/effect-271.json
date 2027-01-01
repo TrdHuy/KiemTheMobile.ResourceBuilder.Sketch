@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thánh Hỏa Phần Tâm · ra chiêu",
+  "goi": ["effect/271"],
+  "shader": "non-hat-vanh",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-2, -25],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.81,
+    "do_duc": 0.25,
+    "do_sang": 1.59,
+    "do_ruc": 1.5
+  }
+}

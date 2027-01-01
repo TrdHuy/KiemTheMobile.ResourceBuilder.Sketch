@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Vạn Vật Câu Phần · bay 2",
+  "goi": ["skill/147/AnimFile2"],
+  "shader": "lua-to-cau-lua",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, -27],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.54,
+    "do_duc": 0.47
+  }
+}
