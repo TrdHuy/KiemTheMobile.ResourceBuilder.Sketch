@@ -2,7 +2,7 @@
   "phien_ban": 1,
   "ten": "Minh Giáo · Thâu Thiên Hoán Nhật · ra chiêu",
   "goi": ["effect/253"],
-  "shader": "vong-kinh",
+  "shader": "vong-kinh-chu",
   "khung": 13,
   "huong": 1,
   "lap": false,
