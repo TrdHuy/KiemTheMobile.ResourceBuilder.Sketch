@@ -1,0 +1,282 @@
+{
+ "schema": "kiemthe.ui.thuymac.v1",
+ "nhom": "che-tao",
+ "lat": "trái, trên, phải, dưới theo px của ảnh trong mon/",
+ "quang": "phần quầng sáng ngoài thân món, cùng thứ tự; đặt món rộng ra ngoài chừng này để thân vừa khít ô",
+ "mon": {
+  "khung_vien": {
+   "tam": "khung_vien",
+   "rong": 1400,
+   "cao": 869
+  },
+  "nen_ngoai": {
+   "tam": "nen_ngoai",
+   "rong": 1400,
+   "cao": 933
+  },
+  "dau_canh": {
+   "tam": "dau_canh",
+   "rong": 1400,
+   "cao": 467
+  },
+  "canh_nui": {
+   "tam": "canh_nui",
+   "rong": 1100,
+   "cao": 1100
+  },
+  "dai_da": {
+   "tam": "dai_da",
+   "rong": 1048,
+   "cao": 301
+  },
+  "nut_doc": {
+   "tam": "nut",
+   "rong": 431,
+   "cao": 161,
+   "lat": [
+    86,
+    80,
+    86,
+    80
+   ]
+  },
+  "nut_doc_chon": {
+   "tam": "nut",
+   "rong": 469,
+   "cao": 202,
+   "lat": [
+    103,
+    101,
+    103,
+    101
+   ],
+   "quang": [
+    23,
+    23,
+    22,
+    23
+   ]
+  },
+  "tab": {
+   "tam": "nut",
+   "rong": 620,
+   "cao": 119,
+   "lat": [
+    56,
+    60,
+    56,
+    60
+   ]
+  },
+  "tab_chon": {
+   "tam": "nut",
+   "rong": 620,
+   "cao": 118,
+   "lat": [
+    56,
+    59,
+    56,
+    59
+   ]
+  },
+  "nut_lon": {
+   "tam": "nut",
+   "rong": 620,
+   "cao": 159,
+   "lat": [
+    99,
+    80,
+    99,
+    80
+   ]
+  },
+  "nut_lon_phu": {
+   "tam": "nut",
+   "rong": 620,
+   "cao": 159,
+   "lat": [
+    99,
+    80,
+    99,
+    80
+   ]
+  },
+  "dong_chon": {
+   "tam": "nut",
+   "rong": 620,
+   "cao": 139,
+   "lat": [
+    62,
+    70,
+    62,
+    70
+   ],
+   "quang": [
+    20,
+    18,
+    18,
+    19
+   ]
+  },
+  "bien_mon": {
+   "tam": "nut",
+   "rong": 620,
+   "cao": 106
+  },
+  "he_kim": {
+   "tam": "dau_hieu",
+   "rong": 190,
+   "cao": 187
+  },
+  "he_moc": {
+   "tam": "dau_hieu",
+   "rong": 190,
+   "cao": 187
+  },
+  "he_thuy": {
+   "tam": "dau_hieu",
+   "rong": 190,
+   "cao": 187
+  },
+  "he_hoa": {
+   "tam": "dau_hieu",
+   "rong": 190,
+   "cao": 187
+  },
+  "he_tho": {
+   "tam": "dau_hieu",
+   "rong": 190,
+   "cao": 187
+  },
+  "tinh_luc": {
+   "tam": "dau_hieu",
+   "rong": 186,
+   "cao": 190
+  },
+  "hoat_luc": {
+   "tam": "dau_hieu",
+   "rong": 186,
+   "cao": 190
+  },
+  "an_son": {
+   "tam": "dau_hieu",
+   "rong": 105,
+   "cao": 190
+  },
+  "canh_mai": {
+   "tam": "trang_tri",
+   "rong": 560,
+   "cao": 239
+  },
+  "truc_goc": {
+   "tam": "trang_tri",
+   "rong": 379,
+   "cao": 429
+  },
+  "truc_mo": {
+   "tam": "trang_tri",
+   "rong": 415,
+   "cao": 429
+  },
+  "vet_xanh": {
+   "tam": "trang_tri",
+   "rong": 560,
+   "cao": 88
+  },
+  "linh_tran": {
+   "tam": "linh_tran",
+   "rong": 751,
+   "cao": 768
+  }
+ },
+ "man": {
+  "44": [
+   "che-tao/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "45": [
+   "che-tao/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "46": [
+   "che-tao/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ],
+  "53": [
+   "che-tao/*",
+   "chung/bien_tieu_de",
+   "chung/cuon_*",
+   "chung/day_treo",
+   "chung/dong_ds*",
+   "chung/duong_ke",
+   "chung/khung",
+   "chung/khung_menu",
+   "chung/nen",
+   "chung/nut_chinh",
+   "chung/nut_dong",
+   "chung/nut_khoa",
+   "chung/nut_mui_ten_xuong",
+   "chung/nut_nguy_hiem",
+   "chung/nut_phu",
+   "chung/o_*",
+   "chung/o_nhap",
+   "chung/tien_do_*",
+   "trang-bi/*",
+   "vat-pham/*"
+  ]
+ }
+}

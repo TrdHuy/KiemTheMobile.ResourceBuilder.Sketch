@@ -15,7 +15,7 @@
   "ky-nang",
   "nhan-ten",
   "bieu-cam", "huong-dan", "nguoi-dan",
-  "chuyen-dong"
+  "chuyen-dong", "che-tao"
  ],
  "ve": {
   "anh_mau": "nguon/concept/concept-ui.png",

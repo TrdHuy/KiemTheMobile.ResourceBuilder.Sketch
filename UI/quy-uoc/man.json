@@ -181,7 +181,7 @@
   ["37", ["@vo_cua_so", "@o_vat_pham", "@tien_te", "@nut", "chung/khung_noi_dung", "@thanh_cuon"]],
   ["39 40", ["@vo_cua_so", "@tab_ngang", "@nut", "hud/vong_ky_nang", "chung/nut_tru", "chung/nut_them", "@danh_sach"]],
   ["42 43", ["@vo_cua_so", "hud/vong_*", "hud/nen_ky_nang_trong", "chung/nut_cong", "chung/khung_sang", "chung/khung_menu"]],
-  ["44-46 53", ["@vo_cua_so", "chung/o_nhap", "chung/nut_mui_ten_xuong", "chung/khung_menu", "@o_vat_pham", "@nut", "chung/tien_do_*", "@danh_sach"]],
+  ["44-46 53", ["@vo_cua_so", "chung/o_nhap", "chung/nut_mui_ten_xuong", "chung/khung_menu", "@o_vat_pham", "@nut", "chung/tien_do_*", "@danh_sach", "che-tao/*"]],
   ["47-52", ["@vo_cua_so", "@o_vat_pham", "@tien_te", "@nut", "@o_chon", "nhan-vat/lo_luyen", "nhan-vat/mui_ten_luyen", "nhan-vat/huyen_tinh", "nhan-vat/ket_qua_*", "nhan-vat/bua_ren", "nhan-vat/he_*", "nhan-vat/tb_an"]],
   ["54 55", ["@vo_cua_so", "chung/xoa", "chung/tab_doc*", "xa-hoi/kenh_*", "xa-hoi/micro", "chung/nut_mat_cuoi", "chung/o_nhap*", "chung/khung_noi_dung", "@nut", "chung/khung_menu", "@thanh_cuon"]],
   ["56-59", ["@vo_cua_so", "@tab_ngang", "@danh_sach", "@nut", "hud/khung_chan_dung", "chung/mui_*_doi", "xa-hoi/them_ban", "xa-hoi/chan", "xa-hoi/ke_thu", "chung/khung_menu"]],
