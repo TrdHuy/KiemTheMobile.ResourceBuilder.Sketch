@@ -9,6 +9,7 @@
   "o": 384,
   "lech": [0, 19],
   "thong_so": {
-    "vien": 0
+    "vien": 0,
+    "do_nghieng": 0.89
   }
 }
