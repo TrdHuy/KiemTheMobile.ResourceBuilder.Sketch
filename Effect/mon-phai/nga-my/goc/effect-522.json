@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Thanh Tâm Tịnh Khí · trạng thái 2",
+  "goi": ["effect/522"],
+  "shader": "gon-nuoc-nhau",
+  "khung": 14,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [2, 38],
+  "thong_so": {
+    "vien": 0
+  }
+}

@@ -1,0 +1,3 @@
+version: 3
+action: JumpFly
+source: ../../armor00/actions/JumpFly.legacy-adapter.yml

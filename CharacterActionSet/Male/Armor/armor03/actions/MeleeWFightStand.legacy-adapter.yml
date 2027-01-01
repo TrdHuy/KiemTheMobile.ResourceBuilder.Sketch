@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWFightStand
+source: ../../armor00/actions/MeleeWFightStand.legacy-adapter.yml

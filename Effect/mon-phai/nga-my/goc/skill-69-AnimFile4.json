@@ -1,0 +1,20 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Tứ Tượng Đồng Quy · nổ 2",
+  "goi": ["skill/69/AnimFile4"],
+  "shader": "vuong-mien-mat",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [4, 13],
+  "thong_so": {
+    "toon": 0.92,
+    "vien": 0.32,
+    "do_duc": 0.78,
+    "do_sang": 1.48,
+    "do_ruc": 0.66,
+    "mep_mem": 0.93,
+    "do_nghieng": 0.99
+  }
+}

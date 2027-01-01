@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWWound
+source: ../../armor00/actions/DoubleWWound.legacy-adapter.yml

@@ -1,0 +1,39 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo effect/157: đầu sư tử nhìn thẳng, ba thế ngậm miệng, gầm gừ, gầm hết cỡ xếp ngang, cắt nguyên hàng thành một khuôn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 1 row, each cell 512x1024, containing 3 poses of the SAME lion head, one per cell, centered in its cell, same scale, eyes at the same height, left-right symmetric front view, at least 24 pixels of pure black to every cell edge. NO grid lines, NO text, NO numbers, NO watermark. Only the head and mane, no body, no shoulders, no paws.",
+    "The head: a majestic male lion spirit, straight front view, seen very slightly from above, powerful brow, fierce eyes, broad nose, and a full mane of a few large flame-like locks sweeping backward and outward, the ends of the locks tapering softly like fire. Inspired by Chinese wuxia golden lion, but a real lion, not a dog statue.",
+    "Poses, left to right:",
+    "1: mouth closed, glaring, mane calm.",
+    "2: mouth half open, snarling, upper and lower fangs showing.",
+    "3: full ROAR: jaws stretched wide open, four big fangs, dark mouth cavity, tongue visible, nose wrinkled, mane blown outward wider by the force.",
+    "Head with mane about 430 pixels wide and about 520 pixels tall in pose 3, slightly smaller mane in 1 and 2.",
+    "Purpose: grayscale relief mask for a wuxia game's spell effect; a shader colorizes it as golden light, shown only about 110 pixels tall. So: big clear readable features, strong light on brow, nose and cheeks, dark eye sockets and mouth, few large mane locks. Style: clean semi-toon 3D sculpture, smooth volumes, no outlines, no fine fur strands.",
+    "Strictly neutral grayscale only. Lit volumes 55 to 95 percent gray, mane 35 to 80 percent, mouth cavity and eye sockets 8 to 15 percent but not pure black. Background: perfectly flat pure black #000000, no glow, no smoke, no sparks.",
+    "goc.png shows the small blurry original, keep its idea and expression but draw it properly.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "su-tu",
+      "mo_ta": "Đầu sư tử nhìn thẳng ba thế: ngậm miệng, gầm gừ, gầm hết cỡ",
+      "cat": [
+        0,
+        150,
+        1536,
+        830
+      ],
+      "khung": [
+        1024,
+        432
+      ],
+      "cao": 412,
+      "ca_manh": true
+    }
+  ]
+}

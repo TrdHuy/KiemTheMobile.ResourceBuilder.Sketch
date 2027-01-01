@@ -105,3 +105,22 @@ class TestSprites(unittest.TestCase):
             objects.append(objects[0])
             with self.assertRaisesRegex(ValueError, "trùng"):
                 legacy.compose(p, entries, sorter)
+
+    def test_closed_helm_without_hair(self):
+        from types import SimpleNamespace as NS
+        p = character("RideRun", "Male")
+        p.update(roles=["HEAD", "HAIR"], canvas=[8, 8])
+        entries = [dict(direction=d, layers=p["roles"]) for d in DIRECTIONS]
+        def sprite(role):
+            item = NS(m_Name=role+"_0000", m_PixelsToUnits=100,
+                      image=Image.new("RGBA", (2, 2), "red"), m_Pivot=NS(x=-1, y=-1))
+            return NS(type=NS(name="Sprite"), read=lambda: item)
+        objects = [sprite("HEAD")]
+        sorter = NS(order=lambda action, direction, frame: p["roles"])
+        with patch.object(legacy, "load_bundle", return_value=b""), patch.object(
+                legacy.UnityPy, "load", return_value=NS(objects=objects)):
+            boards, _ = legacy.compose(p, entries, sorter)
+            self.assertEqual(boards[0]["S"].getpixel((2, 4)), (255, 0, 0, 255))
+            objects[:] = [sprite("HAIR")]
+            with self.assertRaisesRegex(legacy.Missing, "HEAD"):
+                legacy.compose(p, entries, sorter)

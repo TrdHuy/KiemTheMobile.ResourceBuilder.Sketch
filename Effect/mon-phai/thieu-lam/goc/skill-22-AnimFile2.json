@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Thiếu Lâm · Phá Giới Đao Pháp · bay",
+  "goi": ["skill/22/AnimFile2"],
+  "shader": "vong-dao-dat",
+  "khung": 10,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [4, -7],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.72,
+    "do_duc": 0.32,
+    "do_sang": 1.84,
+    "do_ruc": 1.45
+  }
+}

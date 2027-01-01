@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWNormalStand
+source: ../../armor00/actions/MeleeWNormalStand.legacy-adapter.yml

@@ -1,0 +1,3 @@
+version: 3
+action: FreeRun
+source: ../../armor00/actions/FreeRun.legacy-adapter.yml

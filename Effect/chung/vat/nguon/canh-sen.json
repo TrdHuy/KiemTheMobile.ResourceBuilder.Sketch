@@ -1,0 +1,36 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Một cánh sen để ghép đóa sen xoay và bốn chữ triện quanh vòng ấn, cho effect/26 và effect/504",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet with exactly FIVE separate objects on pure black, never touching each other or the border, at least 50 pixels of pure black between them. NO grid lines, NO numbers, NO watermark.",
+    "Left half (x 0 to 760): ONE single lotus petal, seen flat from the front, perfectly upright, tip exactly at the top, base at the bottom, left-right symmetrical, about 460 pixels wide and 900 pixels tall. Elegant pointed lotus petal: narrow base, widest a little above the middle, gracefully curving to a sharp small tip. Surface: thin translucent silk-like petal, fine flowing veins running from base to tip, a soft light rim along both edges, brighter near the base, softly shaded concave middle.",
+    "Right half (x 780 to 1536): FOUR ancient Chinese seal-script style ornamental glyphs in a 2 by 2 arrangement, each about 300 by 300 pixels, bold even strokes, simple and readable when shrunk to 10 pixels.",
+    "Purpose: grayscale masks for a wuxia game's spell effect; a shader will colorize them and assemble many copies of the petal into a rotating translucent lotus. Style: clean, painterly but crisp, large well-designed forms, no noise.",
+    "Strictly neutral grayscale only. The petal is between 35 and 100 percent gray everywhere inside its silhouette; the glyphs are flat 85 percent gray. Background: perfectly flat pure black #000000, no glow, no shadow, no particles.",
+    "goc.png shows the small blurry original lotus in 3 frames, for the petal's character only: do not paint a whole flower.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "canh-sen",
+      "mo_ta": "cánh sen và bốn chữ triện",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        448,
+        288
+      ],
+      "cao": 256,
+      "ca_manh": true,
+      "giu_lo": true
+    }
+  ]
+}

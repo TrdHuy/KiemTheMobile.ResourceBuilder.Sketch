@@ -1,0 +1,21 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Long Thôn Thức · bay",
+  "goi": ["skill/203/AnimFile2"],
+  "shader": "phao-hoa",
+  "khung": 18,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-9, -58],
+  "thong_so": {
+    "ban_kinh": 54,
+    "so_chum": 9,
+    "tam_ngang": 46,
+    "tam_doc": 54,
+    "giu_cuoi": 0.6,
+    "toon": 1,
+    "vien": 0.82,
+    "do_ruc": 1.4
+  }
+}

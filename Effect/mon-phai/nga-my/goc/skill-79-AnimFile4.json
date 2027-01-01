@@ -1,0 +1,14 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Quang Phổ Chiếu · nổ",
+  "goi": ["skill/79/AnimFile4"],
+  "shader": "vong-thap-ngoc",
+  "khung": 15,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [-1, -23],
+  "thong_so": {
+    "vien": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thánh Hỏa Phần Tâm · tan",
+  "goi": ["skill/132/AnimFile3"],
+  "shader": "lua-mem",
+  "khung": 8,
+  "huong": 1,
+  "lap": false,
+  "o": 256,
+  "lech": [-1, 0],
+  "thong_so": {
+    "nua_rong": 30,
+    "cao": 106,
+    "thuon": 0.7,
+    "tam_nong": 0.12,
+    "co_hat": 8,
+    "toi": "#045c0c",
+    "giua": "#0cc818",
+    "sang": "#e8ffd8",
+    "lui_dan": 1,
+    "toon": 0,
+    "vien": 0
+  }
+}

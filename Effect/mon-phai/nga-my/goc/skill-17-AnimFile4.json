@@ -1,0 +1,15 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Kiếm Ảnh Phật Quang · nổ",
+  "goi": ["skill/17/AnimFile4"],
+  "shader": "no-hoa-vom",
+  "khung": 14,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, -10],
+  "thong_so": {
+    "toon": 0,
+    "vien": 0
+  }
+}

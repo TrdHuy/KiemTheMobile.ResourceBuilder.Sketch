@@ -1,0 +1,3 @@
+version: 3
+action: MeleeWWalk
+source: ../../armor00/actions/MeleeWWalk.legacy-adapter.yml

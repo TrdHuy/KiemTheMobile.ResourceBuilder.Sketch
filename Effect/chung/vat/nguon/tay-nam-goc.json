@@ -1,0 +1,41 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo skill/67/AnimFile2: một bàn tay bắt ấn nhìn từ năm góc, lưới 3 x 2, cắt nguyên tấm thành một khuôn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 2 rows, each cell 512x512, containing 5 views of the SAME hand, one per cell, the sixth cell (bottom right) left pure black. Each hand is centered in its cell, same scale, about 430 pixels tall including the sleeve cuff, at least 30 pixels of pure black to every cell edge. NO grid lines, NO text, NO numbers, NO watermark.",
+    "The hand: an elegant slender feminine right hand with long graceful fingers held upright, fingers pointing up, wrist at the bottom emerging from a very short soft sleeve cuff, whose lower end closes in a smooth ROUNDED shape (no straight cut edge anywhere, no square corner, the cuff is narrow, hardly wider than the wrist). Anatomically correct: exactly four fingers and one thumb, natural joints. Same hand, same cuff, as if the camera moved around it.",
+    "Views, in reading order:",
+    "1 (top left): side view, hand travelling LEFT: index finger straight up, other fingers fanned gracefully toward the left, cuff at the lower right. Match nay.png in pose and style.",
+    "2 (top middle): three-quarter PALM view, turned toward the lower left: palm visible, index finger upright, middle finger and thumb curled toward each other in an orchid mudra, cuff at the lower right.",
+    "3 (top right): straight front PALM view: palm facing the viewer, THREE fingers upright: index finger, ring finger and little finger all extended straight up; ONLY the middle finger bends forward and its tip touches the thumb tip (a Buddhist mudra, it must NOT look like a rock-and-roll horns sign), cuff straight below.",
+    "4 (bottom left): three-quarter BACK-of-hand view, turned toward the upper left: knuckles and back of hand visible, fingers close together and gently fanned to the left, cuff at the lower right.",
+    "5 (bottom middle): straight BACK-of-hand view: the back of the hand facing the viewer, four long fingers upright and close together, thumb tucked at the side, cuff straight below.",
+    "Purpose: grayscale relief mask for a wuxia game's spell effect; a shader will colorize it, and each hand is shown only about 95 pixels tall. Style: clean semi-toon 3D render, smooth large light-and-dark volumes, few folds in the cuff, no outlines, no engraved line art, no jewellery, no long nails.",
+    "Strictly neutral grayscale only. Main volumes between 30 and 95 percent gray with light from the upper left, deepest folds never darker than 20 percent gray. Background: perfectly flat pure black #000000, no glow, no smoke, no sparkles, no shadow.",
+    "goc.png shows the small original in the same order of views; follow its poses. tam-1.png is a previous attempt of this same sheet: repaint it with the same hands, sizes and layout, changing only view 3's finger pose and making every cuff smaller with a rounded lower end. nay.png is the current side-view hand whose style must be kept.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "tay-nam-goc",
+      "mo_ta": "Bàn tay bắt ấn: nghiêng trái, chéo thấy lòng bàn tay, chính diện lòng bàn tay; chéo thấy mu bàn tay, chính diện mu bàn tay",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        768,
+        512
+      ],
+      "cao": 468,
+      "ca_manh": true,
+      "giu_lo": true
+    }
+  ]
+}

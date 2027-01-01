@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thánh Hỏa Lệnh Pháp · ra chiêu",
+  "goi": ["effect/370"],
+  "shader": "lenh-lua-xoay",
+  "vat": "lenh-lua",
+  "khung": 17,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [0, -4],
+  "thong_so": {
+    "cao_lenh": 108,
+    "hao_quang": 0.9,
+    "toon": 1,
+    "vien": 0.21,
+    "do_duc": 0.34,
+    "do_sang": 1.11,
+    "do_ruc": 0.98,
+    "mep_mem": 0.77
+  }
+}

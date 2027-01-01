@@ -1,0 +1,25 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Thâu Thiên Hoán Nhật · trạng thái",
+  "goi": ["effect/121"],
+  "shader": "thai-cuc",
+  "khung": 8,
+  "huong": 1,
+  "lap": true,
+  "o": 512,
+  "lech": [0, -140],
+  "thong_so": {
+    "ban_kinh": 14,
+    "so_vong": 1,
+    "hao_quang": 0.6,
+    "tia_sang": 0.3,
+    "toi": "#0c3c8c",
+    "giua": "#38a4f4",
+    "sang": "#eefaff",
+    "toon": 1,
+    "vien": 1,
+    "do_duc": 1.39,
+    "do_sang": 1.46,
+    "do_ruc": 1.16
+  }
+}

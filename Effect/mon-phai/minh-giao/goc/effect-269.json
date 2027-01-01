@@ -1,0 +1,16 @@
+{
+  "phien_ban": 1,
+  "ten": "Minh Giáo · Phách Địa Thế · ra chiêu",
+  "goi": ["effect/269"],
+  "shader": "khoi-cum-vong",
+  "khung": 13,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-3, -30],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.51,
+    "do_duc": 0.58
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Phật Âm Chiến Ý · bay",
+  "goi": ["skill/76/AnimFile2"],
+  "shader": "luoi-bau-hat",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 6],
+  "thong_so": {
+    "mui": 58,
+    "dai_bau": 116,
+    "nua_cao": 13,
+    "sao_mui": 0.3,
+    "toi": "#3a1470",
+    "giua": "#8a3cf0",
+    "sang": "#e4d4ff",
+    "toon": 0,
+    "vien": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ theo skill/17/AnimFile2: một pho tượng Phật ngồi nhìn từ năm góc, lưới 3 x 2, cắt nguyên tấm thành một khuôn",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet: a strict grid of 3 columns by 2 rows, each cell 512x512, containing 5 views of the SAME statue, one per cell, the sixth cell (bottom right) left pure black. Each view is centered in its cell, same scale, base at the same height, about 440 pixels tall, at least 30 pixels of pure black to every cell edge. NO grid lines, NO text, NO numbers, NO watermark.",
+    "The statue: a broad, majestic seated Buddha in full lotus position, wide round shoulders, draped robe falling in a few large smooth folds, calm face, rounded hair with small topknot, wide crossed knees forming a stable broad base on a simple low lotus seat. Massive and serene, body about as wide as tall. No halo ring, no aureole, no crown, no loose ribbons, no thin detached lines.",
+    "Views, in reading order:",
+    "1 (top left): pure side profile, the Buddha faces LEFT.",
+    "2 (top middle): three-quarter front view, the Buddha is turned toward the LOWER LEFT, seen slightly from above, both hands resting in the lap.",
+    "3 (top right): straight front view, both hands in the lap in meditation.",
+    "4 (bottom left): three-quarter view turned toward the UPPER LEFT, head lifted and looking up to the left, one hand raised with open palm in blessing.",
+    "5 (bottom middle): straight front view, chin lifted, looking up, one hand raised with open palm in blessing.",
+    "Purpose: grayscale relief mask for a wuxia game's spell effect; a shader will colorize it as a translucent glowing spirit, and each statue is shown only about 110 pixels tall. Style: soft clean semi-toon 3D sculpture, large smooth light-and-dark volumes, very few folds, no engraved line art, no outlines, no fine ornament.",
+    "Strictly neutral grayscale only. Main volumes between 25 and 95 percent gray with light coming from the upper right, deepest folds never darker than 18 percent gray. Background: perfectly flat pure black #000000, no glow, no smoke, no shadow on the ground.",
+    "goc.png shows the small blurry original from several directions; keep its broad seated pose and hands but draw it properly.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "phat-nam-goc",
+      "mo_ta": "Tượng Phật ngồi: nghiêng trái, chéo xuống trái, chính diện; chéo lên phải giơ tay, chính diện ngẩng đầu giơ tay",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        768,
+        512
+      ],
+      "cao": 468,
+      "ca_manh": true
+    }
+  ]
+}

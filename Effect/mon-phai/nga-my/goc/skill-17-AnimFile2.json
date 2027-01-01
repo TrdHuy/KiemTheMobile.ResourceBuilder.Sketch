@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Nga My · Kiếm Ảnh Phật Quang · bay",
+  "goi": ["skill/17/AnimFile2"],
+  "shader": "doan-tuong",
+  "vat": "phat-nam-goc",
+  "khung": 3,
+  "huong": 16,
+  "lap": true,
+  "o": 512,
+  "lech": [0, 0],
+  "thong_so": {
+    "cao_vat": 96,
+    "so_vat": 5,
+    "nho_dan": 0.87,
+    "mo_dan": 0.81,
+    "do_ro": 0.5,
+    "mem_tuong": 3.9,
+    "hao_quang": 1.38,
+    "khi_chan": 1.51,
+    "toon": 1,
+    "vien": 0.2,
+    "do_duc": 1.88,
+    "do_sang": 0.92,
+    "do_ruc": 0.96
+  }
+}
