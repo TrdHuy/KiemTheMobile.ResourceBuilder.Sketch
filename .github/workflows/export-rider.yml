@@ -1,0 +1,84 @@
+name: Đưa thú cưỡi sang Godot
+on:
+  workflow_dispatch:
+    inputs:
+      horse:
+        description: "Mã con thú, ví dụ horse01"
+        required: true
+        type: string
+  pull_request:
+    types: [closed]
+    branches: [master]
+    paths:
+      - CharacterActionSet/Rider/**
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' || github.event.pull_request.merged
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      horses: ${{ steps.plan.outputs.horses }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          HORSE: ${{ inputs.horse }}
+          MERGE: ${{ github.event.pull_request.merge_commit_sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$HORSE" ]]; then
+            [[ "$HORSE" =~ ^horse[0-9]+$ ]]
+            horses=$(jq -cn --arg h "$HORSE" '[$h]')
+          else
+            git checkout -q "$MERGE"
+            # Chỉ xuất con đã đủ tám động tác.
+            horses=$(python3 .github/scripts/rider/plan.py . "$MERGE^1" | sed -n 's/^build=//p' | jq -c '[.[].horse] | unique')
+            ready='[]'
+            for h in $(jq -r '.[]' <<< "$horses"); do
+              if [[ $(ls "CharacterActionSet/Rider/Horse/$h/actions/"*.action.yml 2>/dev/null | wc -l) == $(jq '.actions | length' CharacterActionSet/Rider/Baseline3D/actions.json) ]]; then
+                ready=$(jq -c --arg h "$h" '. + [$h]' <<< "$ready")
+              fi
+            done
+            horses=$ready
+          fi
+          echo "horses=$horses" | tee -a "$GITHUB_OUTPUT"
+
+  export:
+    name: PR gói hình · ${{ matrix.horse }}
+    needs: plan
+    if: needs.plan.outputs.horses != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        horse: ${{ fromJSON(needs.plan.outputs.horses) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: master
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          HORSE: ${{ matrix.horse }}
+          ORIGIN: ${{ github.event.pull_request.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q 'Pillow==12.2.0' 'numpy==2.4.6' 'ruamel.yaml==0.19.1'
+          ASTCENC=$("$RUNNER_TEMP/py/bin/python" tools/godot_atlas/texture_compress.py install "$RUNNER_TEMP/astcenc")
+          export ASTCENC
+          "$RUNNER_TEMP/py/bin/python" .github/scripts/rider/export.py "$HORSE" --work "$RUNNER_TEMP/target.git" \
+            --out "$RUNNER_TEMP/sprites" --sha "$(git rev-parse HEAD)" --origin "$ORIGIN" --run "$GITHUB_RUN_ID"

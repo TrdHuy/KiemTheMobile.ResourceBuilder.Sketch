@@ -1,0 +1,241 @@
+name: Build thú cưỡi
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, reopened, synchronize]
+    paths:
+      - CharacterActionSet/Rider/**
+      - .github/scripts/rider/**
+      - .github/workflows/build-rider.yml
+
+concurrency:
+  group: rider-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  DESIGNER_SHA: e465f6c88a53f95a2bb81dad817b1c9d8b03b556
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Chọn việc và chạy unit test
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      concept: ${{ steps.plan.outputs.concept }}
+      rig: ${{ steps.plan.outputs.rig }}
+      build: ${{ steps.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.4.6' 'scipy==1.18.1'
+          "$RUNNER_TEMP/py/bin/python" -m unittest discover -s .github/scripts/rider -v
+      - id: plan
+        run: |
+          python3 .github/scripts/rider/plan.py . ${{ github.event.pull_request.base.sha }} | tee -a "$GITHUB_OUTPUT"
+
+  concept:
+    name: CI1 · bốn góc concept
+    needs: plan
+    if: needs.plan.outputs.concept != '[]'
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Kiểm bốn góc
+        env:
+          HORSES: ${{ needs.plan.outputs.concept }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.4.6' 'scipy==1.18.1'
+          for horse in $(jq -r '.[]' <<< "$HORSES"); do
+            # Kết quả trượt vẫn phải lên comment, bước đăng quyết định job đạt hay trượt.
+            "$RUNNER_TEMP/py/bin/python" .github/scripts/rider/concept.py "CharacterActionSet/Rider/Horse/$horse/concept" \
+              --tolerances CharacterActionSet/Rider/Baseline3D/tolerances.yml --out "$RUNNER_TEMP/concept/$horse" || [[ $? == 1 ]]
+          done
+      - name: Đăng comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          REPOSITORY_ID: ${{ github.event.repository.id }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: '"$RUNNER_TEMP/py/bin/python" .github/scripts/rider/comment.py concept "$RUNNER_TEMP/concept"'
+
+  rig:
+    name: Model · ${{ matrix.horse }}
+    needs: plan
+    if: needs.plan.outputs.rig != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        horse: ${{ fromJSON(needs.plan.outputs.rig) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps: &tools
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: sketch
+          sparse-checkout: |
+            .github/scripts
+            CharacterActionSet/Rider
+            CharacterActionSet/Male/Armor/armor00
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.DESIGNER_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: designer
+          sparse-checkout: |
+            .agents/skills/agent-designer
+            tools/rig-bridge
+          persist-credentials: false
+      - name: Cài Blender và thư viện
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          opts=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          sudo apt-get "${opts[@]}" update -qq --error-on=any
+          sudo apt-get "${opts[@]}" install -y --no-install-recommends bubblewrap apparmor-profiles libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
+          if ! bwrap --unshare-all --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 /usr/bin/true; then
+            sudo apparmor_parser --replace /usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          fi
+          archive=release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          for mirror in https://mirror.blender.org https://mirror.clarkson.edu/blender https://ftp.halifax.rwth-aachen.de/blender; do
+            if curl -fsSL --connect-timeout 10 --retry 2 -o blender.tar.xz "$mirror/$archive"; then break; fi
+          done
+          echo 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  blender.tar.xz' | sha256sum -c -
+          tar -xf blender.tar.xz
+          echo "$PWD/blender-5.3.0-linux-x64" >> "$GITHUB_PATH"
+          python3 -m venv py
+          py/bin/pip install -q 'Pillow==12.2.0' 'ruamel.yaml==0.19.1' 'numpy==2.5.5' 'scipy==1.18.1' 'PyYAML==6.0.3'
+          echo "$PWD/py/bin" >> "$GITHUB_PATH"
+      - name: Tải GLB đã khai trong model.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: sketch/CharacterActionSet/Rider/Horse/${{ matrix.horse }}/model.yml
+        run: |
+          set -euo pipefail
+          read -r repo tag file sha < <(python3 - "$MODEL" <<'PY'
+          import re, sys
+          from ruamel.yaml import YAML
+          a = YAML(typ="safe").load(open(sys.argv[1]))["assets"]
+          row = a["release_repo"], a["release_tag"], a["source_glb"]["file"], a["source_glb"]["sha256"]
+          assert all(re.fullmatch(r"[A-Za-z0-9._/-]+", v) for v in row), "model.yml khai asset không hợp lệ"
+          print(*row)
+          PY
+          )
+          gh release download "$tag" -R "$repo" -p "$file" -O "$RUNNER_TEMP/model.glb"
+          echo "$sha  $RUNNER_TEMP/model.glb" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/glb"
+          mv "$RUNNER_TEMP/model.glb" "$RUNNER_TEMP/glb/$file"
+          echo "GLB=$RUNNER_TEMP/glb/$file" >> "$GITHUB_ENV"
+      - name: Chạy lại thu-rig, hoặc dựng động tác
+        env:
+          HORSE: ${{ matrix.horse }}
+          ACTION: ${{ matrix.action }}
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          EGL_PLATFORM: surfaceless
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/rider/$HORSE${ACTION:+-$ACTION}"
+          mkdir -p "$out"
+          if [[ -z "$ACTION" ]]; then
+            species=$(sed -n 's/^species: //p' "sketch/CharacterActionSet/Rider/Horse/$HORSE/model.yml")
+            python3 designer/.agents/skills/agent-designer/kiemthe-rider/scripts/thu_rig.py "$HORSE" --glb "$GLB" \
+              --species "$species" --sketch sketch --out "$out" --kiem --no-images
+          else
+            python3 sketch/.github/scripts/rider/build.py "$HORSE" "$ACTION" --sketch sketch --designer designer --glb "$GLB" --out "$out"
+          fi
+      - if: always() && !cancelled() && matrix.action
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: rider-sprites-${{ matrix.horse }}-${{ matrix.action }}
+          path: |
+            ${{ runner.temp }}/rider/*/*-8dir.zip
+            ${{ runner.temp }}/rider/*/checks.json
+          if-no-files-found: warn
+          compression-level: 0
+          overwrite: true
+
+  build:
+    name: Sprite · ${{ matrix.horse }} · ${{ matrix.action }}
+    needs: plan
+    if: needs.plan.outputs.build != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.build) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps: *tools
+
+  publish:
+    name: CI2 · đăng GIF
+    needs: [plan, build]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.build != '[]'
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: sketch
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TrdHuy/KiemTheMobile
+          ref: ${{ env.DESIGNER_SHA }}
+          token: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          path: designer
+          sparse-checkout: .agents/skills/agent-designer
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        continue-on-error: true
+        with:
+          pattern: rider-sprites-*
+          path: ${{ runner.temp }}/rider
+          merge-multiple: true
+      - name: Lấy các dáng cưỡi của người A3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          config=sketch/.github/scripts/rider/config.json
+          gh release download models-3d -R "$GITHUB_REPOSITORY" -p "$(jq -r .a3_rider.file $config)" -O "$RUNNER_TEMP/person.zip"
+          echo "$(jq -r .a3_rider.sha256 $config)  $RUNNER_TEMP/person.zip" | sha256sum -c -
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q 'Pillow==12.2.0' 'numpy==2.4.6'
+      - name: Ghép GIF và đăng comment
+        env:
+          GH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          COMMENT_TOKEN: ${{ github.token }}
+          ATTACH_TOKEN: ${{ secrets.KIEMTHE_PROJECT_TOKEN }}
+          REPOSITORY_ID: ${{ github.event.repository.id }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+          EXPECTED: ${{ needs.plan.outputs.build }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/rider"
+          "$RUNNER_TEMP/py/bin/python" sketch/.github/scripts/rider/comment.py sprite "$RUNNER_TEMP/rider" \
+            --designer designer --person "$RUNNER_TEMP/person.zip"

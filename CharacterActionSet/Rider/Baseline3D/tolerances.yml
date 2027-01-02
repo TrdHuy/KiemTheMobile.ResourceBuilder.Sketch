@@ -5,3 +5,20 @@ rig:
   test_angle: 30        # độ, quay từng chân để thử trọng số
   leak: 0.002           # BU, chân khác, đuôi hoặc yên bị kéo theo
   stretch: 2.0          # lần, mức giãn mà 99,9% cạnh lưới không vượt khi quay chân
+action:
+  planted: 0.03         # BU, đế móng thấp hơn mức này tính là đang chống đất
+  sink: 0.03            # BU, đế móng được lún tối đa
+  slide: 0.02           # BU, chân chống được xê dịch giữa hai khung, trừ đi và chạy
+  seat_drift: 0.08      # BU, hông người lệch khỏi yên so với vị trí giữa của động tác
+  loop_jump: 1.3        # lần, bước nhảy ở chỗ nối vòng so với khung nhảy nhiều nhất
+sprite:
+  layer_pixels: 200     # px, mỗi lớp phải có ít nhất chừng này ở mọi khung
+  seam_pixels: 12       # px, số điểm lệch độ phủ giữa ba lớp ghép lại và hình cả con
+  hoof_pixels: 4        # px, quanh vị trí móng phải có hình
+concept:
+  height: 0.06          # chiều cao con thú giữa bốn góc lệch tối đa
+  ground: 0.03          # đường chân đất giữa bốn góc lệch tối đa, tính theo cạnh ảnh
+  mirror: 0.90          # bóng trái và phải trùng nhau ít nhất
+  leg_gap: 0.6          # phần số hàng ở cẳng chân phải thấy khe giữa hai chân
+  seat_height: [0.55, 0.80]  # độ cao chỗ ngồi so với chiều cao con thú
+  seat_flat: 0.08       # chỗ ngồi gồ ghề tối đa so với chiều cao con thú
