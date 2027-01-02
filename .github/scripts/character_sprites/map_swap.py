@@ -15,6 +15,9 @@ Terrain/doi-ten.json đổi tên nhân vật trong câu chữ của base/world.z
 mọi map cũng đổi theo (map dựng từ Sketch thì sửa server/npcs.xml). Đổi thẳng, không ghi sổ: bỏ khai báo thì tên mới vẫn còn,
 muốn đổi lần nữa thì thêm luật từ tên đang có:
   file  các file trong world.zip được đổi     luat  [[biểu thức chính quy, tên mới], ...], áp dụng theo thứ tự
+
+Terrain/doi-gia.json đổi giá gốc của vật phẩm trong items.json của base/world.zip, cũng đổi thẳng, không ghi sổ:
+  ma, ten  món cần đổi, tên phải đúng     cu, moi  giá đang có và giá mới, gặp giá khác thì dừng
 """
 from collections import Counter
 import copy
@@ -269,6 +272,18 @@ def rename(docs, names, past):
     return total
 
 
+def reprice(docs, rows):
+    """Đổi giá gốc trong items.json. Trả về số món vừa đổi, món đã mang giá mới thì bỏ qua."""
+    items, total = docs.open(WORLD, "items.json") if rows else {}, 0
+    for row in rows:
+        key = str(row["ma"])
+        if items.get(key, {}).get("Name") != row["ten"]:
+            fail(f"doi-gia.json: items.json không có món {key} tên {row['ten']!r}")
+        total += items[key]["Price"] != row["moi"]
+        docs.put(WORLD, "items.json", [key, "Price"], row["moi"], [row["cu"], row["moi"]], log=False)
+    return total
+
+
 def rename_points(docs, names, grids):
     """Đổi tên trong danh sách NPC của bảng Bản Đồ, nằm ở points.json của từng lưới. Trả về số tên vừa đổi."""
     total = 0
@@ -283,15 +298,15 @@ def rename_points(docs, names, grids):
     return total
 
 
-def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
+def swap(tree, load, read, maps, index, packs, fixes=(), names=None, prices=()):
     """({file cần đổi so với nhánh đích: byte, None là xóa}, {mã map: các chỗ đã đổi}).
 
     maps là {mã map: (map.json, diem-vao.json)}, fixes là các dòng "cong" trong sua-diem.json,
-    names là doi-ten.json.
+    names là doi-ten.json, prices là các dòng "gia" trong doi-gia.json.
     """
     ledgers = [p for p in tree if PurePosixPath(p).match("map/*/thay*.json")]
     wanted = {key: value for key, value in maps.items() if "thay" in value[0]}
-    if not ledgers and not wanted and not fixes and not names:
+    if not ledgers and not wanted and not fixes and not names and not prices:
         return {}, {}
     load([PREVIEWS, WORLD, CATALOG, *ledgers, *(p for p in tree if PurePosixPath(p).match("index/map/*.json"))])
     areas = {PurePosixPath(p).stem: json.loads(read(p)) for p in tree if PurePosixPath(p).match("index/map/*.json")}
@@ -299,6 +314,7 @@ def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
     load({area["grid"] for area in areas.values()} | {edit[0] for book in past for edit in book["edits"]})
     docs = Docs(read)
     renamed = rename(docs, names, past) if names else 0
+    priced = reprice(docs, prices)
     for book in past:
         for path, entry, keys, old, new in reversed(book["edits"]):
             # Gói vừa được xuất lại từ nguồn thì đã mang giá trị cũ sẵn.
@@ -307,6 +323,8 @@ def swap(tree, load, read, maps, index, packs, fixes=(), names=None):
     load(grids.values())  # hoàn tác xong mới biết lưới của map cũ
     labels = rename_points(docs, names, set(grids.values()) - packs.keys()) if names else 0
     books, done = dict.fromkeys(ledgers), {"doi-ten": (renamed, labels)} if renamed or labels else {}
+    if priced:
+        done["doi-gia"] = priced
 
     def book(key, path):
         lines = ",\n".join(json.dumps(edit, ensure_ascii=False) for edit in done[key])
