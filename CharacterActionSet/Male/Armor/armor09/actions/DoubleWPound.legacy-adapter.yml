@@ -1,0 +1,3 @@
+version: 3
+action: DoubleWPound
+source: ../../armor00/actions/DoubleWPound.legacy-adapter.yml
