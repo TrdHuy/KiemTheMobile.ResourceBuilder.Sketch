@@ -5,11 +5,11 @@ neck:
   # Độ cao có vòng cổ kín trên model armor10.
   cut_offset_bu: 0.018
   # Điểm lấy màu da cổ trên texture của armor10.
-  skin_uv: [0.14575, 0.68091]
+  skin_uv: [0.64996, 0.46384]
   fit:
-    offset_bu: [0.001, 0.005, 0.001]
-    tilt_bu: [0, 0.009]
-    width_factor: 0.95
-    blend_bu: 0.08
+    offset_bu: [0.001, -0.02, -0.04]
+    tilt_bu: [0, 0]
+    width_factor: 0.82
+    blend_bu: 0.14
     # Đỉnh cổ ngang armor00: cut_offset_bu + rise_bu = 0,039.
-    rise_bu: 0.021
+    rise_bu: 0.044
