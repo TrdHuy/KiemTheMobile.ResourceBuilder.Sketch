@@ -4,7 +4,7 @@
   "front": {
    "width": 1254,
    "height": 1254,
-   "sha256": "f81d812c59f103774f56c389c931341f8183e9983960c73c314b425f89ab39d8",
+   "sha256": "2558a8f663bdd57b4b7bf5179aad16c5447d3a5e72f64798ccb10fbfb80697dc",
    "points": {
     "eyeL": [
      605,
@@ -80,7 +80,7 @@
     ],
     "soleL": [
      489,
-     1244.0
+     1243.0
     ],
     "soleR": [
      752,
@@ -103,7 +103,7 @@
   "side": {
    "width": 1254,
    "height": 1254,
-   "sha256": "2a3e0315b6754751a0e54524d50854419472b4c37a38356f2ab69cf6e53ccae1",
+   "sha256": "8231a7bc71c88045bd851ded5ccad4e963a654fe8f8ce5791c2597c64f9368c6",
    "points": {
     "eyeL": [
      563,
@@ -158,7 +158,7 @@
   "back": {
    "width": 1254,
    "height": 1254,
-   "sha256": "6fe03eb1d3603f983660a896423890c04f1d2f12c295eeb2fa3b5f1efbbf2e1b",
+   "sha256": "7ff97a7dc1f405636f23b6511cab758686bd61bcb9f82a57742120c0d277254b",
    "points": {
     "earL": [
      579,
