@@ -4,30 +4,30 @@
   "front": {
    "width": 1254,
    "height": 1254,
-   "sha256": "2558a8f663bdd57b4b7bf5179aad16c5447d3a5e72f64798ccb10fbfb80697dc",
+   "sha256": "5822f665c26889c09ba872d3a414d242e21220190f70b15d9ac502d960dfdbe6",
    "points": {
     "eyeL": [
-     605,
+     604,
      124
     ],
     "eyeR": [
-     644,
+     643,
      124
     ],
     "cheekL": [
-     589,
+     588,
      144
     ],
     "cheekR": [
-     661,
+     660,
      144
     ],
     "nose": [
-     625,
+     624,
      148
     ],
     "chin": [
-     625,
+     624,
      189
     ],
     "shoulderL": [
@@ -84,7 +84,7 @@
     ],
     "soleR": [
      752,
-     1244.0
+     1243.0
     ]
    },
    "estimated": [
@@ -103,18 +103,18 @@
   "side": {
    "width": 1254,
    "height": 1254,
-   "sha256": "8231a7bc71c88045bd851ded5ccad4e963a654fe8f8ce5791c2597c64f9368c6",
+   "sha256": "6d741a4366494f43e2233e30a619d9fab295edd11b248bae2294f5bf631efed5",
    "points": {
     "eyeL": [
-     563,
+     562,
      123
     ],
     "nose": [
-     536,
+     535,
      148
     ],
     "chin": [
-     555,
+     554,
      189
     ],
     "shoulderL": [
@@ -158,7 +158,7 @@
   "back": {
    "width": 1254,
    "height": 1254,
-   "sha256": "7ff97a7dc1f405636f23b6511cab758686bd61bcb9f82a57742120c0d277254b",
+   "sha256": "245de882d76d5885b617d7bd394778ddc4cad8b16502e88ec11a2c361f290d25",
    "points": {
     "earL": [
      579,
