@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Huyền Âm Trảm · bay",
+  "goi": ["skill/58/AnimFile2"],
+  "shader": "vuot-khoi-den",
+  "vat": "mong-vuot",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 256,
+  "lech": [0, 22],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.61,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Vô Hình Cổ · trạng thái",
+  "goi": ["effect/21"],
+  "shader": "dia-doc-hoa-van",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 256,
+  "lech": [-1, 25],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.61,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

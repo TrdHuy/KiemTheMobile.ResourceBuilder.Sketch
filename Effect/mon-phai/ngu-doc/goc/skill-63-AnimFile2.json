@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Thiên Canh Địa Sát · bay",
+  "goi": ["skill/63/AnimFile2"],
+  "shader": "cau-khi-sat-luc",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [0, -27],
+  "thong_so": {
+    "vien": 0.61,
+    "toon": 1,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

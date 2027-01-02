@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Chu Cáp Thanh Minh · bay 2",
+  "goi": ["skill/13/AnimFile2"],
+  "shader": "loc-doc-vanh-sang",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 384,
+  "lech": [2, 13],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.61,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

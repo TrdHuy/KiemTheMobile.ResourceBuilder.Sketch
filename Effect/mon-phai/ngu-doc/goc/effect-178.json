@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Xuyên Tâm Độc Thích · ra chiêu",
+  "goi": ["effect/178"],
+  "shader": "chu-bua-sao-gai",
+  "khung": 12,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-1, 1],
+  "thong_so": {
+    "vien": 0.61,
+    "toon": 1,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

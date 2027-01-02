@@ -1,0 +1,37 @@
+{
+  "cong_cu": "Codex CLI, công cụ vẽ ảnh có sẵn",
+  "ghi_chu": "Vẽ cho skill/66: trái là tay xòe, giữa là tay nắm, phải là hố nứt, shader tự cắt từng phần",
+  "kich_thuoc": [
+    1536,
+    1024
+  ],
+  "loi_nhac": [
+    "Use the built-in image generation tool exactly once to paint one 1536x1024 landscape sheet split into 3 equal columns of 512 pixels, one object per column, each object fully inside its column with at least 35 pixels of pure black to every column edge. NO lines between columns, NO text, NO numbers, NO watermark.",
+    "Column 1 (left): a skeleton's right hand and forearm rising straight up, seen from the front, OPEN: four long bony fingers spread slightly and pointing up, thumb to the right, clearly separated finger bones with dark claw-like tips, carpal bones, then the two long forearm bones (radius and ulna) going down with a visible gap. About 940 pixels tall in total, the two forearm bones end cut off flat at the bottom.",
+    "Column 2 (middle): the SAME skeleton hand and forearm, same scale and same bottom position, now CLENCHED into a tight claw fist that bends forward towards the viewer: the knuckles are on top, the four fingers curl down over in front like a cage, the thumb curls in from the right side, the fist is clearly lower than the open hand, standing on the same two forearm bones. About 620 pixels tall in total, its bottom at the same height as column 1.",
+    "Column 3 (right), vertically centered: a cracked crater in stone ground seen from a three-quarter top-down view, a wide horizontal ellipse about 420 pixels wide and 290 pixels tall including cracks: an irregular jagged hole with a lit broken stone rim, inside is a rough dark stone bowl, and about 16 sharp tapering cracks radiating outward from the rim in all directions, flattened by the same perspective. Only the hole, the rim and the cracks, no ground plane around it.",
+    "Purpose: grayscale relief mask for a wuxia game's poison spell; a shader will colorize it, each object is shown only 100 to 150 pixels tall. Style: clean semi-toon painted bones and stone, strong readable silhouette, large clear light-and-dark volumes, few details, no black outlines.",
+    "Strictly neutral grayscale only. Bones between 35 and 95 percent gray, finger tips darker at about 30 percent, light from upper left. Crater rim and cracks 55 to 90 percent gray, crater inside 20 to 32 percent gray. Nothing in any object is darker than 18 percent gray. Background: perfectly flat pure black #000000, no glow, no smoke, no shadow.",
+    "goc.jpg shows frames 0 to 8 of the small blurry original: frame 1 is the open hand, frame 2 the clenched one, the crater is in every frame. Follow their poses.",
+    "Save the untouched output (no resize, no re-encode) as tam.png in the current directory, then stop. No inspection steps."
+  ],
+  "vat": [
+    {
+      "ten": "tay-xuong-ho-nut",
+      "mo_ta": "Tay xương xòe, tay xương nắm chặt và miệng hố nứt",
+      "cat": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "khung": [
+        768,
+        512
+      ],
+      "cao": 468,
+      "ca_manh": true,
+      "giu_lo": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Bách Độc Xuyên Tâm · bay",
+  "goi": ["skill/56/AnimFile2"],
+  "shader": "xoan-doc-sao",
+  "khung": 4,
+  "huong": 16,
+  "lap": true,
+  "o": 384,
+  "lech": [5, -13],
+  "thong_so": {
+    "vien": 0.61,
+    "toon": 1,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

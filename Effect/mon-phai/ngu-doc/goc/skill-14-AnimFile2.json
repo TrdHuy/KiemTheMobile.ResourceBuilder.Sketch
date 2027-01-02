@@ -1,0 +1,19 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Hóa Cốt Miên Chưởng · bay",
+  "goi": ["skill/14/AnimFile2"],
+  "shader": "tay-xuong-giang",
+  "vat": "xuong-tay-xuong",
+  "khung": 11,
+  "huong": 1,
+  "lap": false,
+  "o": 512,
+  "lech": [-2, -28],
+  "thong_so": {
+    "toon": 1,
+    "vien": 0.61,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "phien_ban": 1,
+  "ten": "Ngũ Độc · Hóa Cốt Miên Chưởng · trạng thái",
+  "goi": ["effect/376"],
+  "shader": "vat-dung",
+  "vat": "ban-tay",
+  "khung": 10,
+  "huong": 1,
+  "lap": true,
+  "o": 384,
+  "lech": [-2, -146],
+  "thong_so": {
+    "vao_ra": 0,
+    "cao_vat": 42,
+    "dap_denh": 1.5,
+    "hao_quang": 0.5,
+    "bui_sang": 0.1,
+    "toon": 1,
+    "toi": "#021c06",
+    "giua": "#12961c",
+    "sang": "#58ee4c",
+    "vien": 0.61,
+    "do_duc": 0.27,
+    "do_sang": 1.81,
+    "do_ruc": 1.38
+  }
+}
