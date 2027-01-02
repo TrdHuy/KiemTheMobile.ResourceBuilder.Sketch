@@ -17,7 +17,6 @@ PART = {"HEAD": 0, "HAIR": 1, "BODY": 5, "LEFTHAND": 6, "RIGHTHAND": 7,
 HORSE = ("HORSEFONT", "HORSEMID", "HORSEBACK")
 SIZE = 320
 ORIGIN = 160, 180  # điểm neo của client trong ô
-TOP = 80  # ô 320 x 240 của Blender nằm từ hàng này
 
 
 def gh(path):
@@ -73,7 +72,7 @@ def sprites(archive):
         meta = json.loads(package.read("manifest.json"))
         count = len(meta["frames"])
         width, height = meta["canvas"]
-        if meta["directions"] != DIRECTIONS or (width, height) != (320, 240):
+        if meta["directions"] != DIRECTIONS or width != SIZE or height > SIZE:
             raise ValueError("ZIP sai hướng hoặc cỡ ô")
         result = {}
         for role in meta["roles"]:
@@ -82,7 +81,8 @@ def sprites(archive):
             sheet = np.asarray(Image.open(io.BytesIO(package.read(meta["sheets"][role]))).convert("RGBA"))
             tiles = sheet.reshape(8, height, count, width, 4).transpose(2, 0, 1, 3, 4)
             box = np.zeros((count, 8, SIZE, SIZE, 4), np.uint8)
-            box[:, :, TOP:] = tiles
+            # Client neo mép dưới ô. Dáng có ô cao hơn 240 được nâng lên theo cách này.
+            box[:, :, SIZE - height:] = tiles
             result[PART[role]] = box
     return meta, result
 

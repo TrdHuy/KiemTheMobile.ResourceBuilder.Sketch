@@ -43,6 +43,8 @@ def route(title, files):
         if not paths or not all(p.startswith('UI/') or p in INFRA or p == UI_WORKFLOW for p in paths):
             raise ValueError('PR [ui] chỉ được sửa file trong UI/ và hạ tầng QA.')
         return 'infrastructure', []
+    # Concept thú cưỡi có bộ kiểm riêng ở build-rider.yml.
+    paths = {p for p in paths if not p.startswith('CharacterActionSet/Rider/')}
     # Chỉ đo concept 2D: PR có ảnh, landmarks, file trong concept/ hay Baseline/, hoặc tự nhận nhãn concept.
     if not re.search(r'\[(?:skill|baseline\])', title) and not any(map(DRAWING.match, paths)):
         return 'infrastructure', []
