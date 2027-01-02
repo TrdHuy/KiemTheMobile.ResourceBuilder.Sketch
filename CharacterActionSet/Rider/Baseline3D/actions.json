@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "actions": {
+    "RideNormalStand": {"frames": 12, "pose_duration_ms": 80, "loop": true},
+    "RideWalk": {"frames": 12, "pose_duration_ms": 40, "loop": true},
+    "RideRun": {"frames": 10, "pose_duration_ms": 50, "loop": true},
+    "RideCut": {"frames": 14, "pose_duration_ms": 70, "loop": false},
+    "RidePuncture": {"frames": 12, "pose_duration_ms": 80, "loop": false},
+    "RideMagic": {"frames": 12, "pose_duration_ms": 80, "loop": false},
+    "RideWound": {"frames": 6, "pose_duration_ms": 170, "loop": false},
+    "RideDie": {"frames": 15, "pose_duration_ms": 30, "loop": false}
+  }
+}

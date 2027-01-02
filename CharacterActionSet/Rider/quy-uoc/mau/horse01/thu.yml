@@ -1,9 +1,0 @@
-# Ví dụ. SHA và commit concept là giá trị mẫu.
-phien_ban: 1
-ma: horse01
-ten: Táo Hồng Mã
-loai: ngua
-glb:
-  file: Horse01-Rodin-Raw-0000000-r01.glb
-  sha256: "0000000000000000000000000000000000000000000000000000000000000000"
-  release_tag: models-3d

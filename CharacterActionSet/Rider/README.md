@@ -1,6 +1,6 @@
 # Thú cưỡi
 
-Hình thú cưỡi trong game là sprite sheet dựng từ model 3D, style A3. Mỗi con thú là một thư mục `horseNN`, trùng mã hình mà client đang đọc ở `character/Rider/horseNN`. Nam và nữ dùng chung.
+Hình thú cưỡi trong game là sprite sheet dựng từ model 3D, style A3. Mỗi con thú là một thư mục `CharacterActionSet/Rider/Horse/horseNN`, xếp giống `CharacterActionSet/Male/Armor/armorNN`. Mã `horseNN` trùng mã hình client đang đọc. Hổ, hươu, kỳ lân cũng nằm trong `Horse` vì client dùng chung dãy mã này. Nam và nữ dùng chung.
 
 File này là contract chung của công cụ ở repo tổng, CI ở repo này và gói hình client Godot. Đổi contract thì mở PR riêng cho Owner duyệt. Ticket: [KiemTheMobile#507](https://github.com/TrdHuy/KiemTheMobile/issues/507), thuộc EPIC [#122](https://github.com/TrdHuy/KiemTheMobile/issues/122).
 
@@ -21,7 +21,7 @@ flowchart LR
 | 1 | Vẽ concept, 8 mẫu trong một ảnh | C1 | Owner chọn mẫu |
 | 2 | Vẽ 4 góc của mẫu đã chọn trong một ảnh, cắt thành 4 file | `concept/` | CI1, rồi Owner duyệt PR concept |
 | 3 | Dựng model bằng Rodin | A1, file GLB trong release `models-3d` | `thu-rig --kiem`, rồi Owner duyệt model |
-| 4 | `B1 = thu-rig(A1)` | `model.yml`, `rig.yml`, `parts.json` | Gate của `thu-rig` |
+| 4 | `B1 = thu-rig(A1)` | `model.yml`, `rig.yml`, `parts.json`, `bundle-groups.json` | Gate của `thu-rig` |
 | 5 | `B2 = thu-action(B1, A1, M)` | 8 file `actions/*.action.yml` | CI2 |
 | 6 | PR model và động tác | Sprite và GIF trên PR | Owner duyệt GIF |
 
@@ -32,21 +32,32 @@ Mỗi con có hai PR: PR concept (bước 2) và PR model (bước 4 đến 6). 
 ```text
 CharacterActionSet/Rider/
 ├── README.md
-├── quy-uoc/               mẫu JSON Schema và bảng động tác
-├── loai/<loài>/           M, làm một lần cho mỗi loài
-│   ├── xuong.yml          bộ xương nghỉ
-│   └── actions/<Action>.action.yml
-└── horseNN/
-    ├── thu.yml            tên, loài, GLB nguồn
-    ├── concept/           trai.png, phai.png, truoc.png, sau.png
-    ├── model.yml
-    ├── rig.yml
-    ├── parts.json
-    └── actions/<Action>.action.yml
+├── Baseline3D/                  chuẩn chung, như Male/Baseline3D
+│   ├── actions.json             số khung và nhịp của 8 động tác
+│   └── <loài>/                  M, làm một lần cho mỗi loài
+│       ├── skeleton.yml         bộ xương nghỉ
+│       └── actions/<Action>.action.yml
+└── Horse/
+    └── horse01/                 như Male/Armor/armor00
+        ├── concept/             front.png, back.png, left.png, right.png
+        ├── model.yml
+        ├── rig.yml
+        ├── parts.json
+        ├── bundle-groups.json
+        └── actions/
+            ├── <Action>.action.yml
+            └── <Action>.render.json
 ```
 
-- `thu.yml` theo [`quy-uoc/thu.schema.json`](quy-uoc/thu.schema.json), ví dụ ở [`quy-uoc/mau/horse01/thu.yml`](quy-uoc/mau/horse01/thu.yml).
-- `model.yml`, `rig.yml`, `parts.json` và `*.action.yml` dùng cùng định dạng với nhân vật ở `CharacterActionSet/Male/Armor`. `rebuild.template` là `kiemthe-mount-v1`.
+| | Nhân vật | Thú cưỡi |
+|---|---|---|
+| Một bộ | `Male/Armor/armor00` | `Rider/Horse/horse01` |
+| Chuẩn 3D | `Male/Baseline3D` | `Rider/Baseline3D/<loài>` |
+| Ảnh concept | `front`, `side`, `back` | `front`, `back`, `left`, `right` |
+| `legacy-adapter.yml` | có | không có, thú thay cả con nên không ghép lẫn với hình cũ |
+| Gói trong client | `character/Male/Armor/armor00` | `character/Rider/horse01` |
+
+- Mọi file dùng cùng tên và cùng định dạng với nhân vật. Trong `model.yml`, `rebuild.template` là `kiemthe-mount-v1` và có thêm khóa `species` ghi tên thư mục loài, ví dụ `ngua`.
 - GLB, sprite và ảnh C1 không commit vào repo.
 
 ## Cỡ, trục và chỗ ngồi
@@ -61,7 +72,7 @@ Hình người và hình thú là hai gói riêng. Một dáng cưỡi dùng cho
 
 ## Xương
 
-Mỗi loài có một bộ xương trong `loai/<loài>/xuong.yml`. Loài bốn chân nào cũng phải có các xương sau, đúng tên:
+Mỗi loài có một bộ xương trong `Baseline3D/<loài>/skeleton.yml`. Loài bốn chân nào cũng phải có các xương sau, đúng tên:
 
 | Phần | Xương |
 |---|---|
@@ -87,7 +98,7 @@ Cắt bằng hai mặt phẳng ở mép trước và mép sau của chăn, khai 
 
 ## Tám động tác
 
-Số khung và nhịp lấy theo dáng cưỡi của người, ghi ở [`quy-uoc/dong-tac.json`](quy-uoc/dong-tac.json):
+Số khung và nhịp lấy theo dáng cưỡi của người, ghi ở [`Baseline3D/actions.json`](Baseline3D/actions.json):
 
 | Động tác | Khung | Mỗi khung | Lặp |
 |---|---:|---:|---|
@@ -111,7 +122,7 @@ schema_version: 2
 client_action: RideRun
 model_ref: ../model.yml
 animation_ref:
-  source: ../../loai/ngua/actions/RideRun.action.yml
+  source: ../../../Baseline3D/ngua/actions/RideRun.action.yml
 ```
 
 Con nào có động tác gốc khác M thì ghi action đầy đủ của riêng nó.
@@ -122,7 +133,7 @@ Con nào có động tác gốc khác M thì ghi action đầy đủ của riên
 
 ### CI1 · kiểm 4 góc
 
-Chạy trên PR có file trong `Rider/horseNN/concept/`. Mỗi ảnh là PNG vuông, từ 1024 px, nền trơn hoặc trong suốt, cùng tỉ lệ và cùng đường chân đất.
+Chạy trên PR có file trong `Rider/Horse/horseNN/concept/`. Mỗi ảnh là PNG vuông, từ 1024 px, nền trơn hoặc trong suốt, cùng tỉ lệ và cùng đường chân đất.
 
 | Kiểm | Trượt khi |
 |---|---|
@@ -135,7 +146,7 @@ Chạy trên PR có file trong `Rider/horseNN/concept/`. Mỗi ảnh là PNG vu�
 
 ### `thu-rig`
 
-`thu-rig <horseNN>` đọc `thu.yml` và GLB, ghi `model.yml`, `rig.yml`, `parts.json`. Thêm `--kiem` thì chỉ kiểm GLB và dựng ảnh ghép người, không ghi file.
+`thu-rig <horseNN> --glb <file> --species <loài>` ghi `model.yml`, `rig.yml`, `parts.json`, `bundle-groups.json`. Thêm `--kiem` thì chỉ kiểm GLB và dựng ảnh ghép người, không ghi file.
 
 | Kiểm | Trượt khi |
 |---|---|
@@ -147,7 +158,7 @@ Chạy trên PR có file trong `Rider/horseNN/concept/`. Mỗi ảnh là PNG vu�
 
 ### `thu-action`
 
-`thu-action <horseNN>` áp 8 động tác của M lên con thú, chỉnh chân theo độ dài thật, ghi 8 file action. Thêm `--kiem` thì chỉ kiểm.
+`thu-action <horseNN>` áp 8 động tác của M lên con thú, chỉnh chân theo độ dài thật, ghi 8 file `*.action.yml` và `*.render.json`. Thêm `--kiem` thì chỉ kiểm.
 
 | Kiểm | Trượt khi |
 |---|---|
@@ -159,7 +170,7 @@ Chạy trên PR có file trong `Rider/horseNN/concept/`. Mỗi ảnh là PNG vu�
 
 ### CI2 · dựng và đăng GIF
 
-Chạy trên PR có tag `[sprite-build]` sửa model hoặc action trong `Rider/`. CI dựng đủ 8 động tác × 8 hướng, chạy lại hai bộ kiểm trên, rồi đăng **một** comment và cập nhật chính comment đó ở các lượt sau:
+Chạy trên PR có tag `[sprite-build]` sửa model hoặc action trong `Rider/Horse/`. CI dựng đủ 8 động tác × 8 hướng, chạy lại hai bộ kiểm trên, rồi đăng **một** comment và cập nhật chính comment đó ở các lượt sau:
 
 - Mỗi động tác một GIF 8 hướng, 4 cột: hình gốc, A3, A3 có người Legacy, A3 có người A3.
 - Bảng kết quả kiểm của từng động tác, kèm ảnh khung bị lỗi.
@@ -167,7 +178,7 @@ Chạy trên PR có tag `[sprite-build]` sửa model hoặc action trong `Rider/
 
 CI2 còn kiểm trên hình đã dựng: đủ ba lớp ở mọi khung, không chạm mép ô, không hở nền giữa ba lớp, chân không biến mất.
 
-Ngưỡng số của mọi phép kiểm đặt trong `quy-uoc/nguong.json`. File này thêm cùng PR script, sau khi đo trên `horse01`. Nới ngưỡng cần Owner duyệt.
+Ngưỡng số của mọi phép kiểm đặt trong `Baseline3D/tolerances.yml`, như nhân vật. File này thêm cùng PR script, sau khi đo trên `horse01`. Nới ngưỡng cần Owner duyệt.
 
 ## Thống kê mỗi bước
 
