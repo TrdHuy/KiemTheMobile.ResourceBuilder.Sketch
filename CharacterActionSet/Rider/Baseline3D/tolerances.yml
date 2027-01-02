@@ -1,0 +1,7 @@
+# Ngưỡng kiểm của thú cưỡi, đo trên horse01. Nới ngưỡng cần Owner duyệt.
+schema: kiemthe-mount-tolerances-v1
+rig:
+  seat_clearance: 0.05  # BU, chỗ cao nhất trong lòng yên so với mặt yên
+  test_angle: 30        # độ, quay từng chân để thử trọng số
+  leak: 0.002           # BU, chân khác, đuôi hoặc yên bị kéo theo
+  stretch: 2.0          # lần, mức giãn mà 99,9% cạnh lưới không vượt khi quay chân
