@@ -1,0 +1,15 @@
+version: 3
+# Dùng lại toàn bộ hình thể, khung và tệp căn dáng của armor00. Dưới đây chỉ ghi phần khác.
+base: armor00
+neck:
+  # Độ cao có vòng cổ kín trên model armor05.
+  cut_offset_bu: 0.028
+  # Điểm lấy màu da cổ trên texture của armor05.
+  skin_uv: [0.83287, 0.98283]
+  fit:
+    offset_bu: [0.001, -0.02, -0.04]
+    tilt_bu: [0, 0]
+    width_factor: 0.82
+    blend_bu: 0.14
+    # Cổ áo armor05 cao và lệch sau đầu Legacy nên hạ xuống, đưa ra trước.
+    rise_bu: 0.034

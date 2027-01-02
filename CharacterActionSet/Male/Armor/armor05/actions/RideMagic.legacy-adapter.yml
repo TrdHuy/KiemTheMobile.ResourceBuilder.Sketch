@@ -1,0 +1,3 @@
+version: 3
+action: RideMagic
+source: ../../armor00/actions/RideMagic.legacy-adapter.yml
