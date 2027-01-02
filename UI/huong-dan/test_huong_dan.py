@@ -191,6 +191,13 @@ class ChuoiTanThu(unittest.TestCase):
                 dang = next((b for b in con if all(dung(x, s) for x in b['when'])), None)
             with self.subTest(buoc=doi):
                 self.assertEqual(dang and dang['id'], doi)
+        # Đứng ở nơi không có tiệm Tạp Hóa (35: Thị trấn Bạch Tộc): về thôn, thành trước rồi mới tìm tiệm.
+        con = next(g for g in KB['guides'] if g['id'] == 'lam-theo-che-tao')['steps']
+        for s, doi in [(dict(map=35), 'lam-ve-thanh'), (dict(map=35, bang='local_map'), 'lam-ve-thanh-chon'),
+                       (dict(map=35, pathing=1), 'lam-dang-ve-thanh'), (dict(map=35, pathing=1, bang='local_map'), 'lam-dang-ve-thanh'),
+                       (dict(map=5), 'lam-ban-do'), (dict(map=5, bang='local_map'), 'lam-ban-do-chon')]:
+            with self.subTest(noi=s):
+                self.assertEqual(next(b['id'] for b in con if all(dung(x, dict(started='crafting', **s)) for x in b['when'])), doi)
         # Không bấm nút thì không bước nào của phần này tự hiện.
         self.assertIsNone(Chay().buoc(bang='crafting', level=40, xong={136}))
 
