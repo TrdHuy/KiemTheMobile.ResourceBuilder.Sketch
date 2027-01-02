@@ -1,0 +1,13 @@
+{
+  "phien_ban": 1,
+  "dong_tac": {
+    "RideNormalStand": {"khung": 12, "ms": 80, "lap": true},
+    "RideWalk": {"khung": 12, "ms": 40, "lap": true},
+    "RideRun": {"khung": 10, "ms": 50, "lap": true},
+    "RideCut": {"khung": 14, "ms": 70, "lap": false},
+    "RidePuncture": {"khung": 12, "ms": 80, "lap": false},
+    "RideMagic": {"khung": 12, "ms": 80, "lap": false},
+    "RideWound": {"khung": 6, "ms": 170, "lap": false},
+    "RideDie": {"khung": 15, "ms": 30, "lap": false}
+  }
+}
