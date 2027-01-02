@@ -80,6 +80,7 @@ jobs:
       github.repository == 'TrdHuy/KiemTheMobile.ResourceBuilder.Sketch' &&
       (inputs.actions || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+        !contains(github.event.pull_request.title, '[rider]') &&
         (contains(github.event.pull_request.title, '[sprite-build]') || contains(github.event.pull_request.title, '[sprite-ci]')) &&
         (github.event.action != 'edited' || github.event.changes.title != null)))
     runs-on: ubuntu-24.04

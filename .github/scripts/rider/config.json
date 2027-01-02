@@ -1,0 +1,9 @@
+{
+  "resource_repo": "TrdHuy/KiemTheMobile.Client.Resources_001",
+  "resource_commit": "e279dbecdaf84c152a2eee479fa9ded500ae3eee",
+  "legacy_rider": ["Male/Armor/armor00", "Male/Helm/helm00"],
+  "a3_rider": {
+    "file": "Rider-Person-armor00-legacy-r01.zip",
+    "sha256": "4581dad852685f2c9fdfdc49a66ff4e7ea6f58cdc9ad270d8392b0075e7af817"
+  }
+}
