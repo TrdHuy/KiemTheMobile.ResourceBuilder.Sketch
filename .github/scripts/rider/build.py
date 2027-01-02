@@ -18,6 +18,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "character_sprites")]
 import packs
 
 MARGIN = 2  # px
+BLACK = 0.02  # tỉ lệ điểm đen tuyệt đối trong lòng hình. Hình lành là 0, hình dựng hỏng từng tới 0,3
 
 
 def sha(path):
@@ -83,6 +84,25 @@ def check(render, points, legs, limits):
                  frames=sorted({b.split(" ")[0] for b in bad})[:4]) for k, bad in worst.items()]
 
 
+def black(layers, order):
+    """Khung bị mảng đen: máy dựng thỉnh thoảng trả vùng đen đặc dù đầu vào không đổi."""
+    bad, worst = [], 0.0
+    count = len(next(iter(layers.values())))
+    for i in range(count):
+        for j, direction in enumerate(packs.DIRECTIONS):
+            tile = np.asarray(packs.compose(layers, order[j][i], i, count, j))
+            inside = tile[..., 3] > 200
+            for axis in (0, 1):  # bỏ 2 px viền vẽ
+                for step in (-2, -1, 1, 2):
+                    inside = inside & np.roll(tile[..., 3] > 200, step, axis)
+            part = (inside & (tile[..., :3].max(axis=-1) == 0)).sum() / max(inside.sum(), 1)
+            worst = max(worst, float(part))
+            if part > BLACK:
+                bad.append(f"{direction}/{i}")
+    detail = f"{len(bad)} khung, nhiều nhất {worst:.0%}, ví dụ " + ", ".join(bad[:4]) + ". Chạy lại job này" if bad else "mọi khung"
+    return dict(check="Không có mảng đen", ok=not bad, detail=detail, frames=bad[:4])
+
+
 def inputs(folder, action):
     """Mọi file YAML, JSON quyết định hình của một động tác. Khóa là đường dẫn tính từ Rider/."""
     base = folder.parents[1]
@@ -130,6 +150,9 @@ def main():
     rows += check(args.out / "render", points, legs, limits)
 
     archive(folder, args.action, args.out)
+    _, layers = packs.sprites(next(args.out.glob("*-8dir.zip")))
+    count = len(next(iter(layers.values())))
+    rows.append(dict(action=args.action, **black(layers, packs.orders(args.designer, args.action, count))))
     (args.out / "checks.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
     for r in rows:
         print("ĐẠT  " if r["ok"] else "TRƯỢT", r["check"], "·", r["detail"])

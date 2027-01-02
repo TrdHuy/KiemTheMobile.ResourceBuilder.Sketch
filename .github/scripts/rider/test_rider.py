@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
+import build
 import concept
 import packs
 import plan
@@ -91,6 +92,18 @@ class Packs(unittest.TestCase):
         self.assertEqual(at([12, 5], 0), (255, 0, 0, 255))
         self.assertEqual(at([12, 5], 3), (0, 0, 255, 255))
         self.assertEqual(at([5, 12], 3), (255, 0, 0, 255))
+
+
+class Black(unittest.TestCase):
+    def test_black_patch(self):
+        layer = np.zeros((1, 8, packs.SIZE, packs.SIZE, 4), np.uint8)
+        layer[:, :, 100:200, 100:200] = 200, 60, 20, 255
+        layer[:, :, 100:102, 100:200, :3] = 0  # viền vẽ màu đen không tính là lỗi
+        order = [[[12]]] * 8
+        self.assertTrue(build.black({12: layer}, order)["ok"])
+        layer[0, 2, 120:160, 120:160, :3] = 0
+        row = build.black({12: layer}, order)
+        self.assertEqual((row["ok"], row["frames"]), (False, ["W/0"]))
 
 
 if __name__ == "__main__":
