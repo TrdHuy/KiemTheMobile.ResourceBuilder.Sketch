@@ -25,7 +25,7 @@ def sha(path):
 
 
 def hooves(folder, action, tools):
-    """Chỗ bốn móng phải hiện trên ô 320 x 240: khung x hướng x chân x 2."""
+    """Chỗ bốn móng phải hiện, tính theo 240 hàng dưới cùng của ô: khung x hướng x chân x 2."""
     sys.path.insert(0, str(tools))
     import motion
     import mount
@@ -51,19 +51,21 @@ def hooves(folder, action, tools):
 def check(render, points, legs, limits):
     meta = json.loads((render / "manifest.json").read_text())
     qa = {(r["direction"], r["pose"]): r for r in json.loads((render / "review/qa.json").read_text())}
+    width, height = meta["canvas"]
+    top = height - 240  # phần thêm phía trên ô
     worst = {"lớp": [], "mép": [], "hở": [], "chân": []}
     seam = 0
     for row in meta["frames"]:
         direction, pose = row["direction"], row["pose"]
         key = f"{direction}/{pose}"
-        tile = np.zeros((240, 320), bool)
+        tile = np.zeros((height, width), bool)
         for role in packs.HORSE:
             alpha = np.asarray(Image.open(render / "parts" / direction / f"{pose:03}" / (role + ".png")).convert("RGBA"))[..., 3]
             if (alpha > 128).sum() < limits["layer_pixels"]:
                 worst["lớp"].append(f"{key} {role}")
             tile |= alpha > 128
         y, x = np.nonzero(tile)
-        if min(x.min(), y.min(), 319 - x.max(), 239 - y.max()) < MARGIN:
+        if min(x.min(), y.min(), width - 1 - x.max(), height - 1 - y.max()) < MARGIN:
             worst["mép"].append(key)
         lost = qa[direction, pose]["alpha_pixels"]
         seam = max(seam, lost)
@@ -71,7 +73,7 @@ def check(render, points, legs, limits):
             worst["hở"].append(key)
         for leg, (u, v) in zip(legs, points[pose, packs.DIRECTIONS.index(direction)]):
             r = limits["hoof_pixels"]
-            a, b = int(round(u)), int(round(v))
+            a, b = int(round(u)), int(round(v)) + top
             if not tile[max(b - r, 0):b + r + 1, max(a - r, 0):a + r + 1].any():
                 worst["chân"].append(f"{key} {leg}")
     titles = {"lớp": "Đủ ba lớp", "mép": "Không chạm mép ô", "hở": "Không hở giữa ba lớp", "chân": "Đủ bốn chân"}
