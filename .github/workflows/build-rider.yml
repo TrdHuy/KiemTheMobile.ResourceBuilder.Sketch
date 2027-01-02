@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  DESIGNER_SHA: f9dc53e66c45a919a144632aa17a0ab0b9347b15
+  DESIGNER_SHA: 890e693aaf548d21d768f05276f31b4c4dc5c7fc
 
 permissions:
   contents: read
