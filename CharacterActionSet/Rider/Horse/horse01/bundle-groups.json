@@ -1,0 +1,10 @@
+[
+  {
+    "path": "CharacterActionSet/Rider/horse01",
+    "layers": [
+      "HORSEFONT",
+      "HORSEMID",
+      "HORSEBACK"
+    ]
+  }
+]
