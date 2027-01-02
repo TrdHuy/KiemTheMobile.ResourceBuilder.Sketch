@@ -1,0 +1,155 @@
+# Bộ xương chuẩn của ngựa, dựng theo horse01. Đơn vị BU, đầu về -Y, trái +X, lên +Z.
+# head: khớp nghỉ. tip: khớp hoặc điểm cuối đoạn xương. radius: tầm ảnh hưởng trên thân.
+# blend: nửa bề rộng vùng trộn quanh khớp. landmarks: số đo của horse01 do thu-rig tìm.
+schema: kiemthe-mount-skeleton-v1
+species: ngua
+reference: horse01
+saddle:
+  height: 1.56
+  y: 0.05
+smooth_steps: 14
+bones:
+  Root:
+    parent: null
+    head: [0, 0, 0]
+  Pelvis:
+    parent: Root
+    head: [0, 0.45, 1.32]
+    tip: [0, 0.74, 1.24]
+    radius: 0.34
+  Spine:
+    parent: Pelvis
+    head: [0, 0.4, 1.18]
+    tip: [0, -0.32, 1.14]
+    radius: 0.25
+  Saddle:
+    parent: Spine
+    head: [0, 0.05, 1.4]
+  Chest:
+    parent: Spine
+    head: [0, -0.38, 1.28]
+    tip: [0, -0.62, 1.14]
+    radius: 0.3
+  Neck1:
+    parent: Chest
+    head: [0, -0.55, 1.45]
+    tip: Neck2
+    radius: 0.22
+  Neck2:
+    parent: Neck1
+    head: [0, -0.72, 1.8]
+    tip: Head
+    radius: 0.2
+  Head:
+    parent: Neck2
+    head: [0, -0.95, 2.06]
+    radius: 0.19
+  FrontUpper.L:
+    parent: Chest
+    head: [0.16, -0.62, 1.2]
+    tip: FrontLower.L
+    radius: 0.17
+  FrontLower.L:
+    parent: FrontUpper.L
+    head: [0.16, -0.49, 0.95]
+    tip: FrontCannon.L
+    blend: 0.1
+  FrontCannon.L:
+    parent: FrontLower.L
+    head: [0.152, -0.464, 0.64]
+    tip: FrontHoof.L
+    blend: 0.05
+  FrontHoof.L:
+    parent: FrontCannon.L
+    head: [0.153, -0.46, 0.2]
+    blend: 0.035
+  HindUpper.L:
+    parent: Pelvis
+    head: [0.17, 0.66, 1.3]
+    tip: HindLower.L
+    radius: 0.21
+  HindLower.L:
+    parent: HindUpper.L
+    head: [0.19, 0.54, 0.99]
+    tip: HindCannon.L
+    blend: 0.12
+  HindCannon.L:
+    parent: HindLower.L
+    head: [0.189, 0.741, 0.67]
+    tip: HindHoof.L
+    blend: 0.055
+  HindHoof.L:
+    parent: HindCannon.L
+    head: [0.187, 0.776, 0.22]
+    blend: 0.035
+  FrontUpper.R:
+    parent: Chest
+    head: [-0.16, -0.62, 1.2]
+    tip: FrontLower.R
+    radius: 0.17
+  FrontLower.R:
+    parent: FrontUpper.R
+    head: [-0.16, -0.49, 0.95]
+    tip: FrontCannon.R
+    blend: 0.1
+  FrontCannon.R:
+    parent: FrontLower.R
+    head: [-0.146, -0.465, 0.64]
+    tip: FrontHoof.R
+    blend: 0.05
+  FrontHoof.R:
+    parent: FrontCannon.R
+    head: [-0.148, -0.46, 0.2]
+    blend: 0.035
+  HindUpper.R:
+    parent: Pelvis
+    head: [-0.17, 0.66, 1.3]
+    tip: HindLower.R
+    radius: 0.21
+  HindLower.R:
+    parent: HindUpper.R
+    head: [-0.19, 0.54, 0.99]
+    tip: HindCannon.R
+    blend: 0.12
+  HindCannon.R:
+    parent: HindLower.R
+    head: [-0.184, 0.741, 0.67]
+    tip: HindHoof.R
+    blend: 0.055
+  HindHoof.R:
+    parent: HindCannon.R
+    head: [-0.181, 0.775, 0.22]
+    blend: 0.035
+  Tail1:
+    parent: Pelvis
+    head: [0, 0.8, 1.53]
+    tip: Tail2
+  Tail2:
+    parent: Tail1
+    head: [0, 1.02, 1.38]
+    tip: Tail3
+    blend: 0.08
+  Tail3:
+    parent: Tail2
+    head: [0, 1.05, 0.98]
+    tip: Tail4
+    blend: 0.1
+  Tail4:
+    parent: Tail3
+    head: [0, 1.07, 0.6]
+    blend: 0.1
+landmarks:
+  muzzle: [0.0024, -1.3535, 1.7166]
+  poll: [0.0009, -1.092, 2.2714]
+  tail_tip: [-0.0134, 1.2063, 0.2463]
+  tail_back: [0, 1.2537, 1.4976]
+  blanket_front: [0, -0.4227, 1.1032]
+  blanket_rear: [0, 0.4473, 1.1032]
+  hoof_Front.L: [0.1515, -0.52, 0.0312]
+  top_Front.L: [0.1638, -0.5011, 0.936]
+  hoof_Front.R: [-0.1469, -0.5201, 0.0312]
+  top_Front.R: [-0.1578, -0.4963, 0.936]
+  hoof_Hind.L: [0.1878, 0.7043, 0.0312]
+  top_Hind.L: [0.1961, 0.5748, 1.0608]
+  hoof_Hind.R: [-0.1822, 0.7042, 0.0312]
+  top_Hind.R: [-0.1944, 0.5872, 1.0608]
