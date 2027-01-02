@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "objects": {
+    "model": {
+      "default": "HORSEMID",
+      "bone_groups": {
+        "HORSEFONT": [
+          "Chest",
+          "Neck1",
+          "Neck2",
+          "Head",
+          "FrontUpper.L",
+          "FrontLower.L",
+          "FrontCannon.L",
+          "FrontHoof.L",
+          "FrontUpper.R",
+          "FrontLower.R",
+          "FrontCannon.R",
+          "FrontHoof.R"
+        ],
+        "HORSEBACK": [
+          "Pelvis",
+          "HindUpper.L",
+          "HindLower.L",
+          "HindCannon.L",
+          "HindHoof.L",
+          "HindUpper.R",
+          "HindLower.R",
+          "HindCannon.R",
+          "HindHoof.R",
+          "Tail1",
+          "Tail2",
+          "Tail3",
+          "Tail4"
+        ]
+      },
+      "cuts": [
+        {
+          "bounds": [
+            [
+              -10,
+              -10,
+              1.1032
+            ],
+            [
+              10,
+              0.0123,
+              10
+            ]
+          ],
+          "parts": [
+            "HORSEFONT",
+            "HORSEMID"
+          ],
+          "method": "plane",
+          "point": [
+            0,
+            -0.4227,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "bounds": [
+            [
+              -10,
+              0.0123,
+              1.1032
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "parts": [
+            "HORSEMID",
+            "HORSEBACK"
+          ],
+          "method": "plane",
+          "point": [
+            0,
+            0.4473,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "geometry_sha256": "e74dfb9bd6c40464ec0ecbf3d3b48f1d6b22ba79d862335c590555d2f3e0768b"
+    }
+  }
+}
