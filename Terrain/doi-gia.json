@@ -1,0 +1,10 @@
+{
+ "vi": "KiemTheMobile#383: giá gốc năm Mã bài cấp 3 trong gói nội dung bằng nửa giá server trả, lấy theo bản Kiếm Thế PC",
+ "gia": [
+  {"ma": 3463, "ten": "Mã bài (Ô Vân Đạp Tuyết)", "cu": 240000, "moi": 480000},
+  {"ma": 3464, "ten": "Mã bài (Đích Lô)", "cu": 240000, "moi": 480000},
+  {"ma": 3465, "ten": "Mã bài (Tuyệt Ảnh)", "cu": 240000, "moi": 480000},
+  {"ma": 3466, "ten": "Mã bài (Chiếu Dạ Ngọc Sư Tử)", "cu": 240000, "moi": 480000},
+  {"ma": 3467, "ten": "Mã bài (Hãn Huyết Bảo Mã)", "cu": 240000, "moi": 480000}
+ ]
+}

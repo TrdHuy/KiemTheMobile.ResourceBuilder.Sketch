@@ -438,6 +438,32 @@ class MapSwapTests(Fixture):
         self.export(run="2")
         self.assertEqual(self.pulls, [])
 
+    def test_prices(self):
+        """Terrain/doi-gia.json thật: chỉ giá của các món khai báo đổi, chạy lại không đổi thêm, giá lạ thì dừng (KiemTheMobile#383)."""
+        rows = json.loads((Path(__file__).resolve().parents[3] / "Terrain/doi-gia.json").read_text(encoding="utf-8"))["gia"]
+        items = {**{str(r["ma"]): {"Name": r["ten"], "Price": r["cu"]} for r in rows}, "1": {"Name": "Khác", "Price": 240000}}
+        self.game = {**self.game, "items.json": dumps(items)}
+        self.declare(None)
+        self.commit(self.world())
+        path = self.root / "Terrain/doi-gia.json"
+        declare = lambda rows: path.write_text(json.dumps({"gia": rows}))
+        declare(rows)
+        self.assertIn(f"Đổi giá gốc {len(rows)} vật phẩm", self.export())
+        before, after = (entries(self.show("base/world.zip", ref)) for ref in ("godot", "sketch/map-1"))
+        self.assertEqual({n for n in before if before[n] != after[n]}, {"items.json"})
+        for row in rows:
+            items[str(row["ma"])]["Price"] = row["moi"]
+        self.assertEqual(json.loads(after["items.json"][0]), items)
+        self.merge("sketch/map-1")
+        self.export(run="2")
+        self.assertEqual(self.pulls, [])
+        declare([{**rows[0], "cu": 1, "moi": 2}])
+        with self.assertRaisesRegex(SystemExit, "chờ đợi 1"):
+            self.export(run="3")
+        declare([{**rows[0], "ten": "Sai"}])
+        with self.assertRaisesRegex(SystemExit, "không có món"):
+            self.export(run="4")
+
     def test_rename_on_map(self):
         """Tên trong bảng Bản Đồ: lưới cũ của map được thay và lưới của map khác đều theo tên mới, nguồn ở Sketch đã sửa thẳng."""
         self.game["journal.json"] = dumps({"1": "Gặp Lão Tạ"})

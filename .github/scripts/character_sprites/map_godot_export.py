@@ -6,6 +6,7 @@ Mỗi thư mục có map.json khai `map_id` và `goi` thành bốn gói trong ma
   grid-<id>.zip, preview.zip  cùng định dạng với các map đang có
 index/terrain.json trỏ tới các gói. Map trong game chỉ đổi khi map.json có khóa "thay" hoặc sua-diem.json có khai, xem map_swap.py.
 doi-ten.json đổi tên nhân vật trong câu chữ của game, cũng ở map_swap.py.
+doi-gia.json đổi giá gốc của vật phẩm, cũng ở map_swap.py.
 """
 import argparse
 from collections import Counter
@@ -187,7 +188,7 @@ def build(root):
     return packs, index, views, maps
 
 
-def output(target, packs, index, maps, fixes, names):
+def output(target, packs, index, maps, fixes, names, prices):
     """(File cần ghi, các chỗ đã đổi của map được bật). Luôn dựng từ nhánh gốc.
 
     PR đang mở có file nào khác nhánh gốc mà lượt này không dựng ra thì trả về như nhánh gốc.
@@ -201,7 +202,7 @@ def output(target, packs, index, maps, fixes, names):
         if readme.count(ANCHOR) != 1:
             raise SystemExit("README nhánh đích không còn dòng sound/ trong bảng cấu trúc")
         readme = readme.replace(ANCHOR, "\n" + README_ROW + ANCHOR[1:])
-    changed, done = swap(base, load, read, maps, index, packs, fixes, names)
+    changed, done = swap(base, load, read, maps, index, packs, fixes, names, prices)
     old = json.loads(read("index/terrain.json") or b'{"maps":{}}')
     gone = {row[k] for row in old["maps"].values() for k in ("grid", "images", "preview", "layers")} - packs.keys()
     table = json.dumps({"schema": 1, "maps": index}, ensure_ascii=False, indent=1) + "\n"
@@ -219,7 +220,9 @@ def body(target, packs, index, views, done, args, image):
     if "doi-ten" in done:
         lines += [f"**Đổi tên nhân vật và câu chữ** theo `Terrain/doi-ten.json`, {done['doi-ten'][0]} câu trong `base/world.zip`, {done['doi-ten'][1]} tên trong danh sách NPC của các map. "
                   "Đưa lên CDN cùng lúc với bản GameServer mang chữ mới.", ""]
-    for key in sorted(done.keys() - index.keys() - {"doi-ten"}):
+    if "doi-gia" in done:
+        lines += [f"**Đổi giá gốc {done['doi-gia']} vật phẩm** trong `base/world.zip` theo `Terrain/doi-gia.json`, cho khớp giá server.", ""]
+    for key in sorted(done.keys() - index.keys() - {"doi-ten", "doi-gia"}):
         edits = done[key]
         lines += [f"**Sửa mã cổng ở map {key}** theo `Terrain/sua-diem.json`, {len(edits)} giá trị trong `{edits[0][0]}`. "
                   "Mã phải khớp `teleports.xml` trên GameServer. Bỏ khai báo thì CI trả lại mã cũ.", ""]
@@ -254,11 +257,13 @@ def export(args, packs, index, views, maps):
     fixes = json.loads(path.read_bytes())["cong"] if path.is_file() else []
     path = args.source / "doi-ten.json"
     names = json.loads(path.read_bytes()) if path.is_file() else None
+    path = args.source / "doi-gia.json"
+    prices = json.loads(path.read_bytes())["gia"] if path.is_file() else []
     repo = args.repo
     target = Target(args.work, args.url or f"https://github.com/{repo}.git", args.base)
     if args.out:
         target.fetch(args.base)
-        changed, done = output(target, packs, index, maps, fixes, names)
+        changed, done = output(target, packs, index, maps, fixes, names, prices)
         files = {p: d for p, d in changed.items() if d is not None}
         text = body(target, packs, index, views, done, args, lambda name, data: files.update({name: data}) or name)
         for path, data in {**files, "mo-ta.md": text.encode()}.items():
@@ -270,7 +275,7 @@ def export(args, packs, index, views, maps):
         if args.draft and opened and not opened[0]["draft"]:
             print(f"::notice::{opened[0]['html_url']} lấy từ master và đang chờ duyệt, lượt thử không ghi đè.")
             raise SystemExit(0)
-        return output(target, packs, index, maps, fixes, names)
+        return output(target, packs, index, maps, fixes, names, prices)
 
     opened, branch, commit, (done,) = deliver(target, repo, "sketch/map-", args.run, files,
                                         f"Cập nhật map nền từ Sketch {args.sha[:12]}\n\nNguồn: {args.origin}\n")
