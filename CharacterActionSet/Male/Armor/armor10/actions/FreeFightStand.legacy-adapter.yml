@@ -1,0 +1,3 @@
+version: 3
+action: FreeFightStand
+source: ../../armor00/actions/FreeFightStand.legacy-adapter.yml
