@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Map>
+	<Teleports>		    
+	   <Teleport Code="1" Tip="Làng Bến Trúc" Key="1" To="5" ToX="4130" ToY="2030" X="717" Y="2733" Radius="100" />
+	   <Teleport Code="2" Tip="Tam Hiệp Sạn Đạo [cấp 105]" Key="2" To="127" ToX="7901" ToY="1285" X="4553" Y="7200" Radius="100" />  
+	   <Teleport Code="3" Tip="Thần Nữ Phong[cấp 115]" Key="3" To="134" ToX="4539" ToY="798" X="7883" Y="4380" Radius="100" />
+	</Teleports>
+</Map>

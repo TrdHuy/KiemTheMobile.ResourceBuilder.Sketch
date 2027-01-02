@@ -99,7 +99,12 @@ def markers(folder):
         rows["portal"].append([int(a["Code"]), a["Tip"], *(int(a[k]) for k in ("X", "Y", "To", "Key", "ToX", "ToY", "Radius"))])
     monsters = folder / "server/Monsters.xml"
     if monsters.is_file():
-        raise SystemExit(f"{folder.name}: map có quái, cần thêm tên quái vào points.json trước khi xuất")
+        names = json.loads((folder / "server/quai.json").read_bytes())
+        for node in ET.parse(monsters).iterfind(".//Monster"):
+            a = node.attrib
+            if a["Code"] not in names:
+                fail(folder.name, f"server/quai.json thiếu tên quái {a['Code']}")
+            rows["monster"].append([int(a["Code"]), names[a["Code"]], int(a["X"]), int(a["Y"])])
     return rows
 
 
@@ -115,7 +120,7 @@ def grid(folder, size):
     if any(bool(x) != bool(y) for x, y in zip(land, zones)):
         fail(folder.name, "Blur.txt phải khác 0 đúng ở những ô đi được")
     points = markers(folder)
-    for kind in ("npc", "portal"):
+    for kind in ("npc", "monster", "portal"):
         for row in points[kind]:
             x, y = row[2] // CELL, row[3] // CELL
             if not (0 <= x < side and 0 <= y < side and land[x * side + y]):
@@ -243,7 +248,7 @@ def body(target, packs, index, views, done, args, image):
             moving = len(json.loads(package.read("effects.json"))["lay"])
         points = json.loads(ZipFile(io.BytesIO(packs[row["grid"]])).read("points.json"))
         lines += ["", f"### {row['name']} (map {key})", "",
-                  f"{row['width']}×{row['height']} px, {row['columns']}×{row['rows']} ô nền, {len(points['npc'])} NPC, {len(points['portal'])} cổng, "
+                  f"{row['width']}×{row['height']} px, {row['columns']}×{row['rows']} ô nền, {len(points['npc'])} NPC, {len(points['portal'])} cổng, {len(points['monster'])} bãi quái, "
                   f"{moving} vật lay.", "",
                   f"![{row['name']}]({image(f'map-{key}.png', views[key])})"]
     return "\n".join([*lines, "", "Refs TrdHuy/KiemTheMobile#362, TrdHuy/KiemTheMobile#368", "", "🤖 Generated with [Claude Code](https://claude.com/claude-code)"])

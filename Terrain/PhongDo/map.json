@@ -1,0 +1,3607 @@
+{
+ "map_id": 118,
+ "goi": "phongdo",
+ "ten": "Phong Đô",
+ "ve": [
+  8600,
+  7700
+ ],
+ "xuat": [
+  8600,
+  7700
+ ],
+ "khung_px": [
+  2580,
+  2310
+ ],
+ "ty_le_khung": 0.3,
+ "goc": 32,
+ "goc_lech": 5,
+ "nguoi_px": 99,
+ "npc": [],
+ "cong": [
+  [
+   "Làng Bến Trúc",
+   215,
+   1490
+  ],
+  [
+   "Tam Hiệp Sạn Đạo",
+   1366,
+   150
+  ],
+  [
+   "Thần Nữ Phong",
+   2365,
+   996
+  ]
+ ],
+ "giua": [
+  1240,
+  1050
+ ],
+ "quai": [
+  {
+   "id": 1,
+   "code": 2269,
+   "ten": "Độc Đồng Tử",
+   "x": 350,
+   "y": 290,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 2,
+   "code": 2269,
+   "ten": "Độc Đồng Tử",
+   "x": 628,
+   "y": 272,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 3,
+   "code": 2269,
+   "ten": "Độc Đồng Tử",
+   "x": 330,
+   "y": 535,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 4,
+   "code": 2269,
+   "ten": "Độc Đồng Tử",
+   "x": 671,
+   "y": 535,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 5,
+   "code": 2269,
+   "ten": "Độc Đồng Tử",
+   "x": 516,
+   "y": 804,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 6,
+   "code": 2270,
+   "ten": "Quỷ Nô",
+   "x": 1469,
+   "y": 1216,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 7,
+   "code": 2270,
+   "ten": "Quỷ Nô",
+   "x": 1955,
+   "y": 1308,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 8,
+   "code": 2270,
+   "ten": "Quỷ Nô",
+   "x": 2092,
+   "y": 1699,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 9,
+   "code": 2271,
+   "ten": "Quỷ Sứ",
+   "x": 1655,
+   "y": 500,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 10,
+   "code": 2271,
+   "ten": "Quỷ Sứ",
+   "x": 2185,
+   "y": 500,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 11,
+   "code": 2271,
+   "ten": "Quỷ Sứ",
+   "x": 1920,
+   "y": 735,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 12,
+   "code": 2272,
+   "ten": "Mai Cốt Binh",
+   "x": 403,
+   "y": 1236,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 13,
+   "code": 2272,
+   "ten": "Mai Cốt Binh",
+   "x": 808,
+   "y": 1345,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 14,
+   "code": 2272,
+   "ten": "Mai Cốt Binh",
+   "x": 496,
+   "y": 1712,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 15,
+   "code": 2272,
+   "ten": "Mai Cốt Binh",
+   "x": 988,
+   "y": 1761,
+   "r": 300,
+   "sl": 20
+  },
+  {
+   "id": 18,
+   "code": 3123,
+   "ten": "Hắc Vô Thường",
+   "x": 1235,
+   "y": 535,
+   "r": 100,
+   "sl": 1
+  },
+  {
+   "id": 19,
+   "code": 3124,
+   "ten": "Bạch Vô Thường",
+   "x": 1335,
+   "y": 901,
+   "r": 100,
+   "sl": 1
+  },
+  {
+   "id": 20,
+   "code": 3125,
+   "ten": "Diêm Thập Điện",
+   "x": 1920,
+   "y": 390,
+   "r": 100,
+   "sl": 1
+  },
+  {
+   "id": 21,
+   "code": 3126,
+   "ten": "Chung Thần Phán",
+   "x": 1870,
+   "y": 2005,
+   "r": 100,
+   "sl": 1
+  },
+  {
+   "id": 22,
+   "code": 2938,
+   "ten": "Trần Vô Mệnh",
+   "x": 1051,
+   "y": 2110,
+   "r": 100,
+   "sl": 1
+  },
+  {
+   "id": 23,
+   "code": 2936,
+   "ten": "Giả Dật Sơn",
+   "x": 770,
+   "y": 1180,
+   "r": 100,
+   "sl": 1
+  },
+  {
+   "id": 24,
+   "code": 2937,
+   "ten": "Ô Sơn Thanh",
+   "x": 2330,
+   "y": 1345,
+   "r": 100,
+   "sl": 1
+  }
+ ],
+ "ma_cong": {
+  "Làng Bến Trúc": 1,
+  "Tam Hiệp Sạn Đạo": 2,
+  "Thần Nữ Phong": 3
+ },
+ "ma_npc": {},
+ "vat": [
+  {
+   "ten": "great hall of judgement",
+   "khung": [
+    5967,
+    500,
+    6833,
+    1017
+   ],
+   "mo_ta": "plain dark-tiled double-eave hall, red-brown timber, closed panelled doors, no name board, no writing"
+  },
+  {
+   "ten": "stone terrace of the hall",
+   "khung": [
+    5883,
+    750,
+    6917,
+    1167
+   ],
+   "mo_ta": "plain pale stone terrace and steps, one stone lantern at each end"
+  },
+  {
+   "ten": "west side shrine",
+   "khung": [
+    4940,
+    2067,
+    5293,
+    2400
+   ],
+   "mo_ta": "small closed shrine, no writing"
+  },
+  {
+   "ten": "east side shrine",
+   "khung": [
+    7507,
+    2067,
+    7860,
+    2400
+   ],
+   "mo_ta": "small closed shrine, no writing"
+  },
+  {
+   "ten": "court gatehouse",
+   "khung": [
+    6167,
+    2783,
+    6633,
+    3100
+   ],
+   "mo_ta": "open passage with both door leaves swung open, two small jade lanterns, plain wall, no name board"
+  },
+  {
+   "ten": "spirit way of the court",
+   "khung": [
+    6150,
+    1267,
+    6650,
+    2233
+   ],
+   "mo_ta": "two rows of weathered standing stone officials of the underworld court, full human figures in long robes from hat to hem with faces, beards, sleeves and folded hands or tablets, never posts or pillars; every one different in hat, beard, pose, cracks and missing pieces; each exactly the size of its block"
+  },
+  {
+   "ten": "left exit archway",
+   "khung": [
+    433,
+    4700,
+    717,
+    5040
+   ],
+   "mo_ta": "weathered stone archway with a small dark tiled roof, no writing"
+  },
+  {
+   "ten": "top exit archway",
+   "khung": [
+    4383,
+    167,
+    4723,
+    433
+   ],
+   "mo_ta": "weathered stone archway with a small dark tiled roof, no writing"
+  },
+  {
+   "ten": "right exit archway",
+   "khung": [
+    7900,
+    3000,
+    8167,
+    3360
+   ],
+   "mo_ta": "weathered stone archway with a small dark tiled roof, no writing"
+  },
+  {
+   "ten": "north stone bridge",
+   "khung": [
+    2667,
+    1033,
+    3567,
+    1417
+   ],
+   "mo_ta": "single arch, very low balustrade, knee-high rails with waist-high posts, small stone lanterns at the ends"
+  },
+  {
+   "ten": "middle stone bridge",
+   "khung": [
+    2717,
+    3250,
+    3640,
+    3633
+   ],
+   "mo_ta": "single arch, very low balustrade, knee-high rails with waist-high posts, small stone lanterns at the ends"
+  },
+  {
+   "ten": "south stone bridge",
+   "khung": [
+    4317,
+    5217,
+    5617,
+    5867
+   ],
+   "mo_ta": "three arches, very low balustrade, knee-high rails with waist-high posts, small stone lanterns at the ends"
+  },
+  {
+   "ten": "moon pool",
+   "khung": [
+    2740,
+    3767,
+    3047,
+    3973
+   ],
+   "mo_ta": "round well-like pool of pale jade water in a low ring of cut stone"
+  },
+  {
+   "ten": "royal tumulus",
+   "khung": [
+    3083,
+    6367,
+    3927,
+    6800
+   ],
+   "mo_ta": "large grassy burial mound with a low broken stone fence and one blank stele"
+  },
+  {
+   "ten": "brick kiln",
+   "khung": [
+    7650,
+    3983,
+    7920,
+    4300
+   ],
+   "mo_ta": "domed brick kiln with a short chimney and a small glowing mouth"
+  },
+  {
+   "ten": "giant reclining statue",
+   "khung": [
+    6917,
+    6083,
+    7800,
+    6417
+   ],
+   "mo_ta": "one ancient weathered grey stone giant in a long robe lying on his back, solemn face with closed eyes, long ears, folded sleeves, his head on a stone block at the right; dignified, cracked and mossy, never cute"
+  },
+  {
+   "ten": "judge's desk",
+   "khung": [
+    6017,
+    6467,
+    6450,
+    6633
+   ],
+   "mo_ta": "one bare stone desk, two stone lanterns, two blank steles; no books, no writing"
+  },
+  {
+   "ten": "north timber crane",
+   "khung": [
+    6950,
+    3667,
+    7233,
+    4000
+   ],
+   "mo_ta": "rough timber crane with one hanging cut block"
+  },
+  {
+   "ten": "south timber crane",
+   "khung": [
+    6383,
+    4683,
+    6667,
+    5017
+   ],
+   "mo_ta": "rough timber crane with one hanging cut block"
+  },
+  {
+   "ten": "west outbuilding",
+   "khung": [
+    5180,
+    707,
+    5553,
+    1047
+   ],
+   "mo_ta": "small closed side hall with a dark tiled roof, no writing"
+  },
+  {
+   "ten": "east outbuilding",
+   "khung": [
+    7247,
+    707,
+    7620,
+    1047
+   ],
+   "mo_ta": "small closed side hall with a dark tiled roof, no writing"
+  },
+  {
+   "ten": "court wall",
+   "khung": [
+    4800,
+    2893,
+    5433,
+    3093
+   ],
+   "mo_ta": "low old court wall of stained grey plaster on a grey stone footing, topped by a narrow sloping coping of the same small charcoal roof tiles with a pale ridge"
+  },
+  {
+   "ten": "court wall",
+   "khung": [
+    5467,
+    2893,
+    6100,
+    3093
+   ],
+   "mo_ta": "low old court wall of stained grey plaster on a grey stone footing, topped by a narrow sloping coping of the same small charcoal roof tiles with a pale ridge"
+  },
+  {
+   "ten": "court wall",
+   "khung": [
+    6617,
+    2893,
+    7250,
+    3093
+   ],
+   "mo_ta": "low old court wall of stained grey plaster on a grey stone footing, topped by a narrow sloping coping of the same small charcoal roof tiles with a pale ridge"
+  },
+  {
+   "ten": "court wall",
+   "khung": [
+    7333,
+    2893,
+    7967,
+    3093
+   ],
+   "mo_ta": "low old court wall of stained grey plaster on a grey stone footing, topped by a narrow sloping coping of the same small charcoal roof tiles with a pale ridge"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    2693,
+    1322,
+    2734,
+    1404
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    2693,
+    1096,
+    2734,
+    1178
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    3500,
+    1322,
+    3540,
+    1404
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    3500,
+    1096,
+    3540,
+    1178
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    2746,
+    3539,
+    2787,
+    3621
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    2746,
+    3312,
+    2787,
+    3394
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    3566,
+    3539,
+    3607,
+    3621
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    3566,
+    3312,
+    3607,
+    3394
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    4537,
+    5735,
+    4578,
+    5817
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    4289,
+    5530,
+    4329,
+    5612
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    5577,
+    5382,
+    5618,
+    5464
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    5329,
+    5176,
+    5369,
+    5258
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    5953,
+    952,
+    5994,
+    1034
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6806,
+    952,
+    6847,
+    1034
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "bronze cauldron",
+   "khung": [
+    6035,
+    1228,
+    6099,
+    1319
+   ],
+   "mo_ta": "old green-patina bronze ding cauldron"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6080,
+    2059,
+    6120,
+    2141
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6030,
+    2799,
+    6070,
+    2881
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "bronze cauldron",
+   "khung": [
+    6701,
+    1228,
+    6765,
+    1319
+   ],
+   "mo_ta": "old green-patina bronze ding cauldron"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6680,
+    2059,
+    6720,
+    2141
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6730,
+    2799,
+    6770,
+    2881
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    902,
+    4953,
+    1012
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    902,
+    7900,
+    1012
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    1118,
+    4953,
+    1212
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4987,
+    1162,
+    5040,
+    1269
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    1118,
+    7900,
+    1212
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7760,
+    1162,
+    7813,
+    1269
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    1293,
+    4953,
+    1412
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4987,
+    1375,
+    5040,
+    1469
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    1293,
+    7900,
+    1412
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7760,
+    1375,
+    7813,
+    1469
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    1910,
+    4953,
+    2012
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4987,
+    1962,
+    5040,
+    2069
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    1910,
+    7900,
+    2012
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7760,
+    1962,
+    7813,
+    2069
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    2564,
+    4953,
+    2679
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    2564,
+    7900,
+    2679
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    2747,
+    4953,
+    2845
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4987,
+    2796,
+    5040,
+    2902
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    2747,
+    7900,
+    2845
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7760,
+    2796,
+    7813,
+    2902
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5173,
+    2812,
+    5227,
+    2919
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5390,
+    2751,
+    5443,
+    2845
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5607,
+    2812,
+    5660,
+    2919
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5823,
+    2751,
+    5877,
+    2845
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    6923,
+    2812,
+    6977,
+    2919
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7140,
+    2751,
+    7193,
+    2845
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7357,
+    2812,
+    7410,
+    2919
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7573,
+    2751,
+    7627,
+    2845
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4900,
+    1171,
+    4953,
+    1285
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5007,
+    1147,
+    5060,
+    1245
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5640,
+    1171,
+    5693,
+    1285
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5757,
+    1147,
+    5810,
+    1245
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    6990,
+    1171,
+    7043,
+    1285
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7107,
+    1147,
+    7160,
+    1245
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7740,
+    1171,
+    7793,
+    1285
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7847,
+    1147,
+    7900,
+    1245
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    4906,
+    1526,
+    4947,
+    1608
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    4906,
+    1742,
+    4947,
+    1824
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    7853,
+    1526,
+    7894,
+    1608
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    7853,
+    1742,
+    7894,
+    1824
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    5930,
+    1166,
+    5970,
+    1248
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6830,
+    1166,
+    6870,
+    1248
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    5480,
+    2226,
+    5520,
+    2308
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    7280,
+    2226,
+    7320,
+    2308
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    5646,
+    2592,
+    5687,
+    2674
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    7113,
+    2592,
+    7154,
+    2674
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    4847,
+    820,
+    5020,
+    950
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    7780,
+    820,
+    7953,
+    950
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    5280,
+    2633,
+    5453,
+    2763
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    7347,
+    2633,
+    7520,
+    2763
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    4833,
+    1967,
+    5007,
+    2097
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    7793,
+    1967,
+    7967,
+    2097
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    5987,
+    1813,
+    6160,
+    1943
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    6640,
+    1813,
+    6813,
+    1943
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    5880,
+    1393,
+    6053,
+    1523
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "tree bed",
+   "khung": [
+    6747,
+    1393,
+    6920,
+    1523
+   ],
+   "mo_ta": "low square bed with a narrow grey stone edge, filled with dark bare soil, dead leaves and a little moss; no tree is drawn"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4090,
+    1580,
+    4143,
+    1699
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4467,
+    2787,
+    4520,
+    2905
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "bronze cauldron",
+   "khung": [
+    801,
+    1265,
+    865,
+    1352
+   ],
+   "mo_ta": "old green-patina bronze ding cauldron"
+  },
+  {
+   "ten": "bronze cauldron",
+   "khung": [
+    2701,
+    2092,
+    2765,
+    2179
+   ],
+   "mo_ta": "old green-patina bronze ding cauldron"
+  },
+  {
+   "ten": "bronze cauldron",
+   "khung": [
+    968,
+    2942,
+    1032,
+    3029
+   ],
+   "mo_ta": "old green-patina bronze ding cauldron"
+  },
+  {
+   "ten": "bronze cauldron",
+   "khung": [
+    2535,
+    775,
+    2599,
+    862
+   ],
+   "mo_ta": "old green-patina bronze ding cauldron"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    2433,
+    2270,
+    2580,
+    2397
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    1068,
+    2996,
+    1215,
+    3123
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    2014,
+    1322,
+    2160,
+    1449
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    2541,
+    3310,
+    2688,
+    3436
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    1379,
+    1352,
+    1526,
+    1478
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    985,
+    2711,
+    1132,
+    2837
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    684,
+    1409,
+    830,
+    1536
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    1435,
+    3236,
+    1582,
+    3363
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    2160,
+    2443,
+    2307,
+    2570
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    721,
+    2280,
+    868,
+    2407
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    3006,
+    2198,
+    3152,
+    2325
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    2198,
+    3130,
+    2344,
+    3257
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    1005,
+    488,
+    1152,
+    615
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    2948,
+    2351,
+    3094,
+    2478
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "pale mushrooms",
+   "khung": [
+    897,
+    1298,
+    1043,
+    1425
+   ],
+   "mo_ta": "small cluster of pale grey-ivory wild mushrooms, slightly sickly, not glowing, never cute"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    2646,
+    3666,
+    2687,
+    3748
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2480,
+    3678,
+    2533,
+    3772
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3477,
+    6709,
+    3530,
+    6832
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    3330,
+    6799,
+    3370,
+    6881
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    3636,
+    6799,
+    3677,
+    6881
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    542,
+    4279,
+    1166,
+    4653
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    1181,
+    3546,
+    1952,
+    3833
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    2998,
+    4778,
+    3736,
+    5150
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    890,
+    6082,
+    1533,
+    6440
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    2246,
+    5409,
+    2820,
+    5777
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    3783,
+    5216,
+    4339,
+    5510
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    1498,
+    6626,
+    2217,
+    6907
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "clay soldiers",
+   "khung": [
+    4186,
+    6055,
+    4679,
+    6403
+   ],
+   "mo_ta": "ranks of weathered brown clay soldier statues, upright, each exactly the size of its block. NEVER repeat one figure: mix clearly different men, e.g. a helmeted officer with a broad beard, a bareheaded youth with a topknot, an old man in a soft cap, a scarfed man in scale armour, one with a hand on a sword hilt, one with both arms broken off, one headless, one holding a small round shield, one with a cloak; different heights of shoulder, head turns, cracks, moss, missing pieces; some leaning or fallen where the block leans; dignified, never cute, never identical neighbours"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    1779,
+    4308,
+    1954,
+    4425
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    907,
+    5233,
+    1092,
+    5367
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    2220,
+    5345,
+    2381,
+    5456
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    3843,
+    5071,
+    4026,
+    5193
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    1135,
+    5189,
+    1263,
+    5280
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    2384,
+    6109,
+    2554,
+    6225
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    4033,
+    6562,
+    4228,
+    6700
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "grave mound",
+   "khung": [
+    1525,
+    6113,
+    1676,
+    6219
+   ],
+   "mo_ta": "low round EARTH burial mound covered with the same withered yellow grass, never a rock, with one small blank stele in front"
+  },
+  {
+   "ten": "broken quarry face",
+   "khung": [
+    6492,
+    3458,
+    8015,
+    3772
+   ],
+   "mo_ta": "low old quarry cliff of irregular fractured rock slabs, uneven broken steps, rubble at the foot, never cut blocks"
+  },
+  {
+   "ten": "broken quarry face",
+   "khung": [
+    6954,
+    4628,
+    7604,
+    4903
+   ],
+   "mo_ta": "low old quarry cliff of irregular fractured rock slabs, uneven broken steps, rubble at the foot, never cut blocks"
+  },
+  {
+   "ten": "broken quarry face",
+   "khung": [
+    5142,
+    4524,
+    5832,
+    4808
+   ],
+   "mo_ta": "low old quarry cliff of irregular fractured rock slabs, uneven broken steps, rubble at the foot, never cut blocks"
+  },
+  {
+   "ten": "broken quarry face",
+   "khung": [
+    7550,
+    5320,
+    8035,
+    5613
+   ],
+   "mo_ta": "low old quarry cliff of irregular fractured rock slabs, uneven broken steps, rubble at the foot, never cut blocks"
+  },
+  {
+   "ten": "broken quarry face",
+   "khung": [
+    3766,
+    3649,
+    4509,
+    3901
+   ],
+   "mo_ta": "low old quarry cliff of irregular fractured rock slabs, uneven broken steps, rubble at the foot, never cut blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5351,
+    3843,
+    5583,
+    3982
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5582,
+    4285,
+    5760,
+    4382
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5881,
+    5565,
+    6126,
+    5679
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    6169,
+    5796,
+    6403,
+    5904
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    6363,
+    5176,
+    6607,
+    5281
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5713,
+    6268,
+    5951,
+    6374
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    6419,
+    6736,
+    6651,
+    6846
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    6734,
+    6604,
+    6972,
+    6722
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5593,
+    4933,
+    5825,
+    5047
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5231,
+    4842,
+    5444,
+    4980
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7201,
+    5027,
+    7436,
+    5143
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5982,
+    6098,
+    6212,
+    6218
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7038,
+    5154,
+    7278,
+    5253
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6053,
+    6499,
+    6094,
+    6581
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "stone lantern",
+   "khung": [
+    6373,
+    6499,
+    6414,
+    6581
+   ],
+   "mo_ta": "small old stone lantern, pale jade light"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5973,
+    6602,
+    6027,
+    6712
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    6447,
+    6608,
+    6500,
+    6719
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "stone beast",
+   "khung": [
+    6218,
+    3117,
+    6281,
+    3204
+   ],
+   "mo_ta": "seated weathered stone guardian beast on a low plinth, head turned, solemn"
+  },
+  {
+   "ten": "stone beast",
+   "khung": [
+    6519,
+    3117,
+    6582,
+    3204
+   ],
+   "mo_ta": "seated weathered stone guardian beast on a low plinth, head turned, solemn"
+  },
+  {
+   "ten": "stone beast",
+   "khung": [
+    6211,
+    1144,
+    6274,
+    1231
+   ],
+   "mo_ta": "seated weathered stone guardian beast on a low plinth, head turned, solemn"
+  },
+  {
+   "ten": "stone beast",
+   "khung": [
+    6526,
+    1144,
+    6589,
+    1231
+   ],
+   "mo_ta": "seated weathered stone guardian beast on a low plinth, head turned, solemn"
+  },
+  {
+   "ten": "stone beast",
+   "khung": [
+    6178,
+    2124,
+    6241,
+    2211
+   ],
+   "mo_ta": "seated weathered stone guardian beast on a low plinth, head turned, solemn"
+  },
+  {
+   "ten": "stone beast",
+   "khung": [
+    6559,
+    2124,
+    6622,
+    2211
+   ],
+   "mo_ta": "seated weathered stone guardian beast on a low plinth, head turned, solemn"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    5535,
+    2108,
+    5799,
+    2221
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    7035,
+    2100,
+    7298,
+    2202
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    4895,
+    2538,
+    5097,
+    2671
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    7719,
+    2520,
+    7916,
+    2617
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    5709,
+    2745,
+    5923,
+    2853
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    6911,
+    2748,
+    7124,
+    2866
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5271,
+    1243,
+    5329,
+    1331
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7473,
+    1245,
+    7527,
+    1329
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5171,
+    1960,
+    5229,
+    2054
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7556,
+    1957,
+    7611,
+    2053
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5790,
+    1980,
+    5844,
+    2079
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    6971,
+    1984,
+    7029,
+    2074
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5606,
+    2338,
+    5661,
+    2446
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7172,
+    2362,
+    7228,
+    2463
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    1024,
+    5268,
+    1356,
+    5494
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    3862,
+    7009,
+    4201,
+    7243
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    2505,
+    5904,
+    2840,
+    6100
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    1810,
+    6288,
+    2140,
+    6499
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    3700,
+    6831,
+    4035,
+    7039
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    5584,
+    3535,
+    5920,
+    3723
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    7694,
+    6299,
+    8028,
+    6508
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    5185,
+    4963,
+    5511,
+    5169
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    5090,
+    3059,
+    5416,
+    3257
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "ruined house base",
+   "khung": [
+    4303,
+    3181,
+    4637,
+    3391
+   ],
+   "mo_ta": "stone floor of a collapsed house, stumps of broken plaster wall, snapped timber posts, scattered dark tiles"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    1258,
+    2130,
+    1472,
+    2245
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    1389,
+    382,
+    1647,
+    561
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    3079,
+    7194,
+    3343,
+    7303
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    2805,
+    3981,
+    2983,
+    4133
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    720,
+    5358,
+    981,
+    5487
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    3590,
+    5170,
+    3769,
+    5304
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    3923,
+    6705,
+    4198,
+    6854
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    7554,
+    5676,
+    7767,
+    5796
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    5803,
+    5975,
+    6014,
+    6099
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    7248,
+    6666,
+    7427,
+    6818
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    5519,
+    5821,
+    5791,
+    5972
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    6625,
+    6475,
+    6838,
+    6571
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    3705,
+    1409,
+    3946,
+    1559
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    3808,
+    2840,
+    3996,
+    2965
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    3724,
+    1049,
+    3923,
+    1162
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    4511,
+    3584,
+    4827,
+    3706
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "broken wall",
+   "khung": [
+    4043,
+    1026,
+    4257,
+    1153
+   ],
+   "mo_ta": "short crumbling stretch of low grey plaster wall on a stone footing, lower than a person"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2144,
+    2898,
+    2199,
+    3006
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    646,
+    1974,
+    702,
+    2092
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2733,
+    3177,
+    2787,
+    3270
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    1233,
+    2872,
+    1291,
+    2963
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2807,
+    1456,
+    2861,
+    1569
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    1384,
+    2246,
+    1438,
+    2334
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2355,
+    6133,
+    2411,
+    6243
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    1937,
+    3877,
+    1992,
+    3986
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2333,
+    6748,
+    2389,
+    6851
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4108,
+    5106,
+    4163,
+    5200
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2195,
+    5061,
+    2250,
+    5166
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3785,
+    4678,
+    3840,
+    4768
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2988,
+    6550,
+    3042,
+    6665
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    2642,
+    6146,
+    2700,
+    6264
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    1732,
+    3360,
+    1789,
+    3451
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    1823,
+    4114,
+    1878,
+    4219
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    1220,
+    4861,
+    1278,
+    4969
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4235,
+    5072,
+    4291,
+    5165
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3454,
+    7185,
+    3510,
+    7294
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3760,
+    5977,
+    3816,
+    6094
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3906,
+    3683,
+    3960,
+    3795
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5793,
+    4359,
+    5849,
+    4468
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    7131,
+    4257,
+    7187,
+    4349
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    6053,
+    5843,
+    6110,
+    5952
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: thick slab split by one long crack"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4173,
+    3644,
+    4228,
+    3758
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    6028,
+    6198,
+    6085,
+    6298
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5838,
+    6150,
+    5894,
+    6252
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a small plain tiled cap"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    5921,
+    4783,
+    5975,
+    4888
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4499,
+    2330,
+    4556,
+    2434
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4644,
+    2334,
+    4699,
+    2428
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4712,
+    513,
+    4768,
+    619
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4534,
+    2109,
+    4589,
+    2197
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab stained by rain streaks, chipped edges"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3931,
+    2660,
+    3987,
+    2761
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3900,
+    2586,
+    3955,
+    2677
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab half covered with moss and lichen"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    3949,
+    3235,
+    4004,
+    3335
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: rough-hewn slab, one side eaten away by weather"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4638,
+    2968,
+    4693,
+    3055
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: leaning slab with a broken corner"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4155,
+    1413,
+    4212,
+    1513
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: slab with a plain carved border and an empty face"
+  },
+  {
+   "ten": "blank stele",
+   "khung": [
+    4643,
+    1741,
+    4698,
+    1846
+   ],
+   "mo_ta": "one weathered upright stone stele, completely blank face: narrow slab with a rounded worn top"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    6000,
+    6390,
+    6204,
+    6484
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    4389,
+    3697,
+    4579,
+    3820
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7019,
+    3681,
+    7189,
+    3783
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5823,
+    3884,
+    6033,
+    3984
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7051,
+    6609,
+    7244,
+    6689
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7829,
+    6623,
+    8024,
+    6729
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7091,
+    6084,
+    7271,
+    6175
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5892,
+    4014,
+    6081,
+    4135
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    7608,
+    5440,
+    7792,
+    5545
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "rough quarry rubble",
+   "khung": [
+    5785,
+    4686,
+    5962,
+    4799
+   ],
+   "mo_ta": "pile of irregular broken natural rock, cracked uneven faces, never square blocks"
+  },
+  {
+   "ten": "poison pool",
+   "khung": [
+    2293,
+    2463,
+    2674,
+    2671
+   ],
+   "mo_ta": "shallow stagnant pool of murky jade-green water with a ragged rim of natural mossy stones, faint mist, no glow"
+  },
+  {
+   "ten": "poison pool",
+   "khung": [
+    963,
+    2249,
+    1271,
+    2417
+   ],
+   "mo_ta": "shallow stagnant pool of murky jade-green water with a ragged rim of natural mossy stones, faint mist, no glow"
+  },
+  {
+   "ten": "poison pool",
+   "khung": [
+    2253,
+    2920,
+    2547,
+    3080
+   ],
+   "mo_ta": "shallow stagnant pool of murky jade-green water with a ragged rim of natural mossy stones, faint mist, no glow"
+  },
+  {
+   "ten": "poison pool",
+   "khung": [
+    749,
+    2536,
+    984,
+    2664
+   ],
+   "mo_ta": "shallow stagnant pool of murky jade-green water with a ragged rim of natural mossy stones, faint mist, no glow"
+  },
+  {
+   "ten": "poison pool",
+   "khung": [
+    2716,
+    1603,
+    2951,
+    1731
+   ],
+   "mo_ta": "shallow stagnant pool of murky jade-green water with a ragged rim of natural mossy stones, faint mist, no glow"
+  },
+  {
+   "ten": "herb bed",
+   "khung": [
+    2173,
+    2240,
+    2427,
+    2360
+   ],
+   "mo_ta": "long low bed of dark soil in a rough stone edge with a row of withered dull green medicinal herbs, no flowers"
+  },
+  {
+   "ten": "herb bed",
+   "khung": [
+    2540,
+    2740,
+    2793,
+    2860
+   ],
+   "mo_ta": "long low bed of dark soil in a rough stone edge with a row of withered dull green medicinal herbs, no flowers"
+  },
+  {
+   "ten": "herb bed",
+   "khung": [
+    1940,
+    3040,
+    2193,
+    3160
+   ],
+   "mo_ta": "long low bed of dark soil in a rough stone edge with a row of withered dull green medicinal herbs, no flowers"
+  }
+ ],
+ "style": "mature, solemn, richly detailed hand-painted wuxia RPG environment of a desolate haunted ghost city, thin subtle dark contours. Overall mood: bleak, cold, silent, long abandoned. Cold grey-blue overcast light, low colour saturation, no warm sunlight, no golden glow; shadows soft and blue-grey. Materials: blue-black charcoal roof tiles in fine narrow rows with pale grey ridge caps, cold weathered grey stone and stained grey plaster, dark faded red-brown timber, faint pale jade lantern light, dark slate-teal water, dull grey-green sparse grass in the green areas, withered straw-yellow grass in the yellow areas, WARM umber-brown stony earth in the brown areas (clearly browner and warmer than the yellow field), worn ash-grey paving on the cream roads. Almost no flowers: at most one or two tiny white ones in a whole image; instead dead leaves, bare twigs, moss, cracks. A little thin low mist lies flat on the ground near water, walls and tree roots only, translucent, never covering a road, a clearing or an object. Exposure like an overcast noon, mid-tones clearly readable, grass never black. Ground on roads and clearings stays mid-light and plain, clearly lighter than a small character in dark navy clothes, so the character stands out everywhere. The smooth light patches are flat trodden clearings: the same ground, only more worn, their border fades raggedly over a wide band; never a curb, never a line, never a raised rim, never a step. Paving stones are small: about 62 px wide and 26 px deep; roof tile rows are about 10 px apart. Rocks and quarry stone are natural, irregular and fractured, never square blocks. Forest edges are deep and cold: the dark green layered pads on brown trunks are old mountain pines with muted blue-green needle pads, the dark cones are steep craggy mountain rocks with cracks and moss, with thin grey mist between them; keep every pine and crag at its place and size. Boulders are water-worn and rounded with mottled lichen, soft shading, no flat planes, no polygon mosaic. Flags are torn faded dark red cloth on a pole; do not paint leaf-like shadows beside them. All boards and steles are blank. Not pitch dark, not childish, not glossy, not gory, no thick outlines, no blur, no repeated stamp pattern.",
+ "chat_nen": "very fine narrow rows of small charcoal clay tiles, each tile column only 10 px wide, exactly one painted column per light-and-dark stripe pair of image 1 (about 42 columns across the gatehouse roof, never fewer), pale grey ridge caps, timber with believable joinery, panelled doors, stained plaster; flat lilac-grey ground becomes cold worn flagstones, small: follow the slab grid already drawn in image 1, each slab about 62 px wide and 26 px deep, never merge slabs into bigger ones, vary the joints slightly, thin dark joints with a little moss; flat cream roads and bridge decks become the same small slabs, 62 x 26 px, in pale ash-grey stone, clearly lighter than the ground beside them, its edge crumbling raggedly into the grass with missing slabs, no curb stones, no border row; small green blobs are dense leafy shrubs with many small dark leaves; flat green or olive ground becomes sparse dull grey-green mossy grass, NEVER yellow, never straw, tufts 8-16 px, with patches of bare dark soil, dead leaves and twigs, NO flowers; flat yellow becomes a CONTINUOUS DENSE CARPET of short withered straw-yellow and pale ochre dry grass, blades 8-16 px all over, bent by wind, with only a few small bare dusty spots; it must read at first glance as a yellow dead-grass field, muted but clearly yellow, never bare brown dirt, NO flowers; flat brown becomes bare warm umber-brown, slightly reddish stony quarry earth with grit, stone chips and only rare grey-olive weeds, never yellow grass, clearly browner than the other areas; pinkish or pale round patches are the same ground trodden bare",
+ "co_thap": "Low dry grass and moss are welcome, flowers are not.",
+ "goc_cay": "a small irregular tuft of dull grey-green dry grass blades, with absolutely NO flowers and no coloured dots,",
+ "gate_ty_le": [
+  {
+   "ma": "cổng phủ",
+   "y0": 2804,
+   "y1": 3087
+  },
+  {
+   "ma": "cổng phủ/lòng cửa",
+   "y0": 2951,
+   "y1": 3082
+  },
+  {
+   "ma": "cổng phủ/đèn lồng",
+   "y0": 2962,
+   "y1": 3034
+  },
+  {
+   "ma": "cột đèn đường phủ",
+   "y0": 3161,
+   "y1": 3378
+  },
+  {
+   "ma": "cột đèn đường phủ/đèn lồng",
+   "y0": 3188,
+   "y1": 3259
+  },
+  {
+   "ma": "tường phủ đông",
+   "y0": 2926,
+   "y1": 3058
+  },
+  {
+   "ma": "cầu nam/lan can",
+   "y0": 5465,
+   "y1": 5500
+  },
+  {
+   "ma": "cầu nam/trụ",
+   "y0": 5457,
+   "y1": 5522
+  },
+  {
+   "ma": "cầu nam/đèn",
+   "y0": 5732,
+   "y1": 5819
+  },
+  {
+   "ma": "tượng binh cầu nam",
+   "y0": 5397,
+   "y1": 5506
+  },
+  {
+   "ma": "nhà phụ tây/cửa",
+   "y0": 919.0,
+   "y1": 1020.0
+  },
+  {
+   "ma": "nhà phụ tây/mặt tiền",
+   "y0": 908.0,
+   "y1": 1020.0
+  },
+  {
+   "ma": "vạc sân phủ",
+   "y0": 1226.0,
+   "y1": 1323.0
+  },
+  {
+   "ma": "bia sân phủ",
+   "y0": 1293.0,
+   "y1": 1404.0
+  },
+  {
+   "ma": "chính điện/cửa",
+   "y0": 867.0,
+   "y1": 966.0
+  },
+  {
+   "ma": "chính điện/mặt tiền",
+   "y0": 856.0,
+   "y1": 966.0
+  },
+  {
+   "ma": "nhà phụ đông/cửa",
+   "y0": 922.0,
+   "y1": 1020.0
+  },
+  {
+   "ma": "nhà phụ đông/mặt tiền",
+   "y0": 909.0,
+   "y1": 1022.0
+  },
+  {
+   "ma": "miếu tây/cửa",
+   "y0": 2266.0,
+   "y1": 2370.0
+  },
+  {
+   "ma": "miếu tây/mặt tiền",
+   "y0": 2256.0,
+   "y1": 2367.0
+  },
+  {
+   "ma": "miếu tây",
+   "y0": 2078.0,
+   "y1": 2398.0
+  },
+  {
+   "ma": "đèn đá sân phủ",
+   "y0": 2058.0,
+   "y1": 2142.0
+  },
+  {
+   "ma": "miếu đông/cửa",
+   "y0": 2265.0,
+   "y1": 2368.0
+  },
+  {
+   "ma": "miếu đông/mặt tiền",
+   "y0": 2255.0,
+   "y1": 2368.0
+  },
+  {
+   "ma": "bia trắng",
+   "y0": 2785.0,
+   "y1": 2900.0
+  },
+  {
+   "ma": "tường phủ tây",
+   "y0": 2925.0,
+   "y1": 3047.0
+  },
+  {
+   "ma": "cổng Thần Nữ",
+   "y0": 3055.0,
+   "y1": 3306.0
+  },
+  {
+   "ma": "cổng Thần Nữ/lòng",
+   "y0": 3170.0,
+   "y1": 3303.0
+  },
+  {
+   "ma": "miếu đông",
+   "y0": 2077.0,
+   "y1": 2398.0
+  },
+  {
+   "ma": "cần cẩu bắc",
+   "y0": 3686.0,
+   "y1": 3980.0
+  },
+  {
+   "ma": "lò nung",
+   "y0": 3981.0,
+   "y1": 4279.0
+  },
+  {
+   "ma": "cần cẩu nam",
+   "y0": 4702.0,
+   "y1": 5003.0
+  },
+  {
+   "ma": "cầu giữa/lan can",
+   "y0": 3465.0,
+   "y1": 3503.0
+  },
+  {
+   "ma": "cầu giữa/đèn",
+   "y0": 3539.0,
+   "y1": 3623.0
+  },
+  {
+   "ma": "tượng binh giữa",
+   "y0": 5018.0,
+   "y1": 5125.0
+  },
+  {
+   "ma": "tượng binh đông",
+   "y0": 6266.0,
+   "y1": 6376.0
+  },
+  {
+   "ma": "đèn bàn phán quan",
+   "y0": 6496.0,
+   "y1": 6583.0
+  },
+  {
+   "ma": "bàn phán quan",
+   "y0": 6496.0,
+   "y1": 6547.0
+  },
+  {
+   "ma": "bia đen",
+   "y0": 1574.0,
+   "y1": 1694.0
+  },
+  {
+   "ma": "cầu giữa/trụ",
+   "y0": 3448.0,
+   "y1": 3504.0
+  },
+  {
+   "ma": "tượng nằm",
+   "y0": 6101.0,
+   "y1": 6288.0
+  },
+  {
+   "ma": "vạc thuốc 2",
+   "y0": 2090.0,
+   "y1": 2180.0
+  },
+  {
+   "ma": "nấm 1",
+   "y0": 2305.0,
+   "y1": 2358.0
+  },
+  {
+   "ma": "cầu bắc/lan can",
+   "y0": 1254.0,
+   "y1": 1293.0
+  },
+  {
+   "ma": "cầu bắc/trụ",
+   "y0": 1238.0,
+   "y1": 1294.0
+  },
+  {
+   "ma": "cầu bắc/đèn",
+   "y0": 1322.0,
+   "y1": 1407.0
+  },
+  {
+   "ma": "tượng binh bắc",
+   "y0": 3713.0,
+   "y1": 3810.0
+  },
+  {
+   "ma": "tượng binh ngã ba",
+   "y0": 5662.0,
+   "y1": 5761.0
+  },
+  {
+   "ma": "bia đại mộ",
+   "y0": 6700.0,
+   "y1": 6828.0
+  },
+  {
+   "ma": "nấm 9",
+   "y0": 2487.0,
+   "y1": 2531.0
+  },
+  {
+   "ma": "nấm 5",
+   "y0": 1391.0,
+   "y1": 1440.0
+  },
+  {
+   "ma": "đèn đại mộ",
+   "y0": 6796.0,
+   "y1": 6882.0
+  },
+  {
+   "ma": "cổng Bến Trúc",
+   "y0": 4733.0,
+   "y1": 4995.0
+  },
+  {
+   "ma": "cổng Bến Trúc/lòng",
+   "y0": 4852.0,
+   "y1": 4988.0
+  },
+  {
+   "ma": "tượng binh trại tây",
+   "y0": 4525.0,
+   "y1": 4624.0
+  },
+  {
+   "ma": "vạc thuốc 3",
+   "y0": 2943.0,
+   "y1": 3030.0
+  },
+  {
+   "ma": "tượng quan",
+   "y0": 1271.0,
+   "y1": 1379.0
+  },
+  {
+   "ma": "tượng binh nam",
+   "y0": 6262.0,
+   "y1": 6362.0
+  },
+  {
+   "ma": "vạc thuốc 1",
+   "y0": 1265.0,
+   "y1": 1356.0
+  },
+  {
+   "ma": "vạc thuốc 4",
+   "y0": 776.0,
+   "y1": 863.0
+  },
+  {
+   "ma": "cổng Tam Hiệp",
+   "y0": 189.0,
+   "y1": 423.0
+  },
+  {
+   "ma": "cổng Tam Hiệp/lòng",
+   "y0": 300.0,
+   "y1": 424.0
+  },
+  {
+   "ma": "chính điện",
+   "y0": 530.0,
+   "y1": 988.0
+  },
+  {
+   "ma": "nấm 13",
+   "y0": 530.0,
+   "y1": 573.0
+  },
+  {
+   "ma": "tượng binh mép nam",
+   "y0": 6794.0,
+   "y1": 6898.0
+  }
+ ],
+ "do_tranh": [
+  {
+   "loai": "hàng ngói",
+   "chieu": "ngang",
+   "px": [
+    11.02
+   ],
+   "cach": "ngói mái cổng phủ"
+  },
+  {
+   "loai": "hàng ngói",
+   "chieu": "ngang",
+   "px": [
+    9.73
+   ],
+   "cach": "ngói mũ tường phủ"
+  },
+  {
+   "loai": "viên lát",
+   "chieu": "ngang",
+   "px": [
+    64,
+    44,
+    57,
+    63,
+    43,
+    45,
+    45,
+    47,
+    59,
+    62,
+    65,
+    61,
+    61,
+    60,
+    60,
+    62
+   ],
+   "cach": "viên lát, bề ngang"
+  },
+  {
+   "loai": "viên lát",
+   "chieu": "cao",
+   "px": [
+    24.5,
+    24.5,
+    25,
+    26,
+    25,
+    26.5,
+    25.5
+   ],
+   "cach": "viên lát, hàng"
+  },
+  {
+   "loai": "cổng phủ",
+   "chieu": "ngang",
+   "px": [
+    457
+   ],
+   "cach": "cổng phủ, cả mái"
+  },
+  {
+   "loai": "cổng lòng",
+   "chieu": "ngang",
+   "px": [
+    138
+   ],
+   "cach": "cổng phủ, lòng giữa hai cánh"
+  }
+ ],
+ "ngoi_m": 0.0735,
+ "map_chuan": {
+  "file": "mau/chuan-ben-truc.json",
+  "nhu": {
+   "cổng phủ": "cổng"
+  },
+  "ngoai_le": [
+   {
+    "loai": "cửa",
+    "chieu": "cao",
+    "dich": 1.0,
+    "ly_do": "Owner duyệt: cửa không thấp hơn người"
+   },
+   {
+    "loai": "mặt tiền",
+    "chieu": "cao",
+    "dich": 1.1,
+    "ly_do": "đi theo cửa 1,0; vẫn thấp hơn tường nhà chính làng 1,13"
+   },
+   {
+    "loai": "cổng phủ",
+    "chieu": "ngang",
+    "dich": 4.5,
+    "ly_do": "Owner duyệt: cổng phủ rộng khoảng 4,5 lần người"
+   },
+   {
+    "loai": "nhà lớn",
+    "chieu": "cao",
+    "dich": 4.6,
+    "ly_do": "Owner duyệt chính điện lớn hơn nhà chính làng; hai tầng mái"
+   },
+   {
+    "loai": "nhà lớn",
+    "chieu": "ngang",
+    "dich": 8.0,
+    "ly_do": "Owner duyệt chính điện lớn hơn nhà chính làng (7,45)"
+   },
+   {
+    "loai": "mặt cầu",
+    "chieu": "ngang",
+    "dich": 3.1,
+    "ly_do": "Owner duyệt: giữ bề rộng đường và mặt cầu"
+   }
+  ]
+ },
+ "bat_dau": [
+  "c5r3"
+ ],
+ "hieu_ung": {
+  "mau_den": [
+   120,
+   235,
+   200
+  ],
+  "den": [
+   [
+    6260,
+    893
+   ],
+   [
+    6540,
+    893
+   ],
+   [
+    6266,
+    3010
+   ],
+   [
+    6534,
+    3010
+   ],
+   [
+    6247,
+    3231
+   ],
+   [
+    6634,
+    3231
+   ],
+   [
+    4374,
+    3514
+   ],
+   [
+    3840,
+    3514
+   ],
+   [
+    7540,
+    3058
+   ],
+   [
+    5240,
+    3231
+   ],
+   [
+    5707,
+    3231
+   ],
+   [
+    7041,
+    3104
+   ],
+   [
+    5973,
+    984
+   ],
+   [
+    6827,
+    984
+   ],
+   [
+    6100,
+    2090
+   ],
+   [
+    6700,
+    2090
+   ],
+   [
+    6050,
+    2830
+   ],
+   [
+    6750,
+    2830
+   ],
+   [
+    4927,
+    1557
+   ],
+   [
+    4927,
+    1774
+   ],
+   [
+    7873,
+    1557
+   ],
+   [
+    7873,
+    1774
+   ],
+   [
+    5950,
+    1197
+   ],
+   [
+    6850,
+    1197
+   ],
+   [
+    5500,
+    2257
+   ],
+   [
+    7300,
+    2257
+   ],
+   [
+    5667,
+    2624
+   ],
+   [
+    7133,
+    2624
+   ],
+   [
+    2667,
+    3697
+   ],
+   [
+    3350,
+    6830
+   ],
+   [
+    3657,
+    6830
+   ],
+   [
+    6073,
+    6530
+   ],
+   [
+    6393,
+    6530
+   ]
+  ],
+  "khoi": [
+   [
+    7783,
+    3988
+   ]
+  ],
+  "lua": [
+   [
+    7748,
+    4214,
+    7820,
+    4268
+   ]
+  ]
+ },
+ "mo_dau": [
+  330,
+  1480
+ ],
+ "nang_sang": 0.86,
+ "da_muot": [
+  "da2"
+ ],
+ "che": true,
+ "va_cham": {
+  "mo_lam_mo": [
+   [
+    [
+     6180,
+     2787
+    ],
+    [
+     6620,
+     2787
+    ],
+    [
+     6620,
+     2940
+    ],
+    [
+     6477,
+     2940
+    ],
+    [
+     6477,
+     3093
+    ],
+    [
+     6323,
+     3093
+    ],
+    [
+     6323,
+     2940
+    ],
+    [
+     6180,
+     2940
+    ]
+   ]
+  ],
+  "chan": [
+   [
+    [
+     5270,
+     5430
+    ],
+    [
+     5580,
+     5400
+    ],
+    [
+     5590,
+     5490
+    ],
+    [
+     5440,
+     5560
+    ],
+    [
+     5270,
+     5560
+    ]
+   ]
+  ]
+ }
+}
