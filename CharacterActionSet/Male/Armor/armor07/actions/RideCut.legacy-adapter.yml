@@ -1,0 +1,3 @@
+version: 3
+action: RideCut
+source: ../../armor00/actions/RideCut.legacy-adapter.yml

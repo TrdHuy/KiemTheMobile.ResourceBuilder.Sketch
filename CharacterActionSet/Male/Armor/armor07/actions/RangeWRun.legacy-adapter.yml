@@ -1,0 +1,3 @@
+version: 3
+action: RangeWRun
+source: ../../armor00/actions/RangeWRun.legacy-adapter.yml
